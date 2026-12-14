@@ -1,5 +1,6 @@
 import type { CollectionConfig } from "payload";
 import { revalidateHooks } from "../hooks";
+import { mediaDir } from "../media-dir";
 
 export const Media: CollectionConfig = {
   slug: "media",
@@ -8,7 +9,7 @@ export const Media: CollectionConfig = {
   access: { read: () => true },
   custom: { totp: { disableAccessWrapper: { read: true } } },
   upload: {
-    staticDir: "media/images",
+    staticDir: mediaDir("images"),
     mimeTypes: ["image/jpeg", "image/png", "image/webp", "image/avif"],
     formatOptions: { format: "webp", options: { quality: 82 } },
     imageSizes: [

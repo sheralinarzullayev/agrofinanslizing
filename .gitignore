@@ -9,3 +9,4 @@ data/*.db*
 media/
 *.tar.gz
 
+dist/

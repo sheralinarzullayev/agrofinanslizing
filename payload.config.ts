@@ -19,6 +19,7 @@ import { ShareholderPages } from "./cms/collections/ShareholderPages";
 import { Company } from "./cms/globals/Company";
 import { Leasing } from "./cms/globals/Leasing";
 import { SitePhotos } from "./cms/globals/SitePhotos";
+import { migrations } from "./cms/migrations";
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -52,7 +53,19 @@ export default buildConfig({
     client: { url: process.env.DATABASE_URI || `file:${path.resolve(dirname, "data/cms.db")}` },
     push: false,
     migrationDir: path.resolve(dirname, "cms/migrations"),
+    // Production’da yangi migratsiyalar ishga tushishda avtomatik qo‘llanadi (CLI’siz hosting uchun ham)
+    prodMigrations: migrations,
   }),
+  // Birinchi administrator: baza bo‘sh bo‘lsa va ADMIN_EMAIL + ADMIN_PASSWORD (≥12 belgi) berilgan bo‘lsa,
+  // ishga tushishda yaratiladi. Hostingda shu yo‘l bilan: o‘zgaruvchilarni qo‘shing → Restart → kiring → parolni o‘chiring.
+  onInit: async (payload) => {
+    const email = process.env.ADMIN_EMAIL, password = process.env.ADMIN_PASSWORD;
+    if (!email || !password || password.length < 12) return;
+    const { totalDocs } = await payload.count({ collection: "users" });
+    if (totalDocs > 0) return;
+    await payload.create({ collection: "users", data: { email, password, role: "admin", name: "Administrator" } });
+    payload.logger.info(`Birinchi administrator yaratildi: ${email}`);
+  },
   sharp,
   graphQL: { disable: true },
   typescript: { outputFile: path.resolve(dirname, "cms/payload-types.ts") },

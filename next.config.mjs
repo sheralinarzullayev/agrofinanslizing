@@ -21,6 +21,8 @@ const csp = [
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // cPanel (Passenger) uchun mustaqil paket: scripts/build-cpanel.sh
+  ...(process.env.BUILD_STANDALONE === "1" ? { output: "standalone" } : {}),
   trailingSlash: true,
   poweredByHeader: false,
   // metadata har doim <head> ichida (Lighthouse/SEO uchun streaming o‘chirilgan)

@@ -34,6 +34,7 @@ BASE=http://localhost:3000 npm run a11y   # axe-core WCAG 2.1 AA, sitemap’dagi
 - `docs/05-ishga-tushirish-checklist.md` — ishga tushirish ro‘yxati
 - `docs/06-arxitektura-va-reja.md` — arxitektura va keyingi bosqichlar
 - `docs/07-serverga-ornatish.md` — serverga o‘rnatish (systemd, nginx), zaxira, monitoring
+- `docs/08-cpanel-hosting.md` — cPanel hosting (Ahost, “Setup Node.js App”): tayyor paket `bash scripts/build-cpanel.sh`
 
 ## Admin panel (`/admin/`)
 - Payload CMS, ma’lumotlar SQLite bazasida. Interfeys tili — rus/ingliz, maydon nomlari o‘zbekcha, kontent 4 tilda.
