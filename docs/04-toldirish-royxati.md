@@ -73,7 +73,7 @@ Qayerga kiritiladi: **admin panel** (`/admin/`) — “Kompaniya”, “Lizing s
 | 1 | openinfo.uz’dagi sahifa URL | Admin → Kompaniya → openinfo.uz |
 | 2 | Korporativ maslahatchi: F.I.Sh., telefon, email | `dictionaries/*.ts` → `sh.contactText` |
 | 3 | ✅ Eski saytdan ko‘chirildi: Jamiyat boshqaruvi, Aksiyalar bilan ishlash, Umumiy yig‘ilish e’lonlari (2021–2026), Tanlovlar (2025 audit tanlovi). ⬜ Qolgan 12 bo‘lim matni (kuzatuv kengashi va taftish komissiyasi tarkibi, ustav kapitali, dividendlar va h.k.) — eski saytda ham matn yo‘q edi | Admin → Aksiyadorlar bo‘limlari |
-| 4 | ⬜ Eski saytdagi 148 ta hujjat (153 yozuv: sana, bo‘lim, nom tayyor — `content/legacy/documents.json`). Kerak: cPanel → `public_html/documents` papkasi (zip) | `LEGACY_DOCS_DIR=… npm run import-legacy` |
+| 4 | ⬜ Eski saytdagi 148 ta hujjat (153 yozuv: sana, bo‘lim, nom tayyor — `content/legacy/documents.json`). Hostingda: `docs/08` → 6-qadam (`/api/legacy-import/`) | `LEGACY_DOCS_DIR` + `/api/legacy-import/` yoki `npm run import-legacy` |
 | 5 | [TASDIQLANG] Eski saytdagi rahbariyat ma’lumotlari dolzarbmi (Obloqulov A.B. — “2026-yil dekabrdan”), Dividendlar sahifasidagi eski manzil (20A-mavze) ko‘chirilmadi | Admin → Aksiyadorlar bo‘limlari |
 
 ## Agro, Kompaniya, Vakansiyalar (4-bosqich)

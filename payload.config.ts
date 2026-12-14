@@ -20,6 +20,7 @@ import { Company } from "./cms/globals/Company";
 import { Leasing } from "./cms/globals/Leasing";
 import { SitePhotos } from "./cms/globals/SitePhotos";
 import { migrations } from "./cms/migrations";
+import { importLegacy, formatReport } from "./cms/legacy-import";
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -58,6 +59,26 @@ export default buildConfig({
   }),
   // Birinchi administrator: baza bo‘sh bo‘lsa va ADMIN_EMAIL + ADMIN_PASSWORD (≥12 belgi) berilgan bo‘lsa,
   // ishga tushishda yaratiladi. Hostingda shu yo‘l bilan: o‘zgaruvchilarni qo‘shing → Restart → kiring → parolni o‘chiring.
+  endpoints: [
+    {
+      // Eski saytdagi hujjatlarni serverning o‘zidan ko‘chirish (hostingda CLI yo‘q).
+      // Sozlash: LEGACY_DOCS_DIR=/home/<login>/public_html/documents → Restart → administrator sifatida /api/legacy-import/ ni oching.
+      path: "/legacy-import",
+      method: "get",
+      handler: async (req) => {
+        const text = (s: string, status = 200) => new Response(s, { status, headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } });
+        if ((req.user as { role?: string } | null)?.role !== "admin") return text("Faqat administrator: avval /admin/ ga kiring.", 403);
+        const dir = process.env.LEGACY_DOCS_DIR;
+        if (!dir) return text("LEGACY_DOCS_DIR o‘zgaruvchisi berilmagan (Setup Node.js App → Переменные окружения).", 400);
+        try {
+          const r = await importLegacy(req.payload, dir);
+          return text(`Eski saytdan ko‘chirish: ${dir}\n\n${formatReport(r)}\n\nTayyor bo‘lgach LEGACY_DOCS_DIR o‘zgaruvchisini o‘chiring.`);
+        } catch (e) {
+          return text(`Xato: ${(e as Error).message}`, 500);
+        }
+      },
+    },
+  ],
   onInit: async (payload) => {
     const email = process.env.ADMIN_EMAIL, password = process.env.ADMIN_PASSWORD;
     if (!email || !password || password.length < 12) return;

@@ -62,6 +62,17 @@ cPanel → **SSL/TLS Status** → domen va `www.` ni belgilang → **Run AutoSSL
 3. **Muhim:** Setup Node.js App → **ADMIN_PASSWORD** o‘zgaruvchisini o‘chiring (ADMIN_EMAIL ham o‘chirilishi mumkin) → **ПЕРЕЗАПУСТИТЬ**.
 4. Boshqa xodimlarni admin panelda yarating: **Tizim → Xodimlar**.
 
+## 6. Eski saytdagi hujjatlarni ko‘chirish (bir marta)
+Eski saytning PDF’lari serverda turibdi (`public_html/documents`) — ularni yuklab-yuklash shart emas, sayt o‘zi ko‘chiradi.
+1. Setup Node.js App → **ДОБАВИТЬ ПЕРЕМЕННУЮ**: `LEGACY_DOCS_DIR` = `/home/<login>/public_html/documents`
+   (eski fayllarni boshqa papkaga ko‘chirgan bo‘lsangiz — o‘sha yo‘l, masalan `/home/<login>/eski-sayt/documents`).
+2. **СОХРАНИТЬ** → **ПЕРЕЗАПУСТИТЬ**.
+3. `/admin/` ga administrator sifatida kiring, so‘ng shu brauzerda oching: `https://agrofinanslizing.uz/api/legacy-import/`
+4. Hisobot chiqadi: nechta fayl ko‘chirildi va qaysilari topilmadi. Qayta ochish xavfsiz (takrorlanmaydi).
+5. `LEGACY_DOCS_DIR` o‘zgaruvchisini o‘chiring → **ПЕРЕЗАПУСТИТЬ**.
+
+Eski havolalar (`/documents/Bayon2022.PDF` va h.k.) avtomatik yangi faylga yo‘naltiriladi.
+
 ## Yangilash (dasturchi yangi versiya bersa)
 Yangilash paketi: `agrofinanslizing-cpanel-update.zip` (ichida `data/` va `media/` yo‘q — baza va fayllar saqlanib qoladi).
 1. Setup Node.js App → **ОСТАНОВИТЬ**.
