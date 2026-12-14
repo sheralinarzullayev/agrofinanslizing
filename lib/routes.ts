@@ -13,7 +13,7 @@ export const pages = {
   vacancies: { path: "/vakansiyalar/", ready: false },
   contact: { path: "/aloqa/", ready: true },
   privacy: { path: "/maxfiylik-siyosati/", ready: true },
-  shareholders: { path: "/aksiyadorlarga/", ready: false },
+  shareholders: { path: "/aksiyadorlarga/", ready: true },
 } as const;
 
 export type PageKey = keyof typeof pages;

@@ -66,3 +66,12 @@ Qayerga kiritiladi: **admin panel** (`/admin/`) — “Kompaniya”, “Lizing s
 |---|---|
 | 43 | Hosting O‘zbekiston hududida (shaxsga doir ma’lumotlarni saqlash talabi) |
 | 44 | Yandex Metrika hisoblagich ID si (GTM orqali ulanadi) |
+
+## Aksiyadorlar bo‘limi (/aksiyadorlarga/)
+| # | Ma’lumot | Qayerga kiritiladi |
+|---|---|---|
+| 1 | openinfo.uz’dagi sahifa URL | Admin → Kompaniya → openinfo.uz |
+| 2 | Korporativ maslahatchi: F.I.Sh., telefon, email | `dictionaries/*.ts` → `sh.contactText` |
+| 3 | 16 bo‘lim matni (boshqaruv, kuzatuv kengashi va taftish komissiyasi tarkibi, ustav kapitali, dividendlar va h.k.) | Admin → Aksiyadorlar bo‘limlari |
+| 4 | Barcha hisobot va e’lonlar PDF’lari (eski saytdan) | Admin → PDF fayllar, so‘ng Aksiyadorlar hujjatlari |
+

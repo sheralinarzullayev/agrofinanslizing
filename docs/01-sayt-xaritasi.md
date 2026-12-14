@@ -41,7 +41,9 @@ Telefon (`tel:+998781134349`) · Telegram [TO‘LDIRING] · til almashtirgich (U
 Header: logotip · 6 bandli menyu · doimiy CTA **“Qo‘ng‘iroq qilish”** (saytda ro‘yxatdan o‘tish va ariza formalari yo‘q).
 Mobil: pastda yopishqoq panel (Qo‘ng‘iroq · Telegram) + o‘ngda suzuvchi tugmalar (desktop).
 
-## Ochiq ma’lumotlar — `/{til}/aksiyadorlarga/` (o‘z ichki menyusi bilan) ⏳
+## Ochiq ma’lumotlar — `/{til}/aksiyadorlarga/` (o‘z ichki menyusi bilan) ✅
+
+Bo‘lim matni — admin panel → “Aksiyadorlar bo‘limlari”; PDF hujjatlar — “Aksiyadorlar hujjatlari” (bo‘lim, tur, yil, davr, nashr sanasi). Bo‘sh bo‘lim sahifada [TO‘LDIRING] belgisi va “hujjatlar hali joylanmagan” yozuvi bilan ko‘rinadi.
 
 | Bo‘lim | URL |
 |--------|-----|

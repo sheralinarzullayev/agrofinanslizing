@@ -15,6 +15,7 @@ import { Promotions } from "./cms/collections/Promotions";
 import { News } from "./cms/collections/News";
 import { Vacancies } from "./cms/collections/Vacancies";
 import { Documents } from "./cms/collections/Documents";
+import { ShareholderPages } from "./cms/collections/ShareholderPages";
 import { Company } from "./cms/globals/Company";
 import { Leasing } from "./cms/globals/Leasing";
 import { FuelCompare } from "./cms/globals/FuelCompare";
@@ -43,7 +44,7 @@ export default buildConfig({
     defaultLocale: "uz",
     fallback: true,
   },
-  collections: [CarModels, Promotions, News, Vacancies, Documents, Media, Files, Users],
+  collections: [CarModels, Promotions, News, Vacancies, Documents, ShareholderPages, Media, Files, Users],
   globals: [Company, Leasing, FuelCompare],
   editor: lexicalEditor(),
   db: sqliteAdapter({

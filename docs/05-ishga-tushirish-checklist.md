@@ -45,3 +45,9 @@ Belgilar: ✅ 1-bosqichda tekshirildi · ⬜ ishga tushirishdan oldin bajariladi
 - ⬜ Production’da kuchli `PAYLOAD_SECRET`, sinov hisoblari o‘chirildi
 - ⬜ `data/` va `media/` kunlik zaxira nusxasi sozlandi va tiklash sinab ko‘rildi
 - ⬜ `npm audit` ko‘rib chiqildi
+
+## Aksiyadorlar bo‘limi
+- ✅ 16 bo‘lim + hujjatlar kutubxonasi 4 tilda, sitemap’da
+- ⬜ Eski saytdagi barcha PDF hujjatlar admin panelga yuklandi (nomlash: `YYYY-turi-davr.pdf`)
+- ⬜ Har bir bo‘lim matni to‘ldirildi (kamida uz va ru), korporativ maslahatchi kontakti, openinfo.uz havolasi
+- ⬜ Qonunchilikda talab qilinadigan oshkor etish ro‘yxati yurist bilan solishtirildi

@@ -36,17 +36,20 @@ for (const [k, v] of strings(D.uz)) {
 }
 for (const [k, v] of strings(D.oz)) {
   if (k.endsWith(".id")) continue;
-  const t = v.replace(markerRe, "").replace(/\{\w+\}/g, "").replace(/Agro Finans Lizing|BYD|Volkswagen|Leapmotor|XPENG|Honda|Telegram|Email|PDF|JPG|SUV|CLTC|ID|F1|F2|cookie|Google Analytics|XX|Yandex|WebP|IP|email|Cookie/g, "");
+  const t = v.replace(markerRe, "").replace(/\{\w+\}/g, "").replace(/openinfo\.uz|Agro Finans Lizing|BYD|Volkswagen|Leapmotor|XPENG|Honda|Telegram|Email|PDF|JPG|SUV|CLTC|ID|F1|F2|cookie|Google Analytics|XX|Yandex|WebP|IP|email|Cookie/g, "");
   if (/[a-zA-Z]{2,}/.test(t)) warn(`oz.${k}: kirill matnda lotin so‘z: "${t.match(/[a-zA-Z]{2,}/)[0]}"`);
 }
 
 // 3. SEO uzunliklari (model sablonlari eng uzun nom bilan tekshiriladi)
 const longest = "Volkswagen ID.6 Crozz Pure+";
 for (const l of L) for (const [k, v] of Object.entries(D[l].meta)) {
-  const s = v.replace("{model}", longest).replace("{range}", "601").replace("{battery}", "84,8");
+  const longSec = Object.values(D[l].sh.sections).map((x) => x.t).sort((a, b) => b.length - a.length)[0];
+  const s = v.replace("{section}", longSec).replace("{model}", longest).replace("{range}", "601").replace("{battery}", "84,8");
   if (k.endsWith("Title") && k !== "notFoundTitle" && s.length > 60) err(`${l}.meta.${k}: title ${s.length} > 60`);
   if (k.endsWith("Desc") && s.length > 155) err(`${l}.meta.${k}: description ${s.length} > 155`);
 }
+// aksiyadorlar bo‘limlari tavsifi (meta description sifatida ishlatiladi)
+for (const l of L) for (const [k, x] of Object.entries(D[l].sh.sections)) if (x.d.length > 155) err(`${l}.sh.sections.${k}.d: description ${x.d.length} > 155`);
 // noyob title
 for (const l of L) { const t = Object.entries(D[l].meta).filter(([k]) => k.endsWith("Title")).map(([, v]) => v); if (new Set(t).size !== t.length) err(`${l}: takroriy title`); }
 

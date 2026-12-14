@@ -1,0 +1,37 @@
+import type { Metadata } from "next";
+import { getDict, alternates, type Locale } from "@/lib/i18n";
+import { getShData } from "@/lib/cms";
+import { docView } from "@/lib/sh";
+import { DOC_TYPES, SECTION_SLUGS } from "@/lib/sh-meta";
+import { PageHead } from "@/components/PageHead";
+import { ShShell } from "@/components/sh/ShNav";
+import { DocLibrary } from "@/components/sh/DocLibrary";
+
+export const revalidate = 3600;
+
+export async function generateMetadata({ params }: { params: Promise<{ lang: Locale }> }): Promise<Metadata> {
+  const { lang } = await params;
+  const d = getDict(lang);
+  return { title: d.meta.shLibTitle, description: d.meta.shLibDesc, alternates: alternates(lang, "/aksiyadorlarga/hujjatlar/"), openGraph: { title: d.meta.shLibTitle, description: d.meta.shLibDesc } };
+}
+
+export default async function ShLibraryPage({ params }: { params: Promise<{ lang: Locale }> }) {
+  const { lang } = await params;
+  const d = getDict(lang);
+  const base = `/${lang}/aksiyadorlarga/`;
+  const { docs } = await getShData();
+  const t = d.sh;
+  return (
+    <>
+      <PageHead crumbsLabel={d.common.breadcrumbs} crumbs={[{ name: d.common.home, href: `/${lang}/` }, { name: d.common.shareholders, href: base }, { name: t.library, href: `${base}hujjatlar/` }]} title={t.library} lead={t.libraryDesc} />
+      <ShShell lang={lang} d={d} active="hujjatlar">
+        <DocLibrary
+          docs={docs.map((x) => docView(x, lang, d))}
+          types={DOC_TYPES.map(([v]) => ({ value: v, label: t.types[v] }))}
+          sections={SECTION_SLUGS.map((s) => ({ value: s, label: t.sections[s].t }))}
+          t={{ search: t.search, year: t.year, type: t.type, section: t.section, all: t.all, reset: t.reset, found: t.found, none: t.none, download: t.download, published: t.published }}
+        />
+      </ShShell>
+    </>
+  );
+}

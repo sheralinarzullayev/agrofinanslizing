@@ -27,6 +27,9 @@ export type Site = {
 const LOCALES: Locale[] = ["uz", "oz", "ru", "en"];
 /* eslint-disable @typescript-eslint/no-explicit-any */
 const l10n = (v: any): L10n => Object.fromEntries(LOCALES.map((l) => [l, (v && typeof v === "object" ? v[l] : v) || null])) as L10n;
+/** Payload fayl URL’i: domensiz va oxirgi “/”siz (aks holda 308 yo‘naltirish) */
+const fileUrl = (u: string) => u.replace(/^https?:\/\/[^/]+/, "").replace(/\/+$/, "");
+
 const day = (v: any): string | null => (v ? String(v).slice(0, 10) : null);
 
 async function load(): Promise<{ site: Site; models: CarModel[] }> {
@@ -67,10 +70,37 @@ async function load(): Promise<{ site: Site; models: CarModel[] }> {
     dimensionsMm: d.lengthMm && d.widthMm && d.heightMm ? [d.lengthMm, d.widthMm, d.heightMm] : null,
     chargeNormalH: d.chargeNormalH ?? null, chargeFastMin: d.chargeFastMin ?? null,
     chargeFastRange: d.chargeFastFrom != null && d.chargeFastTo != null ? [d.chargeFastFrom, d.chargeFastTo] : null,
-    images: (d.gallery || []).filter((g: any) => g && typeof g === "object" && g.url).map((g: any) => ({ url: g.sizes?.large?.url || g.url, alt: g.alt || d.name })),
+    images: (d.gallery || []).filter((g: any) => g && typeof g === "object" && g.url).map((g: any) => ({ url: fileUrl(g.sizes?.large?.url || g.url), alt: g.alt || d.name })),
   }));
   return { site, models };
 }
 
 /** Sayt ma’lumotlari (kesh: “cms” tegi; admin panelda saqlanganda yangilanadi, aks holda 1 soatda bir marta) */
 export const getData = unstable_cache(load, ["cms-data-v1"], { tags: ["cms"], revalidate: 3600 });
+
+/* ---------- Aksiyadorlar bo‘limi ---------- */
+export type ShDoc = {
+  id: string; title: L10n; section: string; docType: string; year: number; period: string | null;
+  publishedAt: string; url: string; filename: string; size: number | null;
+};
+export type ShData = { docs: ShDoc[]; pages: Record<string, Record<Locale, unknown | null>> };
+
+async function loadSh(): Promise<ShData> {
+  const payload = await getPayload({ config });
+  const [docs, pages] = await Promise.all([
+    payload.find({ collection: "documents", locale: "all", depth: 1, limit: 5000, sort: "-publishedAt", pagination: false }),
+    payload.find({ collection: "shareholder-pages", locale: "all", depth: 1, limit: 100, pagination: false }),
+  ]);
+  return {
+    docs: (docs.docs as any[])
+      .filter((d) => d.file && typeof d.file === "object" && d.file.url)
+      .map((d) => ({
+        id: String(d.id), title: l10n(d.title), section: d.section, docType: d.docType, year: d.year, period: d.period || null,
+        publishedAt: day(d.publishedAt) || "", url: fileUrl(d.file.url), filename: d.file.filename, size: d.file.filesize ?? null,
+      })),
+    pages: Object.fromEntries((pages.docs as any[]).map((p) => [p.section, Object.fromEntries(LOCALES.map((l) => [l, p.body?.[l] ?? null]))])),
+  };
+}
+
+/** Aksiyadorlar hujjatlari va bo‘lim matnlari (kesh: “cms” tegi) */
+export const getShData = unstable_cache(loadSh, ["cms-sh-v1"], { tags: ["cms"], revalidate: 3600 });

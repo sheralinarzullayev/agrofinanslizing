@@ -72,6 +72,7 @@ export interface Config {
     news: News;
     vacancies: Vacancy;
     documents: Document;
+    'shareholder-pages': ShareholderPage;
     media: Media;
     files: File;
     users: User;
@@ -88,6 +89,7 @@ export interface Config {
     news: NewsSelect<false> | NewsSelect<true>;
     vacancies: VacanciesSelect<false> | VacanciesSelect<true>;
     documents: DocumentsSelect<false> | DocumentsSelect<true>;
+    'shareholder-pages': ShareholderPagesSelect<false> | ShareholderPagesSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     files: FilesSelect<false> | FilesSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
@@ -345,6 +347,49 @@ export interface File {
   focalY?: number | null;
 }
 /**
+ * Har bir bo‘lim uchun bitta yozuv. Matn bo‘sh bo‘lsa, saytda [TO‘LDIRING] belgisi ko‘rinadi. Hujjatlar (PDF) “Aksiyadorlar hujjatlari”da qo‘shiladi.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "shareholder-pages".
+ */
+export interface ShareholderPage {
+  id: number;
+  section:
+    | 'jamiyat-boshqaruvi'
+    | 'kuzatuv-kengashi'
+    | 'taftish-komissiyasi'
+    | 'nizomlar'
+    | 'tashkiliy-tuzilma'
+    | 'muhim-faktlar'
+    | 'moliyaviy-hisobotlar'
+    | 'audit-xulosalari'
+    | 'umumiy-yigilish-elonlari'
+    | 'umumiy-yigilish-bayonnomalari'
+    | 'affillangan-shaxslar'
+    | 'dividendlar'
+    | 'biznes-reja'
+    | 'tanlovlar-va-tenderlar'
+    | 'aksiyalar-bilan-ishlash'
+    | 'boshqa-elonlar';
+  body?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
@@ -426,6 +471,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'documents';
         value: number | Document;
+      } | null)
+    | ({
+        relationTo: 'shareholder-pages';
+        value: number | ShareholderPage;
       } | null)
     | ({
         relationTo: 'media';
@@ -570,6 +619,16 @@ export interface DocumentsSelect<T extends boolean = true> {
   period?: T;
   publishedAt?: T;
   file?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "shareholder-pages_select".
+ */
+export interface ShareholderPagesSelect<T extends boolean = true> {
+  section?: T;
+  body?: T;
   updatedAt?: T;
   createdAt?: T;
 }
