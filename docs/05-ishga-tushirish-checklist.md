@@ -40,6 +40,6 @@ Belgilar: ✅ 1-bosqichda tekshirildi · ⬜ ishga tushirishdan oldin bajariladi
 ## Xavfsizlik va hosting
 - ✅ CSP, HSTS, X-Content-Type-Options, Referrer-Policy, frame-ancestors
 - ⬜ HTTPS sertifikati, HTTP→HTTPS
-- ⬜ Server O‘zbekiston hududida; kunlik zaxira nusxa (bazasi + `LEADS_DIR`)
+- ⬜ Server O‘zbekiston hududida; kunlik zaxira nusxa
 - ⬜ Admin panel 2FA bilan (2-bosqich)
 - ⬜ `npm audit` ko‘rib chiqildi
