@@ -2,7 +2,7 @@
 
 ## Stek
 - **Next.js 16 (App Router, Turbopack) + TypeScript 5 + Tailwind CSS 4** — statik generatsiya (SSG) + server API.
-- Shrift: ALS Agrofont (brendbuk; Regular/Medium/Bold/Black + Bold Expanded sarlavhalar uchun, self-host, `npm run fonts`), zaxira — Manrope Variable (`@fontsource-variable`), ikonlar: lucide (bitta to‘plam).
+- Shrift: ALS Agrofont (brendbuk; Regular/Medium/Bold/Black + Bold Expanded sarlavhalar uchun, self-host, repoda), zaxira — Manrope Variable (`@fontsource-variable`), ikonlar: lucide (bitta to‘plam).
 - Saytda ro‘yxatdan o‘tish va ariza formalari yo‘q (mijoz qarori): CTA — telefon va Telegram.
 
 ## Tuzilma

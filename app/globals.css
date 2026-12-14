@@ -1,9 +1,8 @@
 @import "tailwindcss";
 @import "@fontsource-variable/manrope";
 
-/* ALS Agrofont (brendbuk). Fayllar tijorat litsenziyali, git’ga qo‘yilmaydi:
-   serverda `npm run fonts -- <ttf papka>` bilan public/fonts/als/ ga yaratiladi.
-   Fayl bo‘lmasa, Manrope zaxira shrifti ishlaydi. */
+/* ALS Agrofont (brendbuk), public/fonts/als/. Yangilash: `npm run fonts -- <ttf papka>`.
+   Zaxira — Manrope. */
 @font-face { font-family: "ALS Agrofont"; src: url("/fonts/als/als-regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: "ALS Agrofont"; src: url("/fonts/als/als-medium.woff2") format("woff2"); font-weight: 500 600; font-style: normal; font-display: swap; }
 @font-face { font-family: "ALS Agrofont"; src: url("/fonts/als/als-bold.woff2") format("woff2"); font-weight: 700 800; font-style: normal; font-display: swap; }

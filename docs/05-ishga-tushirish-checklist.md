@@ -34,7 +34,7 @@ Belgilar: ✅ tekshirildi (1–5-bosqichlar) · ⬜ ishga tushirishdan oldin baj
 ## Tezlik va qulaylik
 - ✅ Lighthouse mobil: Performance 94–98, Accessibility/Best Practices/SEO 100; ⬜ real fotolar yuklangach qayta o‘lchash
 - ⬜ Real fotolar admin → “Saytdagi fotolar” (hero, kompaniya, 4 agro) va modellar galereyasiga yuklandi
-- ✅ Shriftlar self-host (ALS Agrofont — serverda `npm run fonts`; zaxira Manrope, kirill + kirill-ext), uchinchi tomon demo rasm/skript yo‘q
+- ✅ Shriftlar self-host (ALS Agrofont — repoda; yangilash — `npm run fonts`; zaxira Manrope, kirill + kirill-ext), uchinchi tomon demo rasm/skript yo‘q
 - ✅ “Kontentga o‘tish” havolasi har tilda; fokus holati ko‘rinadi; formalarda label va xato xabarlari
 - ✅ axe-core (WCAG 2.1 AA): 312 sahifa ko‘rinishi (desktop + mobil) — buzilish yo‘q (`npm run a11y`)
 - ⬜ Klaviatura navigatsiyasi qo‘lda tekshirildi (ekran o‘quvchi bilan)

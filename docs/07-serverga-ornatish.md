@@ -28,9 +28,6 @@ sudo -u afl cp .env.example .env
 ```bash
 sudo chmod 600 .env
 sudo -u afl npm ci
-# Brend shrifti ALS Agrofont (tijorat litsenziyasi — ochiq repoda yo‘q).
-# 5 ta TTF faylni serverga nusxalang (masalan, /opt/afl-fonts/) va:
-sudo -u afl npm run fonts -- /opt/afl-fonts   # → public/fonts/als/*.woff2 va fonts/als/*.ttf
 sudo -u afl npm run build            # migratsiyalar + production build
 sudo -u afl npm run seed             # faqat birinchi marta: boshlang‘ich modellar va sozlamalar
 sudo -u afl ADMIN_EMAIL=... ADMIN_PASSWORD='...' npm run create-admin

@@ -9,6 +9,3 @@ data/*.db*
 media/
 *.tar.gz
 
-# Tijorat litsenziyali shrift (ALS Agrofont) — ochiq repoga qo‘yilmaydi
-public/fonts/als/
-fonts/als/

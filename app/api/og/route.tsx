@@ -15,7 +15,7 @@ const manrope = () =>
       ([700, 800] as const).map(async (weight) => ({ name: sub === "latin" ? "Manrope" : sub === "cyrillic" ? "ManropeCyr" : "ManropeCyrExt", data: await readFile(join(fontDir, `manrope-${sub}-${weight}-normal.woff`)), weight, style: "normal" as const }))
     )
   );
-// Brend shrifti (ALS Agrofont) serverda `npm run fonts` bilan fonts/als/ ga qo‘yilgan bo‘lsa — o‘sha, aks holda Manrope
+// Brend shrifti ALS Agrofont (fonts/als/), topilmasa — Manrope
 const als = async () => {
   const dir = join(process.cwd(), "fonts/als");
   const [bold, expanded] = await Promise.all([readFile(join(dir, "als-bold.ttf")), readFile(join(dir, "als-bold-expanded.ttf"))]);

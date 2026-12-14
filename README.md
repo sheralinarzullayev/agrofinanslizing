@@ -11,7 +11,7 @@ npm run seed                 # boshlang‘ich modellar va sozlamalar (faqat baza
 ADMIN_EMAIL=... ADMIN_PASSWORD=... npm run create-admin   # birinchi administrator (parol ≥ 12 belgi)
 npm run dev                  # http://localhost:3000 → /uz/, admin: /admin/
 ```
-**Brend shrifti**: ALS Agrofont (Art. Lebedev Studio, tijorat litsenziyasi) repoga qo‘yilmagan. TTF fayllar bo‘lsa: `npm run fonts -- <ttf papka>` (natija `public/fonts/als/` va `fonts/als/`, ikkalasi `.gitignore`’da). Fayllar bo‘lmasa sayt Manrope zaxira shrifti bilan ishlaydi.
+**Brend shrifti**: ALS Agrofont (Art. Lebedev Studio; kompaniya litsenziyasi repoda saqlashga ruxsat beradi). Sayt uchun `public/fonts/als/*.woff2`, OG rasmlar uchun `fonts/als/*.ttf`. Yangi TTF versiyasi kelsa: `npm run fonts -- <ttf papka>`. Fayllar topilmasa sayt Manrope zaxira shrifti bilan ishlaydi.
 Ranglar — brendbuk palitrasi: `app/globals.css` → `@theme`.
 
 Production: `npm run build && npm start` (Node.js 20+). `build` avval migratsiyalarni qo‘llaydi.

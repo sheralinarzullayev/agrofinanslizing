@@ -1,6 +1,6 @@
 // ALS Agrofont TTF fayllaridan sayt shriftlarini yaratadi.
 //   npm run fonts -- /yo‘l/ttf-papka
-// Natija (ikkalasi ham .gitignore’da — shrift tijorat litsenziyali, ochiq repoga qo‘yilmaydi):
+// Natija (repoda saqlanadi):
 //   public/fonts/als/*.woff2  — sayt uchun
 //   fonts/als/*.ttf           — OG rasmlar (/api/og) uchun, public emas
 import { readdir, readFile, writeFile, mkdir, copyFile } from "node:fs/promises";
