@@ -7,3 +7,4 @@ leads-data
 next-env.d.ts
 data/*.db*
 media/
+*.tar.gz
