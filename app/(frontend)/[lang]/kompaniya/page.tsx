@@ -11,7 +11,7 @@ import { Photo } from "@/components/Photo";
 import { JsonLd } from "@/components/JsonLd";
 import { Rich, Todo } from "@/components/Rich";
 
-export const revalidate = 3600;
+export const dynamic = "force-dynamic"; // ma’lumot har so‘rovda (jarayonlararo kesh: lib/cms-version.ts)
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: Locale }> }): Promise<Metadata> {
   const { lang } = await params;

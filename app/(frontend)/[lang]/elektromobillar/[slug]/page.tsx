@@ -16,7 +16,7 @@ import { TrackLink } from "@/components/TrackLink";
 import { Phone } from "lucide-react";
 
 export const dynamicParams = false;
-export const revalidate = 3600;
+export const dynamic = "force-dynamic"; // ma’lumot har so‘rovda (jarayonlararo kesh: lib/cms-version.ts)
 export async function generateStaticParams() {
   const { models } = await getData();
   return locales.flatMap((lang) => publishedModels(models).map((m) => ({ lang, slug: m.slug })));

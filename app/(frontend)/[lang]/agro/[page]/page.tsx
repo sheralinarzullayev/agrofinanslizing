@@ -14,7 +14,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { Rich, Todo } from "@/components/Rich";
 
 export const dynamicParams = false;
-export const revalidate = 3600;
+export const dynamic = "force-dynamic"; // ma’lumot har so‘rovda (jarayonlararo kesh: lib/cms-version.ts)
 export function generateStaticParams() {
   return locales.flatMap((lang) => AGRO_SLUGS.map((page) => ({ lang, page })));
 }

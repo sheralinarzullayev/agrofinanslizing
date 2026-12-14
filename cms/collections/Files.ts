@@ -1,5 +1,6 @@
 import type { CollectionConfig } from "payload";
 import { mediaDir } from "../media-dir";
+import { revalidateHooks } from "../hooks";
 
 export const Files: CollectionConfig = {
   slug: "files",
@@ -19,6 +20,7 @@ export const Files: CollectionConfig = {
       if (name && !/^\d{4}-[a-z0-9-]+\.(pdf|docx?|xlsx?)$/.test(name)) throw new Error("Fayl nomi standarti: YYYY-turi-davr.pdf (kichik lotin harflar, bo‘sh joysiz)");
       return data;
     }],
+    ...revalidateHooks,
   },
   fields: [
     // Eski saytdagi manzil (/documents/...): eski havolalar shu fayl orqali yangi manzilga yo‘naltiriladi

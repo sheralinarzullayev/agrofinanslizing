@@ -27,3 +27,5 @@ export default async function PrivacyPage({ params }: { params: Promise<{ lang: 
     </>
   );
 }
+
+export const dynamic = "force-dynamic"; // ma’lumot har so‘rovda (jarayonlararo kesh: lib/cms-version.ts)

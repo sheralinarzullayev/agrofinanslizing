@@ -10,7 +10,7 @@ import { ContactCta } from "@/components/ContactCta";
 import { Photo } from "@/components/Photo";
 import { getData } from "@/lib/cms";
 
-export const revalidate = 3600;
+export const dynamic = "force-dynamic"; // ma’lumot har so‘rovda (jarayonlararo kesh: lib/cms-version.ts)
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: Locale }> }): Promise<Metadata> {
   const { lang } = await params;

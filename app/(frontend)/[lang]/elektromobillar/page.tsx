@@ -30,3 +30,5 @@ export default async function CatalogPage({ params }: { params: Promise<{ lang: 
     </>
   );
 }
+
+export const dynamic = "force-dynamic"; // ma’lumot har so‘rovda (jarayonlararo kesh: lib/cms-version.ts)

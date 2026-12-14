@@ -106,3 +106,5 @@ export default async function ConditionsPage({ params }: { params: Promise<{ lan
     </>
   );
 }
+
+export const dynamic = "force-dynamic"; // ma’lumot har so‘rovda (jarayonlararo kesh: lib/cms-version.ts)

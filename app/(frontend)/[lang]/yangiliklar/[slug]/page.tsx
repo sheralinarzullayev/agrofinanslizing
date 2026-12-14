@@ -13,7 +13,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { NewsCard, ddmmyyyy } from "@/components/news/NewsCard";
 
 export const dynamicParams = true; // admin panelda qo‘shilgan yangilik rebuild’siz ochiladi
-export const revalidate = 3600;
+export const dynamic = "force-dynamic"; // ma’lumot har so‘rovda (jarayonlararo kesh: lib/cms-version.ts)
 export async function generateStaticParams() {
   const { news } = await getContent();
   return locales.flatMap((lang) => news.map((n) => ({ lang, slug: n.slug })));

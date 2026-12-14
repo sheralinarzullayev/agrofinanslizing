@@ -1,11 +1,11 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { unstable_cache } from "next/cache";
+import { versioned } from "@/lib/cms-version";
 import { getPayload } from "payload";
 import config from "@payload-config";
 
 // Eski saytdagi hujjat havolalari (/documents/Bayon2022.PDF va h.k.) → yangi fayl manzili (301).
 // Fayl hali ko‘chirilmagan bo‘lsa — aksiyadorlar hujjatlari kutubxonasiga (302).
-const legacyMap = unstable_cache(
+const legacyMap = versioned(
   async () => {
     const payload = await getPayload({ config });
     const r = await payload.find({ collection: "files", where: { legacyPath: { exists: true } }, limit: 1000, pagination: false, depth: 0 });
@@ -15,8 +15,6 @@ const legacyMap = unstable_cache(
     }
     return m;
   },
-  ["legacy-docs"],
-  { tags: ["cms"] },
 );
 
 export async function GET(req: NextRequest, { params }: { params: Promise<{ path: string[] }> }) {

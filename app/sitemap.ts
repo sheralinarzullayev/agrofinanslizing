@@ -6,7 +6,7 @@ import { getData, getContent } from "@/lib/cms";
 import { AGRO_SLUGS, NEWS_CATS } from "@/lib/content-meta";
 import { SECTION_SLUGS } from "@/lib/sh-meta";
 
-export const revalidate = 3600;
+export const dynamic = "force-dynamic"; // ma’lumot har so‘rovda (jarayonlararo kesh: lib/cms-version.ts)
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [{ models }, { news }] = await Promise.all([getData(), getContent()]);
   const paths = [

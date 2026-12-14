@@ -1,5 +1,5 @@
 import "server-only";
-import { unstable_cache } from "next/cache";
+import { versioned } from "@/lib/cms-version";
 import { getPayload } from "payload";
 import config from "@payload-config";
 import type { CarModel } from "@/content/models";
@@ -79,8 +79,8 @@ async function load(): Promise<{ site: Site; models: CarModel[] }> {
   return { site, models };
 }
 
-/** Sayt ma’lumotlari (kesh: “cms” tegi; admin panelda saqlanganda yangilanadi, aks holda 1 soatda bir marta) */
-export const getData = unstable_cache(load, ["cms-data-v1"], { tags: ["cms"], revalidate: 3600 });
+/** Sayt ma’lumotlari (kesh: admin panelda saqlanganda yangilanadi — lib/cms-version.ts) */
+export const getData = versioned(load);
 
 /* ---------- Aksiyadorlar bo‘limi ---------- */
 export type ShDoc = {
@@ -106,8 +106,8 @@ async function loadSh(): Promise<ShData> {
   };
 }
 
-/** Aksiyadorlar hujjatlari va bo‘lim matnlari (kesh: “cms” tegi) */
-export const getShData = unstable_cache(loadSh, ["cms-sh-v1"], { tags: ["cms"], revalidate: 3600 });
+/** Aksiyadorlar hujjatlari va bo‘lim matnlari (kesh: lib/cms-version.ts) */
+export const getShData = versioned(loadSh);
 
 /* ---------- Yangiliklar, vakansiyalar, aksiyalar arxivi ---------- */
 export type NewsItem = { slug: string; title: L10n; excerpt: L10n; content: Record<Locale, unknown | null>; category: string; publishedAt: string; updatedAt: string; image: Img };
@@ -137,5 +137,5 @@ async function loadContent(): Promise<Content> {
   };
 }
 
-/** Yangiliklar, faol vakansiyalar va barcha aksiyalar (kesh: “cms” tegi) */
-export const getContent = unstable_cache(loadContent, ["cms-content-v1"], { tags: ["cms"], revalidate: 3600 });
+/** Yangiliklar, faol vakansiyalar va barcha aksiyalar (kesh: lib/cms-version.ts) */
+export const getContent = versioned(loadContent);

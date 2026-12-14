@@ -7,7 +7,7 @@ import { getContent } from "@/lib/cms";
 import { pick } from "@/lib/t";
 import { PageHead } from "@/components/PageHead";
 
-export const revalidate = 3600;
+export const dynamic = "force-dynamic"; // ma’lumot har so‘rovda (jarayonlararo kesh: lib/cms-version.ts)
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: Locale }> }): Promise<Metadata> {
   const { lang } = await params;

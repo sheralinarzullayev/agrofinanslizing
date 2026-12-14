@@ -76,10 +76,10 @@ Eski saytning PDF’lari serverda turibdi (`public_html/documents`) — ularni y
 Eski havolalar (`/documents/Bayon2022.PDF` va h.k.) avtomatik yangi faylga yo‘naltiriladi.
 
 ## Yangilash (dasturchi yangi versiya bersa)
-Yangilash paketi: `agrofinanslizing-cpanel-update.zip` (ichida `data/` va `media/` yo‘q — baza va fayllar saqlanib qoladi).
+Yangilash paketi: `agrofinanslizing-cpanel-update-qism1.zip`, `…-qism2.zip` (ichida `data/` va `media/` yo‘q — baza va fayllar saqlanib qoladi).
 1. Setup Node.js App → **ОСТАНОВИТЬ**.
-2. Диспетчер файлов → `agrofinanslizing/` → eski **`server`** papkasini o‘chiring (faqat shuni!).
-3. Yangi zip’ni yuklang → **Извлечь** → so‘ralsa ustidan yozishga rozi bo‘ling.
+2. Диспетчер файлов → `agrofinanslizing/` → eski **`server`** papkasini o‘chiring (faqat shuni! “Пропустить корзину” belgisi bilan).
+3. Ikkala qismni yuklang → har birini **Извлечь** → `agrofinanslizing/` ga; so‘ralsa ustidan yozishga rozi bo‘ling. So‘ng zip’larni o‘chiring.
 4. **ЗАПУСТИТЬ**. Bazadagi o‘zgarishlar (migratsiyalar) avtomatik qo‘llanadi.
 
 ## Zaxira nusxa
