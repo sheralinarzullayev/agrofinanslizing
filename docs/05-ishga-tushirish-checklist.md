@@ -1,6 +1,6 @@
 # 5. Ishga tushirishdan oldingi tekshiruv ro‘yxati
 
-Belgilar: ✅ 1-bosqichda tekshirildi · ⬜ ishga tushirishdan oldin bajariladi
+Belgilar: ✅ tekshirildi (1–5-bosqichlar) · ⬜ ishga tushirishdan oldin bajariladi
 
 ## Kontent
 - ⬜ `npm run check -- --strict` xatosiz o‘tadi (hech qanday [TO‘LDIRING] qolmagan)
@@ -27,25 +27,28 @@ Belgilar: ✅ 1-bosqichda tekshirildi · ⬜ ishga tushirishdan oldin bajariladi
 - ✅ Schema.org: FinancialService, Product/Car, FAQPage (faqat tasdiqlangan javoblar), BreadcrumbList
 - ✅ NewsArticle (yangilik sahifasi), Organization (Kompaniya), Service (agro sahifalar)
 - ⬜ Kamida 3 ta haqiqiy yangilik joylandi (bosh sahifadagi “So‘nggi yangiliklar” bloki yangilik bo‘lgandagina chiqadi)
-- ⬜ OG rasm (`/images/og-default.png`, 1200×630) brend dizaynida tayyorlandi
+- ✅ OG rasm: har sahifa/til uchun avtomatik (`/api/og/`, 1200×630, kirill to‘liq); ⬜ ixtiyoriy — o‘z OG rasmingizni admin → “Saytdagi fotolar” → `og` ga yuklang
 - ✅ 301 redirectlar ishlaydi; ⬜ eski saytning to‘liq URL ro‘yxati bilan to‘ldirildi
 - ⬜ Google Search Console va Yandex Webmaster’ga sitemap yuborildi
 
 ## Tezlik va qulaylik
-- ⬜ Lighthouse mobil ≥ 90 (4 ko‘rsatkich) — real fotolar qo‘shilgandan keyin qayta o‘lchash
+- ✅ Lighthouse mobil: Performance 94–98, Accessibility/Best Practices/SEO 100; ⬜ real fotolar yuklangach qayta o‘lchash
+- ⬜ Real fotolar admin → “Saytdagi fotolar” (hero, kompaniya, 4 agro) va modellar galereyasiga yuklandi
 - ✅ Shriftlar self-host (Manrope, kirill + kirill-ext), uchinchi tomon demo rasm/skript yo‘q
 - ✅ “Kontentga o‘tish” havolasi har tilda; fokus holati ko‘rinadi; formalarda label va xato xabarlari
-- ⬜ Kontrast va klaviatura navigatsiyasi axe/qo‘lda tekshirildi
+- ✅ axe-core (WCAG 2.1 AA): 312 sahifa ko‘rinishi (desktop + mobil) — buzilish yo‘q (`npm run a11y`)
+- ⬜ Klaviatura navigatsiyasi qo‘lda tekshirildi (ekran o‘quvchi bilan)
 - ✅ Mobil: gorizontal skroll yo‘q, pastki yopishqoq CTA panel
 
 ## Xavfsizlik va hosting
 - ✅ CSP, HSTS, X-Content-Type-Options, Referrer-Policy, frame-ancestors
 - ⬜ HTTPS sertifikati, HTTP→HTTPS
-- ⬜ Server O‘zbekiston hududida; kunlik zaxira nusxa
+- ⬜ Server O‘zbekiston hududida (qo‘llanma: `docs/07-serverga-ornatish.md`)
+- ✅ Sog‘liq tekshiruvi `/api/health/` (monitoring uchun); 404 va 500 sahifalari 4 tilda
 - ✅ Admin panel 2FA (TOTP) majburiy, ochiq ro‘yxatdan o‘tish yo‘q, 5 urinishdan keyin blok
 - ⬜ Production’da kuchli `PAYLOAD_SECRET`, sinov hisoblari o‘chirildi
-- ⬜ `data/` va `media/` kunlik zaxira nusxasi sozlandi va tiklash sinab ko‘rildi
-- ⬜ `npm audit` ko‘rib chiqildi
+- ✅ Zaxira skripti `scripts/backup.sh` (baza + media + .env, 30 kun); ⬜ serverda cron’ga qo‘yildi va tiklash sinab ko‘rildi
+- ✅ `npm audit`: Next.js 16.5.1 ga yangilandi (kritik RCE va kesh zaifliklari yopildi), happy-dom/dompurify `overrides` bilan yamalgan; qolgani 5 ta o‘rtacha — faqat migratsiya vositasi (drizzle-kit/esbuild), ommaviy saytga ta’sir qilmaydi
 
 ## Aksiyadorlar bo‘limi
 - ✅ 16 bo‘lim + hujjatlar kutubxonasi 4 tilda, sitemap’da

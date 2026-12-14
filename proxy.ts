@@ -10,7 +10,7 @@ function detect(req: NextRequest): string {
   return "uz";
 }
 
-export function middleware(req: NextRequest) {
+export function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
   const first = pathname.split("/")[1];
   // Admin panel: TOTP plagini joriy yo‘lni x-pathname sarlavhasidan oladi (aks holda cheksiz redirect)

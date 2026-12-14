@@ -13,7 +13,7 @@ Amalda: `content/redirects.mjs` (Next.js `redirects()`, status **301**). Tekshir
 | `/author/{...}/` | `/uz/kompaniya/` | ✅ |
 | `/feed/` | `/uz/yangiliklar/` | ✅ |
 | `/uz-cyrl/{...}` | `/oz/{...}` | ✅ [TEKSHIRING: eski saytda shunday prefiks bormi] |
-| Tilsiz har qanday yangi URL (`/elektromobillar/`) | `/{brauzer tili}/elektromobillar/` | ✅ (middleware, 307 — til tanlovi uchun) |
+| Tilsiz har qanday yangi URL (`/elektromobillar/`) | `/{brauzer tili}/elektromobillar/` | ✅ (`proxy.ts`, 307 — til tanlovi uchun) |
 
 ## Hali to‘ldirilishi kerak
 Eski saytning to‘liq URL ro‘yxati kerak. Ishlab chiqish muhitidan agrofinanslizing.uz va web.archive.org’ga ulanish taqiqlangan (tarmoq sozlamasi), shuning uchun ro‘yxatni quyidagi usullardan biri bilan oling:

@@ -80,7 +80,7 @@ Qayerga kiritiladi: **admin panel** (`/admin/`) — “Kompaniya”, “Lizing s
 |---|---|---|
 | 1 | Agro raqamlari: bog‘lar va sug‘orish maydoni (ga), eksport hajmi (t), sertifikatlar, Incoterms, qadoqlash, minimal partiya, texnika turlari/brendlari, lizing shartlari | `dictionaries/*.ts` → `agroPages.pages.*.facts` |
 | 2 | “Tayyor bog‘ni lizingga olish” va “sug‘orish loyihalash” xizmatlari bormi | `agroPages` → [TASDIQLANG] belgilari |
-| 3 | Agro sahifalari uchun real fotolar | Admin → Media (keyin sahifaga ulanadi) |
+| 3 | Hero, kompaniya va 4 agro sahifasi uchun real fotolar (≥ 1600 px kenglik) | Admin → “Saytdagi fotolar” (alt matni 4 tilda) |
 | 4 | Missiya va qadriyatlar, rahbariyat (foto, F.I.Sh., lavozim), hamkorlar logotiplari (ruxsat bilan) | `dictionaries/*.ts` → `about` |
 | 5 | Rezyume va eksport so‘rovlari uchun email | Admin → Kompaniya → Email |
 | 6 | Yangiliklar (eski test postlar ko‘chirilmaydi) va vakansiyalar | Admin → Yangiliklar / Vakansiyalar |

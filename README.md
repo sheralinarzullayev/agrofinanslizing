@@ -13,13 +13,14 @@ npm run dev                  # http://localhost:3000 → /uz/, admin: /admin/
 ```
 Production: `npm run build && npm start` (Node.js 20+). `build` avval migratsiyalarni qo‘llaydi.
 
-**Zaxira nusxa**: `data/` (baza) va `media/` (rasmlar, PDF) papkalari — har kuni nusxalanadi.
+**Zaxira nusxa**: `scripts/backup.sh` — baza, `media/` va `.env` (har kuni cron orqali). Serverga o‘rnatish, yangilash va tiklash: `docs/07-serverga-ornatish.md`.
 
 ## Tekshiruvlar
 ```bash
 npm run typecheck
 npm run check            # imlo, SEO uzunliklari, tillar sinxronligi, [TO‘LDIRING] hisoboti
 npm run check -- --strict  # ishga tushirishdan oldin: belgi qolsa xato
+BASE=http://localhost:3000 npm run a11y   # axe-core WCAG 2.1 AA, sitemap’dagi barcha sahifalar (desktop + mobil)
 ```
 
 ## Hujjatlar
@@ -29,13 +30,14 @@ npm run check -- --strict  # ishga tushirishdan oldin: belgi qolsa xato
 - `docs/04-toldirish-royxati.md` — kompaniyadan kerakli ma’lumotlar
 - `docs/05-ishga-tushirish-checklist.md` — ishga tushirish ro‘yxati
 - `docs/06-arxitektura-va-reja.md` — arxitektura va keyingi bosqichlar
+- `docs/07-serverga-ornatish.md` — serverga o‘rnatish (systemd, nginx), zaxira, monitoring
 
 ## Admin panel (`/admin/`)
 - Payload CMS, ma’lumotlar SQLite bazasida. Interfeys tili — rus/ingliz, maydon nomlari o‘zbekcha, kontent 4 tilda.
 - **Ochiq ro‘yxatdan o‘tish yo‘q**: xodim hisobini faqat administrator yaratadi. Rollar: `admin` (hammasi), `editor` (kontent).
 - **2FA majburiy**: birinchi kirishda Google Authenticator / Microsoft Authenticator’da QR kod skanerlanadi.
 - 5 ta noto‘g‘ri urinishdan keyin hisob vaqtincha bloklanadi.
-- Tahrirlanadi: modellar (narx, xususiyat, fotogalereya, ko‘rinish), aksiyalar (sanalar, modellar), lizing shartlari (stavkalar, muddat, to‘lov), kompaniya rekvizitlari va aloqa, yoqilg‘i taqqoslash, yangiliklar, vakansiyalar, hujjatlar (PDF).
+- Tahrirlanadi: modellar (narx, xususiyat, fotogalereya, ko‘rinish), aksiyalar (sanalar, modellar), lizing shartlari (stavkalar, muddat, to‘lov), kompaniya rekvizitlari va aloqa, yoqilg‘i taqqoslash, yangiliklar, vakansiyalar, hujjatlar (PDF), aksiyadorlar bo‘limlari, saytdagi fotolar (hero, kompaniya, agro, OG).
 - Saqlangandan keyin sayt avtomatik yangilanadi (keshi tozalanadi).
 - `content/settings.json` va `content/models.ts` — faqat boshlang‘ich (seed) ma’lumot; ishga tushgandan keyin hammasi admin paneldan.
 - Interfeys matnlari: `dictionaries/{uz,oz,ru,en}.ts`

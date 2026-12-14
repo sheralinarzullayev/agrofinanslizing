@@ -25,7 +25,7 @@
     "dejavu-fonts-ttf": "^2.37.3",
     "graphql": "^16.15.0",
     "lucide-react": "^1.90.0",
-    "next": "^15.4.11",
+    "next": "^16.5.1",
     "payload": "^3.96.0",
     "payload-totp": "^3.0.7",
     "pdfkit": "^0.21.0",
@@ -46,5 +46,9 @@
     "typescript": "^5.9.3"
   },
   "private": true,
-  "type": "module"
+  "type": "module",
+  "overrides": {
+    "happy-dom": "^21.0.4",
+    "dompurify": "^3.5.1"
+  }
 }
