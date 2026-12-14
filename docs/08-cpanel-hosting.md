@@ -45,9 +45,11 @@ cPanel → qidiruvga `node` → **Setup Node.js App** → **СОЗДАТЬ ПР�
 ## 2. Paketni yuklash
 1. **Диспетчер файлов** → `/home/<login>/agrofinanslizing/` papkasini oching (1-qadamda yaratilgan).
 2. U yerdagi namunaviy `app.js` ni o‘chiring.
-3. **Загрузить** → `agrofinanslizing-cpanel.zip` ni yuklang.
-4. Zip ustida o‘ng tugma → **Извлечь** → shu papkaga. Natijada: `app.js`, `server/`, `data/`, `media/`, `package.json`.
-5. Zip faylning o‘zini o‘chiring.
+3. Diskda kamida **500 MB** bo‘sh joy borligini tekshiring (cPanel → Использование диска). Joy yetmasa, zip **jimgina chala ochiladi**.
+4. **Загрузить** → `agrofinanslizing-cpanel-qism1.zip`, `…-qism2.zip` (fayl menejeri 30 MB dan kattasini qabul qilmaydi, shuning uchun paket 25 MB li qismlarga bo‘lingan).
+5. Har bir qism ustida o‘ng tugma → **Извлечь** → shu papkaga (hammasi bitta papkaga). Natijada: `app.js`, `server/`, `data/`, `media/`, `package.json`; `server/` ichida `.next app cms components content deploy dictionaries fonts lib node_modules public scripts`.
+6. `media/files` va `media/images` huquqlari **0755** ekanini tekshiring (aks holda: belgilang → **Права** → 7 5 5).
+7. Zip fayllarni o‘chiring — **“Пропустить корзину”** belgisi bilan (aks holda `.trash` joy egallab qoladi).
 
 ## 3. Ishga tushirish
 **Setup Node.js App** → ilova → **ЗАПУСТИТЬ** (Start) yoki **ПЕРЕЗАПУСТИТЬ** (Restart).
@@ -67,7 +69,7 @@ Eski saytning PDF’lari serverda turibdi (`public_html/documents`) — ularni y
 1. Setup Node.js App → **ДОБАВИТЬ ПЕРЕМЕННУЮ**: `LEGACY_DOCS_DIR` = `/home/<login>/public_html/documents`
    (eski fayllarni boshqa papkaga ko‘chirgan bo‘lsangiz — o‘sha yo‘l, masalan `/home/<login>/eski-sayt/documents`).
 2. **СОХРАНИТЬ** → **ПЕРЕЗАПУСТИТЬ**.
-3. `/admin/` ga administrator sifatida kiring, so‘ng shu brauzerda oching: `https://agrofinanslizing.uz/api/legacy-import/`
+3. `/admin/` ga administrator sifatida kiring, so‘ng **admin ochiq turgan tabning o‘zida**, boshida `https://` bilan oching: `https://agrofinanslizing.uz/api/legacy-import/` (kirish cookie’si faqat https orqali yuboriladi; aks holda “Faqat administrator” chiqadi).
 4. Hisobot chiqadi: nechta fayl ko‘chirildi va qaysilari topilmadi. Qayta ochish xavfsiz (takrorlanmaydi).
 5. `LEGACY_DOCS_DIR` o‘zgaruvchisini o‘chiring → **ПЕРЕЗАПУСТИТЬ**.
 
@@ -87,6 +89,8 @@ Haftada kamida bir marta: Диспетчер файлов → `agrofinanslizing/
 | Belgisi | Yechim |
 |---|---|
 | Sahifa o‘rniga fayllar ro‘yxati yoki “Index of /” | Setup Node.js App → Stop → Start (cPanel `.htaccess`ni qayta yozadi); `public_html`da eski `index.html/index.php` qolmaganini tekshiring |
+| “Disk quota exceeded” | Joy bo‘shating (eski zaxiralar, `.trash`); so‘ng zip qismlarini qayta oching |
+| Importda “Возникла проблема при загрузке файла” | log’da `EACCES` bo‘lsa — `media/files` va `media/images` ni **0755** qiling |
 | 503 / “Incomplete response” | `logs/agrofinanslizing.log` ni oching; xotira yetmasa — Ahost’dan tarif limitini so‘rang (sayt ~300–500 MB RAM ishlatadi) |
 | Admin panelga kirib bo‘lmaydi | `SITE_URL` aynan `https://agrofinanslizing.uz` ekanini tekshiring (oxirida `/` yo‘q) |
 | O‘zgartirish saytda ko‘rinmaydi | 1 daqiqa kuting yoki Restart |
