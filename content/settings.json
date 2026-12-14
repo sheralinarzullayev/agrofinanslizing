@@ -1,0 +1,57 @@
+{
+  "_note": "Bu fayl CMS (Payload) ga ko‘chirilgunga qadar admin sozlamalari manbai. null = [TO‘LDIRING].",
+  "company": {
+    "phone": "+998781134349",
+    "phoneDisplay": "+998 78 113 43 49",
+    "email": null,
+    "telegramUrl": null,
+    "telegramBotUrl": null,
+    "address": { "uz": null, "oz": null, "ru": null, "en": null },
+    "hours": { "uz": null, "oz": null, "ru": null, "en": null },
+    "geo": { "lat": 41.283011, "lng": 69.220139 },
+    "inn": null,
+    "bankDetails": null,
+    "license": null,
+    "openinfoUrl": null,
+    "foundedYear": 2006,
+    "callbackMinutes": 15,
+    "callbackMinutesConfirmed": false
+  },
+  "leasing": {
+    "currency": "UZS",
+    "currencyConfirmed": false,
+    "termMinMonths": 12,
+    "termMaxMonths": 60,
+    "termStepMonths": 6,
+    "termConfirmed": false,
+    "downMinPercent": 10,
+    "downMaxPercent": 70,
+    "downConfirmed": false,
+    "annualRatePercent": { "individual": 24, "legal": 24, "gov": 24 },
+    "ratesConfirmed": false,
+    "defaultManualPrice": 350000000,
+    "priceMin": 50000000,
+    "priceMax": 2000000000,
+    "insurance": null,
+    "earlyRepayment": null,
+    "reviewDays": null
+  },
+  "promo": {
+    "id": "davlat-xizmatchilari",
+    "enabled": true,
+    "startDate": null,
+    "endDate": null,
+    "downPercent": 0,
+    "models": ["changan-benben-e-star", "kaiyi-x3-pro", "byd-qin-ev", "chery-arrizo-e"]
+  },
+  "fuelCompare": {
+    "_note": "Taxminiy standart qiymatlar — foydalanuvchi o‘zgartira oladi. [TASDIQLANG]",
+    "kmPerMonth": 2000,
+    "petrolLitersPer100": 9,
+    "petrolPricePerLiter": null,
+    "evKwhPer100": 16,
+    "electricityPricePerKwh": null
+  },
+  "analytics": { "gtmId": "GTM-MKSWHB9" },
+  "upload": { "maxFileMb": 10, "maxFiles": 5, "types": ["application/pdf", "image/jpeg"] }
+}

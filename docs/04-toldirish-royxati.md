@@ -1,0 +1,74 @@
+# 4. [TO‘LDIRING] — kompaniyadan kerakli ma’lumotlar ro‘yxati
+
+Saytda har bir tasdiqlanmagan qiymat sariq **[TO‘LDIRING]** / **[TASDIQLANG]** belgisi bilan ko‘rinadi.
+Joriy ro‘yxatni avtomatik olish: `npm run check`. Ishga tushirishdan oldin: `npm run check -- --strict` (belgi qolsa — xato).
+
+Qayerga kiritiladi: hozircha `content/settings.json` va `content/models.ts` (2-bosqichda — admin panel).
+
+## A. Kompaniya rekvizitlari va aloqa
+| # | Ma’lumot | Qayerda ko‘rinadi |
+|---|---|---|
+| 1 | To‘liq manzil (4 tilda) | Footer, Aloqa, schema.org |
+| 2 | Email | Footer, Aloqa, Maxfiylik siyosati |
+| 3 | Ish vaqti (4 tilda) | Footer, Aloqa, schema.org |
+| 4 | Telegram kanal/akkaunt havolasi | Yuqori panel, suzuvchi tugma, Aloqa |
+| 5 | Telegram bot havolasi (ariza kuzatish) | Rahmat ekrani |
+| 6 | STIR/INN, bank rekvizitlari, litsenziya | Footer, Kompaniya |
+| 7 | Ijtimoiy tarmoqlar | Footer |
+| 8 | openinfo.uz sahifasi URL | Aksiyadorlarga |
+| 9 | Viloyat menejerlari ro‘yxati (viloyat, F.I.Sh., telefon) | Aloqa |
+| 10 | Logotip (SVG) va brend ranglari | Header, footer, OG rasm |
+| 11 | Qayta qo‘ng‘iroq vaqti — “15 daqiqa”ni tasdiqlash | Bosh sahifa pastki CTA |
+
+## B. Lizing shartlari
+| # | Ma’lumot |
+|---|---|
+| 12 | Boshlang‘ich to‘lov 10% dan — tasdiqlash (`downConfirmed`) |
+| 13 | Muddat 12–60 oy (5 yilgacha) — tasdiqlash (`termConfirmed`) |
+| 14 | **Yillik stavka** (jismoniy / yuridik / aksiya) — hozir kalkulyatorda namunaviy 24% turibdi, `ratesConfirmed: false` |
+| 15 | Valyuta — so‘m, tasdiqlash |
+| 16 | Sug‘urta / KASKO talabi |
+| 17 | Muddatidan oldin to‘lash shartlari |
+| 18 | Ariza ko‘rib chiqish muddati (kun) |
+| 19 | Jismoniy shaxslar uchun daromad ma’lumotnomasi talabini tasdiqlash |
+| 20 | Namunaviy lizing shartnomasi (PDF) |
+
+## C. Aksiya (davlat xizmatchilari)
+| # | Ma’lumot |
+|---|---|
+| 21 | Boshlanish va **tugash sanasi (yil bilan)** — tugagan bo‘lsa sayt avtomatik “Aksiya yakunlandi” ko‘rsatadi |
+| 22 | Tasdiqlovchi hujjat (xizmat guvohnomasi, ma’lumotnoma va h.k.) |
+| 23 | Aksiya muddati 5 yilgacha — tasdiqlash |
+| 24 | Changan Benben E-Star, KAIYI X3 Pro, Chery Arrizo E — xususiyatlar, narx, foto |
+
+## D. Elektromobillar
+| # | Ma’lumot |
+|---|---|
+| 25 | Barcha modellar narxi (“…dan”) va mavjudligi (sotuvda / buyurtma asosida) |
+| 26 | Har bir model uchun 5+ real foto (WebP, nomi: `{slug}-1.webp` …) |
+| 27 | Oddiy zaryadlash vaqti (soat) va tezkor zaryad oralig‘i (%dan %gacha) — barcha modellar |
+| 28 | Honda e:NS1 batareya sig‘imi 84,8 kVt·soat — **TEKSHIRING** (ochiq manbalarda 68,8 kVt·soat ko‘rsatiladi) |
+| 29 | VW ID.4 Crozz Pure+, ID.4 Crozz Pure, ID.3 Pure — xususiyatlar (hozir katalogda yashirin) yoki olib tashlash |
+| 30 | Yoqilg‘i solishtirish: benzin narxi (so‘m/l) va elektr narxi (so‘m/kVt·soat) standart qiymati |
+| 31 | Hero uchun real avtomobil fotosi |
+
+## E. Kompaniya, agro, aksiyadorlar (2–3-bosqich uchun)
+| # | Ma’lumot |
+|---|---|
+| 32 | Raqamlar: topshirilgan avtomobillar, mijozlar soni, bog‘lar maydoni (ga) |
+| 33 | Missiya va qadriyatlar; rahbariyat (foto, F.I.Sh., lavozim) |
+| 34 | Hamkorlar logotiplari (ruxsat bilan) |
+| 35 | Agro: bog‘lar maydoni, eksport hajmi, sertifikatlar, fotolar |
+| 36 | Aksiyadorlar: 2016–2023 arxiv fayllari, 2023–2025 hisobotlar [YUKLANG] |
+| 37 | Vakansiyalar ro‘yxati |
+| 38 | Maxfiylik siyosati: tahrir sanasi, ma’lumot saqlash muddati (yurist tasdiqlashi) |
+
+## F. Texnik
+| # | Ma’lumot |
+|---|---|
+| 39 | CRM: amoCRM yoki Bitrix24 — QAYSI (+ webhook URL) |
+| 40 | Telegram bot tokeni va arizalar chat ID si |
+| 41 | SMTP (arizalar emaili) |
+| 42 | Cloudflare Turnstile kalitlari |
+| 43 | Hosting O‘zbekiston hududida (shaxsga doir ma’lumotlarni saqlash talabi) |
+| 44 | Yandex Metrika hisoblagich ID si (GTM orqali ulanadi) |

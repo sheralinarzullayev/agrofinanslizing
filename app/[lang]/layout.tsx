@@ -1,0 +1,159 @@
+import "../globals.css";
+import type { Metadata, Viewport } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Phone, Send, MapPin, Mail, Clock } from "lucide-react";
+import { locales, isLocale, getDict, htmlLang, hreflang, localeLabel, localeName, SITE_URL, type Locale } from "@/lib/i18n";
+import { settings, loc } from "@/lib/settings";
+import { href, isReady, type PageKey } from "@/lib/routes";
+import { Header } from "@/components/Header";
+import { LangSwitcher } from "@/components/LangSwitcher";
+import { Logo } from "@/components/Logo";
+import { MobileBar } from "@/components/MobileBar";
+import { CookieConsent } from "@/components/CookieConsent";
+import { TrackLink } from "@/components/TrackLink";
+import { JsonLd } from "@/components/JsonLd";
+import { Todo } from "@/components/Rich";
+
+export const dynamicParams = false;
+export function generateStaticParams() {
+  return locales.map((lang) => ({ lang }));
+}
+
+export const viewport: Viewport = { themeColor: "#0F6B3E", width: "device-width", initialScale: 1 };
+
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+  const { lang } = await params;
+  const d = getDict(lang as Locale);
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: { default: d.meta.homeTitle, template: "%s" },
+    description: d.meta.homeDesc,
+    applicationName: d.meta.siteName,
+    openGraph: { siteName: d.meta.siteName, type: "website", locale: hreflang[lang as Locale], images: [{ url: "/images/og-default.png", width: 1200, height: 630 }] },
+    twitter: { card: "summary_large_image" },
+    icons: { icon: "/icon.svg" },
+  };
+}
+
+export default async function LangLayout({ children, params }: { children: React.ReactNode; params: Promise<{ lang: string }> }) {
+  const { lang: raw } = await params;
+  if (!isLocale(raw)) notFound();
+  const lang = raw;
+  const d = getDict(lang);
+  const c = settings.company;
+  const navKeys: { key: PageKey; label: string }[] = [
+    { key: "cars", label: d.nav.cars },
+    { key: "conditions", label: d.nav.conditions },
+    { key: "promo", label: d.nav.promo },
+    { key: "agro", label: d.nav.agro },
+    { key: isReady("about") ? "about" : "contact", label: isReady("about") ? d.nav.company : d.nav.contact },
+  ];
+  const nav = navKeys.filter((n) => isReady(n.key)).map((n) => ({ label: n.label, href: href(lang, n.key) }));
+  const footerNav = (["cars", "conditions", "promo", "agro", "about", "news", "vacancies", "contact"] as PageKey[])
+    .filter(isReady)
+    .map((k) => ({ href: href(lang, k), label: d.nav[k as keyof typeof d.nav] }));
+  const address = loc(c.address, lang);
+  const hours = loc(c.hours, lang);
+  const langs = locales.map((l) => ({ code: l, label: localeLabel[l], name: localeName[l], hreflang: hreflang[l] }));
+  const mapHref = `https://yandex.uz/maps/?pt=${c.geo.lng},${c.geo.lat}&z=17&l=map`;
+
+  return (
+    <html lang={htmlLang[lang]}>
+      <body className="min-h-dvh pb-[76px] lg:pb-0">
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60] focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:font-bold focus:text-ink">
+          {d.common.skip}
+        </a>
+
+        <div className="bg-ink text-white">
+          <div className="container-x flex h-10 items-center justify-between gap-3 text-[13px]">
+            <div className="flex items-center gap-4">
+              <TrackLink event="phone_click" params={{ place: "topbar" }} href={`tel:${c.phone}`} className="inline-flex items-center gap-1.5 font-bold hover:text-accent">
+                <Phone className="h-3.5 w-3.5" aria-hidden="true" /> {c.phoneDisplay}
+              </TrackLink>
+              {c.telegramUrl ? (
+                <TrackLink event="telegram_click" params={{ place: "topbar" }} href={c.telegramUrl} target="_blank" rel="noopener" className="hidden items-center gap-1.5 hover:text-accent sm:inline-flex">
+                  <Send className="h-3.5 w-3.5" aria-hidden="true" /> {d.common.telegram}
+                </TrackLink>
+              ) : (
+                <span className="hidden sm:inline"><Todo>TO‘LDIRING: Telegram</Todo></span>
+              )}
+            </div>
+            <div className="flex items-center gap-3">
+              {isReady("shareholders") && (
+                <Link href={href(lang, "shareholders")} className="hidden font-semibold hover:text-accent md:inline">{d.common.shareholders}</Link>
+              )}
+              <LangSwitcher current={lang} langs={langs} label={d.common.language} />
+            </div>
+          </div>
+        </div>
+
+        <Header home={`/${lang}/`} items={nav} apply={{ label: d.common.apply, href: href(lang, "apply") }} menuLabel={d.common.menu} closeLabel={d.common.close} />
+
+        <main id="main" tabIndex={-1} className="outline-none">{children}</main>
+
+        <footer className="mt-10 bg-ink text-white/85">
+          <div className="container-x grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.3fr_1.2fr]">
+            <div>
+              <Logo onDark />
+              <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/75">{d.footer.about}</p>
+            </div>
+            <nav aria-label={d.footer.menu}>
+              <h2 className="mb-3 font-bold text-white">{d.footer.menu}</h2>
+              <ul className="space-y-2 text-sm">
+                {footerNav.map((n) => <li key={n.href}><Link className="hover:text-accent" href={n.href}>{n.label}</Link></li>)}
+                {isReady("shareholders") && <li><Link className="hover:text-accent" href={href(lang, "shareholders")}>{d.common.shareholders}</Link></li>}
+              </ul>
+            </nav>
+            <div>
+              <h2 className="mb-3 font-bold text-white">{d.footer.contacts}</h2>
+              <ul className="space-y-2.5 text-sm">
+                <li className="flex gap-2"><Phone className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" /><TrackLink event="phone_click" params={{ place: "footer" }} href={`tel:${c.phone}`} className="hover:text-accent">{c.phoneDisplay}</TrackLink></li>
+                <li className="flex gap-2"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" /><span>{address ?? <Todo>TO‘LDIRING: to‘liq manzil</Todo>}{" · "}<a href={mapHref} target="_blank" rel="noopener" className="underline hover:text-accent">{d.contact.openMap}</a></span></li>
+                <li className="flex gap-2"><Mail className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />{c.email ? <a href={`mailto:${c.email}`} className="hover:text-accent">{c.email}</a> : <Todo>TO‘LDIRING: email</Todo>}</li>
+                <li className="flex gap-2"><Clock className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />{hours ?? <Todo>TO‘LDIRING: ish vaqti</Todo>}</li>
+              </ul>
+              <p className="mt-4 text-sm"><span className="font-semibold text-white">{d.footer.social}:</span> <Todo>TO‘LDIRING</Todo></p>
+            </div>
+            <div>
+              <h2 className="mb-3 font-bold text-white">{d.footer.requisites}</h2>
+              <dl className="space-y-1.5 text-sm">
+                <div><dt className="inline text-white/60">{d.footer.inn}: </dt><dd className="inline">{c.inn ?? <Todo>TO‘LDIRING</Todo>}</dd></div>
+                <div><dt className="inline text-white/60">{d.footer.bank}: </dt><dd className="inline">{c.bankDetails ?? <Todo>TO‘LDIRING</Todo>}</dd></div>
+                <div><dt className="inline text-white/60">{d.footer.license}: </dt><dd className="inline">{c.license ?? <Todo>TO‘LDIRING</Todo>}</dd></div>
+              </dl>
+            </div>
+          </div>
+          <div className="border-t border-white/10">
+            <div className="container-x flex flex-col gap-2 py-5 text-sm text-white/65 md:flex-row md:items-center md:justify-between">
+              <p>© 2006–{new Date().getFullYear()} {d.footer.rights}</p>
+              <Link href={href(lang, "privacy")} className="hover:text-accent">{d.footer.privacy}</Link>
+            </div>
+          </div>
+        </footer>
+
+        <MobileBar phone={c.phone} telegramUrl={c.telegramUrl} applyHref={href(lang, "apply")} labels={{ call: d.common.call, telegram: d.common.telegram, apply: d.common.apply }} />
+        <CookieConsent gtmId={settings.analytics.gtmId} text={d.cookies.text} accept={d.cookies.accept} decline={d.cookies.decline} privacyHref={href(lang, "privacy")} privacyLabel={d.footer.privacy} />
+
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "FinancialService",
+            "@id": `${SITE_URL}/#org`,
+            name: "Agro Finans Lizing",
+            legalName: "“Agro Finans Lizing” AJ",
+            alternateName: "Paxta Lizing",
+            url: `${SITE_URL}/${lang}/`,
+            logo: `${SITE_URL}/icon.svg`,
+            telephone: c.phone,
+            foundingDate: "2006-02-22",
+            areaServed: { "@type": "Country", name: "Uzbekistan" },
+            address: { "@type": "PostalAddress", addressLocality: "Tashkent", addressCountry: "UZ", ...(address ? { streetAddress: address } : {}) },
+            geo: { "@type": "GeoCoordinates", latitude: c.geo.lat, longitude: c.geo.lng },
+            ...(c.email ? { email: c.email } : {}),
+          }}
+        />
+      </body>
+    </html>
+  );
+}

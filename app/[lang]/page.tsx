@@ -1,0 +1,210 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRight, Percent, CalendarRange, FileCheck2, MapPinned, User, Building2, BadgeCheck, Sprout, Droplets, Globe2, Tractor, Calculator as CalcIcon } from "lucide-react";
+import { getDict, alternates, type Locale } from "@/lib/i18n";
+import { settings, promoState } from "@/lib/settings";
+import { publishedModels } from "@/content/models";
+import { href, isReady } from "@/lib/routes";
+import { fill } from "@/lib/t";
+import { calcProps, cardText, toCard, callbackText } from "@/lib/shared";
+import { Calculator } from "@/components/Calculator";
+import { ModelCard } from "@/components/ModelCard";
+import { CarArt } from "@/components/CarArt";
+import { Faq } from "@/components/Faq";
+import { CallbackForm } from "@/components/CallbackForm";
+import { PromoBanner } from "@/components/PromoBanner";
+import { Rich, Todo } from "@/components/Rich";
+
+export const revalidate = 3600;
+
+export async function generateMetadata({ params }: { params: Promise<{ lang: Locale }> }): Promise<Metadata> {
+  const { lang } = await params;
+  const d = getDict(lang);
+  return { title: d.meta.homeTitle, description: d.meta.homeDesc, alternates: alternates(lang, "/"), openGraph: { title: d.meta.homeTitle, description: d.meta.homeDesc } };
+}
+
+export default async function Home({ params }: { params: Promise<{ lang: Locale }> }) {
+  const { lang } = await params;
+  const d = getDict(lang);
+  const L = settings.leasing;
+  const popular = publishedModels().filter((m) => m.popular).slice(0, 6);
+  const promo = promoState();
+  const benefitIcons = [Percent, CalendarRange, FileCheck2, MapPinned];
+  const audienceIcons = [User, Building2, BadgeCheck];
+  const audienceHrefs = [href(lang, "conditions", "#jismoniy"), href(lang, "conditions", "#yuridik"), href(lang, "promo")];
+  const agroIcons = [Sprout, Droplets, Globe2, Tractor];
+  const unconfirmedTerms = !L.termConfirmed || !L.downConfirmed;
+
+  return (
+    <>
+      {/* 1. Hero */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-brand to-[#0a4a2c] text-white">
+        <div className="container-x grid items-center gap-8 py-12 md:py-20 lg:grid-cols-[1.1fr_1fr]">
+          <div>
+            <p className="inline-flex rounded-full bg-white/10 px-3 py-1 text-sm font-semibold text-white/90">{d.hero.eyebrow}</p>
+            <h1 className="mt-4 text-[clamp(2.1rem,1.4rem+3vw,3.6rem)] font-extrabold leading-[1.08] tracking-tight">{d.hero.title}</h1>
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/85">{d.hero.lead}</p>
+            {unconfirmedTerms && <p className="mt-3 text-sm"><Todo>TASDIQLANG: 10% / 5 yil shartlari</Todo></p>}
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <a href="#kalkulyator" className="btn btn-accent text-[17px]"><CalcIcon className="h-5 w-5" aria-hidden="true" />{d.hero.ctaCalc}</a>
+              <Link href={href(lang, "apply")} className="btn btn-onDark text-[17px]">{d.hero.ctaApply}</Link>
+            </div>
+          </div>
+          <div className="relative">
+            <div className="absolute inset-x-6 bottom-2 top-10 rounded-[40px] bg-white/10 blur-2xl" aria-hidden="true" />
+            {/* [FOTO]: hero uchun real avtomobil fotosi (WebP/AVIF, ~1600 px, next/image priority) */}
+            <CarArt seed="hero-ev" body="crossover" className="relative h-auto w-full drop-shadow-2xl" />
+            <p className="relative mt-2 text-center text-xs"><Todo>FOTO YUKLANG: hero</Todo></p>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. Afzalliklar */}
+      <section aria-labelledby="benefits-h" className="container-x -mt-6 relative z-10 md:-mt-10">
+        <h2 id="benefits-h" className="sr-only">{d.benefits.title}</h2>
+        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {d.benefits.items.map((b, i) => {
+            const Icon = benefitIcons[i];
+            return (
+              <li key={b.t} className="card p-5 shadow-sm">
+                <span className="grid h-11 w-11 place-items-center rounded-xl bg-brand-50 text-brand"><Icon className="h-6 w-6" aria-hidden="true" /></span>
+                <h3 className="mt-3 text-lg font-extrabold">{b.t}</h3>
+                <p className="mt-1 text-[15px] leading-relaxed text-ink-2">{b.d}</p>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
+      {/* 3. Kalkulyator */}
+      <section id="kalkulyator" className="section scroll-mt-20" aria-labelledby="calc-h">
+        <div className="container-x">
+          <h2 id="calc-h" className="h2">{d.calc.title}</h2>
+          <p className="mt-2 mb-8 max-w-2xl text-ink-2">{d.calc.subtitle}</p>
+          <Calculator {...calcProps(lang)} />
+        </div>
+      </section>
+
+      {/* 4. Mashhur modellar */}
+      <section className="section overflow-x-clip bg-white" aria-labelledby="models-h">
+        <div className="container-x">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <h2 id="models-h" className="h2">{d.models.title}</h2>
+              <p className="mt-2 text-ink-2">{d.models.subtitle}</p>
+            </div>
+            <Link href={href(lang, "cars")} className="inline-flex items-center gap-1.5 font-bold text-brand hover:underline">{d.models.toCatalog} <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+          </div>
+          <ul className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0 lg:grid-cols-3">
+            {popular.map((m) => (
+              <li key={m.slug} className="w-[82%] shrink-0 snap-start md:w-auto">
+                <ModelCard m={toCard(m)} t={cardText(lang)} detailHref={`/${lang}/elektromobillar/${m.slug}/`} applyHref={`${href(lang, "apply")}?model=${m.slug}`} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* 5. Aksiya banneri */}
+      {(promo.state === "active" || promo.state === "nodate") && (
+        <section className="section !pb-0" aria-label={d.promo.badge}>
+          <div className="container-x"><PromoBanner lang={lang} /></div>
+        </section>
+      )}
+
+      {/* 6. Qanday ishlaydi */}
+      <section className="section" aria-labelledby="steps-h">
+        <div className="container-x">
+          <h2 id="steps-h" className="h2 mb-8">{d.steps.title}</h2>
+          <ol className="grid gap-4 md:grid-cols-4">
+            {d.steps.items.map((s, i) => (
+              <li key={s.t} className="card relative p-5">
+                <span className="grid h-10 w-10 place-items-center rounded-full bg-brand text-lg font-extrabold text-white" aria-hidden="true">{i + 1}</span>
+                <h3 className="mt-4 text-lg font-extrabold">{s.t}</h3>
+                <p className="mt-1 text-[15px] leading-relaxed text-ink-2">{s.d}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* 7. Kimlar uchun */}
+      <section className="section bg-white" aria-labelledby="aud-h">
+        <div className="container-x">
+          <h2 id="aud-h" className="h2 mb-8">{d.audience.title}</h2>
+          <ul className="grid gap-4 md:grid-cols-3">
+            {d.audience.items.map((a, i) => {
+              const Icon = audienceIcons[i];
+              return (
+                <li key={a.t}>
+                  <Link href={audienceHrefs[i]} className="card group flex h-full flex-col p-6 transition-colors hover:border-brand">
+                    <Icon className="h-8 w-8 text-brand" aria-hidden="true" />
+                    <h3 className="mt-4 text-xl font-extrabold">{a.t}</h3>
+                    <p className="mt-2 flex-1 leading-relaxed text-ink-2">{a.d}</p>
+                    <span className="mt-4 inline-flex items-center gap-1.5 font-bold text-brand">{a.cta} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" /></span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
+
+      {/* 8. Agro */}
+      <section className="section" aria-labelledby="agro-h">
+        <div className="container-x">
+          <div className="rounded-[28px] bg-brand-50 p-6 md:p-10">
+            <h2 id="agro-h" className="h2">{d.agro.title}</h2>
+            <p className="mt-2 max-w-2xl text-ink-2">{d.agro.lead}</p>
+            <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {d.agro.items.map((a, i) => {
+                const Icon = agroIcons[i];
+                return (
+                  <li key={a.t} className="rounded-2xl bg-white p-5">
+                    <Icon className="h-7 w-7 text-brand" aria-hidden="true" />
+                    <h3 className="mt-3 font-extrabold">{a.t}</h3>
+                    <p className="mt-1 text-[15px] leading-relaxed text-ink-2">{a.d}</p>
+                  </li>
+                );
+              })}
+            </ul>
+            <Link href={isReady("agro") ? href(lang, "agro") : href(lang, "contact")} className="btn btn-brand mt-8">{d.agro.cta}</Link>
+          </div>
+        </div>
+      </section>
+
+      {/* 9. Raqamlarda */}
+      <section className="section !pt-0" aria-labelledby="num-h">
+        <div className="container-x">
+          <h2 id="num-h" className="h2 mb-8">{d.numbers.title}</h2>
+          <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="card flex flex-col p-6"><dt className="text-ink-2">{d.numbers.sinceText}</dt><dd className="order-first text-5xl font-extrabold text-brand">{d.numbers.since}</dd></div>
+            <div className="card flex flex-col p-6"><dt className="text-ink-2">{d.numbers.directionsText}</dt><dd className="order-first text-5xl font-extrabold text-brand">{d.numbers.directions}</dd></div>
+            <div className="card flex items-center p-6 text-sm"><dt className="sr-only">{d.numbers.title}</dt><dd><Rich text={d.numbers.todo} /></dd></div>
+          </dl>
+        </div>
+      </section>
+
+      {/* 10. FAQ */}
+      <div className="bg-white"><Faq title={d.faq.title} items={d.faq.items} /></div>
+
+      {/* 11. Yangiliklar — CMS’da tasdiqlangan yangiliklar paydo bo‘lgach chiqadi (2-bosqich) */}
+
+      {/* 12. Pastki CTA */}
+      <section className="section" aria-labelledby="cta-h">
+        <div className="container-x">
+          <div className="flex flex-col gap-6 rounded-[28px] bg-ink p-6 text-white md:p-10 lg:flex-row lg:items-center lg:justify-between">
+            <div>
+              <h2 id="cta-h" className="h2">{d.bottomCta.title}</h2>
+              <p className="mt-2 text-lg text-white/80">
+                {fill(d.bottomCta.text, { n: settings.company.callbackMinutes })}
+                {!settings.company.callbackMinutesConfirmed && <> <Todo>TASDIQLANG: vaqt</Todo></>}
+              </p>
+            </div>
+            <CallbackForm t={callbackText(lang)} lang={lang} privacyHref={href(lang, "privacy")} turnstileKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY} />
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
