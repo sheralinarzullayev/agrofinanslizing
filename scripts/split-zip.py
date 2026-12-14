@@ -32,7 +32,9 @@ new_part()
 for rel in files:
     full = os.path.join(src, rel)
     if rel.endswith("/"):
-        zf.writestr(zipfile.ZipInfo(rel), b"")
+        zi = zipfile.ZipInfo(rel)
+        zi.external_attr = (0o40755 << 16) | 0x10  # papka, 0755 (aks holda cPanel 000 bilan ochadi)
+        zf.writestr(zi, b"")
         continue
     zf.write(full, rel)
     zf.fp.flush()
