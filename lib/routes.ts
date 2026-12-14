@@ -12,7 +12,6 @@ export const pages = {
   news: { path: "/yangiliklar/", ready: false },
   vacancies: { path: "/vakansiyalar/", ready: false },
   contact: { path: "/aloqa/", ready: true },
-  apply: { path: "/ariza/", ready: true },
   privacy: { path: "/maxfiylik-siyosati/", ready: true },
   shareholders: { path: "/aksiyadorlarga/", ready: false },
 } as const;

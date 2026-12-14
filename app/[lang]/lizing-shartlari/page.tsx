@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import { FileText, Check } from "lucide-react";
 import { getDict, alternates, type Locale } from "@/lib/i18n";
 import { settings } from "@/lib/settings";
-import { calcProps, formProps } from "@/lib/shared";
+import { calcProps } from "@/lib/shared";
 import { PageHead } from "@/components/PageHead";
 import { Calculator } from "@/components/Calculator";
-import { LeadForm } from "@/components/LeadForm";
+import { ContactCta } from "@/components/ContactCta";
 import { Faq } from "@/components/Faq";
 import { Rich, Todo } from "@/components/Rich";
 
@@ -104,11 +104,8 @@ export default async function ConditionsPage({ params }: { params: Promise<{ lan
           <Calculator {...calcProps(lang)} />
         </div>
       </section>
-      <section id="ariza-forma" className="section scroll-mt-20 !pt-0" aria-labelledby="form-h">
-        <div className="container-x max-w-3xl">
-          <h2 id="form-h" className="h2 mb-6">{d.form.title}</h2>
-          <LeadForm {...formProps(lang)} />
-        </div>
+      <section className="section !pt-0">
+        <div className="container-x"><ContactCta lang={lang} place="conditions" /></div>
       </section>
     </>
   );

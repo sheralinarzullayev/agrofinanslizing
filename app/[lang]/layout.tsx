@@ -88,7 +88,7 @@ export default async function LangLayout({ children, params }: { children: React
           </div>
         </div>
 
-        <Header home={`/${lang}/`} items={nav} apply={{ label: d.common.apply, href: href(lang, "apply") }} menuLabel={d.common.menu} closeLabel={d.common.close} />
+        <Header home={`/${lang}/`} items={nav} call={{ label: d.common.call, href: `tel:${c.phone}` }} menuLabel={d.common.menu} closeLabel={d.common.close} />
 
         <main id="main" tabIndex={-1} className="outline-none">{children}</main>
 
@@ -132,7 +132,7 @@ export default async function LangLayout({ children, params }: { children: React
           </div>
         </footer>
 
-        <MobileBar phone={c.phone} telegramUrl={c.telegramUrl} applyHref={href(lang, "apply")} labels={{ call: d.common.call, telegram: d.common.telegram, apply: d.common.apply }} />
+        <MobileBar phone={c.phone} telegramUrl={c.telegramUrl} labels={{ call: d.common.call, telegram: d.common.telegram }} />
         <CookieConsent gtmId={settings.analytics.gtmId} text={d.cookies.text} accept={d.cookies.accept} decline={d.cookies.decline} privacyHref={href(lang, "privacy")} privacyLabel={d.footer.privacy} />
 
         <JsonLd

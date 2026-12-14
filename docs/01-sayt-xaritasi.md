@@ -29,7 +29,6 @@ Belgilar: ✅ — 1-bosqichda qurilgan (kod ishlaydi) · ⏳ — keyingi bosqich
 
 | Sahifa | URL | Holat |
 |--------|-----|-------|
-| Ariza qoldirish (2 qadamli forma) | `/{til}/ariza/` | ✅ |
 | Kimlar uchun: jismoniy shaxslar | `/{til}/lizing-shartlari/#jismoniy` | ✅ |
 | Kimlar uchun: yuridik shaxslar | `/{til}/lizing-shartlari/#yuridik` | ✅ |
 | Kimlar uchun: davlat xizmatchilari | `/{til}/aksiyalar/` | ✅ |
@@ -39,8 +38,8 @@ Belgilar: ✅ — 1-bosqichda qurilgan (kod ishlaydi) · ⏳ — keyingi bosqich
 
 ## Yuqori ingichka panel (barcha sahifalarda)
 Telefon (`tel:+998781134349`) · Telegram [TO‘LDIRING] · til almashtirgich (UZ / ЎЗ / RU / EN) · “Aksiyadorlarga”.
-Header: logotip · 6 bandli menyu · doimiy CTA **“Ariza qoldirish”**.
-Mobil: pastda yopishqoq panel (Qo‘ng‘iroq · Telegram · Ariza) + o‘ngda suzuvchi tugmalar (desktop).
+Header: logotip · 6 bandli menyu · doimiy CTA **“Qo‘ng‘iroq qilish”** (saytda ro‘yxatdan o‘tish va ariza formalari yo‘q).
+Mobil: pastda yopishqoq panel (Qo‘ng‘iroq · Telegram) + o‘ngda suzuvchi tugmalar (desktop).
 
 ## Ochiq ma’lumotlar — `/{til}/aksiyadorlarga/` (o‘z ichki menyusi bilan) ⏳
 

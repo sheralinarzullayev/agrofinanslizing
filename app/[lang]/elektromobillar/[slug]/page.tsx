@@ -3,13 +3,13 @@ import { notFound } from "next/navigation";
 import { getDict, alternates, locales, SITE_URL, type Locale } from "@/lib/i18n";
 import { publishedModels, getModel, kwToHp } from "@/content/models";
 import { settings } from "@/lib/settings";
-import { calcProps, formProps, monthlyFrom } from "@/lib/shared";
+import { calcProps, monthlyFrom } from "@/lib/shared";
 import { num, dec } from "@/lib/format";
 import { fill } from "@/lib/t";
 import { PageHead } from "@/components/PageHead";
 import { CarArt } from "@/components/CarArt";
 import { Calculator } from "@/components/Calculator";
-import { LeadForm } from "@/components/LeadForm";
+import { ContactCta } from "@/components/ContactCta";
 import { FuelCompare } from "@/components/FuelCompare";
 import { JsonLd } from "@/components/JsonLd";
 import { Todo } from "@/components/Rich";
@@ -68,7 +68,6 @@ export default async function ModelPage({ params }: { params: Promise<{ lang: Lo
         </div>
         <div className="mt-6 flex flex-wrap gap-3">
           <a href="#kalkulyator" className="btn btn-accent">{d.hero.ctaCalc}</a>
-          <a href="#ariza-forma" className="btn btn-ghost">{d.common.apply}</a>
         </div>
       </PageHead>
 
@@ -109,11 +108,8 @@ export default async function ModelPage({ params }: { params: Promise<{ lang: Lo
         </div>
       </section>
 
-      <section id="ariza-forma" className="section scroll-mt-20" aria-labelledby="form-h">
-        <div className="container-x max-w-3xl">
-          <h2 id="form-h" className="h2 mb-6">{fill(d.models.applyFor, { model: m.name })}</h2>
-          <LeadForm {...formProps(lang)} initialModel={m.slug} />
-        </div>
+      <section className="section">
+        <div className="container-x"><ContactCta lang={lang} place="model" /></div>
       </section>
 
       <JsonLd

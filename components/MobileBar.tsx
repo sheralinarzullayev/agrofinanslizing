@@ -1,14 +1,13 @@
-import Link from "next/link";
-import { Phone, Send, FileSignature } from "lucide-react";
+import { Phone, Send } from "lucide-react";
 import { TrackLink } from "./TrackLink";
 
 // Mobil: pastki yopishqoq panel. Desktop: o‘ng pastda suzuvchi tugmalar.
-export function MobileBar({ phone, telegramUrl, applyHref, labels }: { phone: string; telegramUrl: string | null; applyHref: string; labels: { call: string; telegram: string; apply: string } }) {
+export function MobileBar({ phone, telegramUrl, labels }: { phone: string; telegramUrl: string | null; labels: { call: string; telegram: string } }) {
   return (
     <>
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/95 backdrop-blur lg:hidden" style={{ paddingBottom: "env(safe-area-inset-bottom)" }}>
-        <div className={`grid gap-2 p-2.5 ${telegramUrl ? "grid-cols-[1fr_auto_1.3fr]" : "grid-cols-[1fr_1.3fr]"}`}>
-          <TrackLink event="phone_click" params={{ place: "mobile_bar" }} href={`tel:${phone}`} className="btn btn-ghost !min-h-12 !px-3">
+        <div className={`grid gap-2 p-2.5 ${telegramUrl ? "grid-cols-[1fr_auto]" : "grid-cols-1"}`}>
+          <TrackLink event="phone_click" params={{ place: "mobile_bar" }} href={`tel:${phone}`} className="btn btn-accent !min-h-12 !px-3">
             <Phone className="h-5 w-5" aria-hidden="true" /> {labels.call}
           </TrackLink>
           {telegramUrl && (
@@ -16,9 +15,6 @@ export function MobileBar({ phone, telegramUrl, applyHref, labels }: { phone: st
               <Send className="h-5 w-5" aria-hidden="true" />
             </TrackLink>
           )}
-          <Link href={applyHref} className="btn btn-accent !min-h-12 !px-3">
-            <FileSignature className="h-5 w-5" aria-hidden="true" /> {labels.apply}
-          </Link>
         </div>
       </div>
       <div className="fixed bottom-6 right-6 z-40 hidden flex-col gap-3 lg:flex">

@@ -10,13 +10,13 @@ Mobil birinchi: har bir blok mobilda bir ustunga tushadi, CTA’lar pastki yopis
 │ ☎ +998 78 113 43 49   ✈ Telegram          Aksiyadorlarga   UZ | ЎЗ | RU | EN │  ← ingichka panel (#0E1B2B)
 ├───────────────────────────────────────────────────────────────────────────────┤
 │ [LOGO] Agro Finans Lizing   Elektromobillar  Lizing shartlari  Aksiyalar      │
-│                             Agro xizmatlar  Kompaniya ▾        [Ariza qoldirish]│  ← sticky header
+│                             Agro xizmatlar  Kompaniya ▾        [☎ Qo‘ng‘iroq]  │  ← sticky header
 ├───────────────────────────────────────────────────────────────────────────────┤
 │ 1 HERO                                                                        │
 │  H1: Elektromobil — lizingga,             ┌─────────────────────────────────┐ │
 │      5 yilgacha muddatga                  │   [ real avtomobil fotosi WebP ] │ │
 │  Taklif: boshlang‘ich to‘lov 10% dan…     │                                 │ │
-│  [Oylik to‘lovni hisoblash] [Ariza]       └─────────────────────────────────┘ │
+│  [Oylik to‘lovni hisoblash] [☎ Qo‘ng‘iroq]└─────────────────────────────────┘ │
 ├───────────────────────────────────────────────────────────────────────────────┤
 │ 2 AFZALLIKLAR  ┌──────────┐┌──────────┐┌──────────┐┌──────────┐               │
 │                │ 10% dan  ││ 60 oygacha││ Rasmiylash││ Viloyat- │               │
@@ -29,17 +29,17 @@ Mobil birinchi: har bir blok mobilda bir ustunga tushadi, CTA’lar pastki yopis
 │  │ Model [▼]  yoki narx [_______]   │ │ Umumiy summa      …                  ││
 │  │ Boshl. to‘lov ──●──── 20% / so‘m │ │ Ortiqcha to‘lov   …                  ││
 │  │ Muddat 12 ──────●── 60 oy        │ │ [Jadvalni ko‘rish] [PDF yuklab olish]││
-│  └──────────────────────────────────┘ │ [Shu shartlar bilan ariza qoldirish] ││
+│  └──────────────────────────────────┘ │ [☎ Maslahat uchun qo‘ng‘iroq qilish] ││
 │  Izoh: hisob-kitob taxminiy, oferta emas…└────────────────────────────────────┘│
 ├───────────────────────────────────────────────────────────────────────────────┤
 │ 4 MASHHUR MODELLAR  ┌─────┐┌─────┐┌─────┐  (3×2 karta)        [Katalog →]    │
 │                     │foto ││foto ││foto │  nom · 505 km · narxi …dan · oyiga …│
-│                     │[Batafsil][Lizingga]│                                     │
+│                     │[Batafsil][Hisoblash]│                                     │
 ├───────────────────────────────────────────────────────────────────────────────┤
 │ 5 AKSIYA BANNERI (faol bo‘lsa): Davlat xizmatchilari uchun boshlang‘ich        │
 │   to‘lovsiz · tugashiga 23 kun · [Batafsil]                                    │
 ├───────────────────────────────────────────────────────────────────────────────┤
-│ 6 QANDAY ISHLAYDI  ①Ariza → ②Hujjatlar → ③Shartnoma va notarius → ④Avtomobil │
+│ 6 QANDAY ISHLAYDI  ①Murojaat → ②Hujjatlar → ③Shartnoma va notarius → ④Avtomobil │
 ├───────────────────────────────────────────────────────────────────────────────┤
 │ 7 KIMLAR UCHUN  [Jismoniy shaxslar →] [Yuridik shaxslar →] [Davlat xizm. →]   │
 ├───────────────────────────────────────────────────────────────────────────────┤
@@ -51,7 +51,7 @@ Mobil birinchi: har bir blok mobilda bir ustunga tushadi, CTA’lar pastki yopis
 ├───────────────────────────────────────────────────────────────────────────────┤
 │ 11 SO‘NGGI YANGILIKLAR (3 karta) — yangiliklar CMS’ga kiritilgach ko‘rinadi    │
 ├───────────────────────────────────────────────────────────────────────────────┤
-│ 12 PASTKI CTA  “Savolingiz bormi? Raqamingizni qoldiring…” [+998 __ ___ __ __][→]│
+│ 12 PASTKI CTA  “Savolingiz bormi? Qo‘ng‘iroq qiling…”  [☎ +998 78 113 43 49] [Telegram]│
 ├───────────────────────────────────────────────────────────────────────────────┤
 │ 13 FOOTER logo+tavsif │ menyu │ aloqa+xarita │ rekvizitlar │ Aksiyadorlarga    │
 │          maxfiylik siyosati · © 2026                                           │
@@ -81,11 +81,11 @@ Mobil birinchi: har bir blok mobilda bir ustunga tushadi, CTA’lar pastki yopis
 │ FAQ · Yangiliklar · CTA  │
 │ Footer (accordion)       │
 ├──────────────────────────┤
-│ [☎ Qo‘ng‘iroq][✈][Ariza] │ ← yopishqoq pastki panel
+│ [☎ Qo‘ng‘iroq qilish] [✈]│ ← yopishqoq pastki panel
 └──────────────────────────┘
 ```
 
 ## Konversiya mantig‘i
-- Har bir ekranda bitta keyingi qadam: hisoblash → ariza.
-- Kalkulyator qiymatlari `?model=&price=&down=&term=&type=` orqali formaga o‘tadi.
-- Hodisalar (GTM dataLayer): `calc_used`, `lead_submit`, `phone_click`, `telegram_click`, `document_download`.
+- Saytda ro‘yxatdan o‘tish va ariza formalari yo‘q: asosiy maqsad — qo‘ng‘iroq yoki Telegram.
+- Har bir ekranda bitta keyingi qadam: hisoblash → qo‘ng‘iroq.
+- Hodisalar (GTM dataLayer): `calc_used`, `phone_click`, `telegram_click`, `document_download`.

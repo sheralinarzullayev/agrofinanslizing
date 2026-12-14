@@ -12,13 +12,11 @@ Qayerga kiritiladi: hozircha `content/settings.json` va `content/models.ts` (2-b
 | 2 | Email | Footer, Aloqa, Maxfiylik siyosati |
 | 3 | Ish vaqti (4 tilda) | Footer, Aloqa, schema.org |
 | 4 | Telegram kanal/akkaunt havolasi | Yuqori panel, suzuvchi tugma, Aloqa |
-| 5 | Telegram bot havolasi (ariza kuzatish) | Rahmat ekrani |
 | 6 | STIR/INN, bank rekvizitlari, litsenziya | Footer, Kompaniya |
 | 7 | Ijtimoiy tarmoqlar | Footer |
 | 8 | openinfo.uz sahifasi URL | Aksiyadorlarga |
 | 9 | Viloyat menejerlari ro‘yxati (viloyat, F.I.Sh., telefon) | Aloqa |
 | 10 | Logotip (SVG) va brend ranglari | Header, footer, OG rasm |
-| 11 | Qayta qo‘ng‘iroq vaqti — “15 daqiqa”ni tasdiqlash | Bosh sahifa pastki CTA |
 
 ## B. Lizing shartlari
 | # | Ma’lumot |
@@ -66,9 +64,5 @@ Qayerga kiritiladi: hozircha `content/settings.json` va `content/models.ts` (2-b
 ## F. Texnik
 | # | Ma’lumot |
 |---|---|
-| 39 | CRM: amoCRM yoki Bitrix24 — QAYSI (+ webhook URL) |
-| 40 | Telegram bot tokeni va arizalar chat ID si |
-| 41 | SMTP (arizalar emaili) |
-| 42 | Cloudflare Turnstile kalitlari |
 | 43 | Hosting O‘zbekiston hududida (shaxsga doir ma’lumotlarni saqlash talabi) |
 | 44 | Yandex Metrika hisoblagich ID si (GTM orqali ulanadi) |

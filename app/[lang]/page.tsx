@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Percent, CalendarRange, FileCheck2, MapPinned, User, Building2, BadgeCheck, Sprout, Droplets, Globe2, Tractor, Calculator as CalcIcon } from "lucide-react";
+import { ArrowRight, Phone, Percent, CalendarRange, FileCheck2, MapPinned, User, Building2, BadgeCheck, Sprout, Droplets, Globe2, Tractor, Calculator as CalcIcon } from "lucide-react";
 import { getDict, alternates, type Locale } from "@/lib/i18n";
 import { settings, promoState } from "@/lib/settings";
 import { publishedModels } from "@/content/models";
 import { href, isReady } from "@/lib/routes";
-import { fill } from "@/lib/t";
-import { calcProps, cardText, toCard, callbackText } from "@/lib/shared";
+import { calcProps, cardText, toCard } from "@/lib/shared";
 import { Calculator } from "@/components/Calculator";
 import { ModelCard } from "@/components/ModelCard";
 import { CarArt } from "@/components/CarArt";
 import { Faq } from "@/components/Faq";
-import { CallbackForm } from "@/components/CallbackForm";
+import { ContactCta } from "@/components/ContactCta";
+import { TrackLink } from "@/components/TrackLink";
 import { PromoBanner } from "@/components/PromoBanner";
 import { Rich, Todo } from "@/components/Rich";
 
@@ -47,7 +47,7 @@ export default async function Home({ params }: { params: Promise<{ lang: Locale 
             {unconfirmedTerms && <p className="mt-3 text-sm"><Todo>TASDIQLANG: 10% / 5 yil shartlari</Todo></p>}
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <a href="#kalkulyator" className="btn btn-accent text-[17px]"><CalcIcon className="h-5 w-5" aria-hidden="true" />{d.hero.ctaCalc}</a>
-              <Link href={href(lang, "apply")} className="btn btn-onDark text-[17px]">{d.hero.ctaApply}</Link>
+              <TrackLink event="phone_click" params={{ place: "hero" }} href={`tel:${settings.company.phone}`} className="btn btn-onDark text-[17px]"><Phone className="h-5 w-5" aria-hidden="true" />{d.common.call}</TrackLink>
             </div>
           </div>
           <div className="relative">
@@ -98,7 +98,7 @@ export default async function Home({ params }: { params: Promise<{ lang: Locale 
           <ul className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0 lg:grid-cols-3">
             {popular.map((m) => (
               <li key={m.slug} className="w-[82%] shrink-0 snap-start md:w-auto">
-                <ModelCard m={toCard(m)} t={cardText(lang)} detailHref={`/${lang}/elektromobillar/${m.slug}/`} applyHref={`${href(lang, "apply")}?model=${m.slug}`} />
+                <ModelCard m={toCard(m)} t={cardText(lang)} detailHref={`/${lang}/elektromobillar/${m.slug}/`} />
               </li>
             ))}
           </ul>
@@ -190,20 +190,9 @@ export default async function Home({ params }: { params: Promise<{ lang: Locale 
 
       {/* 11. Yangiliklar — CMS’da tasdiqlangan yangiliklar paydo bo‘lgach chiqadi (2-bosqich) */}
 
-      {/* 12. Pastki CTA */}
-      <section className="section" aria-labelledby="cta-h">
-        <div className="container-x">
-          <div className="flex flex-col gap-6 rounded-[28px] bg-ink p-6 text-white md:p-10 lg:flex-row lg:items-center lg:justify-between">
-            <div>
-              <h2 id="cta-h" className="h2">{d.bottomCta.title}</h2>
-              <p className="mt-2 text-lg text-white/80">
-                {fill(d.bottomCta.text, { n: settings.company.callbackMinutes })}
-                {!settings.company.callbackMinutesConfirmed && <> <Todo>TASDIQLANG: vaqt</Todo></>}
-              </p>
-            </div>
-            <CallbackForm t={callbackText(lang)} lang={lang} privacyHref={href(lang, "privacy")} turnstileKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY} />
-          </div>
-        </div>
+      {/* 12. Pastki CTA: telefon va Telegram */}
+      <section className="section" aria-label={d.bottomCta.title}>
+        <div className="container-x"><ContactCta lang={lang} place="home_bottom" /></div>
       </section>
     </>
   );

@@ -2,11 +2,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Phone } from "lucide-react";
+import { TrackLink } from "./TrackLink";
 import { Logo } from "./Logo";
 
 type Item = { label: string; href: string };
-export function Header({ home, items, apply, menuLabel, closeLabel }: { home: string; items: Item[]; apply: Item; menuLabel: string; closeLabel: string }) {
+export function Header({ home, items, call, menuLabel, closeLabel }: { home: string; items: Item[]; call: Item; menuLabel: string; closeLabel: string }) {
   const [open, setOpen] = useState(false);
   const path = usePathname();
   useEffect(() => setOpen(false), [path]);
@@ -42,9 +43,9 @@ export function Header({ home, items, apply, menuLabel, closeLabel }: { home: st
           </ul>
         </nav>
         <div className="flex items-center gap-2">
-          <Link href={apply.href} className="btn btn-accent hidden sm:inline-flex !min-h-11 !py-2">
-            {apply.label}
-          </Link>
+          <TrackLink event="phone_click" params={{ place: "header" }} href={call.href} className="btn btn-accent hidden sm:inline-flex !min-h-11 !py-2">
+            <Phone className="h-4 w-4" aria-hidden="true" /> {call.label}
+          </TrackLink>
           <button
             type="button"
             className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-line lg:hidden"

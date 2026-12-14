@@ -2,15 +2,15 @@ import redirects from "./content/redirects.mjs";
 
 const isDev = process.env.NODE_ENV !== "production";
 
-// Content-Security-Policy: faqat o‘z domenimiz + GTM/GA4/Yandex Metrika + Turnstile + OSM xarita.
+// Content-Security-Policy: faqat o‘z domenimiz + GTM/GA4/Yandex Metrika + OSM xarita.
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://www.googletagmanager.com https://mc.yandex.ru https://challenges.cloudflare.com`,
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://www.googletagmanager.com https://mc.yandex.ru`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://www.googletagmanager.com https://www.google-analytics.com https://mc.yandex.ru",
   "font-src 'self'",
-  "connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://mc.yandex.ru https://challenges.cloudflare.com",
-  "frame-src https://challenges.cloudflare.com https://www.openstreetmap.org https://www.googletagmanager.com",
+  "connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://mc.yandex.ru",
+  "frame-src https://www.openstreetmap.org https://www.googletagmanager.com",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

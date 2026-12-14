@@ -10,19 +10,14 @@ Belgilar: ✅ 1-bosqichda tekshirildi · ⬜ ishga tushirishdan oldin bajariladi
 - ✅ Lorem ipsum, “Powered by”, `href="#"` yo‘q (skript tekshiradi)
 - ⬜ Barcha raqamlar kompaniya tomonidan tasdiqlangan (`*Confirmed: true`)
 
-## Formalar va integratsiyalar
-- ✅ Server validatsiyasi (zod), honeypot, rate-limit — `curl` bilan tekshirildi
-- ✅ Ariza JSONL faylga yoziladi (`LEADS_DIR`)
-- ⬜ Telegram botga test ariza keldi (ism, telefon, model, kalkulyator qiymatlari)
-- ⬜ Emailga test ariza keldi; hujjat yuklash (PDF/JPG ≤ 10 MB) Telegram/emailga keldi
-- ⬜ CRM da lead yaratildi
-- ⬜ Turnstile kalitlari o‘rnatildi va ishlaydi
-- ⬜ Production’da kanal sozlanmasa API 503 qaytaradi (ariza “jimgina” yo‘qolmaydi) — kod tayyor, sozlamani tekshiring
+## Aloqa
+- ✅ Saytda ro‘yxatdan o‘tish va ariza formalari yo‘q; barcha CTA — telefon va Telegram
+- ⬜ Telefon va Telegram havolalari mobil qurilmada tekshirildi
 
 ## Analitika
 - ⬜ GTM-MKSWHB9 cookie roziligidan keyin yuklanadi (kod tayyor)
 - ⬜ GTM ichida GA4 + Yandex Metrika teglari sozlangan
-- ⬜ Hodisalar GA4 DebugView’da: `lead_submit`, `calc_used`, `phone_click`, `telegram_click`, `document_download`
+- ⬜ Hodisalar GA4 DebugView’da: `calc_used`, `phone_click`, `telegram_click`, `document_download`
 
 ## SEO
 - ✅ Har sahifa/til uchun noyob title ≤ 60, description ≤ 155 (skript tekshiradi)

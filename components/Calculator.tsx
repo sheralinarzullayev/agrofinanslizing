@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Download, FileText, ArrowRight } from "lucide-react";
+import { Download, FileText, Phone } from "lucide-react";
 import { annuity, type ClientType } from "@/lib/calc";
 import { num, parseNum } from "@/lib/format";
 import { track } from "@/lib/track";
@@ -14,7 +14,6 @@ export type CalcLeasing = {
   annualRatePercent: Record<string, number>; ratesConfirmed: boolean;
   defaultManualPrice: number; priceMin: number; priceMax: number;
 };
-export type PrefillDetail = { model: string; type: ClientType; price: number; down: number; term: number };
 
 type Props = {
   lang: string;
@@ -26,11 +25,11 @@ type Props = {
   initialModel?: string;
   initialType?: ClientType;
   govAvailable: boolean;
-  applyHref: string;
+  phone: string;
   idPrefix?: string;
 };
 
-export function Calculator({ lang, t, sum, monthsLabel, leasing, models, initialModel = "", initialType = "individual", govAvailable, applyHref, idPrefix = "calc" }: Props) {
+export function Calculator({ lang, t, sum, monthsLabel, leasing, models, initialModel = "", initialType = "individual", govAvailable, phone, idPrefix = "calc" }: Props) {
   const initial = models.find((m) => m.slug === initialModel);
   const [type, setType] = useState<ClientType>(initialType === "gov" && !govAvailable ? "individual" : initialType);
   const [model, setModel] = useState(initialModel);
@@ -64,19 +63,6 @@ export function Calculator({ lang, t, sum, monthsLabel, leasing, models, initial
 
   const qs = new URLSearchParams({ model: model || "", type, price: String(safePrice), down: String(effectiveDown), term: String(term) });
   const pdfHref = `/api/schedule/?${qs.toString()}&lang=${lang}`;
-
-  const apply = () => {
-    const detail: PrefillDetail = { model, type, price: safePrice, down: effectiveDown, term };
-    track("calc_apply_click", detail);
-    const form = document.getElementById("ariza-forma");
-    if (form) {
-      window.dispatchEvent(new CustomEvent<PrefillDetail>("afl:prefill", { detail }));
-      form.scrollIntoView({ behavior: "smooth", block: "start" });
-      setTimeout(() => (form.querySelector("input[name=name]") as HTMLInputElement | null)?.focus({ preventScroll: true }), 500);
-    } else {
-      window.location.href = `${applyHref}?${qs.toString()}`;
-    }
-  };
 
   const types: ClientType[] = govAvailable ? ["individual", "legal", "gov"] : ["individual", "legal"];
   const terms: number[] = [];
@@ -181,9 +167,9 @@ export function Calculator({ lang, t, sum, monthsLabel, leasing, models, initial
           </div>
         </dl>
         <div className="mt-auto pt-6">
-          <button type="button" className="btn btn-accent w-full" onClick={apply}>
-            {t.applyWith} <ArrowRight className="h-5 w-5" aria-hidden="true" />
-          </button>
+          <a className="btn btn-accent w-full" href={`tel:${phone}`} onClick={() => track("phone_click", { place: "calculator", model: model || "manual", monthly: res.monthly })}>
+            <Phone className="h-5 w-5" aria-hidden="true" /> {t.callWith}
+          </a>
           <div className="mt-3 grid grid-cols-2 gap-2">
             <button type="button" className="btn btn-onDark !min-h-11 text-sm" aria-expanded={showTable} aria-controls={`${idPrefix}-schedule`} onClick={() => setShowTable((v) => !v)}>
               <FileText className="h-4 w-4" aria-hidden="true" /> {showTable ? t.hideSchedule : t.showSchedule}

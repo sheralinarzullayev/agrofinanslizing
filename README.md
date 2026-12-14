@@ -5,7 +5,7 @@ Elektromobil lizingi va aksiyadorlar uchun ochiq ma’lumotlar sayti. 4 til: o�
 ## Ishga tushirish
 ```bash
 npm install
-cp .env.example .env.local   # Telegram/SMTP/CRM kalitlarini kiriting
+cp .env.example .env.local   # SITE_URL
 npm run dev                  # http://localhost:3000 → /uz/
 ```
 Production: `npm run build && npm start` (Node.js 20+).

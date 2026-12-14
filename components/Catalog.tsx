@@ -90,7 +90,7 @@ export function Catalog({ lang, models, t, card }: { lang: string; models: M[]; 
         {list.length ? (
           <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
             {list.map((m) => (
-              <li key={m.slug}><ModelCard m={m} t={card} headingLevel={2} detailHref={`/${lang}/elektromobillar/${m.slug}/`} applyHref={`/${lang}/ariza/?model=${m.slug}`} /></li>
+              <li key={m.slug}><ModelCard m={m} t={card} headingLevel={2} detailHref={`/${lang}/elektromobillar/${m.slug}/`} /></li>
             ))}
           </ul>
         ) : (

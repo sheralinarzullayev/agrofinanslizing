@@ -2,9 +2,7 @@ import type { Metadata } from "next";
 import { Phone, Mail, MapPin, Clock, Send } from "lucide-react";
 import { getDict, alternates, type Locale } from "@/lib/i18n";
 import { settings, loc } from "@/lib/settings";
-import { formProps } from "@/lib/shared";
 import { PageHead } from "@/components/PageHead";
-import { LeadForm } from "@/components/LeadForm";
 import { TrackLink } from "@/components/TrackLink";
 import { Rich, Todo } from "@/components/Rich";
 
@@ -56,12 +54,6 @@ export default async function ContactPage({ params }: { params: Promise<{ lang: 
         <div className="container-x">
           <h2 className="h2">{d.contact.managersTitle}</h2>
           <p className="mt-4"><Rich text={d.contact.managersTodo} /></p>
-        </div>
-      </section>
-      <section id="ariza-forma" className="section scroll-mt-20 bg-white">
-        <div className="container-x max-w-3xl">
-          <h2 className="h2 mb-6">{d.contact.formTitle}</h2>
-          <LeadForm {...formProps(lang)} />
         </div>
       </section>
     </>

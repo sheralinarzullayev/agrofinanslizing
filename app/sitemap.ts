@@ -5,7 +5,7 @@ import { publishedModels } from "@/content/models";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
-    ...Object.entries(pages).filter(([k, p]) => p.ready && k !== "apply").map(([, p]) => p.path),
+    ...Object.entries(pages).filter(([, p]) => p.ready).map(([, p]) => p.path),
     ...publishedModels().map((m) => `/elektromobillar/${m.slug}/`),
   ];
   return paths.flatMap((p) =>

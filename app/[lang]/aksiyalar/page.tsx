@@ -5,11 +5,11 @@ import { getDict, alternates, type Locale } from "@/lib/i18n";
 import { promoState, settings } from "@/lib/settings";
 import { getModel } from "@/content/models";
 import { href } from "@/lib/routes";
-import { cardText, formProps, toCard } from "@/lib/shared";
+import { cardText, toCard } from "@/lib/shared";
 import { PageHead } from "@/components/PageHead";
 import { PromoDeadline } from "@/components/PromoBanner";
 import { ModelCard } from "@/components/ModelCard";
-import { LeadForm } from "@/components/LeadForm";
+import { ContactCta } from "@/components/ContactCta";
 import { Rich } from "@/components/Rich";
 
 export const revalidate = 3600;
@@ -37,7 +37,6 @@ export default async function PromoPage({ params }: { params: Promise<{ lang: Lo
           <BadgeCheck className="h-6 w-6 text-accent-dark" aria-hidden="true" />
           <PromoDeadline lang={lang} className="font-semibold" />
         </div>
-        {!ended && <div className="mt-6"><a href="#ariza-forma" className="btn btn-accent">{d.common.apply}</a></div>}
       </PageHead>
 
       {ended ? (
@@ -47,7 +46,7 @@ export default async function PromoPage({ params }: { params: Promise<{ lang: Lo
             <p className="mt-3 text-ink-2">{p.endedText}</p>
             <div className="mt-6 flex justify-center gap-3">
               <Link href={href(lang, "conditions")} className="btn btn-ghost">{d.nav.conditions}</Link>
-              <Link href={href(lang, "apply")} className="btn btn-accent">{d.common.apply}</Link>
+              <Link href={href(lang, "contact")} className="btn btn-accent">{d.nav.contact}</Link>
             </div>
           </div>
         </section>
@@ -77,7 +76,7 @@ export default async function PromoPage({ params }: { params: Promise<{ lang: Lo
               <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
                 {promoList.map((m) => (
                   <li key={m.slug}>
-                    <ModelCard m={toCard(m)} t={cardText(lang)} detailHref={m.published ? `/${lang}/elektromobillar/${m.slug}/` : null} applyHref={`/${lang}/aksiyalar/?model=${m.slug}#ariza-forma`} />
+                    <ModelCard m={toCard(m)} t={cardText(lang)} detailHref={m.published ? `/${lang}/elektromobillar/${m.slug}/` : null} />
                   </li>
                 ))}
               </ul>
@@ -97,11 +96,8 @@ export default async function PromoPage({ params }: { params: Promise<{ lang: Lo
             </div>
           </section>
 
-          <section id="ariza-forma" className="section scroll-mt-20 !pt-0" aria-labelledby="form-h">
-            <div className="container-x max-w-3xl">
-              <h2 id="form-h" className="h2 mb-6">{p.formTitle}</h2>
-              <LeadForm {...formProps(lang)} variant="gov" agencies={p.agencies} agencyLabel={p.agency} />
-            </div>
+          <section className="section !pt-0">
+            <div className="container-x"><ContactCta lang={lang} place="promo" /></div>
           </section>
         </>
       )}

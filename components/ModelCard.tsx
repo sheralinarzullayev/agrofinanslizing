@@ -6,9 +6,9 @@ import { num, dec } from "@/lib/format";
 import { fill } from "@/lib/t";
 
 export type CardModel = { slug: string; name: string; brand: string; body: string | null; rangeKm: number | null; batteryKwh: number | null; priceFrom: number | null; monthlyFrom: number | null; image?: string };
-export type CardText = { priceFrom: string; monthlyFrom: string; sum: string; more: string; leaseIt: string; km: string; kwh: string; bodyLabel?: string };
+export type CardText = { priceFrom: string; monthlyFrom: string; sum: string; more: string; calculate: string; km: string; kwh: string; bodyLabel?: string };
 
-export function ModelCard({ m, t, detailHref, applyHref, headingLevel = 3 }: { m: CardModel; t: CardText; detailHref: string | null; applyHref: string; headingLevel?: 2 | 3 }) {
+export function ModelCard({ m, t, detailHref, headingLevel = 3 }: { m: CardModel; t: CardText; detailHref: string | null; headingLevel?: 2 | 3 }) {
   const H = headingLevel === 2 ? "h2" : "h3";
   return (
     <article className="card group relative flex h-full flex-col overflow-hidden">
@@ -27,10 +27,12 @@ export function ModelCard({ m, t, detailHref, applyHref, headingLevel = 3 }: { m
           <p className="font-bold">{m.priceFrom ? fill(t.priceFrom, { x: `${num(m.priceFrom)} ${t.sum}` }) : <>{fill(t.priceFrom, { x: "…" })} <Todo>TO‘LDIRING: narx</Todo></>}</p>
           {m.monthlyFrom && <p className="text-sm font-semibold text-brand">{fill(t.monthlyFrom, { x: `${num(m.monthlyFrom)} ${t.sum}` })}</p>}
         </div>
-        <div className="mt-auto grid grid-cols-2 gap-2 pt-5">
-          {detailHref ? <Link href={detailHref} className="btn btn-ghost !min-h-11 text-sm">{t.more}<span className="sr-only">: {m.name}</span></Link> : <span />}
-          <Link href={applyHref} className="btn btn-brand !min-h-11 text-sm">{t.leaseIt}<span className="sr-only">: {m.name}</span></Link>
-        </div>
+        {detailHref && (
+          <div className="mt-auto grid grid-cols-2 gap-2 pt-5">
+            <Link href={detailHref} className="btn btn-ghost !min-h-11 text-sm">{t.more}<span className="sr-only">: {m.name}</span></Link>
+            <Link href={`${detailHref}#kalkulyator`} className="btn btn-brand !min-h-11 text-sm">{t.calculate}<span className="sr-only">: {m.name}</span></Link>
+          </div>
+        )}
       </div>
     </article>
   );
