@@ -21,10 +21,7 @@ for (const locale of ["uz", "oz", "ru", "en"] as const) {
 await payload.updateGlobal({
   slug: "leasing",
   data: {
-    rateIndividual: L.annualRatePercent.individual, rateLegal: L.annualRatePercent.legal, rateGov: L.annualRatePercent.gov, ratesConfirmed: L.ratesConfirmed,
-    termMinMonths: L.termMinMonths, termMaxMonths: L.termMaxMonths, termStepMonths: L.termStepMonths, termConfirmed: L.termConfirmed,
-    downMinPercent: L.downMinPercent, downMaxPercent: L.downMaxPercent, downConfirmed: L.downConfirmed,
-    defaultManualPrice: L.defaultManualPrice, priceMin: L.priceMin, priceMax: L.priceMax, currencyConfirmed: L.currencyConfirmed,
+    termConfirmed: L.termConfirmed, downConfirmed: L.downConfirmed, currencyConfirmed: L.currencyConfirmed,
   },
 });
 await payload.updateGlobal({ slug: "fuel-compare", data: { kmPerMonth: settings.fuelCompare.kmPerMonth, petrolLitersPer100: settings.fuelCompare.petrolLitersPer100, evKwhPer100: settings.fuelCompare.evKwhPer100 } });

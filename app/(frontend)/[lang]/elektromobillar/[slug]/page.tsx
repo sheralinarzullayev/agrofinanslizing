@@ -5,16 +5,16 @@ import { getDict, alternates, locales, SITE_URL, type Locale } from "@/lib/i18n"
 import { kwToHp } from "@/content/models";
 import { publishedModels } from "@/lib/settings";
 import { getData } from "@/lib/cms";
-import { calcProps, monthlyFrom } from "@/lib/shared";
 import { num, dec } from "@/lib/format";
 import { fill } from "@/lib/t";
 import { PageHead } from "@/components/PageHead";
 import { CarArt } from "@/components/CarArt";
-import { Calculator } from "@/components/Calculator";
 import { ContactCta } from "@/components/ContactCta";
 import { FuelCompare } from "@/components/FuelCompare";
 import { JsonLd } from "@/components/JsonLd";
 import { Todo } from "@/components/Rich";
+import { TrackLink } from "@/components/TrackLink";
+import { Phone } from "lucide-react";
 
 export const dynamicParams = false;
 export const revalidate = 3600;
@@ -43,7 +43,6 @@ export default async function ModelPage({ params }: { params: Promise<{ lang: Lo
   const u = d.units;
   const s = d.models.spec;
   const T = (label = "TO‘LDIRING") => <Todo>{label}</Todo>;
-  const monthly = monthlyFrom(site, m.priceFrom);
 
   const specs: [string, React.ReactNode][] = [
     [s.year, m.year ?? T()],
@@ -70,10 +69,9 @@ export default async function ModelPage({ params }: { params: Promise<{ lang: Lo
         <div className="mt-3 flex flex-wrap items-baseline gap-x-6 gap-y-1 text-lg">
           {m.year && <span className="text-ink-2">{m.year}</span>}
           <span className="font-extrabold">{m.priceFrom ? fill(d.common.priceFrom, { x: `${num(m.priceFrom)} ${d.common.sum}` }) : <>{fill(d.common.priceFrom, { x: "…" })} {T("TO‘LDIRING: narx")}</>}</span>
-          {monthly && <span className="font-bold text-brand">{fill(d.common.monthlyFrom, { x: `${num(monthly)} ${d.common.sum}` })}</span>}
         </div>
         <div className="mt-6 flex flex-wrap gap-3">
-          <a href="#kalkulyator" className="btn btn-accent">{d.hero.ctaCalc}</a>
+          <TrackLink event="phone_click" params={{ place: "model_head" }} href={`tel:${site.company.phone}`} className="btn btn-accent"><Phone className="h-5 w-5" aria-hidden="true" />{d.common.call}</TrackLink>
         </div>
       </PageHead>
 
@@ -124,12 +122,6 @@ export default async function ModelPage({ params }: { params: Promise<{ lang: Lo
         <div className="container-x"><FuelCompare t={d.fuel} sum={d.common.sum} d={site.fuelCompare} /></div>
       </section>
 
-      <section id="kalkulyator" className="section scroll-mt-20 bg-white" aria-labelledby="calc-h">
-        <div className="container-x">
-          <h2 id="calc-h" className="h2 mb-8">{fill(d.models.calcFor, { model: m.name })}</h2>
-          <Calculator {...calcProps(lang, site, models)} initialModel={m.slug} />
-        </div>
-      </section>
 
       <section className="section">
         <div className="container-x"><ContactCta lang={lang} place="model" /></div>

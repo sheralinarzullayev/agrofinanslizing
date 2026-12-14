@@ -1,5 +1,7 @@
 # 2. Bosh sahifa wireframe’i
 
+> **O‘zgarish (mijoz qarori):** lizing kalkulyatori, stavka va PDF to‘lov jadvali olib tashlandi. Hero’dagi asosiy tugma — “Modellarni ko‘rish”, model kartochkasida faqat “Batafsil”. Quyidagi sxemadagi 3-blok (kalkulyator) endi yo‘q.
+
 Grid: desktop 12 ustun, maks. kenglik 1200 px, chekka 24 px · mobil 4 ustun, chekka 16 px.
 Mobil birinchi: har bir blok mobilda bir ustunga tushadi, CTA’lar pastki yopishqoq panelda.
 
@@ -88,4 +90,4 @@ Mobil birinchi: har bir blok mobilda bir ustunga tushadi, CTA’lar pastki yopis
 ## Konversiya mantig‘i
 - Saytda ro‘yxatdan o‘tish va ariza formalari yo‘q: asosiy maqsad — qo‘ng‘iroq yoki Telegram.
 - Har bir ekranda bitta keyingi qadam: hisoblash → qo‘ng‘iroq.
-- Hodisalar (GTM dataLayer): `calc_used`, `phone_click`, `telegram_click`, `document_download`.
+- Hodisalar (GTM dataLayer): `phone_click`, `telegram_click`, `document_download`.

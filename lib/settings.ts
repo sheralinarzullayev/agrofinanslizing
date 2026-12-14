@@ -17,10 +17,5 @@ export function promoState(site: Site, now = new Date()): PromoState {
   return { state: "active", endDate: p.endDate, daysLeft: Math.ceil((end.getTime() - now.getTime()) / 86400000) };
 }
 
-export function rateFor(site: Site, type: string): number {
-  const r = site.leasing.annualRatePercent as Record<string, number>;
-  return r[type] ?? r.individual;
-}
-
 export const publishedModels = (models: CarModel[]) => models.filter((m) => m.published);
 export const promoModels = (site: Site, models: CarModel[]) => (site.promo?.models ?? []).map((s) => models.find((m) => m.slug === s)).filter((m): m is CarModel => !!m);

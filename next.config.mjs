@@ -25,7 +25,6 @@ const nextConfig = {
   poweredByHeader: false,
   // metadata har doim <head> ichida (Lighthouse/SEO uchun streaming o‘chirilgan)
   htmlLimitedBots: /.*/,
-  serverExternalPackages: ["pdfkit"],
   images: { formats: ["image/avif", "image/webp"] },
   async redirects() {
     return redirects;

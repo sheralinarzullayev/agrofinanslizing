@@ -1,5 +1,5 @@
 "use client";
-// GTM dataLayer hodisalari: calc_used, phone_click, telegram_click, email_click, document_download
+// GTM dataLayer hodisalari: phone_click, telegram_click, email_click, document_download
 declare global {
   interface Window { dataLayer?: Record<string, unknown>[] }
 }

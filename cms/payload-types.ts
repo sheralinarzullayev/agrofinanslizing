@@ -794,36 +794,21 @@ export interface Company {
   createdAt?: string | null;
 }
 /**
- * Kalkulyator, PDF jadval va “Lizing shartlari” sahifasi shu qiymatlardan foydalanadi.
+ * “Lizing shartlari” sahifasi va bosh sahifadagi shartlar shu qiymatlardan foydalanadi.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "leasing".
  */
 export interface Leasing {
   id: number;
-  rateIndividual: number;
-  rateLegal: number;
-  rateGov: number;
-  /**
-   * Belgilanmagan bo‘lsa saytda [TASDIQLANG] belgisi chiqadi
-   */
-  ratesConfirmed?: boolean | null;
-  termMinMonths: number;
-  termMaxMonths: number;
-  termStepMonths: number;
-  /**
-   * Belgilanmagan bo‘lsa saytda [TASDIQLANG] belgisi chiqadi
-   */
-  termConfirmed?: boolean | null;
-  downMinPercent: number;
-  downMaxPercent: number;
   /**
    * Belgilanmagan bo‘lsa saytda [TASDIQLANG] belgisi chiqadi
    */
   downConfirmed?: boolean | null;
-  defaultManualPrice: number;
-  priceMin: number;
-  priceMax: number;
+  /**
+   * Belgilanmagan bo‘lsa saytda [TASDIQLANG] belgisi chiqadi
+   */
+  termConfirmed?: boolean | null;
   /**
    * Belgilanmagan bo‘lsa saytda [TASDIQLANG] belgisi chiqadi
    */
@@ -901,20 +886,8 @@ export interface CompanySelect<T extends boolean = true> {
  * via the `definition` "leasing_select".
  */
 export interface LeasingSelect<T extends boolean = true> {
-  rateIndividual?: T;
-  rateLegal?: T;
-  rateGov?: T;
-  ratesConfirmed?: T;
-  termMinMonths?: T;
-  termMaxMonths?: T;
-  termStepMonths?: T;
-  termConfirmed?: T;
-  downMinPercent?: T;
-  downMaxPercent?: T;
   downConfirmed?: T;
-  defaultManualPrice?: T;
-  priceMin?: T;
-  priceMax?: T;
+  termConfirmed?: T;
   currencyConfirmed?: T;
   insurance?: T;
   earlyRepayment?: T;

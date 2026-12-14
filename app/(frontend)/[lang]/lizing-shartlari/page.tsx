@@ -4,9 +4,7 @@ import { FileText, Check } from "lucide-react";
 import { getDict, alternates, type Locale } from "@/lib/i18n";
 import { loc } from "@/lib/settings";
 import { getData } from "@/lib/cms";
-import { calcProps } from "@/lib/shared";
 import { PageHead } from "@/components/PageHead";
-import { Calculator } from "@/components/Calculator";
 import { ContactCta } from "@/components/ContactCta";
 import { Faq } from "@/components/Faq";
 import { Rich, Todo } from "@/components/Rich";
@@ -21,7 +19,7 @@ export default async function ConditionsPage({ params }: { params: Promise<{ lan
   const { lang } = await params;
   const d = getDict(lang);
   const c = d.conditions;
-  const { site, models } = await getData();
+  const { site } = await getData();
   const L = site.leasing;
   const insurance = loc(L.insurance, lang);
   const early = loc(L.earlyRepayment, lang);
@@ -29,12 +27,11 @@ export default async function ConditionsPage({ params }: { params: Promise<{ lan
   const rows: [string, React.ReactNode][] = [
     [c.rows.down, <>{c.values.down}{tbc(L.downConfirmed)}<br /><span className="text-sm font-semibold text-brand">{c.values.gov}</span></>],
     [c.rows.term, <>{c.values.term}{tbc(L.termConfirmed)}</>],
-    [c.rows.rate, <Todo key="r">TO‘LDIRING</Todo>],
     [c.rows.currency, <>{c.values.currency}{tbc(L.currencyConfirmed)}</>],
     [c.rows.insurance, insurance ?? <Todo>TO‘LDIRING</Todo>],
     [c.rows.early, early ?? <Todo>TO‘LDIRING</Todo>],
   ];
-  const faq = d.faq.items.filter((_, i) => [0, 2, 4, 7, 8].includes(i));
+  const faq = d.faq.items.filter((_, i) => [0, 2, 4, 7].includes(i));
 
   return (
     <>
@@ -103,12 +100,6 @@ export default async function ConditionsPage({ params }: { params: Promise<{ lan
 
       <div className="bg-white"><Faq title={d.faq.title} items={faq} /></div>
 
-      <section id="kalkulyator" className="section scroll-mt-20" aria-labelledby="calc-h">
-        <div className="container-x">
-          <h2 id="calc-h" className="h2 mb-8">{d.calc.title}</h2>
-          <Calculator {...calcProps(lang, site, models)} />
-        </div>
-      </section>
       <section className="section !pt-0">
         <div className="container-x"><ContactCta lang={lang} place="conditions" /></div>
       </section>

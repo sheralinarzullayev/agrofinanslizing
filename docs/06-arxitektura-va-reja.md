@@ -3,26 +3,25 @@
 ## Stek
 - **Next.js 16 (App Router, Turbopack) + TypeScript 5 + Tailwind CSS 4** — statik generatsiya (SSG) + server API.
 - Shrift: Manrope Variable (self-host, `@fontsource-variable`), ikonlar: lucide (bitta to‘plam).
-- PDF: `pdfkit` + DejaVu Sans (kirill/lotin to‘liq).
 - Saytda ro‘yxatdan o‘tish va ariza formalari yo‘q (mijoz qarori): CTA — telefon va Telegram.
 
 ## Tuzilma
 ```
 app/[lang]/…            sahifalar (uz | oz | ru | en)
-app/api/schedule/       PDF to‘lov jadvali
-components/             Calculator, ContactCta, Catalog, ModelCard, FuelCompare, Header, …
+app/api/og/             OG rasmlar (1200×630)
+app/api/health/         sog‘liq tekshiruvi
+components/             ContactCta, Catalog, ModelCard, FuelCompare, Header, …
 dictionaries/*.ts       4 tildagi barcha matnlar (tuzilmasi bir xil — tekshiruv skripti nazorat qiladi)
-content/settings.json   admin sozlamalari: stavkalar, muddatlar, aksiya sanalari, aloqa
+content/settings.json   boshlang‘ich (seed) sozlamalar: aloqa, rekvizitlar, shartlar tasdig‘i
 content/models.ts       elektromobillar katalogi
 content/redirects.mjs   301 redirectlar
-lib/calc.ts             annuitet formulasi (klient va server uchun bitta)
 lib/routes.ts           sahifalar ro‘yxati; ready=false bo‘limlar menyuda ko‘rinmaydi
 scripts/check-content.mjs  imlo, SEO uzunliklari, tillar sinxronligi, [TO‘LDIRING] hisoboti
 ```
 
 ## Muhim qarorlar
-- **Stavka kodga yozilmagan**: kalkulyator va PDF stavkani `settings.json` dan oladi; PDF serverda qayta hisoblanadi (klient yuborgan stavkaga ishonilmaydi).
-- **Aksiya avtomatik**: `promo.endDate` o‘tgach banner yo‘qoladi, sahifa “Aksiya yakunlandi” holatiga o‘tadi, “Davlat xizmatchisi” turi kalkulyatordan olinadi. Sahifalar har soatda qayta generatsiya qilinadi.
+- **Kalkulyator va stavka yo‘q** (mijoz qarori): saytda oylik to‘lov hisoblanmaydi va stavka e’lon qilinmaydi; mijoz menejerga qo‘ng‘iroq qiladi yoki Telegram’da yozadi.
+- **Aksiya avtomatik**: `promo.endDate` o‘tgach banner yo‘qoladi, sahifa “Aksiya yakunlandi” holatiga o‘tadi. Sahifalar har soatda qayta generatsiya qilinadi.
 - **Bo‘sh sahifa yo‘q**: hali qurilmagan bo‘limlar (`ready: false`) menyu, footer va sitemap’da ko‘rinmaydi.
 - **Analitika faqat rozilikdan keyin**: GTM cookie bannerida “Roziman” bosilgach yuklanadi; hodisalar `dataLayer` ga yoziladi.
 - **Shaxsiy ma’lumotlar**: sayt shaxsga doir ma’lumot yig‘maydi (faqat rozilik bilan analitika).

@@ -17,7 +17,7 @@ export default async function CatalogPage({ params }: { params: Promise<{ lang: 
   const { lang } = await params;
   const d = getDict(lang);
   const { site, models } = await getData();
-  const list = publishedModels(models).map((m) => ({ ...toCard(site, m), seats: m.seats, powerKw: m.powerKw, popular: !!m.popular }));
+  const list = publishedModels(models).map((m) => ({ ...toCard(m), seats: m.seats, powerKw: m.powerKw, popular: !!m.popular }));
   return (
     <>
       <PageHead crumbsLabel={d.common.breadcrumbs} crumbs={[{ name: d.common.home, href: `/${lang}/` }, { name: d.nav.cars, href: `/${lang}/elektromobillar/` }]} title={d.models.h1} lead={d.models.lead} />

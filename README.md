@@ -37,7 +37,7 @@ BASE=http://localhost:3000 npm run a11y   # axe-core WCAG 2.1 AA, sitemap’dagi
 - **Ochiq ro‘yxatdan o‘tish yo‘q**: xodim hisobini faqat administrator yaratadi. Rollar: `admin` (hammasi), `editor` (kontent).
 - **2FA majburiy**: birinchi kirishda Google Authenticator / Microsoft Authenticator’da QR kod skanerlanadi.
 - 5 ta noto‘g‘ri urinishdan keyin hisob vaqtincha bloklanadi.
-- Tahrirlanadi: modellar (narx, xususiyat, fotogalereya, ko‘rinish), aksiyalar (sanalar, modellar), lizing shartlari (stavkalar, muddat, to‘lov), kompaniya rekvizitlari va aloqa, yoqilg‘i taqqoslash, yangiliklar, vakansiyalar, hujjatlar (PDF), aksiyadorlar bo‘limlari, saytdagi fotolar (hero, kompaniya, agro, OG).
+- Tahrirlanadi: modellar (narx, xususiyat, fotogalereya, ko‘rinish), aksiyalar (sanalar, modellar), lizing shartlari (tasdiq belgilari, sug‘urta, muddatidan oldin to‘lash), kompaniya rekvizitlari va aloqa, yoqilg‘i taqqoslash, yangiliklar, vakansiyalar, hujjatlar (PDF), aksiyadorlar bo‘limlari, saytdagi fotolar (hero, kompaniya, agro, OG).
 - Saqlangandan keyin sayt avtomatik yangilanadi (keshi tozalanadi).
 - `content/settings.json` va `content/models.ts` — faqat boshlang‘ich (seed) ma’lumot; ishga tushgandan keyin hammasi admin paneldan.
 - Interfeys matnlari: `dictionaries/{uz,oz,ru,en}.ts`

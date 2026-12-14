@@ -15,10 +15,7 @@ export type Site = {
     inn: string | null; bankDetails: string | null; license: string | null; openinfoUrl: string | null;
   };
   leasing: {
-    termMinMonths: number; termMaxMonths: number; termStepMonths: number; termConfirmed: boolean;
-    downMinPercent: number; downMaxPercent: number; downConfirmed: boolean;
-    annualRatePercent: { individual: number; legal: number; gov: number }; ratesConfirmed: boolean;
-    defaultManualPrice: number; priceMin: number; priceMax: number; currencyConfirmed: boolean;
+    termConfirmed: boolean; downConfirmed: boolean; currencyConfirmed: boolean;
     insurance: L10n; earlyRepayment: L10n; reviewDays: number | null;
   };
   promo: { slug: string; title: L10n; enabled: boolean; startDate: string | null; endDate: string | null; downPercent: number; models: string[] } | null;
@@ -60,10 +57,7 @@ async function load(): Promise<{ site: Site; models: CarModel[] }> {
       inn: c.inn || null, bankDetails: c.bankDetails || null, license: c.license || null, openinfoUrl: c.openinfoUrl || null,
     },
     leasing: {
-      termMinMonths: ls.termMinMonths, termMaxMonths: ls.termMaxMonths, termStepMonths: ls.termStepMonths, termConfirmed: !!ls.termConfirmed,
-      downMinPercent: ls.downMinPercent, downMaxPercent: ls.downMaxPercent, downConfirmed: !!ls.downConfirmed,
-      annualRatePercent: { individual: ls.rateIndividual, legal: ls.rateLegal, gov: ls.rateGov }, ratesConfirmed: !!ls.ratesConfirmed,
-      defaultManualPrice: ls.defaultManualPrice, priceMin: ls.priceMin, priceMax: ls.priceMax, currencyConfirmed: !!ls.currencyConfirmed,
+      termConfirmed: !!ls.termConfirmed, downConfirmed: !!ls.downConfirmed, currencyConfirmed: !!ls.currencyConfirmed,
       insurance: l10n(ls.insurance), earlyRepayment: l10n(ls.earlyRepayment), reviewDays: ls.reviewDays ?? null,
     },
     promo: p ? { slug: p.slug, title: l10n(p.title), enabled: !!p.enabled, startDate: day(p.startDate), endDate: day(p.endDate), downPercent: p.downPercent ?? 0, models: promoSlugs } : null,

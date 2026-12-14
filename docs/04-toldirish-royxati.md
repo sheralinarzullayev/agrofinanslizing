@@ -23,7 +23,7 @@ Qayerga kiritiladi: **admin panel** (`/admin/`) — “Kompaniya”, “Lizing s
 |---|---|
 | 12 | Boshlang‘ich to‘lov 10% dan — tasdiqlash (`downConfirmed`) |
 | 13 | Muddat 12–60 oy (5 yilgacha) — tasdiqlash (`termConfirmed`) |
-| 14 | **Yillik stavka** (jismoniy / yuridik / aksiya) — hozir kalkulyatorda namunaviy 24% turibdi, `ratesConfirmed: false` |
+| 14 | ✅ Stavka saytda e’lon qilinmaydi — kalkulyator olib tashlandi (mijoz qarori) |
 | 15 | Valyuta — so‘m, tasdiqlash |
 | 16 | Sug‘urta / KASKO talabi |
 | 17 | Muddatidan oldin to‘lash shartlari |

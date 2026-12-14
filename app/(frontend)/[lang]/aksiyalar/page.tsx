@@ -78,7 +78,7 @@ export default async function PromoPage({ params }: { params: Promise<{ lang: Lo
               <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
                 {promoList.map((m) => (
                   <li key={m.slug}>
-                    <ModelCard m={toCard(site, m)} t={cardText(lang)} detailHref={m.published ? `/${lang}/elektromobillar/${m.slug}/` : null} />
+                    <ModelCard m={toCard(m)} t={cardText(lang)} detailHref={m.published ? `/${lang}/elektromobillar/${m.slug}/` : null} />
                   </li>
                 ))}
               </ul>

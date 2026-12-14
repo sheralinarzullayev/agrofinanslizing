@@ -30,22 +30,8 @@
   "leasing": {
     "currency": "UZS",
     "currencyConfirmed": false,
-    "termMinMonths": 12,
-    "termMaxMonths": 60,
-    "termStepMonths": 6,
     "termConfirmed": false,
-    "downMinPercent": 10,
-    "downMaxPercent": 70,
     "downConfirmed": false,
-    "annualRatePercent": {
-      "individual": 24,
-      "legal": 24,
-      "gov": 24
-    },
-    "ratesConfirmed": false,
-    "defaultManualPrice": 350000000,
-    "priceMin": 50000000,
-    "priceMax": 2000000000,
     "insurance": null,
     "earlyRepayment": null,
     "reviewDays": null

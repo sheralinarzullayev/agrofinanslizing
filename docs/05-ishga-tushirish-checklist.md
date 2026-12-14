@@ -17,7 +17,7 @@ Belgilar: ✅ tekshirildi (1–5-bosqichlar) · ⬜ ishga tushirishdan oldin baj
 ## Analitika
 - ⬜ GTM-MKSWHB9 cookie roziligidan keyin yuklanadi (kod tayyor)
 - ⬜ GTM ichida GA4 + Yandex Metrika teglari sozlangan
-- ⬜ Hodisalar GA4 DebugView’da: `calc_used`, `phone_click`, `telegram_click`, `email_click`, `document_download`
+- ⬜ Hodisalar GA4 DebugView’da: `phone_click`, `telegram_click`, `email_click`, `document_download`
 
 ## SEO
 - ✅ Har sahifa/til uchun noyob title ≤ 60, description ≤ 155 (skript tekshiradi)
