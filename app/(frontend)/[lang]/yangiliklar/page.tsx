@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { og } from "@/lib/og";
 import { getDict, alternates, type Locale } from "@/lib/i18n";
 import { getContent } from "@/lib/cms";
 import { PageHead } from "@/components/PageHead";
@@ -9,7 +10,7 @@ export const revalidate = 3600;
 export async function generateMetadata({ params }: { params: Promise<{ lang: Locale }> }): Promise<Metadata> {
   const { lang } = await params;
   const d = getDict(lang);
-  return { title: d.meta.newsTitle, description: d.meta.newsDesc, alternates: alternates(lang, "/yangiliklar/"), openGraph: { title: d.meta.newsTitle, description: d.meta.newsDesc } };
+  return { title: d.meta.newsTitle, description: d.meta.newsDesc, alternates: alternates(lang, "/yangiliklar/"), openGraph: og(lang, d.meta.newsTitle, d.meta.newsDesc) };
 }
 
 export default async function NewsPage({ params }: { params: Promise<{ lang: Locale }> }) {

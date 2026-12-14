@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { og } from "@/lib/og";
 import { getDict, alternates, type Locale } from "@/lib/i18n";
 import { publishedModels } from "@/lib/settings";
 import { getData } from "@/lib/cms";
@@ -9,7 +10,7 @@ import { Catalog } from "@/components/Catalog";
 export async function generateMetadata({ params }: { params: Promise<{ lang: Locale }> }): Promise<Metadata> {
   const { lang } = await params;
   const d = getDict(lang);
-  return { title: d.meta.catalogTitle, description: d.meta.catalogDesc, alternates: alternates(lang, "/elektromobillar/"), openGraph: { title: d.meta.catalogTitle, description: d.meta.catalogDesc } };
+  return { title: d.meta.catalogTitle, description: d.meta.catalogDesc, alternates: alternates(lang, "/elektromobillar/"), openGraph: og(lang, d.meta.catalogTitle, d.meta.catalogDesc) };
 }
 
 export default async function CatalogPage({ params }: { params: Promise<{ lang: Locale }> }) {

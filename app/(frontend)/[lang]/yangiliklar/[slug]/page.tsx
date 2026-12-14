@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { og } from "@/lib/og";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
@@ -30,7 +31,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   const description = clip(pick(n.excerpt, lang) || pick(n.title, lang), 155);
   return {
     title, description, alternates: alternates(lang, `/yangiliklar/${slug}/`),
-    openGraph: { type: "article", title, description, publishedTime: n.publishedAt, ...(n.image ? { images: [{ url: SITE_URL + n.image.large }] } : {}) },
+    openGraph: og(lang, title, description, { type: "article", publishedTime: n.publishedAt, ...(n.image ? { image: n.image.large } : {}) }),
   };
 }
 

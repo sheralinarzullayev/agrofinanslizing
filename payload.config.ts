@@ -19,6 +19,7 @@ import { ShareholderPages } from "./cms/collections/ShareholderPages";
 import { Company } from "./cms/globals/Company";
 import { Leasing } from "./cms/globals/Leasing";
 import { FuelCompare } from "./cms/globals/FuelCompare";
+import { SitePhotos } from "./cms/globals/SitePhotos";
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -45,7 +46,7 @@ export default buildConfig({
     fallback: true,
   },
   collections: [CarModels, Promotions, News, Vacancies, Documents, ShareholderPages, Media, Files, Users],
-  globals: [Company, Leasing, FuelCompare],
+  globals: [Company, Leasing, FuelCompare, SitePhotos],
   editor: lexicalEditor(),
   db: sqliteAdapter({
     client: { url: process.env.DATABASE_URI || `file:${path.resolve(dirname, "data/cms.db")}` },

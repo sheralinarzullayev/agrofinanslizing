@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { og } from "@/lib/og";
 import Link from "next/link";
 import { Archive } from "lucide-react";
 import { getDict, alternates, type Locale } from "@/lib/i18n";
@@ -11,7 +12,7 @@ export const revalidate = 3600;
 export async function generateMetadata({ params }: { params: Promise<{ lang: Locale }> }): Promise<Metadata> {
   const { lang } = await params;
   const d = getDict(lang);
-  return { title: d.meta.archiveTitle, description: d.meta.archiveDesc, alternates: alternates(lang, "/aksiyalar/arxiv/"), openGraph: { title: d.meta.archiveTitle, description: d.meta.archiveDesc } };
+  return { title: d.meta.archiveTitle, description: d.meta.archiveDesc, alternates: alternates(lang, "/aksiyalar/arxiv/"), openGraph: og(lang, d.meta.archiveTitle, d.meta.archiveDesc) };
 }
 
 const ddmmyyyy = (iso: string | null) => (iso ? iso.split("-").reverse().join(".") : "…");

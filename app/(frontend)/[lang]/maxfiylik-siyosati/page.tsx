@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { og } from "@/lib/og";
 import { getDict, alternates, type Locale } from "@/lib/i18n";
 import { PageHead } from "@/components/PageHead";
 import { Rich } from "@/components/Rich";
@@ -6,7 +7,7 @@ import { Rich } from "@/components/Rich";
 export async function generateMetadata({ params }: { params: Promise<{ lang: Locale }> }): Promise<Metadata> {
   const { lang } = await params;
   const d = getDict(lang);
-  return { title: d.meta.privacyTitle, description: d.meta.privacyDesc, alternates: alternates(lang, "/maxfiylik-siyosati/") };
+  return { title: d.meta.privacyTitle, description: d.meta.privacyDesc, alternates: alternates(lang, "/maxfiylik-siyosati/"), openGraph: og(lang, d.meta.privacyTitle, d.meta.privacyDesc) };
 }
 
 export default async function PrivacyPage({ params }: { params: Promise<{ lang: Locale }> }) {

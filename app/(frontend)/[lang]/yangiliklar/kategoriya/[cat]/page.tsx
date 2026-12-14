@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { og } from "@/lib/og";
 import { notFound } from "next/navigation";
 import { getDict, alternates, locales, type Locale } from "@/lib/i18n";
 import { getContent } from "@/lib/cms";
@@ -24,7 +25,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   const description = fill(d.meta.newsCatDesc, { cat: name });
   const { news } = await getContent();
   const empty = !news.some((n) => n.category === v);
-  return { title, description, alternates: alternates(lang, `/yangiliklar/kategoriya/${cat}/`), openGraph: { title, description }, ...(empty ? { robots: { index: false, follow: true } } : {}) };
+  return { title, description, alternates: alternates(lang, `/yangiliklar/kategoriya/${cat}/`), openGraph: og(lang, title, description), ...(empty ? { robots: { index: false, follow: true } } : {}) };
 }
 
 export default async function NewsCatPage({ params }: P) {

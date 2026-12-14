@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { og } from "@/lib/og";
 import Link from "next/link";
 import { Shield, Stethoscope, Swords, ShieldCheck, Landmark, Check, BadgeCheck } from "lucide-react";
 import { getDict, alternates, type Locale } from "@/lib/i18n";
@@ -17,7 +18,7 @@ export const revalidate = 3600;
 export async function generateMetadata({ params }: { params: Promise<{ lang: Locale }> }): Promise<Metadata> {
   const { lang } = await params;
   const d = getDict(lang);
-  return { title: d.meta.promoTitle, description: d.meta.promoDesc, alternates: alternates(lang, "/aksiyalar/"), openGraph: { title: d.meta.promoTitle, description: d.meta.promoDesc } };
+  return { title: d.meta.promoTitle, description: d.meta.promoDesc, alternates: alternates(lang, "/aksiyalar/"), openGraph: og(lang, d.meta.promoTitle, d.meta.promoDesc) };
 }
 
 const icons: Record<string, typeof Shield> = { iiv: Shield, ssv: Stethoscope, mv: Swords, mg: ShieldCheck, bq: Landmark };

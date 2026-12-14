@@ -16,8 +16,12 @@ Amalda: `content/redirects.mjs` (Next.js `redirects()`, status **301**). Tekshir
 | Tilsiz har qanday yangi URL (`/elektromobillar/`) | `/{brauzer tili}/elektromobillar/` | ✅ (middleware, 307 — til tanlovi uchun) |
 
 ## Hali to‘ldirilishi kerak
-Eski saytning to‘liq URL ro‘yxati kerak (`/wp-sitemap.xml` yoki Google Search Console → Sahifalar eksporti).
-Bu sandbox’dan agrofinanslizing.uz ga ulanib bo‘lmadi, shuning uchun quyidagilar [TO‘LDIRING]:
+Eski saytning to‘liq URL ro‘yxati kerak. Ishlab chiqish muhitidan agrofinanslizing.uz va web.archive.org’ga ulanish taqiqlangan (tarmoq sozlamasi), shuning uchun ro‘yxatni quyidagi usullardan biri bilan oling:
+1. Google Search Console → Indeksatsiya → Sahifalar → Eksport (CSV) — eng ishonchli (Google bilgan barcha URL’lar).
+2. Eski WordPress: `https://agrofinanslizing.uz/wp-sitemap.xml` (yoki `/sitemap_index.xml`) — brauzerda ochib saqlang.
+3. Yandex Webmaster → Indeksatsiya → Qidiruvdagi sahifalar → Eksport.
+
+Ro‘yxat kelgach, juftliklar `content/redirects.mjs` ga qo‘shiladi. Quyidagilar [TO‘LDIRING]:
 
 | Eski URL | Yangi URL |
 |---|---|
@@ -27,4 +31,4 @@ Bu sandbox’dan agrofinanslizing.uz ga ulanib bo‘lmadi, shuning uchun quyidag
 | Eski aksiya sahifasi | `/uz/aksiyalar/` |
 | Eski aloqa sahifasi | `/uz/aloqa/` |
 | Test postlar: “Mevali daraxtlar”, “Lizing yangiliklari”, “Oxirgi habarlar” | `/uz/yangiliklar/` (ko‘chirilmaydi) |
-| `/wp-content/uploads/...pdf` (aksiyadorlar hujjatlari) | `/hujjatlar/YYYY-turi-davr.pdf` (har bir fayl alohida) |
+| `/wp-content/uploads/...pdf` (aksiyadorlar hujjatlari) | umumiy qoida ✅: `/uz/aksiyadorlarga/hujjatlar/`; muhim fayllar uchun aniq juftlik → `/api/files/file/YYYY-turi-davr.pdf` |

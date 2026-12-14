@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { og } from "@/lib/og";
 import { Briefcase, MapPin, Clock, Mail, Phone } from "lucide-react";
 import { getDict, alternates, type Locale } from "@/lib/i18n";
 import { getContent, getData } from "@/lib/cms";
@@ -13,7 +14,7 @@ export const revalidate = 3600;
 export async function generateMetadata({ params }: { params: Promise<{ lang: Locale }> }): Promise<Metadata> {
   const { lang } = await params;
   const d = getDict(lang);
-  return { title: d.meta.vacanciesTitle, description: d.meta.vacanciesDesc, alternates: alternates(lang, "/vakansiyalar/"), openGraph: { title: d.meta.vacanciesTitle, description: d.meta.vacanciesDesc } };
+  return { title: d.meta.vacanciesTitle, description: d.meta.vacanciesDesc, alternates: alternates(lang, "/vakansiyalar/"), openGraph: og(lang, d.meta.vacanciesTitle, d.meta.vacanciesDesc) };
 }
 
 export default async function VacanciesPage({ params }: { params: Promise<{ lang: Locale }> }) {

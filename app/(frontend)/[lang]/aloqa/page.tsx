@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { og } from "@/lib/og";
 import { Phone, Mail, MapPin, Clock, Send } from "lucide-react";
 import { getDict, alternates, type Locale } from "@/lib/i18n";
 import { loc } from "@/lib/settings";
@@ -10,7 +11,7 @@ import { Rich, Todo } from "@/components/Rich";
 export async function generateMetadata({ params }: { params: Promise<{ lang: Locale }> }): Promise<Metadata> {
   const { lang } = await params;
   const d = getDict(lang);
-  return { title: d.meta.contactTitle, description: d.meta.contactDesc, alternates: alternates(lang, "/aloqa/"), openGraph: { title: d.meta.contactTitle, description: d.meta.contactDesc } };
+  return { title: d.meta.contactTitle, description: d.meta.contactDesc, alternates: alternates(lang, "/aloqa/"), openGraph: og(lang, d.meta.contactTitle, d.meta.contactDesc) };
 }
 
 export default async function ContactPage({ params }: { params: Promise<{ lang: Locale }> }) {
@@ -22,7 +23,7 @@ export default async function ContactPage({ params }: { params: Promise<{ lang: 
   const bbox = [lng - 0.006, lat - 0.0035, lng + 0.006, lat + 0.0035].join(",");
   const address = loc(c.address, lang);
   const hours = loc(c.hours, lang);
-  const item = "flex gap-4 border-b border-line py-4 last:border-0";
+  const item = "border-b border-line py-4 last:border-0";
   return (
     <>
       <PageHead crumbsLabel={d.common.breadcrumbs} crumbs={[{ name: d.common.home, href: `/${lang}/` }, { name: d.contact.h1, href: `/${lang}/aloqa/` }]} title={d.contact.h1} lead={d.contact.lead} />
@@ -30,11 +31,11 @@ export default async function ContactPage({ params }: { params: Promise<{ lang: 
         <div className="container-x grid gap-8 lg:grid-cols-[1fr_1.3fr]">
           <div className="card px-6 py-2">
             <dl>
-              <div className={item}><Phone className="mt-1 h-5 w-5 shrink-0 text-brand" aria-hidden="true" /><div><dt className="text-sm text-ink-2">{d.contact.phone}</dt><dd><TrackLink event="phone_click" params={{ place: "contact" }} href={`tel:${c.phone}`} className="text-xl font-extrabold hover:text-brand">{c.phoneDisplay}</TrackLink></dd></div></div>
-              <div className={item}><MapPin className="mt-1 h-5 w-5 shrink-0 text-brand" aria-hidden="true" /><div><dt className="text-sm text-ink-2">{d.contact.address}</dt><dd className="font-semibold">{d.contact.city}{address ? `, ${address}` : <>, <Todo>TO‘LDIRING: to‘liq manzil</Todo></>}</dd></div></div>
-              <div className={item}><Clock className="mt-1 h-5 w-5 shrink-0 text-brand" aria-hidden="true" /><div><dt className="text-sm text-ink-2">{d.contact.hours}</dt><dd className="font-semibold">{hours ?? <Todo>TO‘LDIRING</Todo>}</dd></div></div>
-              <div className={item}><Mail className="mt-1 h-5 w-5 shrink-0 text-brand" aria-hidden="true" /><div><dt className="text-sm text-ink-2">{d.contact.email}</dt><dd className="font-semibold">{c.email ? <a href={`mailto:${c.email}`} className="hover:text-brand">{c.email}</a> : <Todo>TO‘LDIRING</Todo>}</dd></div></div>
-              <div className={item}><Send className="mt-1 h-5 w-5 shrink-0 text-brand" aria-hidden="true" /><div><dt className="text-sm text-ink-2">{d.contact.telegram}</dt><dd className="font-semibold">{c.telegramUrl ? <TrackLink event="telegram_click" params={{ place: "contact" }} href={c.telegramUrl} target="_blank" rel="noopener" className="hover:text-brand">Telegram</TrackLink> : <Todo>TO‘LDIRING</Todo>}</dd></div></div>
+              <div className={item}><dt className="relative pl-8 text-sm text-ink-2"><Phone className="absolute left-0 top-0.5 h-5 w-5 text-brand" aria-hidden="true" />{d.contact.phone}</dt><dd className="pl-8"><TrackLink event="phone_click" params={{ place: "contact" }} href={`tel:${c.phone}`} className="text-xl font-extrabold hover:text-brand">{c.phoneDisplay}</TrackLink></dd></div>
+              <div className={item}><dt className="relative pl-8 text-sm text-ink-2"><MapPin className="absolute left-0 top-0.5 h-5 w-5 text-brand" aria-hidden="true" />{d.contact.address}</dt><dd className="pl-8 font-semibold">{d.contact.city}{address ? `, ${address}` : <>, <Todo>TO‘LDIRING: to‘liq manzil</Todo></>}</dd></div>
+              <div className={item}><dt className="relative pl-8 text-sm text-ink-2"><Clock className="absolute left-0 top-0.5 h-5 w-5 text-brand" aria-hidden="true" />{d.contact.hours}</dt><dd className="pl-8 font-semibold">{hours ?? <Todo>TO‘LDIRING</Todo>}</dd></div>
+              <div className={item}><dt className="relative pl-8 text-sm text-ink-2"><Mail className="absolute left-0 top-0.5 h-5 w-5 text-brand" aria-hidden="true" />{d.contact.email}</dt><dd className="pl-8 font-semibold">{c.email ? <a href={`mailto:${c.email}`} className="hover:text-brand">{c.email}</a> : <Todo>TO‘LDIRING</Todo>}</dd></div>
+              <div className={item}><dt className="relative pl-8 text-sm text-ink-2"><Send className="absolute left-0 top-0.5 h-5 w-5 text-brand" aria-hidden="true" />{d.contact.telegram}</dt><dd className="pl-8 font-semibold">{c.telegramUrl ? <TrackLink event="telegram_click" params={{ place: "contact" }} href={c.telegramUrl} target="_blank" rel="noopener" className="hover:text-brand">Telegram</TrackLink> : <Todo>TO‘LDIRING</Todo>}</dd></div>
             </dl>
           </div>
           <div className="card overflow-hidden">

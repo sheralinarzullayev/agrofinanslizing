@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { og } from "@/lib/og";
 import Link from "next/link";
 import { ArrowRight, BookOpen, ExternalLink, Phone } from "lucide-react";
 import { getDict, alternates, type Locale } from "@/lib/i18n";
@@ -15,7 +16,7 @@ export const revalidate = 3600;
 export async function generateMetadata({ params }: { params: Promise<{ lang: Locale }> }): Promise<Metadata> {
   const { lang } = await params;
   const d = getDict(lang);
-  return { title: d.meta.shTitle, description: d.meta.shDesc, alternates: alternates(lang, "/aksiyadorlarga/"), openGraph: { title: d.meta.shTitle, description: d.meta.shDesc } };
+  return { title: d.meta.shTitle, description: d.meta.shDesc, alternates: alternates(lang, "/aksiyadorlarga/"), openGraph: og(lang, d.meta.shTitle, d.meta.shDesc) };
 }
 
 export default async function ShareholdersPage({ params }: { params: Promise<{ lang: Locale }> }) {

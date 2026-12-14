@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { og } from "@/lib/og";
 import Link from "next/link";
 import { ArrowRight, Phone, Percent, CalendarRange, FileCheck2, MapPinned, User, Building2, BadgeCheck, Sprout, Droplets, Globe2, Tractor, Calculator as CalcIcon } from "lucide-react";
 import { getDict, alternates, type Locale } from "@/lib/i18n";
@@ -10,6 +11,7 @@ import { calcProps, cardText, toCard } from "@/lib/shared";
 import { Calculator } from "@/components/Calculator";
 import { ModelCard } from "@/components/ModelCard";
 import { CarArt } from "@/components/CarArt";
+import { Photo } from "@/components/Photo";
 import { Faq } from "@/components/Faq";
 import { ContactCta } from "@/components/ContactCta";
 import { TrackLink } from "@/components/TrackLink";
@@ -21,7 +23,7 @@ export const revalidate = 3600;
 export async function generateMetadata({ params }: { params: Promise<{ lang: Locale }> }): Promise<Metadata> {
   const { lang } = await params;
   const d = getDict(lang);
-  return { title: d.meta.homeTitle, description: d.meta.homeDesc, alternates: alternates(lang, "/"), openGraph: { title: d.meta.homeTitle, description: d.meta.homeDesc } };
+  return { title: d.meta.homeTitle, description: d.meta.homeDesc, alternates: alternates(lang, "/"), openGraph: og(lang, d.meta.homeTitle, d.meta.homeDesc) };
 }
 
 export default async function Home({ params }: { params: Promise<{ lang: Locale }> }) {
@@ -55,9 +57,14 @@ export default async function Home({ params }: { params: Promise<{ lang: Locale 
           </div>
           <div className="relative">
             <div className="absolute inset-x-6 bottom-2 top-10 rounded-[40px] bg-white/10 blur-2xl" aria-hidden="true" />
-            {/* [FOTO]: hero uchun real avtomobil fotosi (WebP/AVIF, ~1600 px, next/image priority) */}
-            <CarArt seed="hero-ev" body="crossover" className="relative h-auto w-full drop-shadow-2xl" />
-            <p className="relative mt-2 text-center text-xs"><Todo>FOTO YUKLANG: hero</Todo></p>
+            {site.photos.hero ? (
+              <Photo img={site.photos.hero} lang={lang} priority className="relative h-auto w-full rounded-[28px] object-cover shadow-2xl" />
+            ) : (
+              <>
+                <CarArt seed="hero-ev" body="crossover" className="relative h-auto w-full drop-shadow-2xl" />
+                <p className="relative mt-2 text-center text-xs"><Todo>FOTO YUKLANG: hero (admin → Saytdagi fotolar)</Todo></p>
+              </>
+            )}
           </div>
         </div>
       </section>

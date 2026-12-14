@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { og } from "@/lib/og";
 import { FileText, Check } from "lucide-react";
 import { getDict, alternates, type Locale } from "@/lib/i18n";
 import { loc } from "@/lib/settings";
@@ -13,7 +14,7 @@ import { Rich, Todo } from "@/components/Rich";
 export async function generateMetadata({ params }: { params: Promise<{ lang: Locale }> }): Promise<Metadata> {
   const { lang } = await params;
   const d = getDict(lang);
-  return { title: d.meta.conditionsTitle, description: d.meta.conditionsDesc, alternates: alternates(lang, "/lizing-shartlari/"), openGraph: { title: d.meta.conditionsTitle, description: d.meta.conditionsDesc } };
+  return { title: d.meta.conditionsTitle, description: d.meta.conditionsDesc, alternates: alternates(lang, "/lizing-shartlari/"), openGraph: og(lang, d.meta.conditionsTitle, d.meta.conditionsDesc) };
 }
 
 export default async function ConditionsPage({ params }: { params: Promise<{ lang: Locale }> }) {

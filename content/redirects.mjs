@@ -12,6 +12,8 @@ const redirects = [
   { source: "/tag/:slug*", destination: "/uz/yangiliklar/", statusCode: 301 },
   { source: "/author/:slug*", destination: "/uz/kompaniya/", statusCode: 301 },
   { source: "/feed", destination: "/uz/yangiliklar/", statusCode: 301 },
+  // Eski WordPress yuklamalari: PDF hujjatlar → hujjatlar kutubxonasi (aniq juftliklar eski URL ro‘yxati bilan qo‘shiladi)
+  { source: "/wp-content/uploads/:path(.*\\.pdf)", destination: "/uz/aksiyadorlarga/hujjatlar/", statusCode: 301 },
   // Polylang tipidagi eski til prefikslari [eski URL ro‘yxati bilan TEKSHIRING]
   { source: "/uz-cyrl/:path*", destination: "/oz/:path*", statusCode: 301 },
 ];

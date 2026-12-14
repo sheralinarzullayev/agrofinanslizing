@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { og } from "@/lib/og";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { getDict, alternates, SITE_URL, type Locale } from "@/lib/i18n";
@@ -6,6 +7,7 @@ import { getData } from "@/lib/cms";
 import { href, type PageKey } from "@/lib/routes";
 import { PageHead } from "@/components/PageHead";
 import { ContactCta } from "@/components/ContactCta";
+import { Photo } from "@/components/Photo";
 import { JsonLd } from "@/components/JsonLd";
 import { Rich, Todo } from "@/components/Rich";
 
@@ -14,7 +16,7 @@ export const revalidate = 3600;
 export async function generateMetadata({ params }: { params: Promise<{ lang: Locale }> }): Promise<Metadata> {
   const { lang } = await params;
   const d = getDict(lang);
-  return { title: d.meta.aboutTitle, description: d.meta.aboutDesc, alternates: alternates(lang, "/kompaniya/"), openGraph: { title: d.meta.aboutTitle, description: d.meta.aboutDesc } };
+  return { title: d.meta.aboutTitle, description: d.meta.aboutDesc, alternates: alternates(lang, "/kompaniya/"), openGraph: og(lang, d.meta.aboutTitle, d.meta.aboutDesc) };
 }
 
 const ddmmyyyy = (iso: string) => iso.split("-").reverse().join(".");
@@ -46,6 +48,11 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: Lo
               <div className="card flex flex-col p-5"><dt className="text-sm text-ink-2">{d.numbers.directionsText}</dt><dd className="order-first text-4xl font-extrabold text-brand">{d.numbers.directions}</dd></div>
             </dl>
             <p className="mt-4 text-sm"><Rich text={d.numbers.todo} /></p>
+            {site.photos.about ? (
+              <Photo img={site.photos.about} lang={lang} className="mt-8 w-full rounded-[24px] object-cover" />
+            ) : (
+              <p className="mt-6 text-sm"><Todo>FOTO YUKLANG: ofis yoki jamoa (admin → Saytdagi fotolar)</Todo></p>
+            )}
           </div>
           <div>
             <h2 className="h2">{a.timelineTitle}</h2>

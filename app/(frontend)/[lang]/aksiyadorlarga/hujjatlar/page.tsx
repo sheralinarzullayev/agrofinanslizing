@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { og } from "@/lib/og";
 import { getDict, alternates, type Locale } from "@/lib/i18n";
 import { getShData } from "@/lib/cms";
 import { docView } from "@/lib/sh";
@@ -12,7 +13,7 @@ export const revalidate = 3600;
 export async function generateMetadata({ params }: { params: Promise<{ lang: Locale }> }): Promise<Metadata> {
   const { lang } = await params;
   const d = getDict(lang);
-  return { title: d.meta.shLibTitle, description: d.meta.shLibDesc, alternates: alternates(lang, "/aksiyadorlarga/hujjatlar/"), openGraph: { title: d.meta.shLibTitle, description: d.meta.shLibDesc } };
+  return { title: d.meta.shLibTitle, description: d.meta.shLibDesc, alternates: alternates(lang, "/aksiyadorlarga/hujjatlar/"), openGraph: og(lang, d.meta.shLibTitle, d.meta.shLibDesc) };
 }
 
 export default async function ShLibraryPage({ params }: { params: Promise<{ lang: Locale }> }) {

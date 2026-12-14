@@ -1,4 +1,5 @@
 import "../../globals.css";
+import { og } from "@/lib/og";
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -32,7 +33,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     title: { default: d.meta.homeTitle, template: "%s" },
     description: d.meta.homeDesc,
     applicationName: d.meta.siteName,
-    openGraph: { siteName: d.meta.siteName, type: "website", locale: hreflang[lang as Locale], images: [{ url: "/images/og-default.png", width: 1200, height: 630 }] },
+    openGraph: og(lang as Locale, d.meta.homeTitle, d.meta.homeDesc),
     twitter: { card: "summary_large_image" },
     icons: { icon: "/icon.svg" },
   };

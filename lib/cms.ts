@@ -6,6 +6,8 @@ import type { CarModel } from "@/content/models";
 import type { Locale } from "@/lib/i18n";
 
 type L10n = Record<Locale, string | null>;
+export type Img = { url: string; large: string; alt: L10n; width: number | null; height: number | null } | null;
+
 export type Site = {
   company: {
     phone: string; phoneDisplay: string; email: string | null; telegramUrl: string | null;
@@ -22,6 +24,7 @@ export type Site = {
   promo: { slug: string; title: L10n; enabled: boolean; startDate: string | null; endDate: string | null; downPercent: number; models: string[] } | null;
   fuelCompare: { kmPerMonth: number; petrolLitersPer100: number; petrolPricePerLiter: number | null; evKwhPer100: number; electricityPricePerKwh: number | null };
   analytics: { gtmId: string };
+  photos: { hero: Img; about: Img; og: Img; agro: Record<"tayyor-boglar" | "sugorish-tizimi" | "eksport" | "texnika", Img> };
 };
 
 const LOCALES: Locale[] = ["uz", "oz", "ru", "en"];
@@ -32,14 +35,20 @@ const fileUrl = (u: string) => u.replace(/^https?:\/\/[^/]+/, "").replace(/\/+$/
 
 const day = (v: any): string | null => (v ? String(v).slice(0, 10) : null);
 
+const img = (m: any): Img =>
+  m && typeof m === "object" && m.url
+    ? { url: fileUrl(m.sizes?.card?.url || m.url), large: fileUrl(m.sizes?.large?.url || m.url), alt: l10n(m.alt), width: m.sizes?.card?.width ?? m.width ?? null, height: m.sizes?.card?.height ?? m.height ?? null }
+    : null;
+
 async function load(): Promise<{ site: Site; models: CarModel[] }> {
   const payload = await getPayload({ config });
-  const [c, ls, f, promos, cars] = await Promise.all([
+  const [c, ls, f, promos, cars, ph] = await Promise.all([
     payload.findGlobal({ slug: "company", locale: "all", depth: 0 }) as Promise<any>,
     payload.findGlobal({ slug: "leasing", locale: "all", depth: 0 }) as Promise<any>,
     payload.findGlobal({ slug: "fuel-compare", depth: 0 }) as Promise<any>,
     payload.find({ collection: "promotions", locale: "all", depth: 1, limit: 1, sort: "-startDate", where: { enabled: { equals: true } } }),
     payload.find({ collection: "car-models", depth: 1, limit: 500, sort: "order", locale: "uz" }),
+    payload.findGlobal({ slug: "site-photos", locale: "all", depth: 1 }) as Promise<any>,
   ]);
   const p: any = promos.docs[0];
   const promoSlugs: string[] = (p?.models || []).map((m: any) => (typeof m === "object" ? m.slug : null)).filter(Boolean);
@@ -60,6 +69,10 @@ async function load(): Promise<{ site: Site; models: CarModel[] }> {
     promo: p ? { slug: p.slug, title: l10n(p.title), enabled: !!p.enabled, startDate: day(p.startDate), endDate: day(p.endDate), downPercent: p.downPercent ?? 0, models: promoSlugs } : null,
     fuelCompare: { kmPerMonth: f.kmPerMonth, petrolLitersPer100: f.petrolLitersPer100, petrolPricePerLiter: f.petrolPricePerLiter ?? null, evKwhPer100: f.evKwhPer100, electricityPricePerKwh: f.electricityPricePerKwh ?? null },
     analytics: { gtmId: c.gtmId || "GTM-MKSWHB9" },
+    photos: {
+      hero: img(ph?.hero), about: img(ph?.about), og: img(ph?.og),
+      agro: { "tayyor-boglar": img(ph?.agroGardens), "sugorish-tizimi": img(ph?.agroIrrigation), eksport: img(ph?.agroExport), texnika: img(ph?.agroMachinery) },
+    },
   };
 
   const models: CarModel[] = cars.docs.map((d: any) => ({
@@ -106,17 +119,12 @@ async function loadSh(): Promise<ShData> {
 export const getShData = unstable_cache(loadSh, ["cms-sh-v1"], { tags: ["cms"], revalidate: 3600 });
 
 /* ---------- Yangiliklar, vakansiyalar, aksiyalar arxivi ---------- */
-export type Img = { url: string; large: string; alt: L10n; width: number | null; height: number | null } | null;
 export type NewsItem = { slug: string; title: L10n; excerpt: L10n; content: Record<Locale, unknown | null>; category: string; publishedAt: string; updatedAt: string; image: Img };
 export type Vacancy = { id: string; title: L10n; location: L10n; employment: L10n; description: Record<Locale, unknown | null> };
 export type PromoItem = { slug: string; title: L10n; enabled: boolean; startDate: string | null; endDate: string | null; downPercent: number; models: string[] };
 export type Content = { news: NewsItem[]; vacancies: Vacancy[]; promotions: PromoItem[] };
 
 const perLocale = (v: any): Record<Locale, unknown | null> => Object.fromEntries(LOCALES.map((l) => [l, v?.[l] ?? null])) as Record<Locale, unknown | null>;
-const img = (m: any): Img =>
-  m && typeof m === "object" && m.url
-    ? { url: fileUrl(m.sizes?.card?.url || m.url), large: fileUrl(m.sizes?.large?.url || m.url), alt: l10n(m.alt), width: m.sizes?.card?.width ?? m.width ?? null, height: m.sizes?.card?.height ?? m.height ?? null }
-    : null;
 
 async function loadContent(): Promise<Content> {
   const payload = await getPayload({ config });

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { og } from "@/lib/og";
 import { notFound } from "next/navigation";
 import { getDict, alternates, locales, SITE_URL, type Locale } from "@/lib/i18n";
 import { kwToHp } from "@/content/models";
@@ -30,7 +31,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: Loc
   const d = getDict(lang);
   const title = fill(d.meta.modelTitle, { model: m.name });
   const description = fill(d.meta.modelDesc, { model: m.name, range: m.rangeKm ? num(m.rangeKm) : "—", battery: m.batteryKwh ? dec(m.batteryKwh) : "—" });
-  return { title, description, alternates: alternates(lang, `/elektromobillar/${slug}/`), openGraph: { title, description } };
+  return { title, description, alternates: alternates(lang, `/elektromobillar/${slug}/`), openGraph: og(lang, title, description) };
 }
 
 export default async function ModelPage({ params }: { params: Promise<{ lang: Locale; slug: string }> }) {

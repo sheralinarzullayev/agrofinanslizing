@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { og } from "@/lib/og";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BookOpen } from "lucide-react";
@@ -26,7 +27,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   const d = getDict(lang);
   const s = d.sh.sections[section];
   const title = fill(d.meta.shSectionTitle, { section: s.t });
-  return { title, description: s.d, alternates: alternates(lang, `/aksiyadorlarga/${section}/`), openGraph: { title, description: s.d } };
+  return { title, description: s.d, alternates: alternates(lang, `/aksiyadorlarga/${section}/`), openGraph: og(lang, title, s.d) };
 }
 
 export default async function ShSectionPage({ params }: P) {

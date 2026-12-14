@@ -108,11 +108,13 @@ export interface Config {
     company: Company;
     leasing: Leasing;
     'fuel-compare': FuelCompare;
+    'site-photos': SitePhoto;
   };
   globalsSelect: {
     company: CompanySelect<false> | CompanySelect<true>;
     leasing: LeasingSelect<false> | LeasingSelect<true>;
     'fuel-compare': FuelCompareSelect<false> | FuelCompareSelect<true>;
+    'site-photos': SitePhotosSelect<false> | SitePhotosSelect<true>;
   };
   locale: 'uz' | 'oz' | 'ru' | 'en';
   widgets: {
@@ -849,6 +851,30 @@ export interface FuelCompare {
   createdAt?: string | null;
 }
 /**
+ * Real fotolar (kamida 1600 px eniga). Avval “Rasmlar”ga yuklanadi, so‘ng shu yerda tanlanadi. Alt-matnni 4 tilda to‘ldiring.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-photos".
+ */
+export interface SitePhoto {
+  id: number;
+  /**
+   * Fon bilan uyg‘un, yorug‘ foto; avtomobil kadr markazida.
+   */
+  hero?: (number | null) | Media;
+  about?: (number | null) | Media;
+  agroGardens?: (number | null) | Media;
+  agroIrrigation?: (number | null) | Media;
+  agroExport?: (number | null) | Media;
+  agroMachinery?: (number | null) | Media;
+  /**
+   * Bo‘sh bo‘lsa, har bir sahifa uchun brend uslubidagi rasm avtomatik yaratiladi.
+   */
+  og?: (number | null) | Media;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "company_select".
  */
@@ -907,6 +933,22 @@ export interface FuelCompareSelect<T extends boolean = true> {
   evKwhPer100?: T;
   petrolPricePerLiter?: T;
   electricityPricePerKwh?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-photos_select".
+ */
+export interface SitePhotosSelect<T extends boolean = true> {
+  hero?: T;
+  about?: T;
+  agroGardens?: T;
+  agroIrrigation?: T;
+  agroExport?: T;
+  agroMachinery?: T;
+  og?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

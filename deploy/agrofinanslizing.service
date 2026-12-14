@@ -1,0 +1,22 @@
+# /etc/systemd/system/agrofinanslizing.service
+[Unit]
+Description=Agro Finans Lizing — sayt (Next.js + Payload CMS)
+After=network.target
+
+[Service]
+Type=simple
+User=afl
+WorkingDirectory=/opt/agrofinanslizing
+EnvironmentFile=/opt/agrofinanslizing/.env
+Environment=NODE_ENV=production PORT=3000 HOSTNAME=127.0.0.1
+ExecStart=/usr/bin/npm start
+Restart=always
+RestartSec=5
+# Xavfsizlik cheklovlari
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/agrofinanslizing/data /opt/agrofinanslizing/media /opt/agrofinanslizing/.next
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
