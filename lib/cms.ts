@@ -19,7 +19,6 @@ export type Site = {
     insurance: L10n; earlyRepayment: L10n; reviewDays: number | null;
   };
   promo: { slug: string; title: L10n; enabled: boolean; startDate: string | null; endDate: string | null; downPercent: number; models: string[] } | null;
-  fuelCompare: { kmPerMonth: number; petrolLitersPer100: number; petrolPricePerLiter: number | null; evKwhPer100: number; electricityPricePerKwh: number | null };
   analytics: { gtmId: string };
   photos: { hero: Img; about: Img; og: Img; agro: Record<"tayyor-boglar" | "sugorish-tizimi" | "eksport" | "texnika", Img> };
 };
@@ -39,10 +38,9 @@ const img = (m: any): Img =>
 
 async function load(): Promise<{ site: Site; models: CarModel[] }> {
   const payload = await getPayload({ config });
-  const [c, ls, f, promos, cars, ph] = await Promise.all([
+  const [c, ls, promos, cars, ph] = await Promise.all([
     payload.findGlobal({ slug: "company", locale: "all", depth: 0 }) as Promise<any>,
     payload.findGlobal({ slug: "leasing", locale: "all", depth: 0 }) as Promise<any>,
-    payload.findGlobal({ slug: "fuel-compare", depth: 0 }) as Promise<any>,
     payload.find({ collection: "promotions", locale: "all", depth: 1, limit: 1, sort: "-startDate", where: { enabled: { equals: true } } }),
     payload.find({ collection: "car-models", depth: 1, limit: 500, sort: "order", locale: "uz" }),
     payload.findGlobal({ slug: "site-photos", locale: "all", depth: 1 }) as Promise<any>,
@@ -61,7 +59,6 @@ async function load(): Promise<{ site: Site; models: CarModel[] }> {
       insurance: l10n(ls.insurance), earlyRepayment: l10n(ls.earlyRepayment), reviewDays: ls.reviewDays ?? null,
     },
     promo: p ? { slug: p.slug, title: l10n(p.title), enabled: !!p.enabled, startDate: day(p.startDate), endDate: day(p.endDate), downPercent: p.downPercent ?? 0, models: promoSlugs } : null,
-    fuelCompare: { kmPerMonth: f.kmPerMonth, petrolLitersPer100: f.petrolLitersPer100, petrolPricePerLiter: f.petrolPricePerLiter ?? null, evKwhPer100: f.evKwhPer100, electricityPricePerKwh: f.electricityPricePerKwh ?? null },
     analytics: { gtmId: c.gtmId || "GTM-MKSWHB9" },
     photos: {
       hero: img(ph?.hero), about: img(ph?.about), og: img(ph?.og),

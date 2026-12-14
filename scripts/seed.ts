@@ -24,7 +24,6 @@ await payload.updateGlobal({
     termConfirmed: L.termConfirmed, downConfirmed: L.downConfirmed, currencyConfirmed: L.currencyConfirmed,
   },
 });
-await payload.updateGlobal({ slug: "fuel-compare", data: { kmPerMonth: settings.fuelCompare.kmPerMonth, petrolLitersPer100: settings.fuelCompare.petrolLitersPer100, evKwhPer100: settings.fuelCompare.evKwhPer100 } });
 
 const ids: Record<string, number | string> = {};
 for (const [i, m] of models.entries()) {

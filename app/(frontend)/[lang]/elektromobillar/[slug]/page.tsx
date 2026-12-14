@@ -10,7 +10,6 @@ import { fill } from "@/lib/t";
 import { PageHead } from "@/components/PageHead";
 import { CarArt } from "@/components/CarArt";
 import { ContactCta } from "@/components/ContactCta";
-import { FuelCompare } from "@/components/FuelCompare";
 import { JsonLd } from "@/components/JsonLd";
 import { Todo } from "@/components/Rich";
 import { TrackLink } from "@/components/TrackLink";
@@ -118,9 +117,6 @@ export default async function ModelPage({ params }: { params: Promise<{ lang: Lo
         </div>
       </section>
 
-      <section className="section !pt-0">
-        <div className="container-x"><FuelCompare t={d.fuel} sum={d.common.sum} d={site.fuelCompare} /></div>
-      </section>
 
 
       <section className="section">

@@ -10,7 +10,7 @@
 app/[lang]/…            sahifalar (uz | oz | ru | en)
 app/api/og/             OG rasmlar (1200×630)
 app/api/health/         sog‘liq tekshiruvi
-components/             ContactCta, Catalog, ModelCard, FuelCompare, Header, …
+components/             ContactCta, Catalog, ModelCard, Header, …
 dictionaries/*.ts       4 tildagi barcha matnlar (tuzilmasi bir xil — tekshiruv skripti nazorat qiladi)
 content/settings.json   boshlang‘ich (seed) sozlamalar: aloqa, rekvizitlar, shartlar tasdig‘i
 content/models.ts       elektromobillar katalogi

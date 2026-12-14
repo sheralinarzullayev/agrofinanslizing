@@ -47,7 +47,7 @@ Qayerga kiritiladi: **admin panel** (`/admin/`) — “Kompaniya”, “Lizing s
 | 27 | Oddiy zaryadlash vaqti (soat) va tezkor zaryad oralig‘i (%dan %gacha) — barcha modellar |
 | 28 | Honda e:NS1 batareya sig‘imi 84,8 kVt·soat — **TEKSHIRING** (ochiq manbalarda 68,8 kVt·soat ko‘rsatiladi) |
 | 29 | VW ID.4 Crozz Pure+, ID.4 Crozz Pure, ID.3 Pure — xususiyatlar (hozir katalogda yashirin) yoki olib tashlash |
-| 30 | Yoqilg‘i solishtirish: benzin narxi (so‘m/l) va elektr narxi (so‘m/kVt·soat) standart qiymati |
+| 30 | ✅ Yoqilg‘i taqqoslash bloki olib tashlandi (mijoz qarori) |
 | 31 | Hero uchun real avtomobil fotosi |
 
 ## E. Kompaniya, agro, aksiyadorlar (2–3-bosqich uchun)

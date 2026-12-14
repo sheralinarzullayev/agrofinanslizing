@@ -107,13 +107,11 @@ export interface Config {
   globals: {
     company: Company;
     leasing: Leasing;
-    'fuel-compare': FuelCompare;
     'site-photos': SitePhoto;
   };
   globalsSelect: {
     company: CompanySelect<false> | CompanySelect<true>;
     leasing: LeasingSelect<false> | LeasingSelect<true>;
-    'fuel-compare': FuelCompareSelect<false> | FuelCompareSelect<true>;
     'site-photos': SitePhotosSelect<false> | SitePhotosSelect<true>;
   };
   locale: 'uz' | 'oz' | 'ru' | 'en';
@@ -820,22 +818,6 @@ export interface Leasing {
   createdAt?: string | null;
 }
 /**
- * Model sahifasidagi “Benzinli avtomobil bilan solishtiring” bloki uchun standart qiymatlar (foydalanuvchi o‘zgartira oladi).
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "fuel-compare".
- */
-export interface FuelCompare {
-  id: number;
-  kmPerMonth: number;
-  petrolLitersPer100: number;
-  evKwhPer100: number;
-  petrolPricePerLiter?: number | null;
-  electricityPricePerKwh?: number | null;
-  updatedAt?: string | null;
-  createdAt?: string | null;
-}
-/**
  * Real fotolar (kamida 1600 px eniga). Avval “Rasmlar”ga yuklanadi, so‘ng shu yerda tanlanadi. Alt-matnni 4 tilda to‘ldiring.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -892,20 +874,6 @@ export interface LeasingSelect<T extends boolean = true> {
   insurance?: T;
   earlyRepayment?: T;
   reviewDays?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  globalType?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "fuel-compare_select".
- */
-export interface FuelCompareSelect<T extends boolean = true> {
-  kmPerMonth?: T;
-  petrolLitersPer100?: T;
-  evKwhPer100?: T;
-  petrolPricePerLiter?: T;
-  electricityPricePerKwh?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

@@ -49,14 +49,6 @@
       "chery-arrizo-e"
     ]
   },
-  "fuelCompare": {
-    "_note": "Taxminiy standart qiymatlar — foydalanuvchi o‘zgartira oladi. [TASDIQLANG]",
-    "kmPerMonth": 2000,
-    "petrolLitersPer100": 9,
-    "petrolPricePerLiter": null,
-    "evKwhPer100": 16,
-    "electricityPricePerKwh": null
-  },
   "analytics": {
     "gtmId": "GTM-MKSWHB9"
   }
