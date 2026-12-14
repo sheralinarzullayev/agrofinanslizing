@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Phone, Percent, CalendarRange, FileCheck2, MapPinned, User, Building2, BadgeCheck, Sprout, Droplets, Globe2, Tractor, Calculator as CalcIcon } from "lucide-react";
 import { getDict, alternates, type Locale } from "@/lib/i18n";
-import { settings, promoState } from "@/lib/settings";
-import { publishedModels } from "@/content/models";
+import { promoState, publishedModels } from "@/lib/settings";
+import { getData } from "@/lib/cms";
 import { href, isReady } from "@/lib/routes";
 import { calcProps, cardText, toCard } from "@/lib/shared";
 import { Calculator } from "@/components/Calculator";
@@ -26,9 +26,10 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: Loc
 export default async function Home({ params }: { params: Promise<{ lang: Locale }> }) {
   const { lang } = await params;
   const d = getDict(lang);
-  const L = settings.leasing;
-  const popular = publishedModels().filter((m) => m.popular).slice(0, 6);
-  const promo = promoState();
+  const { site, models } = await getData();
+  const L = site.leasing;
+  const popular = publishedModels(models).filter((m) => m.popular).slice(0, 6);
+  const promo = promoState(site);
   const benefitIcons = [Percent, CalendarRange, FileCheck2, MapPinned];
   const audienceIcons = [User, Building2, BadgeCheck];
   const audienceHrefs = [href(lang, "conditions", "#jismoniy"), href(lang, "conditions", "#yuridik"), href(lang, "promo")];
@@ -47,7 +48,7 @@ export default async function Home({ params }: { params: Promise<{ lang: Locale 
             {unconfirmedTerms && <p className="mt-3 text-sm"><Todo>TASDIQLANG: 10% / 5 yil shartlari</Todo></p>}
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <a href="#kalkulyator" className="btn btn-accent text-[17px]"><CalcIcon className="h-5 w-5" aria-hidden="true" />{d.hero.ctaCalc}</a>
-              <TrackLink event="phone_click" params={{ place: "hero" }} href={`tel:${settings.company.phone}`} className="btn btn-onDark text-[17px]"><Phone className="h-5 w-5" aria-hidden="true" />{d.common.call}</TrackLink>
+              <TrackLink event="phone_click" params={{ place: "hero" }} href={`tel:${site.company.phone}`} className="btn btn-onDark text-[17px]"><Phone className="h-5 w-5" aria-hidden="true" />{d.common.call}</TrackLink>
             </div>
           </div>
           <div className="relative">
@@ -81,7 +82,7 @@ export default async function Home({ params }: { params: Promise<{ lang: Locale 
         <div className="container-x">
           <h2 id="calc-h" className="h2">{d.calc.title}</h2>
           <p className="mt-2 mb-8 max-w-2xl text-ink-2">{d.calc.subtitle}</p>
-          <Calculator {...calcProps(lang)} />
+          <Calculator {...calcProps(lang, site, models)} />
         </div>
       </section>
 
@@ -98,7 +99,7 @@ export default async function Home({ params }: { params: Promise<{ lang: Locale 
           <ul className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0 lg:grid-cols-3">
             {popular.map((m) => (
               <li key={m.slug} className="w-[82%] shrink-0 snap-start md:w-auto">
-                <ModelCard m={toCard(m)} t={cardText(lang)} detailHref={`/${lang}/elektromobillar/${m.slug}/`} />
+                <ModelCard m={toCard(site, m)} t={cardText(lang)} detailHref={`/${lang}/elektromobillar/${m.slug}/`} />
               </li>
             ))}
           </ul>
@@ -108,7 +109,7 @@ export default async function Home({ params }: { params: Promise<{ lang: Locale 
       {/* 5. Aksiya banneri */}
       {(promo.state === "active" || promo.state === "nodate") && (
         <section className="section !pb-0" aria-label={d.promo.badge}>
-          <div className="container-x"><PromoBanner lang={lang} /></div>
+          <div className="container-x"><PromoBanner lang={lang} site={site} /></div>
         </section>
       )}
 

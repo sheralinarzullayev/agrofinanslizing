@@ -1,12 +1,15 @@
 import type { MetadataRoute } from "next";
 import { locales, alternates, SITE_URL } from "@/lib/i18n";
 import { pages } from "@/lib/routes";
-import { publishedModels } from "@/content/models";
+import { publishedModels } from "@/lib/settings";
+import { getData } from "@/lib/cms";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const revalidate = 3600;
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const { models } = await getData();
   const paths = [
     ...Object.entries(pages).filter(([, p]) => p.ready).map(([, p]) => p.path),
-    ...publishedModels().map((m) => `/elektromobillar/${m.slug}/`),
+    ...publishedModels(models).map((m) => `/elektromobillar/${m.slug}/`),
   ];
   return paths.flatMap((p) =>
     locales.map((l) => ({

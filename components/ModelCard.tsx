@@ -5,7 +5,7 @@ import { Todo } from "./Rich";
 import { num, dec } from "@/lib/format";
 import { fill } from "@/lib/t";
 
-export type CardModel = { slug: string; name: string; brand: string; body: string | null; rangeKm: number | null; batteryKwh: number | null; priceFrom: number | null; monthlyFrom: number | null; image?: string };
+export type CardModel = { slug: string; name: string; brand: string; body: string | null; rangeKm: number | null; batteryKwh: number | null; priceFrom: number | null; monthlyFrom: number | null; image?: { url: string; alt: string } };
 export type CardText = { priceFrom: string; monthlyFrom: string; sum: string; more: string; calculate: string; km: string; kwh: string; bodyLabel?: string };
 
 export function ModelCard({ m, t, detailHref, headingLevel = 3 }: { m: CardModel; t: CardText; detailHref: string | null; headingLevel?: 2 | 3 }) {
@@ -13,7 +13,12 @@ export function ModelCard({ m, t, detailHref, headingLevel = 3 }: { m: CardModel
   return (
     <article className="card group relative flex h-full flex-col overflow-hidden">
       <div className="relative bg-gradient-to-b from-brand-50 to-white px-6 pt-6">
-        <CarArt seed={m.slug} body={m.body} className="h-auto w-full" />
+        {m.image ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={m.image.url} alt={m.image.alt} loading="lazy" decoding="async" width={640} height={320} className="aspect-[2/1] h-auto w-full object-contain" />
+        ) : (
+          <CarArt seed={m.slug} body={m.body} className="h-auto w-full" />
+        )}
       </div>
       <div className="flex flex-1 flex-col p-5">
         <H className="text-lg font-extrabold leading-snug">

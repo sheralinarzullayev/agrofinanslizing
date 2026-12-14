@@ -41,5 +41,7 @@ Belgilar: ✅ 1-bosqichda tekshirildi · ⬜ ishga tushirishdan oldin bajariladi
 - ✅ CSP, HSTS, X-Content-Type-Options, Referrer-Policy, frame-ancestors
 - ⬜ HTTPS sertifikati, HTTP→HTTPS
 - ⬜ Server O‘zbekiston hududida; kunlik zaxira nusxa
-- ⬜ Admin panel 2FA bilan (2-bosqich)
+- ✅ Admin panel 2FA (TOTP) majburiy, ochiq ro‘yxatdan o‘tish yo‘q, 5 urinishdan keyin blok
+- ⬜ Production’da kuchli `PAYLOAD_SECRET`, sinov hisoblari o‘chirildi
+- ⬜ `data/` va `media/` kunlik zaxira nusxasi sozlandi va tiklash sinab ko‘rildi
 - ⬜ `npm audit` ko‘rib chiqildi

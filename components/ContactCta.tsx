@@ -1,13 +1,14 @@
 import { Phone, Send } from "lucide-react";
 import { getDict, type Locale } from "@/lib/i18n";
-import { settings } from "@/lib/settings";
+import { getData } from "@/lib/cms";
 import { TrackLink } from "./TrackLink";
 import { Todo } from "./Rich";
 
 // Sahifa oxiridagi aloqa bloki: telefon va Telegram (saytda formalar yo‘q)
-export function ContactCta({ lang, place, title }: { lang: Locale; place: string; title?: string }) {
+export async function ContactCta({ lang, place, title }: { lang: Locale; place: string; title?: string }) {
   const d = getDict(lang);
-  const c = settings.company;
+  const { site } = await getData();
+  const c = site.company;
   return (
     <div className="flex flex-col gap-6 rounded-[28px] bg-ink p-6 text-white md:p-10 lg:flex-row lg:items-center lg:justify-between">
       <div>

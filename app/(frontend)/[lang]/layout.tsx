@@ -1,10 +1,11 @@
-import "../globals.css";
+import "../../globals.css";
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Phone, Send, MapPin, Mail, Clock } from "lucide-react";
 import { locales, isLocale, getDict, htmlLang, hreflang, localeLabel, localeName, SITE_URL, type Locale } from "@/lib/i18n";
-import { settings, loc } from "@/lib/settings";
+import { loc } from "@/lib/settings";
+import { getData } from "@/lib/cms";
 import { href, isReady, type PageKey } from "@/lib/routes";
 import { Header } from "@/components/Header";
 import { LangSwitcher } from "@/components/LangSwitcher";
@@ -41,7 +42,8 @@ export default async function LangLayout({ children, params }: { children: React
   if (!isLocale(raw)) notFound();
   const lang = raw;
   const d = getDict(lang);
-  const c = settings.company;
+  const { site } = await getData();
+  const c = site.company;
   const navKeys: { key: PageKey; label: string }[] = [
     { key: "cars", label: d.nav.cars },
     { key: "conditions", label: d.nav.conditions },
@@ -133,7 +135,7 @@ export default async function LangLayout({ children, params }: { children: React
         </footer>
 
         <MobileBar phone={c.phone} telegramUrl={c.telegramUrl} labels={{ call: d.common.call, telegram: d.common.telegram }} />
-        <CookieConsent gtmId={settings.analytics.gtmId} text={d.cookies.text} accept={d.cookies.accept} decline={d.cookies.decline} privacyHref={href(lang, "privacy")} privacyLabel={d.footer.privacy} />
+        <CookieConsent gtmId={site.analytics.gtmId} text={d.cookies.text} accept={d.cookies.accept} decline={d.cookies.decline} privacyHref={href(lang, "privacy")} privacyLabel={d.footer.privacy} />
 
         <JsonLd
           data={{

@@ -3,7 +3,7 @@
 Saytda har bir tasdiqlanmagan qiymat sariq **[TO‘LDIRING]** / **[TASDIQLANG]** belgisi bilan ko‘rinadi.
 Joriy ro‘yxatni avtomatik olish: `npm run check`. Ishga tushirishdan oldin: `npm run check -- --strict` (belgi qolsa — xato).
 
-Qayerga kiritiladi: hozircha `content/settings.json` va `content/models.ts` (2-bosqichda — admin panel).
+Qayerga kiritiladi: **admin panel** (`/admin/`) — “Kompaniya”, “Lizing shartlari” global sozlamalari va “Modellar” bo‘limi. Raqam tasdiqlangach tegishli “tasdiqlangan” belgisini yoqing — saytdagi sariq belgi yo‘qoladi.
 
 ## A. Kompaniya rekvizitlari va aloqa
 | # | Ma’lumot | Qayerda ko‘rinadi |

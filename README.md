@@ -5,10 +5,15 @@ Elektromobil lizingi va aksiyadorlar uchun ochiq ma’lumotlar sayti. 4 til: o�
 ## Ishga tushirish
 ```bash
 npm install
-cp .env.example .env.local   # SITE_URL
-npm run dev                  # http://localhost:3000 → /uz/
+cp .env.example .env         # SITE_URL, PAYLOAD_SECRET (uzun tasodifiy satr), DATABASE_URI
+npm run migrate              # bazani yaratadi (data/cms.db)
+npm run seed                 # boshlang‘ich modellar va sozlamalar (faqat baza bo‘sh bo‘lsa)
+ADMIN_EMAIL=... ADMIN_PASSWORD=... npm run create-admin   # birinchi administrator (parol ≥ 12 belgi)
+npm run dev                  # http://localhost:3000 → /uz/, admin: /admin/
 ```
-Production: `npm run build && npm start` (Node.js 20+).
+Production: `npm run build && npm start` (Node.js 20+). `build` avval migratsiyalarni qo‘llaydi.
+
+**Zaxira nusxa**: `data/` (baza) va `media/` (rasmlar, PDF) papkalari — har kuni nusxalanadi.
 
 ## Tekshiruvlar
 ```bash
@@ -25,7 +30,12 @@ npm run check -- --strict  # ishga tushirishdan oldin: belgi qolsa xato
 - `docs/05-ishga-tushirish-checklist.md` — ishga tushirish ro‘yxati
 - `docs/06-arxitektura-va-reja.md` — arxitektura va keyingi bosqichlar
 
-## Kontentni o‘zgartirish (admin panelgacha)
-- Stavka, muddat, boshlang‘ich to‘lov, aksiya sanalari, aloqa: `content/settings.json`
-- Modellar, narxlar, xususiyatlar: `content/models.ts`
-- Matnlar: `dictionaries/{uz,oz,ru,en}.ts`
+## Admin panel (`/admin/`)
+- Payload CMS, ma’lumotlar SQLite bazasida. Interfeys tili — rus/ingliz, maydon nomlari o‘zbekcha, kontent 4 tilda.
+- **Ochiq ro‘yxatdan o‘tish yo‘q**: xodim hisobini faqat administrator yaratadi. Rollar: `admin` (hammasi), `editor` (kontent).
+- **2FA majburiy**: birinchi kirishda Google Authenticator / Microsoft Authenticator’da QR kod skanerlanadi.
+- 5 ta noto‘g‘ri urinishdan keyin hisob vaqtincha bloklanadi.
+- Tahrirlanadi: modellar (narx, xususiyat, fotogalereya, ko‘rinish), aksiyalar (sanalar, modellar), lizing shartlari (stavkalar, muddat, to‘lov), kompaniya rekvizitlari va aloqa, yoqilg‘i taqqoslash, yangiliklar, vakansiyalar, hujjatlar (PDF).
+- Saqlangandan keyin sayt avtomatik yangilanadi (keshi tozalanadi).
+- `content/settings.json` va `content/models.ts` — faqat boshlang‘ich (seed) ma’lumot; ishga tushgandan keyin hammasi admin paneldan.
+- Interfeys matnlari: `dictionaries/{uz,oz,ru,en}.ts`

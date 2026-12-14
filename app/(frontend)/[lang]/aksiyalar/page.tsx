@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Shield, Stethoscope, Swords, ShieldCheck, Landmark, Check, BadgeCheck } from "lucide-react";
 import { getDict, alternates, type Locale } from "@/lib/i18n";
-import { promoState, settings } from "@/lib/settings";
-import { getModel } from "@/content/models";
+import { promoState, promoModels } from "@/lib/settings";
+import { getData } from "@/lib/cms";
 import { href } from "@/lib/routes";
 import { cardText, toCard } from "@/lib/shared";
 import { PageHead } from "@/components/PageHead";
@@ -26,16 +26,17 @@ export default async function PromoPage({ params }: { params: Promise<{ lang: Lo
   const { lang } = await params;
   const d = getDict(lang);
   const p = d.promo;
-  const state = promoState().state;
+  const { site, models } = await getData();
+  const state = promoState(site).state;
   const ended = state === "ended" || state === "off";
-  const promoList = settings.promo.models.map((s) => getModel(s)).filter((m) => !!m);
+  const promoList = promoModels(site, models);
 
   return (
     <>
       <PageHead crumbsLabel={d.common.breadcrumbs} crumbs={[{ name: d.common.home, href: `/${lang}/` }, { name: d.nav.promo, href: `/${lang}/aksiyalar/` }]} title={p.h1} lead={p.lead}>
         <div className="mt-5 inline-flex flex-wrap items-center gap-3 rounded-2xl border-2 border-accent bg-[#fff8ea] px-4 py-3">
           <BadgeCheck className="h-6 w-6 text-accent-dark" aria-hidden="true" />
-          <PromoDeadline lang={lang} className="font-semibold" />
+          <PromoDeadline lang={lang} site={site} className="font-semibold" />
         </div>
       </PageHead>
 
@@ -76,7 +77,7 @@ export default async function PromoPage({ params }: { params: Promise<{ lang: Lo
               <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
                 {promoList.map((m) => (
                   <li key={m.slug}>
-                    <ModelCard m={toCard(m)} t={cardText(lang)} detailHref={m.published ? `/${lang}/elektromobillar/${m.slug}/` : null} />
+                    <ModelCard m={toCard(site, m)} t={cardText(lang)} detailHref={m.published ? `/${lang}/elektromobillar/${m.slug}/` : null} />
                   </li>
                 ))}
               </ul>

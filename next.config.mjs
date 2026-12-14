@@ -1,3 +1,4 @@
+import { withPayload } from "@payloadcms/next/withPayload";
 import redirects from "./content/redirects.mjs";
 
 const isDev = process.env.NODE_ENV !== "production";
@@ -31,10 +32,12 @@ const nextConfig = {
   },
   async headers() {
     return [
+      // CSP faqat sayt sahifalari uchun (admin panel o‘z skriptlaridan foydalanadi)
+      { source: "/:lang(uz|oz|ru|en)/:path*", headers: [{ key: "Content-Security-Policy", value: csp }] },
+      { source: "/:lang(uz|oz|ru|en)", headers: [{ key: "Content-Security-Policy", value: csp }] },
       {
         source: "/:path*",
         headers: [
-          { key: "Content-Security-Policy", value: csp },
           { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
@@ -46,4 +49,4 @@ const nextConfig = {
   },
 };
 
-export default nextConfig;
+export default withPayload(nextConfig);

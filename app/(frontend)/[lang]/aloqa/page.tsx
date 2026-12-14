@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { Phone, Mail, MapPin, Clock, Send } from "lucide-react";
 import { getDict, alternates, type Locale } from "@/lib/i18n";
-import { settings, loc } from "@/lib/settings";
+import { loc } from "@/lib/settings";
+import { getData } from "@/lib/cms";
 import { PageHead } from "@/components/PageHead";
 import { TrackLink } from "@/components/TrackLink";
 import { Rich, Todo } from "@/components/Rich";
@@ -15,7 +16,8 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: Loc
 export default async function ContactPage({ params }: { params: Promise<{ lang: Locale }> }) {
   const { lang } = await params;
   const d = getDict(lang);
-  const c = settings.company;
+  const { site } = await getData();
+  const c = site.company;
   const { lat, lng } = c.geo;
   const bbox = [lng - 0.006, lat - 0.0035, lng + 0.006, lat + 0.0035].join(",");
   const address = loc(c.address, lang);

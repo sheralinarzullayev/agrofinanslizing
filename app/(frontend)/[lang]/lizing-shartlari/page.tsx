@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { FileText, Check } from "lucide-react";
 import { getDict, alternates, type Locale } from "@/lib/i18n";
-import { settings } from "@/lib/settings";
+import { loc } from "@/lib/settings";
+import { getData } from "@/lib/cms";
 import { calcProps } from "@/lib/shared";
 import { PageHead } from "@/components/PageHead";
 import { Calculator } from "@/components/Calculator";
@@ -19,15 +20,18 @@ export default async function ConditionsPage({ params }: { params: Promise<{ lan
   const { lang } = await params;
   const d = getDict(lang);
   const c = d.conditions;
-  const L = settings.leasing;
+  const { site, models } = await getData();
+  const L = site.leasing;
+  const insurance = loc(L.insurance, lang);
+  const early = loc(L.earlyRepayment, lang);
   const tbc = (ok: boolean) => (ok ? null : <> <Todo>TASDIQLANG</Todo></>);
   const rows: [string, React.ReactNode][] = [
     [c.rows.down, <>{c.values.down}{tbc(L.downConfirmed)}<br /><span className="text-sm font-semibold text-brand">{c.values.gov}</span></>],
     [c.rows.term, <>{c.values.term}{tbc(L.termConfirmed)}</>],
     [c.rows.rate, <Todo key="r">TO‘LDIRING</Todo>],
     [c.rows.currency, <>{c.values.currency}{tbc(L.currencyConfirmed)}</>],
-    [c.rows.insurance, L.insurance ?? <Todo>TO‘LDIRING</Todo>],
-    [c.rows.early, L.earlyRepayment ?? <Todo>TO‘LDIRING</Todo>],
+    [c.rows.insurance, insurance ?? <Todo>TO‘LDIRING</Todo>],
+    [c.rows.early, early ?? <Todo>TO‘LDIRING</Todo>],
   ];
   const faq = d.faq.items.filter((_, i) => [0, 2, 4, 7, 8].includes(i));
 
@@ -43,7 +47,7 @@ export default async function ConditionsPage({ params }: { params: Promise<{ lan
             <h2 className="mt-10 text-2xl font-extrabold">{c.installmentTitle}</h2>
             <p className="mt-3 leading-relaxed text-ink-2">{c.installmentText}</p>
             <h2 className="mt-10 text-2xl font-extrabold">{c.earlyTitle}</h2>
-            <p className="mt-3 leading-relaxed text-ink-2">{L.earlyRepayment ?? <Todo>TO‘LDIRING</Todo>}</p>
+            <p className="mt-3 leading-relaxed text-ink-2">{early ?? <Todo>TO‘LDIRING</Todo>}</p>
           </div>
           <div className="card p-5 md:p-7">
             <h2 className="text-2xl font-extrabold">{c.tableTitle}</h2>
@@ -101,7 +105,7 @@ export default async function ConditionsPage({ params }: { params: Promise<{ lan
       <section id="kalkulyator" className="section scroll-mt-20" aria-labelledby="calc-h">
         <div className="container-x">
           <h2 id="calc-h" className="h2 mb-8">{d.calc.title}</h2>
-          <Calculator {...calcProps(lang)} />
+          <Calculator {...calcProps(lang, site, models)} />
         </div>
       </section>
       <section className="section !pt-0">

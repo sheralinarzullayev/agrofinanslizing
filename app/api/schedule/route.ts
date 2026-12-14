@@ -1,9 +1,9 @@
 import path from "node:path";
 import PDFDocument from "pdfkit";
 import { annuity, type ClientType } from "@/lib/calc";
-import { settings, rateFor } from "@/lib/settings";
+import { rateFor } from "@/lib/settings";
+import { getData } from "@/lib/cms";
 import { getDict, isLocale } from "@/lib/i18n";
-import { getModel } from "@/content/models";
 import { num } from "@/lib/format";
 
 export const runtime = "nodejs";
@@ -15,13 +15,14 @@ export async function GET(req: Request) {
   const q = new URL(req.url).searchParams;
   const lang = isLocale(q.get("lang") || "") ? (q.get("lang") as "uz") : "uz";
   const d = getDict(lang);
-  const L = settings.leasing;
+  const { site, models } = await getData();
+  const L = site.leasing;
   const type = (["individual", "legal", "gov"].includes(q.get("type") || "") ? q.get("type") : "individual") as ClientType;
   const price = Math.min(Math.max(Number(q.get("price")) || L.defaultManualPrice, 1), L.priceMax);
   const down = type === "gov" ? 0 : Math.min(Math.max(Number(q.get("down")) || L.downMinPercent, L.downMinPercent), L.downMaxPercent);
   const term = Math.min(Math.max(Math.round(Number(q.get("term")) || L.termMaxMonths), L.termMinMonths), L.termMaxMonths);
-  const rate = rateFor(type); // stavka faqat server sozlamalaridan olinadi
-  const model = getModel(q.get("model") || "");
+  const rate = rateFor(site, type); // stavka faqat server sozlamalaridan olinadi
+  const model = models.find((m) => m.slug === q.get("model"));
   const r = annuity({ price, downPercent: down, termMonths: term, annualRatePercent: rate });
   const sum = d.common.sum;
 
@@ -32,7 +33,7 @@ export async function GET(req: Request) {
   const done = new Promise<Buffer>((res) => doc.on("end", () => res(Buffer.concat(chunks))));
 
   doc.font("b").fontSize(16).fillColor("#0F6B3E").text("Agro Finans Lizing", { continued: false });
-  doc.font("r").fontSize(9).fillColor("#3c4a5a").text(`${settings.company.phoneDisplay} · agrofinanslizing.uz · ${new Date().toISOString().slice(0, 10)}`);
+  doc.font("r").fontSize(9).fillColor("#3c4a5a").text(`${site.company.phoneDisplay} · agrofinanslizing.uz · ${new Date().toISOString().slice(0, 10)}`);
   doc.moveDown(0.8).font("b").fontSize(14).fillColor("#0E1B2B").text(d.calc.scheduleTitle);
   doc.moveDown(0.4).font("r").fontSize(10);
   const lines: [string, string][] = [

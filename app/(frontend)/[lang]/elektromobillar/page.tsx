@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getDict, alternates, type Locale } from "@/lib/i18n";
-import { publishedModels } from "@/content/models";
+import { publishedModels } from "@/lib/settings";
+import { getData } from "@/lib/cms";
 import { cardText, toCard } from "@/lib/shared";
 import { PageHead } from "@/components/PageHead";
 import { Catalog } from "@/components/Catalog";
@@ -14,7 +15,8 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: Loc
 export default async function CatalogPage({ params }: { params: Promise<{ lang: Locale }> }) {
   const { lang } = await params;
   const d = getDict(lang);
-  const list = publishedModels().map((m) => ({ ...toCard(m), seats: m.seats, powerKw: m.powerKw, popular: !!m.popular }));
+  const { site, models } = await getData();
+  const list = publishedModels(models).map((m) => ({ ...toCard(site, m), seats: m.seats, powerKw: m.powerKw, popular: !!m.popular }));
   return (
     <>
       <PageHead crumbsLabel={d.common.breadcrumbs} crumbs={[{ name: d.common.home, href: `/${lang}/` }, { name: d.nav.cars, href: `/${lang}/elektromobillar/` }]} title={d.models.h1} lead={d.models.lead} />

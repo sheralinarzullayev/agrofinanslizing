@@ -1,4 +1,4 @@
-// Elektromobillar katalogi. CMS (Payload) ga ko‘chirilgunga qadar ma’lumotlar manbai.
+// Elektromobillar: tur (type) va boshlang‘ich seed ma’lumotlari. Ishlayotgan saytda manba — admin panel (car-models).
 // null = tasdiqlanmagan → saytda ko‘rinadigan [TO‘LDIRING] belgisi chiqadi.
 
 export type BodyType = "sedan" | "crossover" | "suv";
@@ -26,7 +26,7 @@ export type CarModel = {
   chargeNormalH: number | null;
   chargeFastMin: number | null;
   chargeFastRange: [number, number] | null; // %dan %gacha
-  images: string[]; // /images/models/{slug}-{n}.webp
+  images: { url: string; alt: string }[]; // galereya (admin paneldan)
 };
 
 export const models: CarModel[] = [
@@ -60,7 +60,4 @@ export const models: CarModel[] = [
     rangeKm: null, topSpeedKmh: null, batteryKwh: null, powerKw: null, accel0100s: null, seats: null, dimensionsMm: null, chargeNormalH: null, chargeFastMin: null, chargeFastRange: null, images: [] },
 ];
 
-export const publishedModels = () => models.filter((m) => m.published);
-export const promoModels = () => models.filter((m) => m.promo);
-export const getModel = (slug: string) => models.find((m) => m.slug === slug);
 export const kwToHp = (kw: number) => Math.round(kw / 0.73549875);
