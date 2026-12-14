@@ -16,7 +16,7 @@ Qayerga kiritiladi: **admin panel** (`/admin/`) — “Kompaniya”, “Lizing s
 | 7 | Ijtimoiy tarmoqlar | Footer |
 | 8 | openinfo.uz sahifasi URL | Aksiyadorlarga |
 | 9 | Viloyat menejerlari ro‘yxati (viloyat, F.I.Sh., telefon) | Aloqa |
-| 10 | Logotip (SVG) va brend ranglari | Header, footer, OG rasm |
+| 10 | ✅ Logotip (brendbuk asosida): header — to‘liq rangli, footer va OG rasm — oq; favicon, admin panel. ⬜ Sayt ranglarini brend palitrasiga o‘tkazish (qizil #E70023, kulrang, qora) | Header, footer, OG rasm |
 
 ## B. Lizing shartlari
 | # | Ma’lumot |

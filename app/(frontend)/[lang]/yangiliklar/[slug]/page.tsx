@@ -58,7 +58,7 @@ export default async function NewsArticlePage({ params }: P) {
         "@context": "https://schema.org", "@type": "NewsArticle", headline: clip(title, 110), datePublished: n.publishedAt, dateModified: n.updatedAt,
         mainEntityOfPage: SITE_URL + url, inLanguage: lang === "oz" ? "uz-Cyrl" : lang, ...(n.image ? { image: [SITE_URL + n.image.large] } : {}),
         author: { "@type": "Organization", name: "Agro Finans Lizing", url: SITE_URL },
-        publisher: { "@type": "Organization", name: "Agro Finans Lizing", logo: { "@type": "ImageObject", url: `${SITE_URL}/icon.svg` } },
+        publisher: { "@type": "Organization", name: "Agro Finans Lizing", logo: { "@type": "ImageObject", url: `${SITE_URL}/logo-vertical.png` } },
       }} />
       <article className="section !pt-8">
         <div className="container-x max-w-3xl">

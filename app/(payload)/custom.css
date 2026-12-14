@@ -1,0 +1,5 @@
+/* Brendbuk: qorong‘i mavzuda faqat oq logotip */
+.afl-logo { display: block; height: 40px; width: auto; max-width: 100%; }
+.afl-logo--white { display: none; }
+html[data-theme="dark"] .afl-logo--color { display: none; }
+html[data-theme="dark"] .afl-logo--white { display: block; }

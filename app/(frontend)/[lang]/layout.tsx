@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     applicationName: d.meta.siteName,
     openGraph: og(lang as Locale, d.meta.homeTitle, d.meta.homeDesc),
     twitter: { card: "summary_large_image" },
-    icons: { icon: "/icon.svg" },
+    icons: { icon: [{ url: "/icon.svg", type: "image/svg+xml" }, { url: "/icon-512.png", type: "image/png", sizes: "512x512" }], apple: "/apple-touch-icon.png" },
   };
 }
 
@@ -153,7 +153,7 @@ export default async function LangLayout({ children, params }: { children: React
             legalName: "“Agro Finans Lizing” AJ",
             alternateName: "Paxta Lizing",
             url: `${SITE_URL}/${lang}/`,
-            logo: `${SITE_URL}/icon.svg`,
+            logo: `${SITE_URL}/logo-vertical.png`,
             telephone: c.phone,
             foundingDate: "2006-02-22",
             areaServed: { "@type": "Country", name: "Uzbekistan" },

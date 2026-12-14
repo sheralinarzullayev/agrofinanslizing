@@ -16,6 +16,10 @@ const loadFonts = () =>
     )
   ));
 
+// Brendbuk: brend qizil fonda faqat oq logotip
+let logo: Promise<string> | null = null;
+const logoWhite = () => (logo ??= readFile(join(process.cwd(), "public/logo-white.svg")).then((b) => `data:image/svg+xml;base64,${b.toString("base64")}`));
+
 const tagline = { uz: "Elektromobil lizingi · 2006-yildan", oz: "Электромобиль лизинги · 2006 йилдан", ru: "Лизинг электромобилей · с 2006 года", en: "Electric car leasing · since 2006" } as const;
 
 // Ijtimoiy tarmoqlar uchun 1200×630 rasm: /api/og/?lang=uz&t=Sarlavha
@@ -30,22 +34,13 @@ export async function GET(req: NextRequest) {
 
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "64px 72px", background: "linear-gradient(135deg, #0F6B3E 0%, #0A5430 60%, #083F25 100%)", color: "#fff", fontFamily: "Manrope, ManropeCyr, ManropeCyrExt" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-          <svg width="72" height="72" viewBox="0 0 36 36">
-            <rect width="36" height="36" rx="10" fill="#ffffff" fillOpacity="0.12" />
-            <path d="M10 25c0-8 5.5-14 16-14-1 9-6.5 14-13 14" fill="none" stroke="#F5A623" strokeWidth="2.6" strokeLinecap="round" />
-            <path d="M10 25l7-7" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" />
-          </svg>
-          <div style={{ display: "flex", flexDirection: "column", lineHeight: 1 }}>
-            <span style={{ fontSize: 34, fontWeight: 800 }}>Agro Finans</span>
-            <span style={{ fontSize: 20, fontWeight: 700, letterSpacing: 6, color: "#F5A623", marginTop: 6 }}>LIZING</span>
-          </div>
-        </div>
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "64px 72px", background: "#E70023", color: "#fff", fontFamily: "Manrope, ManropeCyr, ManropeCyrExt" }}>
+        {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
+        <img src={await logoWhite()} width={438} height={50} />
         <div style={{ display: "flex", fontSize: size, fontWeight: 800, lineHeight: 1.12, letterSpacing: -1, maxWidth: 1000 }}>{title}</div>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 26, fontWeight: 700, color: "rgba(255,255,255,0.85)" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 26, fontWeight: 700, color: "rgba(255,255,255,0.9)" }}>
           <span>{tagline[l]}</span>
-          <span style={{ color: "#F5A623" }}>{site.company.phoneDisplay}</span>
+          <span style={{ color: "#fff" }}>{site.company.phoneDisplay}</span>
         </div>
       </div>
     ),

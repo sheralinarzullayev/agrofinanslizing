@@ -28,7 +28,8 @@ export default buildConfig({
   admin: {
     user: Users.slug,
     avatar: "default", // gravatar.com’ga so‘rov yubormaslik (maxfiylik)
-    meta: { titleSuffix: " — Agro Finans Lizing", robots: "noindex, nofollow" },
+    meta: { titleSuffix: " — Agro Finans Lizing", robots: "noindex, nofollow", icons: [{ rel: "icon", type: "image/svg+xml", url: "/icon.svg" }] },
+    components: { graphics: { Logo: "/cms/components/AdminGraphics#AdminLogo", Icon: "/cms/components/AdminGraphics#AdminIcon" } },
     importMap: { baseDir: dirname },
   },
   // Admin interfeysi tili (Payload’da o‘zbek tili yo‘q — rus yoki ingliz; maydon nomlari o‘zbekcha)
