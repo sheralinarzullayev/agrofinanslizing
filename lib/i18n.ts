@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import uz from "@/dictionaries/uz";
 import oz from "@/dictionaries/oz";
 import ru from "@/dictionaries/ru";
@@ -14,7 +15,12 @@ export const localeName: Record<Locale, string> = { uz: "O‘zbekcha", oz: "Ўз
 const dicts = { uz, oz, ru, en };
 export type Dict = typeof uz;
 export const isLocale = (s: string): s is Locale => (locales as readonly string[]).includes(s);
-export const getDict = (l: Locale): Dict => dicts[l];
+/** Noma’lum til (masalan, /favicon.ico yoki botlarning /wp-login.php so‘rovi [lang] ga tushsa) — 500 emas, 404 */
+export const getDict = (l: Locale): Dict => {
+  const d = dicts[l];
+  if (!d) notFound();
+  return d;
+};
 
 export const SITE_URL = (process.env.SITE_URL || "https://agrofinanslizing.uz").replace(/\/$/, "");
 
