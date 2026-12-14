@@ -3,6 +3,7 @@ import uz from "@/dictionaries/uz";
 import oz from "@/dictionaries/oz";
 import ru from "@/dictionaries/ru";
 import en from "@/dictionaries/en";
+import { mergeTexts, readSiteTexts } from "@/lib/site-texts";
 
 export const locales = ["uz", "oz", "ru", "en"] as const;
 export type Locale = (typeof locales)[number];
@@ -15,11 +16,19 @@ export const localeName: Record<Locale, string> = { uz: "O‘zbekcha", oz: "Ўз
 const dicts = { uz, oz, ru, en };
 export type Dict = typeof uz;
 export const isLocale = (s: string): s is Locale => (locales as readonly string[]).includes(s);
-/** Noma’lum til (masalan, /favicon.ico yoki botlarning /wp-login.php so‘rovi [lang] ga tushsa) — 500 emas, 404 */
+const merged = new Map<Locale, { src: unknown; dict: Dict }>();
+/** Lug‘at: koddagi matnlar + admin paneldagi “Sayt matnlari” (lib/site-texts.ts).
+ *  Noma’lum til (masalan, /favicon.ico yoki botlarning /wp-login.php so‘rovi [lang] ga tushsa) — 500 emas, 404 */
 export const getDict = (l: Locale): Dict => {
-  const d = dicts[l];
-  if (!d) notFound();
-  return d;
+  const base = dicts[l];
+  if (!base) notFound();
+  const src = readSiteTexts()[l];
+  if (!src) return base;
+  const hit = merged.get(l);
+  if (hit && hit.src === src) return hit.dict;
+  const dict = mergeTexts(base, src);
+  merged.set(l, { src, dict });
+  return dict;
 };
 
 export const SITE_URL = (process.env.SITE_URL || "https://agrofinanslizing.uz").replace(/\/$/, "");

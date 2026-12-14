@@ -4,6 +4,7 @@ import * as migration_20261214_064353_site_photos from './20261214_064353_site_p
 import * as migration_20261214_085917_remove_calculator from './20261214_085917_remove_calculator';
 import * as migration_20261214_090731_remove_fuel_compare from './20261214_090731_remove_fuel_compare';
 import * as migration_20261214_123123_legacy_files from './20261214_123123_legacy_files';
+import * as migration_20261214_144240_site_texts from './20261214_144240_site_texts';
 
 export const migrations = [
   {
@@ -34,6 +35,11 @@ export const migrations = [
   {
     up: migration_20261214_123123_legacy_files.up,
     down: migration_20261214_123123_legacy_files.down,
-    name: '20261214_123123_legacy_files'
+    name: '20261214_123123_legacy_files',
+  },
+  {
+    up: migration_20261214_144240_site_texts.up,
+    down: migration_20261214_144240_site_texts.down,
+    name: '20261214_144240_site_texts'
   },
 ];

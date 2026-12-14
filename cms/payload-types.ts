@@ -108,11 +108,21 @@ export interface Config {
     company: Company;
     leasing: Leasing;
     'site-photos': SitePhoto;
+    'texts-general': TextsGeneral;
+    'texts-home': TextsHome;
+    'texts-pages': TextsPage;
+    'texts-company': TextsCompany;
+    'texts-shareholders': TextsShareholder;
   };
   globalsSelect: {
     company: CompanySelect<false> | CompanySelect<true>;
     leasing: LeasingSelect<false> | LeasingSelect<true>;
     'site-photos': SitePhotosSelect<false> | SitePhotosSelect<true>;
+    'texts-general': TextsGeneralSelect<false> | TextsGeneralSelect<true>;
+    'texts-home': TextsHomeSelect<false> | TextsHomeSelect<true>;
+    'texts-pages': TextsPagesSelect<false> | TextsPagesSelect<true>;
+    'texts-company': TextsCompanySelect<false> | TextsCompanySelect<true>;
+    'texts-shareholders': TextsShareholdersSelect<false> | TextsShareholdersSelect<true>;
   };
   locale: 'uz' | 'oz' | 'ru' | 'en';
   widgets: {
@@ -844,6 +854,696 @@ export interface SitePhoto {
   createdAt?: string | null;
 }
 /**
+ * Tilni yuqori o‘ngdagi “Локаль” orqali tanlang. Bo‘sh qoldirilgan maydon — standart matn. {model}, {x} kabi jingalak qavsdagi so‘zlarni o‘chirmang — ular o‘rniga avtomatik qiymat qo‘yiladi. [TO‘LDIRING] / [TASDIQLANG] belgilarini haqiqiy matn bilan almashtiring. Maydon sarlavhasi — asl o‘zbekcha matn.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "texts-general".
+ */
+export interface TextsGeneral {
+  id: number;
+  common?: {
+    skip?: string | null;
+    call?: string | null;
+    telegram?: string | null;
+    shareholders?: string | null;
+    menu?: string | null;
+    close?: string | null;
+    more?: string | null;
+    priceFrom?: string | null;
+    sum?: string | null;
+    months?: string | null;
+    home?: string | null;
+    allModels?: string | null;
+    language?: string | null;
+    breadcrumbs?: string | null;
+    stock?: string | null;
+    order?: string | null;
+  };
+  nav?: {
+    home?: string | null;
+    cars?: string | null;
+    conditions?: string | null;
+    promo?: string | null;
+    agro?: string | null;
+    company?: string | null;
+    about?: string | null;
+    news?: string | null;
+    vacancies?: string | null;
+    contact?: string | null;
+  };
+  footer?: {
+    about?: string | null;
+    menu?: string | null;
+    contacts?: string | null;
+    requisites?: string | null;
+    inn?: string | null;
+    bank?: string | null;
+    license?: string | null;
+    privacy?: string | null;
+    rights?: string | null;
+    social?: string | null;
+  };
+  cookies?: {
+    text?: string | null;
+    accept?: string | null;
+    decline?: string | null;
+  };
+  units?: {
+    km?: string | null;
+    kmh?: string | null;
+    kwh?: string | null;
+    kw?: string | null;
+    hp?: string | null;
+    s?: string | null;
+    mm?: string | null;
+    min?: string | null;
+    h?: string | null;
+  };
+  notFound?: {
+    title?: string | null;
+    text?: string | null;
+    home?: string | null;
+  };
+  meta?: {
+    siteName?: string | null;
+    homeTitle?: string | null;
+    homeDesc?: string | null;
+    catalogTitle?: string | null;
+    catalogDesc?: string | null;
+    modelTitle?: string | null;
+    modelDesc?: string | null;
+    conditionsTitle?: string | null;
+    conditionsDesc?: string | null;
+    promoTitle?: string | null;
+    promoDesc?: string | null;
+    contactTitle?: string | null;
+    contactDesc?: string | null;
+    privacyTitle?: string | null;
+    privacyDesc?: string | null;
+    agroTitle?: string | null;
+    agroDesc?: string | null;
+    aboutTitle?: string | null;
+    aboutDesc?: string | null;
+    newsTitle?: string | null;
+    newsDesc?: string | null;
+    newsCatTitle?: string | null;
+    newsCatDesc?: string | null;
+    vacanciesTitle?: string | null;
+    vacanciesDesc?: string | null;
+    archiveTitle?: string | null;
+    archiveDesc?: string | null;
+    shTitle?: string | null;
+    shDesc?: string | null;
+    shSectionTitle?: string | null;
+    shLibTitle?: string | null;
+    shLibDesc?: string | null;
+    notFoundTitle?: string | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Tilni yuqori o‘ngdagi “Локаль” orqali tanlang. Bo‘sh qoldirilgan maydon — standart matn. {model}, {x} kabi jingalak qavsdagi so‘zlarni o‘chirmang — ular o‘rniga avtomatik qiymat qo‘yiladi. [TO‘LDIRING] / [TASDIQLANG] belgilarini haqiqiy matn bilan almashtiring. Maydon sarlavhasi — asl o‘zbekcha matn.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "texts-home".
+ */
+export interface TextsHome {
+  id: number;
+  hero?: {
+    eyebrow?: string | null;
+    title?: string | null;
+    lead?: string | null;
+    ctaModels?: string | null;
+    imgAlt?: string | null;
+  };
+  benefits?: {
+    title?: string | null;
+    items?:
+      | {
+          t?: string | null;
+          d?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  steps?: {
+    title?: string | null;
+    items?:
+      | {
+          t?: string | null;
+          d?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  audience?: {
+    title?: string | null;
+    items?:
+      | {
+          t?: string | null;
+          d?: string | null;
+          cta?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  agro?: {
+    title?: string | null;
+    lead?: string | null;
+    items?:
+      | {
+          t?: string | null;
+          d?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+    cta?: string | null;
+  };
+  numbers?: {
+    title?: string | null;
+    since?: string | null;
+    sinceText?: string | null;
+    directions?: string | null;
+    directionsText?: string | null;
+    todo?: string | null;
+  };
+  faq?: {
+    title?: string | null;
+    items?:
+      | {
+          q?: string | null;
+          a?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  bottomCta?: {
+    title?: string | null;
+    text?: string | null;
+  };
+  models?: {
+    title?: string | null;
+    subtitle?: string | null;
+    toCatalog?: string | null;
+    h1?: string | null;
+    lead?: string | null;
+    filters?: string | null;
+    brand?: string | null;
+    any?: string | null;
+    priceMax?: string | null;
+    rangeMin?: string | null;
+    seats?: string | null;
+    body?: string | null;
+    bodyTypes?: {
+      sedan?: string | null;
+      crossover?: string | null;
+      suv?: string | null;
+    };
+    sort?: string | null;
+    sortOpts?: {
+      popular?: string | null;
+      rangeDesc?: string | null;
+      priceAsc?: string | null;
+      powerDesc?: string | null;
+    };
+    reset?: string | null;
+    empty?: string | null;
+    found?: string | null;
+    specsTitle?: string | null;
+    galleryTitle?: string | null;
+    photoTodo?: string | null;
+    spec?: {
+      year?: string | null;
+      range?: string | null;
+      topSpeed?: string | null;
+      battery?: string | null;
+      power?: string | null;
+      accel?: string | null;
+      seats?: string | null;
+      dims?: string | null;
+      chargeNormal?: string | null;
+      chargeFast?: string | null;
+      body?: string | null;
+      availability?: string | null;
+    };
+  };
+  promo?: {
+    badge?: string | null;
+    bannerTitle?: string | null;
+    bannerText?: string | null;
+    daysLeft?: string | null;
+    until?: string | null;
+    ended?: string | null;
+    endedText?: string | null;
+    h1?: string | null;
+    lead?: string | null;
+    whoTitle?: string | null;
+    agencies?:
+      | {
+          t?: string | null;
+          d?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+    modelsTitle?: string | null;
+    conditionsTitle?: string | null;
+    conditions?:
+      | {
+          v?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+    verifyTitle?: string | null;
+    verifyText?: string | null;
+    archive?: string | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Tilni yuqori o‘ngdagi “Локаль” orqali tanlang. Bo‘sh qoldirilgan maydon — standart matn. {model}, {x} kabi jingalak qavsdagi so‘zlarni o‘chirmang — ular o‘rniga avtomatik qiymat qo‘yiladi. [TO‘LDIRING] / [TASDIQLANG] belgilarini haqiqiy matn bilan almashtiring. Maydon sarlavhasi — asl o‘zbekcha matn.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "texts-pages".
+ */
+export interface TextsPage {
+  id: number;
+  conditions?: {
+    h1?: string | null;
+    lead?: string | null;
+    whatTitle?: string | null;
+    whatText?: string | null;
+    tableTitle?: string | null;
+    rows?: {
+      down?: string | null;
+      term?: string | null;
+      currency?: string | null;
+      insurance?: string | null;
+      early?: string | null;
+    };
+    values?: {
+      down?: string | null;
+      term?: string | null;
+      currency?: string | null;
+      gov?: string | null;
+    };
+    individualTitle?: string | null;
+    individualDocs?:
+      | {
+          v?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+    legalTitle?: string | null;
+    legalDocs?:
+      | {
+          v?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+    stagesTitle?: string | null;
+    reviewTerm?: string | null;
+    earlyTitle?: string | null;
+    installmentTitle?: string | null;
+    installmentText?: string | null;
+    contractTitle?: string | null;
+    contractTodo?: string | null;
+    legalH?: string | null;
+    legalText?: string | null;
+  };
+  contact?: {
+    h1?: string | null;
+    lead?: string | null;
+    phone?: string | null;
+    email?: string | null;
+    address?: string | null;
+    hours?: string | null;
+    telegram?: string | null;
+    city?: string | null;
+    openMap?: string | null;
+    mapTitle?: string | null;
+    managersTitle?: string | null;
+    managersTodo?: string | null;
+  };
+  agroPages?: {
+    h1?: string | null;
+    lead?: string | null;
+    more?: string | null;
+    offerTitle?: string | null;
+    factsTitle?: string | null;
+    photoTodo?: string | null;
+    otherTitle?: string | null;
+    ctaTitle?: string | null;
+    ctaText?: string | null;
+    pages?: {
+      tayyor_boglar?: {
+        t?: string | null;
+        seo?: string | null;
+        lead?: string | null;
+        intro?: string | null;
+        offers?:
+          | {
+              v?: string | null;
+              id?: string | null;
+            }[]
+          | null;
+        groups?:
+          | {
+              t?: string | null;
+              items?:
+                | {
+                    v?: string | null;
+                    id?: string | null;
+                  }[]
+                | null;
+              id?: string | null;
+            }[]
+          | null;
+        facts?:
+          | {
+              k?: string | null;
+              v?: string | null;
+              id?: string | null;
+            }[]
+          | null;
+      };
+      sugorish_tizimi?: {
+        t?: string | null;
+        seo?: string | null;
+        lead?: string | null;
+        intro?: string | null;
+        offers?:
+          | {
+              v?: string | null;
+              id?: string | null;
+            }[]
+          | null;
+        groups?:
+          | {
+              t?: string | null;
+              items?:
+                | {
+                    v?: string | null;
+                    id?: string | null;
+                  }[]
+                | null;
+              id?: string | null;
+            }[]
+          | null;
+        facts?:
+          | {
+              k?: string | null;
+              v?: string | null;
+              id?: string | null;
+            }[]
+          | null;
+      };
+      eksport?: {
+        t?: string | null;
+        seo?: string | null;
+        lead?: string | null;
+        intro?: string | null;
+        offers?:
+          | {
+              v?: string | null;
+              id?: string | null;
+            }[]
+          | null;
+        groups?:
+          | {
+              t?: string | null;
+              items?:
+                | {
+                    v?: string | null;
+                    id?: string | null;
+                  }[]
+                | null;
+              id?: string | null;
+            }[]
+          | null;
+        facts?:
+          | {
+              k?: string | null;
+              v?: string | null;
+              id?: string | null;
+            }[]
+          | null;
+      };
+      texnika?: {
+        t?: string | null;
+        seo?: string | null;
+        lead?: string | null;
+        intro?: string | null;
+        offers?:
+          | {
+              v?: string | null;
+              id?: string | null;
+            }[]
+          | null;
+        groups?:
+          | {
+              t?: string | null;
+              items?:
+                | {
+                    v?: string | null;
+                    id?: string | null;
+                  }[]
+                | null;
+              id?: string | null;
+            }[]
+          | null;
+        facts?:
+          | {
+              k?: string | null;
+              v?: string | null;
+              id?: string | null;
+            }[]
+          | null;
+      };
+    };
+  };
+  privacy?: {
+    h1?: string | null;
+    updated?: string | null;
+    sections?:
+      | {
+          t?: string | null;
+          p?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Tilni yuqori o‘ngdagi “Локаль” orqali tanlang. Bo‘sh qoldirilgan maydon — standart matn. {model}, {x} kabi jingalak qavsdagi so‘zlarni o‘chirmang — ular o‘rniga avtomatik qiymat qo‘yiladi. [TO‘LDIRING] / [TASDIQLANG] belgilarini haqiqiy matn bilan almashtiring. Maydon sarlavhasi — asl o‘zbekcha matn.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "texts-company".
+ */
+export interface TextsCompany {
+  id: number;
+  about?: {
+    h1?: string | null;
+    lead?: string | null;
+    intro?: string | null;
+    timelineTitle?: string | null;
+    timeline?:
+      | {
+          date?: string | null;
+          t?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+    activitiesTitle?: string | null;
+    activities?:
+      | {
+          v?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+    missionTitle?: string | null;
+    mission?: string | null;
+    leadershipTitle?: string | null;
+    leadership?: string | null;
+    partnersTitle?: string | null;
+    partners?: string | null;
+    requisitesTitle?: string | null;
+    fullName?: string | null;
+    fullNameValue?: string | null;
+    moreTitle?: string | null;
+  };
+  news?: {
+    h1?: string | null;
+    lead?: string | null;
+    all?: string | null;
+    categories?: {
+      company?: string | null;
+      cars?: string | null;
+      promo?: string | null;
+      agro?: string | null;
+    };
+    filter?: string | null;
+    empty?: string | null;
+    read?: string | null;
+    back?: string | null;
+    related?: string | null;
+    latestTitle?: string | null;
+    page?: string | null;
+    prev?: string | null;
+    next?: string | null;
+  };
+  vac?: {
+    h1?: string | null;
+    lead?: string | null;
+    empty?: string | null;
+    details?: string | null;
+    resumeTitle?: string | null;
+    resumeText?: string | null;
+    resumeSubject?: string | null;
+    emailMissing?: string | null;
+  };
+  archive?: {
+    h1?: string | null;
+    lead?: string | null;
+    empty?: string | null;
+    period?: string | null;
+    down?: string | null;
+    models?: string | null;
+    link?: string | null;
+    current?: string | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Tilni yuqori o‘ngdagi “Локаль” orqali tanlang. Bo‘sh qoldirilgan maydon — standart matn. {model}, {x} kabi jingalak qavsdagi so‘zlarni o‘chirmang — ular o‘rniga avtomatik qiymat qo‘yiladi. [TO‘LDIRING] / [TASDIQLANG] belgilarini haqiqiy matn bilan almashtiring. Maydon sarlavhasi — asl o‘zbekcha matn.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "texts-shareholders".
+ */
+export interface TextsShareholder {
+  id: number;
+  sh?: {
+    h1?: string | null;
+    lead?: string | null;
+    legal?: string | null;
+    openinfo?: string | null;
+    openinfoMissing?: string | null;
+    menu?: string | null;
+    sectionsTitle?: string | null;
+    latestTitle?: string | null;
+    library?: string | null;
+    libraryDesc?: string | null;
+    openLibrary?: string | null;
+    contactTitle?: string | null;
+    contactText?: string | null;
+    docsTitle?: string | null;
+    noDocs?: string | null;
+    noText?: string | null;
+    inLibrary?: string | null;
+    download?: string | null;
+    published?: string | null;
+    kb?: string | null;
+    mb?: string | null;
+    search?: string | null;
+    year?: string | null;
+    type_?: string | null;
+    section?: string | null;
+    all?: string | null;
+    reset?: string | null;
+    found?: string | null;
+    none?: string | null;
+    types?: {
+      annual?: string | null;
+      quarterly?: string | null;
+      audit?: string | null;
+      fact?: string | null;
+      meeting_notice?: string | null;
+      minutes?: string | null;
+      charter?: string | null;
+      other?: string | null;
+    };
+    periods?: {
+      year?: string | null;
+      q1?: string | null;
+      q2?: string | null;
+      q3?: string | null;
+      q4?: string | null;
+    };
+    sections?: {
+      jamiyat_boshqaruvi?: {
+        t?: string | null;
+        d?: string | null;
+      };
+      kuzatuv_kengashi?: {
+        t?: string | null;
+        d?: string | null;
+      };
+      taftish_komissiyasi?: {
+        t?: string | null;
+        d?: string | null;
+      };
+      nizomlar?: {
+        t?: string | null;
+        d?: string | null;
+      };
+      tashkiliy_tuzilma?: {
+        t?: string | null;
+        d?: string | null;
+      };
+      muhim_faktlar?: {
+        t?: string | null;
+        d?: string | null;
+      };
+      moliyaviy_hisobotlar?: {
+        t?: string | null;
+        d?: string | null;
+      };
+      audit_xulosalari?: {
+        t?: string | null;
+        d?: string | null;
+      };
+      umumiy_yigilish_elonlari?: {
+        t?: string | null;
+        d?: string | null;
+      };
+      umumiy_yigilish_bayonnomalari?: {
+        t?: string | null;
+        d?: string | null;
+      };
+      affillangan_shaxslar?: {
+        t?: string | null;
+        d?: string | null;
+      };
+      dividendlar?: {
+        t?: string | null;
+        d?: string | null;
+      };
+      biznes_reja?: {
+        t?: string | null;
+        d?: string | null;
+      };
+      tanlovlar_va_tenderlar?: {
+        t?: string | null;
+        d?: string | null;
+      };
+      aksiyalar_bilan_ishlash?: {
+        t?: string | null;
+        d?: string | null;
+      };
+      boshqa_elonlar?: {
+        t?: string | null;
+        d?: string | null;
+      };
+    };
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "company_select".
  */
@@ -892,6 +1592,798 @@ export interface SitePhotosSelect<T extends boolean = true> {
   agroExport?: T;
   agroMachinery?: T;
   og?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "texts-general_select".
+ */
+export interface TextsGeneralSelect<T extends boolean = true> {
+  common?:
+    | T
+    | {
+        skip?: T;
+        call?: T;
+        telegram?: T;
+        shareholders?: T;
+        menu?: T;
+        close?: T;
+        more?: T;
+        priceFrom?: T;
+        sum?: T;
+        months?: T;
+        home?: T;
+        allModels?: T;
+        language?: T;
+        breadcrumbs?: T;
+        stock?: T;
+        order?: T;
+      };
+  nav?:
+    | T
+    | {
+        home?: T;
+        cars?: T;
+        conditions?: T;
+        promo?: T;
+        agro?: T;
+        company?: T;
+        about?: T;
+        news?: T;
+        vacancies?: T;
+        contact?: T;
+      };
+  footer?:
+    | T
+    | {
+        about?: T;
+        menu?: T;
+        contacts?: T;
+        requisites?: T;
+        inn?: T;
+        bank?: T;
+        license?: T;
+        privacy?: T;
+        rights?: T;
+        social?: T;
+      };
+  cookies?:
+    | T
+    | {
+        text?: T;
+        accept?: T;
+        decline?: T;
+      };
+  units?:
+    | T
+    | {
+        km?: T;
+        kmh?: T;
+        kwh?: T;
+        kw?: T;
+        hp?: T;
+        s?: T;
+        mm?: T;
+        min?: T;
+        h?: T;
+      };
+  notFound?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        home?: T;
+      };
+  meta?:
+    | T
+    | {
+        siteName?: T;
+        homeTitle?: T;
+        homeDesc?: T;
+        catalogTitle?: T;
+        catalogDesc?: T;
+        modelTitle?: T;
+        modelDesc?: T;
+        conditionsTitle?: T;
+        conditionsDesc?: T;
+        promoTitle?: T;
+        promoDesc?: T;
+        contactTitle?: T;
+        contactDesc?: T;
+        privacyTitle?: T;
+        privacyDesc?: T;
+        agroTitle?: T;
+        agroDesc?: T;
+        aboutTitle?: T;
+        aboutDesc?: T;
+        newsTitle?: T;
+        newsDesc?: T;
+        newsCatTitle?: T;
+        newsCatDesc?: T;
+        vacanciesTitle?: T;
+        vacanciesDesc?: T;
+        archiveTitle?: T;
+        archiveDesc?: T;
+        shTitle?: T;
+        shDesc?: T;
+        shSectionTitle?: T;
+        shLibTitle?: T;
+        shLibDesc?: T;
+        notFoundTitle?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "texts-home_select".
+ */
+export interface TextsHomeSelect<T extends boolean = true> {
+  hero?:
+    | T
+    | {
+        eyebrow?: T;
+        title?: T;
+        lead?: T;
+        ctaModels?: T;
+        imgAlt?: T;
+      };
+  benefits?:
+    | T
+    | {
+        title?: T;
+        items?:
+          | T
+          | {
+              t?: T;
+              d?: T;
+              id?: T;
+            };
+      };
+  steps?:
+    | T
+    | {
+        title?: T;
+        items?:
+          | T
+          | {
+              t?: T;
+              d?: T;
+              id?: T;
+            };
+      };
+  audience?:
+    | T
+    | {
+        title?: T;
+        items?:
+          | T
+          | {
+              t?: T;
+              d?: T;
+              cta?: T;
+              id?: T;
+            };
+      };
+  agro?:
+    | T
+    | {
+        title?: T;
+        lead?: T;
+        items?:
+          | T
+          | {
+              t?: T;
+              d?: T;
+              id?: T;
+            };
+        cta?: T;
+      };
+  numbers?:
+    | T
+    | {
+        title?: T;
+        since?: T;
+        sinceText?: T;
+        directions?: T;
+        directionsText?: T;
+        todo?: T;
+      };
+  faq?:
+    | T
+    | {
+        title?: T;
+        items?:
+          | T
+          | {
+              q?: T;
+              a?: T;
+              id?: T;
+            };
+      };
+  bottomCta?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+      };
+  models?:
+    | T
+    | {
+        title?: T;
+        subtitle?: T;
+        toCatalog?: T;
+        h1?: T;
+        lead?: T;
+        filters?: T;
+        brand?: T;
+        any?: T;
+        priceMax?: T;
+        rangeMin?: T;
+        seats?: T;
+        body?: T;
+        bodyTypes?:
+          | T
+          | {
+              sedan?: T;
+              crossover?: T;
+              suv?: T;
+            };
+        sort?: T;
+        sortOpts?:
+          | T
+          | {
+              popular?: T;
+              rangeDesc?: T;
+              priceAsc?: T;
+              powerDesc?: T;
+            };
+        reset?: T;
+        empty?: T;
+        found?: T;
+        specsTitle?: T;
+        galleryTitle?: T;
+        photoTodo?: T;
+        spec?:
+          | T
+          | {
+              year?: T;
+              range?: T;
+              topSpeed?: T;
+              battery?: T;
+              power?: T;
+              accel?: T;
+              seats?: T;
+              dims?: T;
+              chargeNormal?: T;
+              chargeFast?: T;
+              body?: T;
+              availability?: T;
+            };
+      };
+  promo?:
+    | T
+    | {
+        badge?: T;
+        bannerTitle?: T;
+        bannerText?: T;
+        daysLeft?: T;
+        until?: T;
+        ended?: T;
+        endedText?: T;
+        h1?: T;
+        lead?: T;
+        whoTitle?: T;
+        agencies?:
+          | T
+          | {
+              t?: T;
+              d?: T;
+              id?: T;
+            };
+        modelsTitle?: T;
+        conditionsTitle?: T;
+        conditions?:
+          | T
+          | {
+              v?: T;
+              id?: T;
+            };
+        verifyTitle?: T;
+        verifyText?: T;
+        archive?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "texts-pages_select".
+ */
+export interface TextsPagesSelect<T extends boolean = true> {
+  conditions?:
+    | T
+    | {
+        h1?: T;
+        lead?: T;
+        whatTitle?: T;
+        whatText?: T;
+        tableTitle?: T;
+        rows?:
+          | T
+          | {
+              down?: T;
+              term?: T;
+              currency?: T;
+              insurance?: T;
+              early?: T;
+            };
+        values?:
+          | T
+          | {
+              down?: T;
+              term?: T;
+              currency?: T;
+              gov?: T;
+            };
+        individualTitle?: T;
+        individualDocs?:
+          | T
+          | {
+              v?: T;
+              id?: T;
+            };
+        legalTitle?: T;
+        legalDocs?:
+          | T
+          | {
+              v?: T;
+              id?: T;
+            };
+        stagesTitle?: T;
+        reviewTerm?: T;
+        earlyTitle?: T;
+        installmentTitle?: T;
+        installmentText?: T;
+        contractTitle?: T;
+        contractTodo?: T;
+        legalH?: T;
+        legalText?: T;
+      };
+  contact?:
+    | T
+    | {
+        h1?: T;
+        lead?: T;
+        phone?: T;
+        email?: T;
+        address?: T;
+        hours?: T;
+        telegram?: T;
+        city?: T;
+        openMap?: T;
+        mapTitle?: T;
+        managersTitle?: T;
+        managersTodo?: T;
+      };
+  agroPages?:
+    | T
+    | {
+        h1?: T;
+        lead?: T;
+        more?: T;
+        offerTitle?: T;
+        factsTitle?: T;
+        photoTodo?: T;
+        otherTitle?: T;
+        ctaTitle?: T;
+        ctaText?: T;
+        pages?:
+          | T
+          | {
+              tayyor_boglar?:
+                | T
+                | {
+                    t?: T;
+                    seo?: T;
+                    lead?: T;
+                    intro?: T;
+                    offers?:
+                      | T
+                      | {
+                          v?: T;
+                          id?: T;
+                        };
+                    groups?:
+                      | T
+                      | {
+                          t?: T;
+                          items?:
+                            | T
+                            | {
+                                v?: T;
+                                id?: T;
+                              };
+                          id?: T;
+                        };
+                    facts?:
+                      | T
+                      | {
+                          k?: T;
+                          v?: T;
+                          id?: T;
+                        };
+                  };
+              sugorish_tizimi?:
+                | T
+                | {
+                    t?: T;
+                    seo?: T;
+                    lead?: T;
+                    intro?: T;
+                    offers?:
+                      | T
+                      | {
+                          v?: T;
+                          id?: T;
+                        };
+                    groups?:
+                      | T
+                      | {
+                          t?: T;
+                          items?:
+                            | T
+                            | {
+                                v?: T;
+                                id?: T;
+                              };
+                          id?: T;
+                        };
+                    facts?:
+                      | T
+                      | {
+                          k?: T;
+                          v?: T;
+                          id?: T;
+                        };
+                  };
+              eksport?:
+                | T
+                | {
+                    t?: T;
+                    seo?: T;
+                    lead?: T;
+                    intro?: T;
+                    offers?:
+                      | T
+                      | {
+                          v?: T;
+                          id?: T;
+                        };
+                    groups?:
+                      | T
+                      | {
+                          t?: T;
+                          items?:
+                            | T
+                            | {
+                                v?: T;
+                                id?: T;
+                              };
+                          id?: T;
+                        };
+                    facts?:
+                      | T
+                      | {
+                          k?: T;
+                          v?: T;
+                          id?: T;
+                        };
+                  };
+              texnika?:
+                | T
+                | {
+                    t?: T;
+                    seo?: T;
+                    lead?: T;
+                    intro?: T;
+                    offers?:
+                      | T
+                      | {
+                          v?: T;
+                          id?: T;
+                        };
+                    groups?:
+                      | T
+                      | {
+                          t?: T;
+                          items?:
+                            | T
+                            | {
+                                v?: T;
+                                id?: T;
+                              };
+                          id?: T;
+                        };
+                    facts?:
+                      | T
+                      | {
+                          k?: T;
+                          v?: T;
+                          id?: T;
+                        };
+                  };
+            };
+      };
+  privacy?:
+    | T
+    | {
+        h1?: T;
+        updated?: T;
+        sections?:
+          | T
+          | {
+              t?: T;
+              p?: T;
+              id?: T;
+            };
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "texts-company_select".
+ */
+export interface TextsCompanySelect<T extends boolean = true> {
+  about?:
+    | T
+    | {
+        h1?: T;
+        lead?: T;
+        intro?: T;
+        timelineTitle?: T;
+        timeline?:
+          | T
+          | {
+              date?: T;
+              t?: T;
+              id?: T;
+            };
+        activitiesTitle?: T;
+        activities?:
+          | T
+          | {
+              v?: T;
+              id?: T;
+            };
+        missionTitle?: T;
+        mission?: T;
+        leadershipTitle?: T;
+        leadership?: T;
+        partnersTitle?: T;
+        partners?: T;
+        requisitesTitle?: T;
+        fullName?: T;
+        fullNameValue?: T;
+        moreTitle?: T;
+      };
+  news?:
+    | T
+    | {
+        h1?: T;
+        lead?: T;
+        all?: T;
+        categories?:
+          | T
+          | {
+              company?: T;
+              cars?: T;
+              promo?: T;
+              agro?: T;
+            };
+        filter?: T;
+        empty?: T;
+        read?: T;
+        back?: T;
+        related?: T;
+        latestTitle?: T;
+        page?: T;
+        prev?: T;
+        next?: T;
+      };
+  vac?:
+    | T
+    | {
+        h1?: T;
+        lead?: T;
+        empty?: T;
+        details?: T;
+        resumeTitle?: T;
+        resumeText?: T;
+        resumeSubject?: T;
+        emailMissing?: T;
+      };
+  archive?:
+    | T
+    | {
+        h1?: T;
+        lead?: T;
+        empty?: T;
+        period?: T;
+        down?: T;
+        models?: T;
+        link?: T;
+        current?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "texts-shareholders_select".
+ */
+export interface TextsShareholdersSelect<T extends boolean = true> {
+  sh?:
+    | T
+    | {
+        h1?: T;
+        lead?: T;
+        legal?: T;
+        openinfo?: T;
+        openinfoMissing?: T;
+        menu?: T;
+        sectionsTitle?: T;
+        latestTitle?: T;
+        library?: T;
+        libraryDesc?: T;
+        openLibrary?: T;
+        contactTitle?: T;
+        contactText?: T;
+        docsTitle?: T;
+        noDocs?: T;
+        noText?: T;
+        inLibrary?: T;
+        download?: T;
+        published?: T;
+        kb?: T;
+        mb?: T;
+        search?: T;
+        year?: T;
+        type_?: T;
+        section?: T;
+        all?: T;
+        reset?: T;
+        found?: T;
+        none?: T;
+        types?:
+          | T
+          | {
+              annual?: T;
+              quarterly?: T;
+              audit?: T;
+              fact?: T;
+              meeting_notice?: T;
+              minutes?: T;
+              charter?: T;
+              other?: T;
+            };
+        periods?:
+          | T
+          | {
+              year?: T;
+              q1?: T;
+              q2?: T;
+              q3?: T;
+              q4?: T;
+            };
+        sections?:
+          | T
+          | {
+              jamiyat_boshqaruvi?:
+                | T
+                | {
+                    t?: T;
+                    d?: T;
+                  };
+              kuzatuv_kengashi?:
+                | T
+                | {
+                    t?: T;
+                    d?: T;
+                  };
+              taftish_komissiyasi?:
+                | T
+                | {
+                    t?: T;
+                    d?: T;
+                  };
+              nizomlar?:
+                | T
+                | {
+                    t?: T;
+                    d?: T;
+                  };
+              tashkiliy_tuzilma?:
+                | T
+                | {
+                    t?: T;
+                    d?: T;
+                  };
+              muhim_faktlar?:
+                | T
+                | {
+                    t?: T;
+                    d?: T;
+                  };
+              moliyaviy_hisobotlar?:
+                | T
+                | {
+                    t?: T;
+                    d?: T;
+                  };
+              audit_xulosalari?:
+                | T
+                | {
+                    t?: T;
+                    d?: T;
+                  };
+              umumiy_yigilish_elonlari?:
+                | T
+                | {
+                    t?: T;
+                    d?: T;
+                  };
+              umumiy_yigilish_bayonnomalari?:
+                | T
+                | {
+                    t?: T;
+                    d?: T;
+                  };
+              affillangan_shaxslar?:
+                | T
+                | {
+                    t?: T;
+                    d?: T;
+                  };
+              dividendlar?:
+                | T
+                | {
+                    t?: T;
+                    d?: T;
+                  };
+              biznes_reja?:
+                | T
+                | {
+                    t?: T;
+                    d?: T;
+                  };
+              tanlovlar_va_tenderlar?:
+                | T
+                | {
+                    t?: T;
+                    d?: T;
+                  };
+              aksiyalar_bilan_ishlash?:
+                | T
+                | {
+                    t?: T;
+                    d?: T;
+                  };
+              boshqa_elonlar?:
+                | T
+                | {
+                    t?: T;
+                    d?: T;
+                  };
+            };
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
