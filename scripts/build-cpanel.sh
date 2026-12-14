@@ -30,12 +30,14 @@ cp -a .next/static "$S/.next/static"
 cp -a public "$S/public"
 cp -a fonts "$S/fonts"
 # Maxfiy va mahalliy fayllar paketga tushmasin
-rm -rf "$S"/.env* "$S/data" "$S/media" "$S/leads-data" "$S/dist"
+rm -rf "$S"/.env* "$S/data" "$S/media" "$S/leads-data" "$S/dist" "$S/docs" "$S"/*.tar.gz "$S"/*.zip "$S/tsconfig.tsbuildinfo"
 cp deploy/cpanel/app.js deploy/cpanel/package.json "$OUT/"
 cp docs/08-cpanel-hosting.md "$OUT/O‘RNATISH.md"
 mkdir -p "$OUT/media/images" "$OUT/media/files"
 name=agrofinanslizing-cpanel.zip
 if [ "$MODE" = "--update" ]; then rm -rf "$OUT/data" "$OUT/media"; name=agrofinanslizing-cpanel-update.zip; fi
 (cd "$OUT" && zip -qr "../$name" .)
+# cPanel fayl menejeri 30 MB dan katta faylni qabul qilmaydi: 25 MB li qismlar
+python3 -I scripts/split-zip.py "$OUT" "dist/${name%.zip}" 25
 rm -rf .next   # oddiy `npm run build` standalone’siz qayta yig‘adi
 echo "Tayyor: dist/$name"
