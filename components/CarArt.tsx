@@ -1,9 +1,9 @@
 // Foto yuklanmaguncha ishlatiladigan neytral illyustratsiya (uchinchi tomon rasmlari ishlatilmaydi).
-const palette = ["#0F6B3E", "#1E3A5F", "#5B6B7A", "#8A1C2B", "#2F4F4F", "#C9CED6"];
-export function CarArt({ seed = "", body = "crossover", className = "" }: { seed?: string; body?: string | null; className?: string }) {
+const palette = ["#E70023", "#1F1F1F", "#787878", "#A0A0A0", "#3A3A3A", "#C8C8C8"];
+export function CarArt({ seed = "", body = "crossover", className = "", color: fixed }: { seed?: string; body?: string | null; className?: string; color?: string }) {
   let h = 0;
   for (const c of seed) h = (h * 31 + c.charCodeAt(0)) >>> 0;
-  const color = palette[h % palette.length];
+  const color = fixed ?? palette[h % palette.length];
   const sedan = body === "sedan";
   const roof = sedan ? "M70 92 C95 60 140 52 190 54 C230 56 255 70 280 92" : "M62 92 C80 56 130 46 195 48 C240 50 268 64 290 92";
   return (
@@ -14,13 +14,13 @@ export function CarArt({ seed = "", body = "crossover", className = "" }: { seed
           <stop offset="1" stopColor={color} stopOpacity="0.75" />
         </linearGradient>
       </defs>
-      <ellipse cx="180" cy="150" rx="150" ry="10" fill="#0E1B2B" opacity="0.12" />
+      <ellipse cx="180" cy="150" rx="150" ry="10" fill="#111111" opacity="0.12" />
       <path d={`${roof} L318 100 C330 104 334 116 332 128 L330 138 L30 138 L28 120 C28 104 40 96 62 92 Z`} fill={`url(#g${h})`} />
       <path d={sedan ? "M92 90 C110 68 140 62 178 62 L180 90 Z M188 62 C222 62 244 70 262 90 L188 90 Z" : "M86 90 C100 64 130 58 172 57 L174 90 Z M184 57 C226 58 252 66 272 90 L184 90 Z"} fill="#DCEBF5" opacity="0.9" />
-      <rect x="300" y="106" width="22" height="6" rx="3" fill="#F5A623" />
+      <rect x="300" y="106" width="22" height="6" rx="3" fill="#FFFFFF" opacity="0.9" />
       <circle cx="98" cy="138" r="24" fill="#1B232D" /><circle cx="98" cy="138" r="11" fill="#9AA6B2" />
       <circle cx="262" cy="138" r="24" fill="#1B232D" /><circle cx="262" cy="138" r="11" fill="#9AA6B2" />
-      <path d="M168 104 l-8 14 h9 l-4 12 12-17 h-9 l5-9z" fill="#F5A623" />
+      <path d="M168 104 l-8 14 h9 l-4 12 12-17 h-9 l5-9z" fill="#FFFFFF" opacity="0.9" />
     </svg>
   );
 }

@@ -21,11 +21,11 @@ export function PromoDeadline({ lang, site, className = "" }: { lang: Locale; si
 export function PromoBanner({ lang, site }: { lang: Locale; site: Site }) {
   const d = getDict(lang);
   return (
-    <div className="flex flex-col gap-5 rounded-[28px] border-2 border-accent bg-[#fff8ea] p-6 md:flex-row md:items-center md:justify-between md:p-8">
+    <div className="flex flex-col gap-5 rounded-[28px] border-2 border-brand bg-brand-50 p-6 md:flex-row md:items-center md:justify-between md:p-8">
       <div className="flex gap-4">
-        <BadgeCheck className="h-10 w-10 shrink-0 text-accent-dark" aria-hidden="true" />
+        <BadgeCheck className="h-10 w-10 shrink-0 text-brand" aria-hidden="true" />
         <div>
-          <p className="text-sm font-bold uppercase tracking-wider text-[#8a5300]">{d.promo.badge}</p>
+          <p className="text-sm font-bold uppercase tracking-wider text-brand-dark">{d.promo.badge}</p>
           <h2 className="mt-1 text-2xl font-extrabold">{d.promo.bannerTitle}</h2>
           <p className="mt-1 text-ink-2">{d.promo.bannerText}</p>
           <PromoDeadline lang={lang} site={site} className="mt-2 text-sm text-ink" />

@@ -1,23 +1,45 @@
 @import "tailwindcss";
 @import "@fontsource-variable/manrope";
 
+/* ALS Agrofont (brendbuk). Fayllar tijorat litsenziyali, git’ga qo‘yilmaydi:
+   serverda `npm run fonts -- <ttf papka>` bilan public/fonts/als/ ga yaratiladi.
+   Fayl bo‘lmasa, Manrope zaxira shrifti ishlaydi. */
+@font-face { font-family: "ALS Agrofont"; src: url("/fonts/als/als-regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "ALS Agrofont"; src: url("/fonts/als/als-medium.woff2") format("woff2"); font-weight: 500 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "ALS Agrofont"; src: url("/fonts/als/als-bold.woff2") format("woff2"); font-weight: 700 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "ALS Agrofont"; src: url("/fonts/als/als-black.woff2") format("woff2"); font-weight: 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "ALS Agrofont Expanded"; src: url("/fonts/als/als-bold-expanded.woff2") format("woff2"); font-weight: 700 900; font-style: normal; font-display: swap; }
+
+/* Brend palitrasi (afl_guideline.pdf): qizil Pantone 185 #E70023, och kulrang #A0A0A0, qora;
+   qo‘shimcha: och qizil #FF5A50, kulrang #787878, oq.
+   --color-brand matn uchun biroz to‘qroq (#D9001F): kulrang fonda ham WCAG AA ≥4.5:1.
+   Katta qizil yuzalar (hero, logotip) aynan #E70023 — --color-red. */
 @theme {
-  --color-brand: #0f6b3e;
-  --color-brand-dark: #0a5430;
-  --color-brand-50: #e8f3ed;
-  --color-ink: #0e1b2b;
-  --color-ink-2: #3c4a5a;
-  --color-accent: #f5a623;
-  --color-accent-dark: #d98c0a;
-  --color-bg: #f7f9f8;
-  --color-line: #dfe6e2;
-  --font-sans: "Manrope Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --color-red: #e70023;
+  --color-brand: #d9001f;
+  --color-brand-dark: #b0001a;
+  --color-brand-50: #fdecee;
+  --color-ink: #111111;
+  --color-ink-2: #555555;
+  --color-grey: #a0a0a0;
+  --color-grey-2: #787878;
+  --color-accent: #ff5a50;
+  --color-accent-dark: #b0001a;
+  --color-bg: #f5f5f5;
+  --color-line: #e2e2e2;
+  --font-sans: "ALS Agrofont", "Manrope Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "ALS Agrofont Expanded", "ALS Agrofont", "Manrope Variable", system-ui, sans-serif;
 }
 
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
 body { background: var(--color-bg); color: var(--color-ink); font-family: var(--font-sans); font-feature-settings: "tnum" 0; }
-:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; border-radius: 6px; }
+:focus-visible { outline: 3px solid var(--color-brand); outline-offset: 2px; border-radius: 6px; }
+/* Qizil va qora fonda fokus halqasi oq bo‘ladi */
+.bg-ink :focus-visible, .bg-red :focus-visible, .bg-brand :focus-visible { outline-color: #fff; }
+h1, .h2, .font-display { font-family: var(--font-display); }
+/* Brendbukdagi diagonal chiziqlar patterni (dekor) */
+.afl-pattern { background-image: repeating-linear-gradient(-45deg, rgba(255,255,255,.08) 0 18px, transparent 18px 54px); }
 
 .todo { background: #fff3c4; color: #6b4a00; border: 1px dashed #c98a00; border-radius: 4px; padding: 0 4px; font-weight: 600; font-size: 0.92em; }
 
@@ -27,8 +49,10 @@ body { background: var(--color-bg); color: var(--color-ink); font-family: var(--
 
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 48px; padding: .75rem 1.25rem; border-radius: 12px; font-weight: 700; line-height: 1.2; transition: background-color .15s, transform .15s; text-align: center; }
 .btn:active { transform: translateY(1px); }
-.btn-accent { background: var(--color-accent); color: var(--color-ink); }
-.btn-accent:hover { background: #ffb63f; }
+.btn-accent { background: var(--color-brand); color: #fff; }
+.btn-accent:hover { background: var(--color-brand-dark); }
+.btn-white { background: #fff; color: var(--color-ink); }
+.btn-white:hover { background: #f1f1f1; color: var(--color-brand); }
 .btn-brand { background: var(--color-brand); color: #fff; }
 .btn-brand:hover { background: var(--color-brand-dark); }
 .btn-ghost { background: #fff; color: var(--color-ink); border: 1.5px solid var(--color-line); }
@@ -37,13 +61,13 @@ body { background: var(--color-bg); color: var(--color-ink); font-family: var(--
 .btn-onDark:hover { background: rgba(255,255,255,.1); }
 
 .card { background: #fff; border: 1px solid var(--color-line); border-radius: 20px; }
-.h2 { font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.4rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+.h2 { font-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.2rem); font-weight: 700; letter-spacing: -0.01em; line-height: 1.15; }
 .section { padding-block: 56px; }
 @media (min-width: 768px) { .section { padding-block: 88px; } }
 
 .field-label { display: block; font-weight: 600; font-size: .95rem; margin-bottom: .375rem; }
-.field { width: 100%; min-height: 48px; border: 1.5px solid #c5d0ca; border-radius: 12px; padding: .65rem .9rem; background: #fff; color: var(--color-ink); font-size: 1rem; }
-.field:focus { border-color: var(--color-brand); outline: none; box-shadow: 0 0 0 3px rgba(15,107,62,.25); }
+.field { width: 100%; min-height: 48px; border: 1.5px solid #bdbdbd; border-radius: 12px; padding: .65rem .9rem; background: #fff; color: var(--color-ink); font-size: 1rem; }
+.field:focus { border-color: var(--color-brand); outline: none; box-shadow: 0 0 0 3px rgba(217,0,31,.22); }
 .field[aria-invalid="true"] { border-color: #b42318; }
 .field-error { color: #b42318; font-size: .875rem; margin-top: .25rem; font-weight: 600; }
 

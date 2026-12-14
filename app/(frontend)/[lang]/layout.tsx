@@ -23,7 +23,7 @@ export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
 }
 
-export const viewport: Viewport = { themeColor: "#0F6B3E", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#E70023", width: "device-width", initialScale: 1 };
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;

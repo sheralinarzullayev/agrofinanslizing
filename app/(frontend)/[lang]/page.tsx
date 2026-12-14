@@ -42,15 +42,16 @@ export default async function Home({ params }: { params: Promise<{ lang: Locale 
   return (
     <>
       {/* 1. Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-brand to-[#0a4a2c] text-white">
-        <div className="container-x grid items-center gap-8 py-12 md:py-20 lg:grid-cols-[1.1fr_1fr]">
+      <section className="relative overflow-hidden bg-red text-white">
+        <div className="afl-pattern pointer-events-none absolute inset-y-0 right-0 w-1/2" aria-hidden="true" />
+        <div className="container-x relative grid items-center gap-8 py-12 md:py-20 lg:grid-cols-[1.1fr_1fr]">
           <div>
-            <p className="inline-flex rounded-full bg-white/10 px-3 py-1 text-sm font-semibold text-white/90">{d.hero.eyebrow}</p>
-            <h1 className="mt-4 text-[clamp(2.1rem,1.4rem+3vw,3.6rem)] font-extrabold leading-[1.08] tracking-tight">{d.hero.title}</h1>
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/85">{d.hero.lead}</p>
+            <p className="inline-flex rounded-full bg-black/20 px-3 py-1 text-sm font-semibold text-white">{d.hero.eyebrow}</p>
+            <h1 className="mt-4 text-[clamp(1.8rem,1.2rem+2.6vw,3.1rem)] font-bold leading-[1.1]">{d.hero.title}</h1>
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-white">{d.hero.lead}</p>
             {unconfirmedTerms && <p className="mt-3 text-sm"><Todo>TASDIQLANG: 10% / 5 yil shartlari</Todo></p>}
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link href={href(lang, "cars")} className="btn btn-accent text-[17px]"><CarFront className="h-5 w-5" aria-hidden="true" />{d.hero.ctaModels}</Link>
+              <Link href={href(lang, "cars")} className="btn btn-white text-[17px]"><CarFront className="h-5 w-5" aria-hidden="true" />{d.hero.ctaModels}</Link>
               <TrackLink event="phone_click" params={{ place: "hero" }} href={`tel:${site.company.phone}`} className="btn btn-onDark text-[17px]"><Phone className="h-5 w-5" aria-hidden="true" />{d.common.call}</TrackLink>
             </div>
           </div>
@@ -60,7 +61,7 @@ export default async function Home({ params }: { params: Promise<{ lang: Locale 
               <Photo img={site.photos.hero} lang={lang} priority className="relative h-auto w-full rounded-[28px] object-cover shadow-2xl" />
             ) : (
               <>
-                <CarArt seed="hero-ev" body="crossover" className="relative h-auto w-full drop-shadow-2xl" />
+                <CarArt seed="hero-ev" body="crossover" color="#1F1F1F" className="relative h-auto w-full drop-shadow-2xl" />
                 <p className="relative mt-2 text-center text-xs"><Todo>FOTO YUKLANG: hero (admin → Saytdagi fotolar)</Todo></p>
               </>
             )}

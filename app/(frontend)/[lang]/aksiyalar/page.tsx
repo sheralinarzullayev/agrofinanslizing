@@ -35,8 +35,8 @@ export default async function PromoPage({ params }: { params: Promise<{ lang: Lo
   return (
     <>
       <PageHead crumbsLabel={d.common.breadcrumbs} crumbs={[{ name: d.common.home, href: `/${lang}/` }, { name: d.nav.promo, href: `/${lang}/aksiyalar/` }]} title={p.h1} lead={p.lead}>
-        <div className="mt-5 inline-flex flex-wrap items-center gap-3 rounded-2xl border-2 border-accent bg-[#fff8ea] px-4 py-3">
-          <BadgeCheck className="h-6 w-6 text-accent-dark" aria-hidden="true" />
+        <div className="mt-5 inline-flex flex-wrap items-center gap-3 rounded-2xl border-2 border-brand bg-brand-50 px-4 py-3">
+          <BadgeCheck className="h-6 w-6 text-brand" aria-hidden="true" />
           <PromoDeadline lang={lang} site={site} className="font-semibold" />
         </div>
       </PageHead>
