@@ -8,11 +8,11 @@ Qayerga kiritiladi: **admin panel** (`/admin/`) — “Kompaniya”, “Lizing s
 ## A. Kompaniya rekvizitlari va aloqa
 | # | Ma’lumot | Qayerda ko‘rinadi |
 |---|---|---|
-| 1 | To‘liq manzil (4 tilda) | Footer, Aloqa, schema.org |
-| 2 | Email | Footer, Aloqa, Maxfiylik siyosati |
+| 1 | ✅ To‘liq manzil (4 tilda) — Chilonzor t., 3-mavze, 3-Katta Chilonzor MFY, 74-uy | Footer, Aloqa, schema.org |
+| 2 | ✅ Email — info@agrofinanslizing.uz | Footer, Aloqa, Maxfiylik siyosati |
 | 3 | Ish vaqti (4 tilda) | Footer, Aloqa, schema.org |
-| 4 | Telegram kanal/akkaunt havolasi | Yuqori panel, suzuvchi tugma, Aloqa |
-| 6 | STIR/INN, bank rekvizitlari, litsenziya | Footer, Kompaniya |
+| 4 | ✅ Telegram — @agrofinanslizing | Yuqori panel, suzuvchi tugma, Aloqa |
+| 6 | ✅ STIR 206219586; ⬜ bank rekvizitlari, litsenziya | Footer, Kompaniya |
 | 7 | Ijtimoiy tarmoqlar | Footer |
 | 8 | openinfo.uz sahifasi URL | Aksiyadorlarga |
 | 9 | Viloyat menejerlari ro‘yxati (viloyat, F.I.Sh., telefon) | Aloqa |
@@ -34,7 +34,7 @@ Qayerga kiritiladi: **admin panel** (`/admin/`) — “Kompaniya”, “Lizing s
 ## C. Aksiya (davlat xizmatchilari)
 | # | Ma’lumot |
 |---|---|
-| 21 | Boshlanish va **tugash sanasi (yil bilan)** — tugagan bo‘lsa sayt avtomatik “Aksiya yakunlandi” ko‘rsatadi |
+| 21 | ✅ Sanalar yo‘q — aksiya muddatsiz ko‘rsatiladi. Keyinchalik sana kiritilsa, tugagach sayt avtomatik “Aksiya yakunlandi” ko‘rsatadi |
 | 22 | Tasdiqlovchi hujjat (xizmat guvohnomasi, ma’lumotnoma va h.k.) |
 | 23 | Aksiya muddati 5 yilgacha — tasdiqlash |
 | 24 | Changan Benben E-Star, KAIYI X3 Pro, Chery Arrizo E — xususiyatlar, narx, foto |
@@ -82,6 +82,6 @@ Qayerga kiritiladi: **admin panel** (`/admin/`) — “Kompaniya”, “Lizing s
 | 2 | “Tayyor bog‘ni lizingga olish” va “sug‘orish loyihalash” xizmatlari bormi | `agroPages` → [TASDIQLANG] belgilari |
 | 3 | Hero, kompaniya va 4 agro sahifasi uchun real fotolar (≥ 1600 px kenglik) | Admin → “Saytdagi fotolar” (alt matni 4 tilda) |
 | 4 | Missiya va qadriyatlar, rahbariyat (foto, F.I.Sh., lavozim), hamkorlar logotiplari (ruxsat bilan) | `dictionaries/*.ts` → `about` |
-| 5 | Rezyume va eksport so‘rovlari uchun email | Admin → Kompaniya → Email |
+| 5 | ✅ Rezyume va eksport so‘rovlari uchun email (umumiy email ishlatiladi) | Admin → Kompaniya → Email |
 | 6 | Yangiliklar (eski test postlar ko‘chirilmaydi) va vakansiyalar | Admin → Yangiliklar / Vakansiyalar |
 

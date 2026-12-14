@@ -13,7 +13,11 @@ if (existing.totalDocs > 0) {
   process.exit(0);
 }
 
-await payload.updateGlobal({ slug: "company", data: { phone: settings.company.phone, phoneDisplay: settings.company.phoneDisplay, lat: settings.company.geo.lat, lng: settings.company.geo.lng, gtmId: settings.analytics.gtmId } });
+const C = settings.company;
+await payload.updateGlobal({ slug: "company", data: { phone: C.phone, phoneDisplay: C.phoneDisplay, email: C.email, telegramUrl: C.telegramUrl, inn: C.inn, bankDetails: C.bankDetails, license: C.license, openinfoUrl: C.openinfoUrl, lat: C.geo.lat, lng: C.geo.lng, gtmId: settings.analytics.gtmId } });
+for (const locale of ["uz", "oz", "ru", "en"] as const) {
+  await payload.updateGlobal({ slug: "company", locale, data: { address: C.address[locale], hours: C.hours[locale] } });
+}
 await payload.updateGlobal({
   slug: "leasing",
   data: {

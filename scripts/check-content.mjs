@@ -68,7 +68,7 @@ for (const f of [...walk("app"), ...walk("components"), ...walk("dictionaries")]
 const todos = new Set();
 for (const f of [...walk("app"), ...walk("components"), ...walk("dictionaries")]) for (const m of readFileSync(f, "utf8").matchAll(/(TO‘LDIRING|TASDIQLANG|TEKSHIRING|YUKLANG|FOTO YUKLANG)[^\]<"`]*/g)) todos.add(m[0].trim());
 const settings = JSON.parse(readFileSync("content/settings.json", "utf8"));
-const nulls = []; const scan = (o, p) => { for (const [k, v] of Object.entries(o)) { if (k.startsWith("_")) continue; const q = p ? `${p}.${k}` : k; if (v === null) nulls.push(q); else if (v === false && /Confirmed$/.test(k)) nulls.push(q + " (=false)"); else if (v && typeof v === "object" && !Array.isArray(v)) scan(v, q); } };
+const nulls = []; const scan = (o, p) => { for (const [k, v] of Object.entries(o)) { if (k.startsWith("_")) continue; const q = p ? `${p}.${k}` : k; if (/^promo\.(start|end)Date$/.test(q)) continue; /* aksiya muddatsiz bo‘lishi mumkin */ if (v === null) nulls.push(q); else if (v === false && /Confirmed$/.test(k)) nulls.push(q + " (=false)"); else if (v && typeof v === "object" && !Array.isArray(v)) scan(v, q); } };
 scan(settings, "");
 console.log(`\nKodda belgilar (${todos.size} xil): ` + [...todos].sort().join(" | "));
 console.log(`settings.json da to‘ldirilmagan (${nulls.length}): ` + nulls.join(", "));

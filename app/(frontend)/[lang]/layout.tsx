@@ -118,11 +118,11 @@ export default async function LangLayout({ children, params }: { children: React
               <h2 className="mb-3 font-bold text-white">{d.footer.contacts}</h2>
               <ul className="space-y-2.5 text-sm">
                 <li className="flex gap-2"><Phone className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" /><TrackLink event="phone_click" params={{ place: "footer" }} href={`tel:${c.phone}`} className="hover:text-accent">{c.phoneDisplay}</TrackLink></li>
-                <li className="flex gap-2"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" /><span>{address ?? <Todo>TO‘LDIRING: to‘liq manzil</Todo>}{" · "}<a href={mapHref} target="_blank" rel="noopener" className="underline hover:text-accent">{d.contact.openMap}</a></span></li>
+                <li className="flex gap-2"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" /><span>{address ? `${d.contact.city}, ${address}` : <Todo>TO‘LDIRING: to‘liq manzil</Todo>}{" · "}<a href={mapHref} target="_blank" rel="noopener" className="underline hover:text-accent">{d.contact.openMap}</a></span></li>
                 <li className="flex gap-2"><Mail className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />{c.email ? <a href={`mailto:${c.email}`} className="hover:text-accent">{c.email}</a> : <Todo>TO‘LDIRING: email</Todo>}</li>
                 <li className="flex gap-2"><Clock className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />{hours ?? <Todo>TO‘LDIRING: ish vaqti</Todo>}</li>
               </ul>
-              <p className="mt-4 text-sm"><span className="font-semibold text-white">{d.footer.social}:</span> <Todo>TO‘LDIRING</Todo></p>
+              <p className="mt-4 text-sm"><span className="font-semibold text-white">{d.footer.social}:</span> {c.telegramUrl ? <TrackLink event="telegram_click" params={{ place: "footer" }} href={c.telegramUrl} target="_blank" rel="noopener" className="underline hover:text-accent">Telegram</TrackLink> : <Todo>TO‘LDIRING</Todo>}</p>
             </div>
             <div>
               <h2 className="mb-3 font-bold text-white">{d.footer.requisites}</h2>

@@ -168,7 +168,6 @@ const en: Dict = {
     bannerText: "For employees of the Interior Ministry, Health Ministry, Defence Ministry, National Guard and Customs Committee.",
     daysLeft: "{n} days left",
     until: "Valid until {date}",
-    deadlineTodo: "Valid until: [TO‘LDIRING — yil bilan]",
     ended: "Offer has ended",
     endedText: "This offer has ended. See our current leasing terms or call us — a manager will suggest a suitable option.",
     h1: "Zero down payment leasing for civil servants",

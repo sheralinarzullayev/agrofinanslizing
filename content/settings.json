@@ -3,13 +3,13 @@
   "company": {
     "phone": "+998781134349",
     "phoneDisplay": "+998 78 113 43 49",
-    "email": null,
-    "telegramUrl": null,
+    "email": "info@agrofinanslizing.uz",
+    "telegramUrl": "https://t.me/agrofinanslizing",
     "address": {
-      "uz": null,
-      "oz": null,
-      "ru": null,
-      "en": null
+      "uz": "Chilonzor tumani, 3-mavze, 3-Katta Chilonzor MFY, 74-uy",
+      "oz": "Чилонзор тумани, 3-мавзе, 3-Катта Чилонзор МФЙ, 74-уй",
+      "ru": "Чиланзарский район, 3-й квартал, МСГ «3-Катта Чиланзар», дом 74",
+      "en": "74, Block 3, 3-Katta Chilonzor MFY, Chilonzor District"
     },
     "hours": {
       "uz": null,
@@ -21,7 +21,7 @@
       "lat": 41.283011,
       "lng": 69.220139
     },
-    "inn": null,
+    "inn": "206219586",
     "bankDetails": null,
     "license": null,
     "openinfoUrl": null,

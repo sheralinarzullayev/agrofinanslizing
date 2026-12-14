@@ -4,7 +4,6 @@ import { getDict, type Locale } from "@/lib/i18n";
 import { promoState, type Site } from "@/lib/settings";
 import { href } from "@/lib/routes";
 import { fill } from "@/lib/t";
-import { Rich } from "./Rich";
 
 export function formatDate(iso: string, l: Locale) {
   const [y, m, d] = iso.split("-");
@@ -15,7 +14,6 @@ export function PromoDeadline({ lang, site, className = "" }: { lang: Locale; si
   const d = getDict(lang);
   const p = promoState(site);
   if (p.state === "active") return <p className={className}><Timer className="mr-1.5 inline h-4 w-4" aria-hidden="true" />{fill(d.promo.until, { date: formatDate(p.endDate!, lang) })} · <strong>{fill(d.promo.daysLeft, { n: p.daysLeft! })}</strong></p>;
-  if (p.state === "nodate") return <p className={className}><Rich text={d.promo.deadlineTodo} /></p>;
   if (p.state === "ended") return <p className={className}><strong>{d.promo.ended}</strong></p>;
   return null;
 }

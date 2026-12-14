@@ -168,7 +168,6 @@ const uz = {
     bannerText: "IIV, Sog‘liqni saqlash vazirligi, Mudofaa vazirligi, Milliy gvardiya va Bojxona qo‘mitasi xodimlari uchun.",
     daysLeft: "Tugashiga {n} kun qoldi",
     until: "Amal qilish muddati: {date} gacha",
-    deadlineTodo: "Amal qilish muddati: [TO‘LDIRING — yil bilan]",
     ended: "Aksiya yakunlandi",
     endedText: "Bu aksiya yakunlangan. Amaldagi lizing shartlari bilan tanishing yoki qo‘ng‘iroq qiling — menejer mos variantni taklif qiladi.",
     h1: "Davlat xizmatchilari uchun boshlang‘ich to‘lovsiz lizing",
