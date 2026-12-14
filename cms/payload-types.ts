@@ -327,13 +327,14 @@ export interface Document {
   createdAt: string;
 }
 /**
- * Nomlash standarti: YYYY-turi-davr.pdf (masalan 2023-quarterly-q3.pdf), bo‘sh joysiz.
+ * PDF (yoki eski Word/Excel). Nomlash standarti: YYYY-turi-davr.pdf (masalan 2023-quarterly-q3.pdf), bo‘sh joysiz.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "files".
  */
 export interface File {
   id: number;
+  legacyPath?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -679,6 +680,7 @@ export interface MediaSelect<T extends boolean = true> {
  * via the `definition` "files_select".
  */
 export interface FilesSelect<T extends boolean = true> {
+  legacyPath?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;

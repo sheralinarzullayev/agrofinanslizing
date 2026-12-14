@@ -1,8 +1,41 @@
 // 301 redirect jadvali (eski WordPress sayt -> yangi tuzilma).
-// To‘liq jadval: docs/03-redirect-jadvali.md. Eski saytning to‘liq URL ro‘yxati crawl qilingach to‘ldiriladi.
+// To‘liq jadval: docs/03-redirect-jadvali.md. Rus tilidagi kirill slug’lar (/ru/лизинг/) — proxy.ts’da.
+// Eski hujjat havolalari (/documents/...) — app/documents/[...path]/route.ts.
+// Eski sahifa → yangi sahifa (eski saytning WordPress eksportidagi barcha sahifalar va menyular bo‘yicha)
+const pages = {
+  // bosh sahifa variantlari va bloglar
+  "/home": "/uz/", "/home-2": "/uz/", "/home-3": "/uz/", "/home-4": "/uz/", "/home-5": "/uz/", "/home-6": "/uz/", "/home-7": "/uz/",
+  "/blog": "/uz/yangiliklar/",
+  // aksiyadorlar uchun ochiq ma’lumotlar (eski saytda ildizda turgan sahifalar)
+  "/moliyaviy-korsatkichlar": "/uz/aksiyadorlarga/moliyaviy-hisobotlar/",
+  "/audit-xulosalar": "/uz/aksiyadorlarga/audit-xulosalari/",
+  "/hujjatlar": "/uz/aksiyadorlarga/hujjatlar/",
+  "/boshqa-elonlar": "/uz/aksiyadorlarga/boshqa-elonlar/",
+  "/elonlar": "/uz/aksiyadorlarga/tanlovlar-va-tenderlar/",
+  "/tanlovlar-va-tenderlar": "/uz/aksiyadorlarga/tanlovlar-va-tenderlar/",
+  "/biznes-reja": "/uz/aksiyadorlarga/biznes-reja/",
+  "/jamiyat-boshqaruvi": "/uz/aksiyadorlarga/jamiyat-boshqaruvi/",
+  "/kuzatuv-kengashi": "/uz/aksiyadorlarga/kuzatuv-kengashi/",
+  "/taftish-komissiyasi": "/uz/aksiyadorlarga/taftish-komissiyasi/",
+  "/nizomlar": "/uz/aksiyadorlarga/nizomlar/",
+  "/tashkiliy-tuzilma": "/uz/aksiyadorlarga/tashkiliy-tuzilma/",
+  "/affillangan-shaxslar": "/uz/aksiyadorlarga/affillangan-shaxslar/",
+  "/aksiyalar-bilan-ishlash": "/uz/aksiyadorlarga/aksiyalar-bilan-ishlash/",
+  "/aksiyadorlarga/elonlar": "/uz/aksiyadorlarga/umumiy-yigilish-elonlari/",
+  "/aksiyadorlarga/umimiy-yigilish-bayonnomalari": "/uz/aksiyadorlarga/umumiy-yigilish-bayonnomalari/",
+  // kompaniya, xizmatlar, elektromobillar
+  "/jamiyat-haqida": "/uz/kompaniya/", "/biz-haqimizda": "/uz/kompaniya/",
+  "/lizing-hizmatlari": "/uz/lizing-shartlari/",
+  "/bogdorchilik": "/uz/agro/", "/bog": "/uz/agro/",
+  "/elektromobillar-byd": "/uz/elektromobillar/", "/elektromobillar-volkswagen": "/uz/elektromobillar/", "/elektromobillar-honda": "/uz/elektromobillar/",
+  "/aksiya": "/uz/aksiyalar/",
+};
+
 const redirects = [
-  // Aksiyadorlar bo‘limi: imlo xatosi tuzatilgan slug
-  { source: "/aksiyadorlarga/umimiy-yigilish-bayonnomalari", destination: "/uz/aksiyadorlarga/umumiy-yigilish-bayonnomalari/", statusCode: 301 },
+  ...Object.entries(pages).map(([source, destination]) => ({ source, destination, statusCode: 301 })),
+  // Shablon (Elementor) portfoliolari — “Поставки” (yetkazib berish) → agro xizmatlar
+  { source: "/portfolios/:slug*", destination: "/uz/agro/", statusCode: 301 },
+  { source: "/portfolio-category/:slug*", destination: "/uz/agro/", statusCode: 301 },
   { source: "/aksiyadorlarga", destination: "/uz/aksiyadorlarga/", statusCode: 301 },
   { source: "/aksiyadorlarga/:path*", destination: "/uz/aksiyadorlarga/:path*", statusCode: 301 },
   // WordPress sana bo‘yicha postlar (/2022/05/10/...) va arxivlar -> yangiliklar
@@ -12,10 +45,8 @@ const redirects = [
   { source: "/tag/:slug*", destination: "/uz/yangiliklar/", statusCode: 301 },
   { source: "/author/:slug*", destination: "/uz/kompaniya/", statusCode: 301 },
   { source: "/feed", destination: "/uz/yangiliklar/", statusCode: 301 },
-  // Eski WordPress yuklamalari: PDF hujjatlar → hujjatlar kutubxonasi (aniq juftliklar eski URL ro‘yxati bilan qo‘shiladi)
+  // Eski WordPress yuklamalari (rasmlar, PDF) → hujjatlar kutubxonasi
   { source: "/wp-content/uploads/:path(.*\\.pdf)", destination: "/uz/aksiyadorlarga/hujjatlar/", statusCode: 301 },
-  // Polylang tipidagi eski til prefikslari [eski URL ro‘yxati bilan TEKSHIRING]
-  { source: "/uz-cyrl/:path*", destination: "/oz/:path*", statusCode: 301 },
 ];
 
 export default redirects;

@@ -15,20 +15,43 @@ Amalda: `content/redirects.mjs` (Next.js `redirects()`, status **301**). Tekshir
 | `/uz-cyrl/{...}` | `/oz/{...}` | ✅ [TEKSHIRING: eski saytda shunday prefiks bormi] |
 | Tilsiz har qanday yangi URL (`/elektromobillar/`) | `/{brauzer tili}/elektromobillar/` | ✅ (`proxy.ts`, 307 — til tanlovi uchun) |
 
-## Hali to‘ldirilishi kerak
-Eski saytning to‘liq URL ro‘yxati kerak. Ishlab chiqish muhitidan agrofinanslizing.uz va web.archive.org’ga ulanish taqiqlangan (tarmoq sozlamasi), shuning uchun ro‘yxatni quyidagi usullardan biri bilan oling:
-1. Google Search Console → Indeksatsiya → Sahifalar → Eksport (CSV) — eng ishonchli (Google bilgan barcha URL’lar).
-2. Eski WordPress: `https://agrofinanslizing.uz/wp-sitemap.xml` (yoki `/sitemap_index.xml`) — brauzerda ochib saqlang.
-3. Yandex Webmaster → Indeksatsiya → Qidiruvdagi sahifalar → Eksport.
-
-Ro‘yxat kelgach, juftliklar `content/redirects.mjs` ga qo‘shiladi. Quyidagilar [TO‘LDIRING]:
+## Eski saytning sahifalari (WordPress eksporti, 2026-12-14 bo‘yicha)
+Manba: eski saytning “Инструменты → Экспорт” fayli (37 sahifa, 5 post, menyular). Hammasi 301.
 
 | Eski URL | Yangi URL |
 |---|---|
-| Eski bosh sahifa ruscha/inglizcha versiyalari (`/ru/`, `/en/` bo‘lsa — avtomatik mos keladi) | — |
-| Eski elektromobil sahifalari (har bir model) | `/uz/elektromobillar/{model-slug}/` |
-| Eski “Lizing shartlari” / “Hujjatlar” sahifalari | `/uz/lizing-shartlari/` |
-| Eski aksiya sahifasi | `/uz/aksiyalar/` |
-| Eski aloqa sahifasi | `/uz/aloqa/` |
-| Test postlar: “Mevali daraxtlar”, “Lizing yangiliklari”, “Oxirgi habarlar” | `/uz/yangiliklar/` (ko‘chirilmaydi) |
-| `/wp-content/uploads/...pdf` (aksiyadorlar hujjatlari) | umumiy qoida ✅: `/uz/aksiyadorlarga/hujjatlar/`; muhim fayllar uchun aniq juftlik → `/api/files/file/YYYY-turi-davr.pdf` |
+| `/home/`, `/home-2/` … `/home-7/` | `/uz/` |
+| `/blog/` | `/uz/yangiliklar/` |
+| `/moliyaviy-korsatkichlar/` | `/uz/aksiyadorlarga/moliyaviy-hisobotlar/` |
+| `/audit-xulosalar/` | `/uz/aksiyadorlarga/audit-xulosalari/` |
+| `/hujjatlar/` | `/uz/aksiyadorlarga/hujjatlar/` |
+| `/boshqa-elonlar/` | `/uz/aksiyadorlarga/boshqa-elonlar/` |
+| `/elonlar/`, `/tanlovlar-va-tenderlar/` | `/uz/aksiyadorlarga/tanlovlar-va-tenderlar/` |
+| `/biznes-reja/` | `/uz/aksiyadorlarga/biznes-reja/` |
+| `/jamiyat-boshqaruvi/`, `/kuzatuv-kengashi/`, `/taftish-komissiyasi/`, `/nizomlar/`, `/tashkiliy-tuzilma/`, `/affillangan-shaxslar/`, `/aksiyalar-bilan-ishlash/` | `/uz/aksiyadorlarga/{shu slug}/` |
+| `/aksiyadorlarga/elonlar/` | `/uz/aksiyadorlarga/umumiy-yigilish-elonlari/` |
+| `/aksiyadorlarga/dividendlar/`, `/aksiyadorlarga/muhim-faktlar/` | `/uz/aksiyadorlarga/{shu}/` (umumiy qoida) |
+| `/jamiyat-haqida/`, `/biz-haqimizda/` | `/uz/kompaniya/` |
+| `/lizing-hizmatlari/` | `/uz/lizing-shartlari/` |
+| `/bogdorchilik/`, `/bog/` | `/uz/agro/` |
+| `/elektromobillar-byd/`, `/elektromobillar-volkswagen/`, `/elektromobillar-honda/` | `/uz/elektromobillar/` |
+| `/aksiya/` | `/uz/aksiyalar/` |
+| `/portfolios/…`, `/portfolio-category/…` (shablon sahifalari) | `/uz/agro/` |
+| `/elektromobillar/`, `/vakansiyalar/`, `/lizing-shartlari/` | tilsiz yo‘l → `/{til}/…` (`proxy.ts`) |
+
+### Rus tilidagi eski sahifalar (kirill slug’lar, `proxy.ts`)
+| Eski URL | Yangi URL |
+|---|---|
+| `/ru/лизинг/` | `/ru/lizing-shartlari/` |
+| `/ru/о-нас/` | `/ru/kompaniya/` |
+| `/ru/акционерам/` | `/ru/aksiyadorlarga/` |
+| `/ru/садоводство/` | `/ru/agro/` |
+| `/ru/аудиторские-заключения/` | `/ru/aksiyadorlarga/audit-xulosalari/` |
+| `/ru/документация/` | `/ru/aksiyadorlarga/hujjatlar/` |
+| `/ru/финансовые-показатели/` | `/ru/aksiyadorlarga/moliyaviy-hisobotlar/` |
+
+`/ru/` va `/en/` eski saytlari alohida WordPress bo‘lgan (eksportda yo‘q) — ulardagi boshqa sahifalar [TO‘LDIRING: Search Console’dan ro‘yxat].
+
+### Hujjatlar (`/documents/…`)
+Eski saytdagi 148 ta hujjat havolasi (`/documents/Bayon2022.PDF` va h.k.) `app/documents/[...path]/route.ts` orqali yangi faylga **301** bilan yo‘naltiriladi (fayl yozuvidagi “Eski saytdagi manzil” maydoni bo‘yicha). Fayl hali ko‘chirilmagan bo‘lsa — `/uz/aksiyadorlarga/hujjatlar/` (302).
+Hujjatlar ro‘yxati: `content/legacy/documents.json`; import: `LEGACY_DOCS_DIR=… npm run import-legacy`.

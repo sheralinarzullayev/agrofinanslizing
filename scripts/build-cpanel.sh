@@ -2,6 +2,7 @@
 # cPanel (Ahost va h.k., "Setup Node.js App") uchun tayyor paket: hostingda build kerak emas.
 #   bash scripts/build-cpanel.sh            → dist/agrofinanslizing-cpanel.zip
 #   bash scripts/build-cpanel.sh --update   → baza va media’siz (yangilash uchun)
+#   LEGACY_DOCS_DIR=/yo‘l/documents bash scripts/build-cpanel.sh → eski saytdagi hujjatlar bilan
 # Linux x64 (glibc) serverga mos: sharp va libsql shu platforma uchun o‘rnatiladi.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -16,6 +17,8 @@ export PAYLOAD_SECRET=${PAYLOAD_SECRET:-$(openssl rand -hex 32)}  # faqat build 
 
 npx payload migrate
 npx payload run scripts/seed.ts
+# Eski saytdan: aksiyadorlar bo‘limlari matni; LEGACY_DOCS_DIR berilsa — hujjat fayllari ham
+MEDIA_DIR="$PWD/$OUT/media" npx payload run scripts/import-legacy.ts
 npx next build
 
 S="$OUT/server"
