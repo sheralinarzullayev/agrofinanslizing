@@ -104,3 +104,39 @@ async function loadSh(): Promise<ShData> {
 
 /** Aksiyadorlar hujjatlari va bo‘lim matnlari (kesh: “cms” tegi) */
 export const getShData = unstable_cache(loadSh, ["cms-sh-v1"], { tags: ["cms"], revalidate: 3600 });
+
+/* ---------- Yangiliklar, vakansiyalar, aksiyalar arxivi ---------- */
+export type Img = { url: string; large: string; alt: L10n; width: number | null; height: number | null } | null;
+export type NewsItem = { slug: string; title: L10n; excerpt: L10n; content: Record<Locale, unknown | null>; category: string; publishedAt: string; updatedAt: string; image: Img };
+export type Vacancy = { id: string; title: L10n; location: L10n; employment: L10n; description: Record<Locale, unknown | null> };
+export type PromoItem = { slug: string; title: L10n; enabled: boolean; startDate: string | null; endDate: string | null; downPercent: number; models: string[] };
+export type Content = { news: NewsItem[]; vacancies: Vacancy[]; promotions: PromoItem[] };
+
+const perLocale = (v: any): Record<Locale, unknown | null> => Object.fromEntries(LOCALES.map((l) => [l, v?.[l] ?? null])) as Record<Locale, unknown | null>;
+const img = (m: any): Img =>
+  m && typeof m === "object" && m.url
+    ? { url: fileUrl(m.sizes?.card?.url || m.url), large: fileUrl(m.sizes?.large?.url || m.url), alt: l10n(m.alt), width: m.sizes?.card?.width ?? m.width ?? null, height: m.sizes?.card?.height ?? m.height ?? null }
+    : null;
+
+async function loadContent(): Promise<Content> {
+  const payload = await getPayload({ config });
+  const [news, vac, promos] = await Promise.all([
+    payload.find({ collection: "news", locale: "all", depth: 1, limit: 1000, pagination: false, sort: "-publishedAt", where: { _status: { equals: "published" } } }),
+    payload.find({ collection: "vacancies", locale: "all", depth: 0, limit: 200, pagination: false, sort: "-createdAt", where: { active: { equals: true } } }),
+    payload.find({ collection: "promotions", locale: "all", depth: 1, limit: 200, pagination: false, sort: "-startDate" }),
+  ]);
+  return {
+    news: (news.docs as any[]).map((n) => ({
+      slug: n.slug, title: l10n(n.title), excerpt: l10n(n.excerpt), content: perLocale(n.content), category: n.category,
+      publishedAt: day(n.publishedAt) || "", updatedAt: day(n.updatedAt) || day(n.publishedAt) || "", image: img(n.image),
+    })),
+    vacancies: (vac.docs as any[]).map((v) => ({ id: String(v.id), title: l10n(v.title), location: l10n(v.location), employment: l10n(v.employment), description: perLocale(v.description) })),
+    promotions: (promos.docs as any[]).map((p) => ({
+      slug: p.slug, title: l10n(p.title), enabled: !!p.enabled, startDate: day(p.startDate), endDate: day(p.endDate), downPercent: p.downPercent ?? 0,
+      models: (p.models || []).map((m: any) => (typeof m === "object" ? m.name : null)).filter(Boolean),
+    })),
+  };
+}
+
+/** Yangiliklar, faol vakansiyalar va barcha aksiyalar (kesh: “cms” tegi) */
+export const getContent = unstable_cache(loadContent, ["cms-content-v1"], { tags: ["cms"], revalidate: 3600 });

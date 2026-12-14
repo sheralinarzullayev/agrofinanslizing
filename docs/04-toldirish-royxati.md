@@ -75,3 +75,13 @@ Qayerga kiritiladi: **admin panel** (`/admin/`) — “Kompaniya”, “Lizing s
 | 3 | 16 bo‘lim matni (boshqaruv, kuzatuv kengashi va taftish komissiyasi tarkibi, ustav kapitali, dividendlar va h.k.) | Admin → Aksiyadorlar bo‘limlari |
 | 4 | Barcha hisobot va e’lonlar PDF’lari (eski saytdan) | Admin → PDF fayllar, so‘ng Aksiyadorlar hujjatlari |
 
+## Agro, Kompaniya, Vakansiyalar (4-bosqich)
+| # | Ma’lumot | Qayerga kiritiladi |
+|---|---|---|
+| 1 | Agro raqamlari: bog‘lar va sug‘orish maydoni (ga), eksport hajmi (t), sertifikatlar, Incoterms, qadoqlash, minimal partiya, texnika turlari/brendlari, lizing shartlari | `dictionaries/*.ts` → `agroPages.pages.*.facts` |
+| 2 | “Tayyor bog‘ni lizingga olish” va “sug‘orish loyihalash” xizmatlari bormi | `agroPages` → [TASDIQLANG] belgilari |
+| 3 | Agro sahifalari uchun real fotolar | Admin → Media (keyin sahifaga ulanadi) |
+| 4 | Missiya va qadriyatlar, rahbariyat (foto, F.I.Sh., lavozim), hamkorlar logotiplari (ruxsat bilan) | `dictionaries/*.ts` → `about` |
+| 5 | Rezyume va eksport so‘rovlari uchun email | Admin → Kompaniya → Email |
+| 6 | Yangiliklar (eski test postlar ko‘chirilmaydi) va vakansiyalar | Admin → Yangiliklar / Vakansiyalar |
+

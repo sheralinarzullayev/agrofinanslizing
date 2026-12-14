@@ -16,7 +16,8 @@ import { TrackLink } from "@/components/TrackLink";
 import { JsonLd } from "@/components/JsonLd";
 import { Todo } from "@/components/Rich";
 
-export const dynamicParams = false;
+// dynamicParams bu yerda cheklanmaydi: aks holda ichki sahifalardagi (masalan, yangilik) dynamicParams = true ishlamaydi.
+// Noma’lum til middleware’da /uz/... ga yo‘naltiriladi, layout’da isLocale tekshiruvi ham bor.
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
 }
@@ -49,9 +50,14 @@ export default async function LangLayout({ children, params }: { children: React
     { key: "conditions", label: d.nav.conditions },
     { key: "promo", label: d.nav.promo },
     { key: "agro", label: d.nav.agro },
-    { key: isReady("about") ? "about" : "contact", label: isReady("about") ? d.nav.company : d.nav.contact },
   ];
-  const nav = navKeys.filter((n) => isReady(n.key)).map((n) => ({ label: n.label, href: href(lang, n.key) }));
+  const companyKids = ([["about", d.nav.about], ["news", d.nav.news], ["vacancies", d.nav.vacancies], ["contact", d.nav.contact]] as [PageKey, string][])
+    .filter(([k]) => isReady(k))
+    .map(([k, label]) => ({ label, href: href(lang, k) }));
+  const nav = [
+    ...navKeys.filter((n) => isReady(n.key)).map((n) => ({ label: n.label, href: href(lang, n.key) })),
+    { label: d.nav.company, href: `/${lang}/#company`, children: companyKids },
+  ];
   const footerNav = (["cars", "conditions", "promo", "agro", "about", "news", "vacancies", "contact"] as PageKey[])
     .filter(isReady)
     .map((k) => ({ href: href(lang, k), label: d.nav[k as keyof typeof d.nav] }));

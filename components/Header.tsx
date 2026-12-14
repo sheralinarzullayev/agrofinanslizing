@@ -1,22 +1,27 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
-import { Menu, X, Phone } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Menu, X, Phone, ChevronDown } from "lucide-react";
 import { TrackLink } from "./TrackLink";
 import { Logo } from "./Logo";
 
-type Item = { label: string; href: string };
+type Item = { label: string; href: string; children?: Item[] };
 export function Header({ home, items, call, menuLabel, closeLabel }: { home: string; items: Item[]; call: Item; menuLabel: string; closeLabel: string }) {
   const [open, setOpen] = useState(false);
+  const [sub, setSub] = useState<string | null>(null);
+  const navRef = useRef<HTMLElement>(null);
   const path = usePathname();
-  useEffect(() => setOpen(false), [path]);
+  useEffect(() => { setOpen(false); setSub(null); }, [path]);
   useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    if (!open && !sub) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") { setOpen(false); setSub(null); } };
+    const onClick = (e: MouseEvent) => { if (sub && navRef.current && !navRef.current.contains(e.target as Node)) setSub(null); };
     document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, [open]);
+    document.addEventListener("click", onClick);
+    return () => { document.removeEventListener("keydown", onKey); document.removeEventListener("click", onClick); };
+  }, [open, sub]);
+  const isActive = (it: Item): boolean => (!!path?.startsWith(it.href) && it.href !== home) || !!it.children?.some(isActive);
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur">
@@ -24,10 +29,36 @@ export function Header({ home, items, call, menuLabel, closeLabel }: { home: str
         <Link href={home} className="shrink-0">
           <Logo />
         </Link>
-        <nav aria-label="Main" className="hidden lg:block">
+        <nav ref={navRef} aria-label="Main" className="hidden lg:block">
           <ul className="flex items-center gap-1">
             {items.map((it) => {
-              const active = path?.startsWith(it.href) && it.href !== home;
+              const active = isActive(it);
+              if (it.children) {
+                const id = `sub-${it.href.replace(/\W/g, "")}`;
+                const isOpen = sub === it.href;
+                return (
+                  <li key={it.href} className="relative">
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      aria-controls={id}
+                      onClick={() => setSub(isOpen ? null : it.href)}
+                      className={`inline-flex items-center gap-1 rounded-lg px-3 py-2 text-[15px] font-semibold hover:text-brand ${active ? "text-brand" : "text-ink"}`}
+                    >
+                      {it.label}<ChevronDown className={`h-4 w-4 transition ${isOpen ? "rotate-180" : ""}`} aria-hidden="true" />
+                    </button>
+                    <ul id={id} hidden={!isOpen} className="absolute left-0 top-full mt-2 min-w-56 rounded-2xl border border-line bg-white p-2 shadow-lg">
+                      {it.children.map((c) => (
+                        <li key={c.href}>
+                          <Link href={c.href} aria-current={path === c.href ? "page" : undefined} className={`block rounded-lg px-3 py-2 font-semibold hover:bg-bg ${path?.startsWith(c.href) ? "text-brand" : "text-ink"}`}>
+                            {c.label}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </li>
+                );
+              }
               return (
                 <li key={it.href}>
                   <Link
@@ -61,13 +92,26 @@ export function Header({ home, items, call, menuLabel, closeLabel }: { home: str
       <div id="mobile-nav" hidden={!open} className="border-t border-line bg-white lg:hidden">
         <nav aria-label="Mobile">
           <ul className="container-x py-3">
-            {items.map((it) => (
-              <li key={it.href}>
-                <Link href={it.href} className="block rounded-lg px-2 py-3 text-lg font-semibold hover:bg-bg">
-                  {it.label}
-                </Link>
-              </li>
-            ))}
+            {items.map((it) =>
+              it.children ? (
+                <li key={it.href}>
+                  <p className="px-2 pb-1 pt-3 text-sm font-bold uppercase tracking-wide text-ink-2">{it.label}</p>
+                  <ul className="border-l-2 border-line pl-3">
+                    {it.children.map((c) => (
+                      <li key={c.href}>
+                        <Link href={c.href} className="block rounded-lg px-2 py-2.5 text-lg font-semibold hover:bg-bg">{c.label}</Link>
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              ) : (
+                <li key={it.href}>
+                  <Link href={it.href} className="block rounded-lg px-2 py-3 text-lg font-semibold hover:bg-bg">
+                    {it.label}
+                  </Link>
+                </li>
+              )
+            )}
           </ul>
         </nav>
       </div>

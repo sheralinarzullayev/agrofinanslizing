@@ -17,7 +17,7 @@ Belgilar: ✅ 1-bosqichda tekshirildi · ⬜ ishga tushirishdan oldin bajariladi
 ## Analitika
 - ⬜ GTM-MKSWHB9 cookie roziligidan keyin yuklanadi (kod tayyor)
 - ⬜ GTM ichida GA4 + Yandex Metrika teglari sozlangan
-- ⬜ Hodisalar GA4 DebugView’da: `calc_used`, `phone_click`, `telegram_click`, `document_download`
+- ⬜ Hodisalar GA4 DebugView’da: `calc_used`, `phone_click`, `telegram_click`, `email_click`, `document_download`
 
 ## SEO
 - ✅ Har sahifa/til uchun noyob title ≤ 60, description ≤ 155 (skript tekshiradi)
@@ -25,7 +25,8 @@ Belgilar: ✅ 1-bosqichda tekshirildi · ⬜ ishga tushirishdan oldin bajariladi
 - ✅ hreflang (uz, uz-Cyrl, ru, en, x-default) + canonical
 - ✅ sitemap.xml (hreflang bilan), robots.txt
 - ✅ Schema.org: FinancialService, Product/Car, FAQPage (faqat tasdiqlangan javoblar), BreadcrumbList
-- ⬜ NewsArticle — yangiliklar bo‘limi bilan (2-bosqich)
+- ✅ NewsArticle (yangilik sahifasi), Organization (Kompaniya), Service (agro sahifalar)
+- ⬜ Kamida 3 ta haqiqiy yangilik joylandi (bosh sahifadagi “So‘nggi yangiliklar” bloki yangilik bo‘lgandagina chiqadi)
 - ⬜ OG rasm (`/images/og-default.png`, 1200×630) brend dizaynida tayyorlandi
 - ✅ 301 redirectlar ishlaydi; ⬜ eski saytning to‘liq URL ro‘yxati bilan to‘ldirildi
 - ⬜ Google Search Console va Yandex Webmaster’ga sitemap yuborildi

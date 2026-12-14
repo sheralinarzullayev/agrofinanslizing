@@ -33,5 +33,5 @@ scripts/check-content.mjs  imlo, SEO uzunliklari, tillar sinxronligi, [TO‘LDIR
 | 1 | Sayt xaritasi, wireframe, kalkulyator, bosh sahifa, katalog, model sahifalari, lizing shartlari, aksiya, aloqa, maxfiylik, SEO asoslari, redirectlar | ✅ |
 | 2 | Admin panel (Payload CMS 3, SQLite, TOTP 2FA, admin/editor rollari): modellar, aksiyalar, lizing shartlari, kompaniya, yangiliklar, vakansiyalar, hujjatlar, media. Saqlashda `revalidateTag("cms")` | ✅ |
 | 3 | Ochiq ma’lumotlar (/aksiyadorlarga/): bosh sahifa, 16 bo‘lim (matn admin paneldan), hujjatlar kutubxonasi (yil/tur/bo‘lim filtri, qidiruv, URL’da holat), `document_download` hodisasi. Eski saytdagi hujjatlarni ko‘chirish — kompaniya fayllari bilan | ✅ |
-| 4 | Agro xizmatlar (4 ichki sahifa, eksport — RU/EN puxta), Kompaniya haqida (vaqt chizig‘i), Yangiliklar (NewsArticle), Vakansiyalar, aksiyalar arxivi | ⏳ |
+| 4 | Agro xizmatlar (bosh sahifa + 4 ichki sahifa, eksport RU/EN batafsil), Kompaniya haqida (vaqt chizig‘i, faoliyat, rekvizitlar), Yangiliklar (kategoriyalar, NewsArticle, admin’da qo‘shilgan yangilik rebuild’siz ochiladi), Vakansiyalar (rezyume — email/telefon), Aksiyalar arxivi, header’da “Kompaniya” ochiladigan menyusi | ✅ |
 | 5 | Real fotolar, OG rasmlar, Lighthouse ≥ 90 o‘lchovi, axe audit, eski URL’lar bilan to‘liq redirect jadvali, ishga tushirish | ⏳ |

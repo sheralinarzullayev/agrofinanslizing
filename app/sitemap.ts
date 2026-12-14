@@ -2,17 +2,21 @@ import type { MetadataRoute } from "next";
 import { locales, alternates, SITE_URL } from "@/lib/i18n";
 import { pages } from "@/lib/routes";
 import { publishedModels } from "@/lib/settings";
-import { getData } from "@/lib/cms";
+import { getData, getContent } from "@/lib/cms";
+import { AGRO_SLUGS, NEWS_CATS } from "@/lib/content-meta";
 import { SECTION_SLUGS } from "@/lib/sh-meta";
 
 export const revalidate = 3600;
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const { models } = await getData();
+  const [{ models }, { news }] = await Promise.all([getData(), getContent()]);
   const paths = [
     ...Object.entries(pages).filter(([, p]) => p.ready).map(([, p]) => p.path),
     ...publishedModels(models).map((m) => `/elektromobillar/${m.slug}/`),
     ...SECTION_SLUGS.map((s) => `/aksiyadorlarga/${s}/`),
     "/aksiyadorlarga/hujjatlar/",
+    ...AGRO_SLUGS.map((s) => `/agro/${s}/`),
+    ...NEWS_CATS.filter(([v]) => news.some((n) => n.category === v)).map(([, s]) => `/yangiliklar/kategoriya/${s}/`),
+    ...news.map((n) => `/yangiliklar/${n.slug}/`),
   ];
   return paths.flatMap((p) =>
     locales.map((l) => ({

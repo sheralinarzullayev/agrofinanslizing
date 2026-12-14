@@ -3,7 +3,8 @@ import Link from "next/link";
 import { ArrowRight, Phone, Percent, CalendarRange, FileCheck2, MapPinned, User, Building2, BadgeCheck, Sprout, Droplets, Globe2, Tractor, Calculator as CalcIcon } from "lucide-react";
 import { getDict, alternates, type Locale } from "@/lib/i18n";
 import { promoState, publishedModels } from "@/lib/settings";
-import { getData } from "@/lib/cms";
+import { getData, getContent } from "@/lib/cms";
+import { NewsCard } from "@/components/news/NewsCard";
 import { href, isReady } from "@/lib/routes";
 import { calcProps, cardText, toCard } from "@/lib/shared";
 import { Calculator } from "@/components/Calculator";
@@ -26,7 +27,8 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: Loc
 export default async function Home({ params }: { params: Promise<{ lang: Locale }> }) {
   const { lang } = await params;
   const d = getDict(lang);
-  const { site, models } = await getData();
+  const [{ site, models }, { news }] = await Promise.all([getData(), getContent()]);
+  const latestNews = news.slice(0, 3);
   const L = site.leasing;
   const popular = publishedModels(models).filter((m) => m.popular).slice(0, 6);
   const promo = promoState(site);
@@ -189,7 +191,18 @@ export default async function Home({ params }: { params: Promise<{ lang: Locale 
       {/* 10. FAQ */}
       <div className="bg-white"><Faq title={d.faq.title} items={d.faq.items} /></div>
 
-      {/* 11. Yangiliklar — CMS’da tasdiqlangan yangiliklar paydo bo‘lgach chiqadi (2-bosqich) */}
+      {/* 11. So‘nggi 3 ta yangilik (yangilik bo‘lmasa blok ko‘rinmaydi) */}
+      {latestNews.length > 0 && (
+        <section className="section" aria-labelledby="news-h">
+          <div className="container-x">
+            <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+              <h2 id="news-h" className="h2">{d.news.latestTitle}</h2>
+              <Link href={href(lang, "news")} className="font-bold text-brand hover:underline">{d.news.back}</Link>
+            </div>
+            <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{latestNews.map((n) => <li key={n.slug}><NewsCard n={n} lang={lang} d={d} headingLevel="h3" /></li>)}</ul>
+          </div>
+        </section>
+      )}
 
       {/* 12. Pastki CTA: telefon va Telegram */}
       <section className="section" aria-label={d.bottomCta.title}>

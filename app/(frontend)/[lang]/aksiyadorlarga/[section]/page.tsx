@@ -10,7 +10,7 @@ import { fill } from "@/lib/t";
 import { PageHead } from "@/components/PageHead";
 import { ShShell } from "@/components/sh/ShNav";
 import { DocRow } from "@/components/sh/DocRow";
-import { ShRichText } from "@/components/sh/ShRichText";
+import { CmsRichText } from "@/components/CmsRichText";
 
 export const dynamicParams = false;
 export const revalidate = 3600;
@@ -49,7 +49,7 @@ export default async function ShSectionPage({ params }: P) {
       />
       <ShShell lang={lang} d={d} active={section}>
         <div className="card p-5 md:p-7">
-          <ShRichText data={pages[section]?.[lang] ?? pages[section]?.uz ?? null} fallback={d.sh.noText} />
+          <CmsRichText data={pages[section]?.[lang] ?? pages[section]?.uz ?? null} fallback={d.sh.noText} />
         </div>
 
         <h2 className="h2 mt-10">{d.sh.docsTitle}</h2>

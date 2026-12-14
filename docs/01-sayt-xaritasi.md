@@ -3,7 +3,9 @@
 Til prefikslari: `/uz/` (o‘zbek lotin, asosiy, `x-default`), `/oz/` (o‘zbek kirill, hreflang `uz-Cyrl`), `/ru/`, `/en/`.
 Sluglar hamma tillarda bir xil va faqat lotin harflarida — hreflang juftlari 1:1 mos keladi.
 
-Belgilar: ✅ — 1-bosqichda qurilgan (kod ishlaydi) · ⏳ — keyingi bosqich.
+Belgilar: ✅ — qurilgan (kod ishlaydi) · ⏳ — keyingi bosqich.
+
+Header menyusi: Elektromobillar · Lizing shartlari · Aksiyalar · Agro xizmatlar · Kompaniya ▾ (Biz haqimizda, Yangiliklar, Vakansiyalar, Aloqa). Yangilik kategoriyalari: `/{til}/yangiliklar/kategoriya/{kompaniya|elektromobillar|aksiyalar|agro}/` (bo‘sh kategoriya — noindex, sitemap’da yo‘q).
 
 ## Asosiy menyu (6 band)
 
@@ -14,15 +16,15 @@ Belgilar: ✅ — 1-bosqichda qurilgan (kod ishlaydi) · ⏳ — keyingi bosqich
 | 2.1 | Model sahifasi (shablon) | `/{til}/elektromobillar/{model-slug}/` | ✅ |
 | 3 | Lizing shartlari | `/{til}/lizing-shartlari/` | ✅ |
 | 4 | Aksiyalar (davlat xizmatchilari) | `/{til}/aksiyalar/` | ✅ |
-| 4.1 | Aksiyalar arxivi | `/{til}/aksiyalar/arxiv/` | ⏳ |
-| 5 | Bog‘dorchilik va agro xizmatlar | `/{til}/agro/` | ⏳ |
-| 5.1 | Tayyor intensiv bog‘lar va uzumzorlar | `/{til}/agro/tayyor-boglar/` | ⏳ |
-| 5.2 | Sug‘orish tizimi bilan yer tayyorlash | `/{til}/agro/sugorish-tizimi/` | ⏳ |
-| 5.3 | Meva-sabzavot eksporti (RU/EN puxta) | `/{til}/agro/eksport/` | ⏳ |
-| 5.4 | Qishloq xo‘jaligi texnikasi va ehtiyot qismlar | `/{til}/agro/texnika/` | ⏳ |
-| 6 | Kompaniya haqida | `/{til}/kompaniya/` | ⏳ |
-| 6.1 | Yangiliklar (+ kategoriyalar) | `/{til}/yangiliklar/`, `/{til}/yangiliklar/{slug}/` | ⏳ |
-| 6.2 | Vakansiyalar | `/{til}/vakansiyalar/` | ⏳ |
+| 4.1 | Aksiyalar arxivi | `/{til}/aksiyalar/arxiv/` | ✅ |
+| 5 | Bog‘dorchilik va agro xizmatlar | `/{til}/agro/` | ✅ |
+| 5.1 | Tayyor intensiv bog‘lar va uzumzorlar | `/{til}/agro/tayyor-boglar/` | ✅ |
+| 5.2 | Sug‘orish tizimi bilan yer tayyorlash | `/{til}/agro/sugorish-tizimi/` | ✅ |
+| 5.3 | Meva-sabzavot eksporti (RU/EN puxta) | `/{til}/agro/eksport/` | ✅ |
+| 5.4 | Qishloq xo‘jaligi texnikasi va ehtiyot qismlar | `/{til}/agro/texnika/` | ✅ |
+| 6 | Kompaniya haqida | `/{til}/kompaniya/` | ✅ |
+| 6.1 | Yangiliklar (+ kategoriyalar) | `/{til}/yangiliklar/`, `/{til}/yangiliklar/{slug}/` | ✅ |
+| 6.2 | Vakansiyalar | `/{til}/vakansiyalar/` | ✅ |
 | 6.3 | Aloqa | `/{til}/aloqa/` | ✅ |
 
 ## Xizmat sahifalari

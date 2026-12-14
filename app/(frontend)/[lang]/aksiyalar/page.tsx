@@ -102,6 +102,9 @@ export default async function PromoPage({ params }: { params: Promise<{ lang: Lo
           </section>
         </>
       )}
+      <div className="container-x pb-12 text-center">
+        <Link href={`/${lang}/aksiyalar/arxiv/`} className="font-semibold text-brand underline-offset-2 hover:underline">{d.archive.link}</Link>
+      </div>
     </>
   );
 }
