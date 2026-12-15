@@ -95,6 +95,8 @@ export const getData = versioned(load);
 export type ShDoc = {
   id: string; title: L10n; section: string; docType: string; year: number; period: string | null;
   publishedAt: string; url: string; filename: string; size: number | null;
+  /** PDF o‘rniga tashqi sahifa (openinfo.uz’dagi muhim fakt) */
+  external: string | null;
 };
 export type ShData = { docs: ShDoc[]; pages: Record<string, Record<Locale, unknown | null>> };
 
@@ -106,11 +108,15 @@ async function loadSh(): Promise<ShData> {
   ]);
   return {
     docs: (docs.docs as any[])
-      .filter((d) => d.file && typeof d.file === "object" && d.file.url)
-      .map((d) => ({
-        id: String(d.id), title: l10n(d.title), section: d.section, docType: d.docType, year: d.year, period: d.period || null,
-        publishedAt: day(d.publishedAt) || "", url: fileUrl(d.file.url), filename: d.file.filename, size: d.file.filesize ?? null,
-      })),
+      .filter((d) => !d.hidden && ((d.file && typeof d.file === "object" && d.file.url) || d.externalUrl))
+      .map((d) => {
+        const f = d.file && typeof d.file === "object" && d.file.url ? d.file : null;
+        return {
+          id: String(d.id), title: l10n(d.title), section: d.section, docType: d.docType, year: d.year, period: d.period || null,
+          publishedAt: day(d.publishedAt) || "", url: f ? fileUrl(f.url) : d.externalUrl, filename: f?.filename ?? "", size: f?.filesize ?? null,
+          external: f ? null : d.externalUrl,
+        };
+      }),
     pages: Object.fromEntries((pages.docs as any[]).map((p) => [p.section, Object.fromEntries(LOCALES.map((l) => [l, p.body?.[l] ?? null]))])),
   };
 }

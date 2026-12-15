@@ -1,0 +1,206 @@
+// openinfo.uz’dan hisobotlar va muhim faktlarni avtomatik olish (ochiq API, kalitsiz).
+// Har bir yozuv “Aksiyadorlar hujjatlari”ga bir marta qo‘shiladi (openinfoKey — takrorlanmaydi);
+// keyin admin panelda nomini o‘zgartirish yoki yashirish mumkin — sinxronlash ularga tegmaydi.
+//   Hisobotlar (choraklik/yillik, NSBU va MSFO) — PDF yuklab olinadi va “Hujjat fayllari”ga saqlanadi.
+//   Muhim faktlar — PDF yo‘q: ro‘yxatda 4 tilda nomi, bosilganda openinfo.uz’dagi rasmiy sahifa ochiladi.
+import fs from "node:fs";
+import path from "node:path";
+import type { Payload } from "payload";
+
+const BASE = "https://openinfo.uz";
+export const OPENINFO_ORG_ID = 609; // “AGRO FINANS LIZING” AJ
+const SEARCH = "AGRO FINANS LIZING";
+const UA = { "User-Agent": "Mozilla/5.0 (compatible; site-sync/1.0)", Accept: "application/json" };
+
+type L4 = { uz: string; ru: string; en: string };
+
+/** Muhim fakt turlari (openinfo.uz raqami bo‘yicha) — 4 tildagi nomi va saytdagi bo‘limi. ЎЗ — O‘Z dan avtomatik. */
+const FACTS: Record<number, L4 & { section?: string }> = {
+  1: { uz: "Emitent nomining o‘zgarishi", ru: "Изменение наименования эмитента", en: "Change of the issuer’s name" },
+  2: { uz: "Emitent manzili, elektron pochtasi yoki veb-saytining o‘zgarishi", ru: "Изменение адреса, электронной почты или веб-сайта эмитента", en: "Change of the issuer’s address, e-mail or website" },
+  6: { uz: "Emitentning yuqori boshqaruv organi qarorlari", ru: "Решения высшего органа управления эмитента", en: "Decisions of the issuer’s supreme governing body" },
+  8: { uz: "Kuzatuv kengashi, taftish komissiyasi yoki ijroiya organi tarkibidagi o‘zgarishlar", ru: "Изменения в составе наблюдательного совета, ревизионной комиссии или исполнительного органа", en: "Changes in the supervisory board, audit commission or executive body" },
+  11: { uz: "Sho‘ba xo‘jalik jamiyatlari ro‘yxatidagi o‘zgarishlar", ru: "Изменения в перечне дочерних хозяйственных обществ", en: "Changes in the list of subsidiaries" },
+  12: { uz: "Qaram xo‘jalik jamiyatlari ro‘yxatidagi o‘zgarishlar", ru: "Изменения в перечне зависимых хозяйственных обществ", en: "Changes in the list of dependent companies" },
+  19: { uz: "Aktivlar qiymatining 10 foizidan ortiq bitim", ru: "Сделка на сумму более 10% стоимости активов", en: "Transaction exceeding 10% of assets" },
+  20: { uz: "Yirik bitim", ru: "Крупная сделка", en: "Major transaction" },
+  21: { uz: "Affillangan shaxs bilan bitim tuzilishi", ru: "Заключение сделки с аффилированным лицом", en: "Transaction with an affiliated person" },
+  25: { uz: "Qimmatli qog‘ozlar chiqarilishi", ru: "Выпуск ценных бумаг", en: "Issue of securities" },
+  30: { uz: "Aksiyalarning 10 foiz va undan ortig‘iga egalik qilishdagi o‘zgarishlar", ru: "Изменения во владении 10% и более акций", en: "Changes in ownership of 10% or more of shares" },
+  32: { uz: "Qimmatli qog‘ozlar bo‘yicha daromad hisoblanishi", ru: "Начисление доходов по ценным бумагам", en: "Accrual of income on securities", section: "dividendlar" },
+  36: { uz: "Affillangan shaxslar ro‘yxatidagi o‘zgarishlar", ru: "Изменения в списке аффилированных лиц", en: "Changes in the list of affiliated persons", section: "affillangan-shaxslar" },
+  41: { uz: "Kuzatuv kengashining dividend to‘lash bo‘yicha tavsiyasi", ru: "Рекомендация наблюдательного совета по выплате дивидендов", en: "Supervisory board recommendation on dividends", section: "dividendlar" },
+  42: { uz: "Dividendlar to‘lanishi", ru: "Выплата дивидендов", en: "Payment of dividends", section: "dividendlar" },
+  43: { uz: "Qimmatli qog‘ozlarning 35 foiziga egalik qilish", ru: "Владение 35% ценных бумаг", en: "Ownership of 35% of securities" },
+  44: { uz: "Ustav kapitalining 20 foizidan ortiq aksiyalar paketini sotib olish", ru: "Приобретение пакета акций более 20% уставного капитала", en: "Acquisition of a stake over 20% of share capital" },
+  45: { uz: "50 foizdan ortiq aksiyaga ega aksiyadorning aksiyalarni sotib olish taklifi", ru: "Предложение о выкупе акций акционером, владеющим более 50% акций", en: "Buyback offer by a shareholder holding over 50% of shares" },
+};
+
+type Fact = { id: number; pub_date: string; fact_title: string | null; fact_short_title: string | null; fact_number: number; object_id: number; organization: number };
+type Report = {
+  id: number; object_id: number | null; pub_date: string; report_type: string; pdf_url?: string | null;
+  properties?: { report_type?: string | null; org_type?: string | null } | null; organization_name?: string;
+};
+
+async function getJson<T>(url: string): Promise<T> {
+  const r = await fetch(url, { headers: UA, signal: AbortSignal.timeout(60_000) });
+  if (!r.ok) throw new Error(`${r.status} ${url}`);
+  return (await r.json()) as T;
+}
+
+async function all<T>(endpoint: string): Promise<T[]> {
+  const out: T[] = [];
+  for (let page = 1; page <= 50; page++) {
+    const d = await getJson<{ results: T[]; total_pages?: number; next?: string | null }>(
+      `${BASE}${endpoint}?page=${page}&page_size=100&search=${encodeURIComponent(SEARCH)}`,
+    );
+    out.push(...d.results);
+    if (!d.next || (d.total_pages && page >= d.total_pages)) break;
+  }
+  return out;
+}
+
+const isOurs = (name?: string) => !!name && /AGRO\s+FINANS\s+LIZING/i.test(name);
+
+/** Hisobot davri: openinfo.uz faqat e’lon sanasini beradi. Choraklik — yil ichidagi tartibi bo‘yicha (1–3-chorak),
+ *  yillik — o‘tgan yil uchun (yanvar–fevralda e’lon qilingani — undan oldingi yil uchun). */
+function periods(reports: Report[]) {
+  const res = new Map<number, { year: number; period: "year" | "q1" | "q2" | "q3" | "q4" }>();
+  const quarters = reports.filter((r) => r.properties?.report_type === "quarter").sort((a, b) => a.pub_date.localeCompare(b.pub_date));
+  const byYear = new Map<number, Report[]>();
+  for (const r of quarters) {
+    const y = Number(r.pub_date.slice(0, 4));
+    byYear.set(y, [...(byYear.get(y) ?? []), r]);
+  }
+  for (const [y, list] of byYear) {
+    list.forEach((r, i) => {
+      const m = Number(r.pub_date.slice(5, 7));
+      const q = list.length <= 3 ? i + 1 : m <= 3 ? 4 : Math.min(3, Math.floor((m - 1) / 3));
+      res.set(r.id, q === 4 ? { year: y - 1, period: "q4" } : { year: y, period: `q${q}` as "q1" | "q2" | "q3" });
+    });
+  }
+  for (const r of reports.filter((x) => x.properties?.report_type === "annual")) {
+    const y = Number(r.pub_date.slice(0, 4)), m = Number(r.pub_date.slice(5, 7));
+    res.set(r.id, { year: m <= 2 ? y - 2 : y - 1, period: "year" });
+  }
+  return res;
+}
+
+function reportTitle(r: Report, year: number, period: string): L4 {
+  const msfo = r.report_type === "MSFO";
+  if (period === "year")
+    return msfo
+      ? { uz: `${year}-yil uchun MHXS bo‘yicha yillik moliyaviy hisobot`, ru: `Годовая финансовая отчётность по МСФО за ${year} год`, en: `IFRS annual financial statements for ${year}` }
+      : { uz: `${year}-yil uchun yillik hisobot`, ru: `Годовой отчёт за ${year} год`, en: `Annual report for ${year}` };
+  const q = period.slice(1);
+  return { uz: `${year}-yil ${q}-chorak hisoboti`, ru: `Квартальный отчёт за ${q} квартал ${year} года`, en: `Quarterly report for Q${q} ${year}` };
+}
+
+const day = (s: string) => s.slice(0, 10);
+
+/** Bitta jarayon ishlashi uchun qulf (cPanel’da bir nechta Node jarayoni bo‘lishi mumkin) */
+function lock(): (() => void) | null {
+  const db = (process.env.DATABASE_URI || "file:./data/cms.db").replace(/^file:/, "");
+  const dir = path.join(path.dirname(db), ".openinfo-sync.lock");
+  try {
+    fs.mkdirSync(dir);
+  } catch {
+    try {
+      if (Date.now() - fs.statSync(dir).mtimeMs < 30 * 60 * 1000) return null;
+      fs.rmSync(dir, { recursive: true, force: true });
+      fs.mkdirSync(dir);
+    } catch {
+      return null;
+    }
+  }
+  return () => fs.rmSync(dir, { recursive: true, force: true });
+}
+
+export type SyncResult = { facts: number; reports: number; skipped: number; errors: string[] };
+
+export async function syncOpeninfo(payload: Payload): Promise<SyncResult | null> {
+  const release = lock();
+  if (!release) return null;
+  const res: SyncResult = { facts: 0, reports: 0, skipped: 0, errors: [] };
+  try {
+    const existing = await payload.find({
+      collection: "documents", where: { openinfoKey: { exists: true } }, limit: 10_000, pagination: false, depth: 0, select: { openinfoKey: true },
+    });
+    const have = new Set((existing.docs as { openinfoKey?: string | null }[]).map((d) => d.openinfoKey).filter(Boolean));
+    const ctx = { context: { openinfoSync: true } };
+
+    // 1. Muhim faktlar
+    const facts = (await all<Fact>("/api/v2/disclosure/facts/")).filter((f) => f.organization === OPENINFO_ORG_ID);
+    for (const f of facts) {
+      const key = `fact:${f.fact_number}:${f.object_id}`;
+      if (have.has(key)) { res.skipped++; continue; }
+      const meta = FACTS[f.fact_number];
+      const title = meta
+        ? { uz: meta.uz, ru: meta.ru, en: meta.en }
+        : { uz: `Muhim fakt №${f.fact_number}`, ru: f.fact_title || `Существенный факт №${f.fact_number}`, en: `Material fact No. ${f.fact_number}` };
+      try {
+        await payload.create({
+          collection: "documents", ...ctx,
+          data: {
+            title, section: (meta?.section ?? "muhim-faktlar") as never, docType: "fact", year: Number(f.pub_date.slice(0, 4)), publishedAt: day(f.pub_date),
+            externalUrl: `${BASE}/uz/facts/${f.fact_number}/${f.object_id}`, source: "openinfo", openinfoKey: key,
+          } as never,
+        });
+        have.add(key);
+        res.facts++;
+      } catch (e) {
+        res.errors.push(`${key}: ${(e as Error).message}`);
+      }
+    }
+
+    // 2. Hisobotlar (PDF)
+    const reports = (await all<Report>("/api/v2/reports/main/")).filter((r) => isOurs(r.organization_name) && r.properties?.report_type);
+    const per = periods(reports);
+    for (const r of reports) {
+      const key = `report:${r.report_type}:${r.id}`;
+      if (have.has(key)) { res.skipped++; continue; }
+      const p = per.get(r.id);
+      if (!p) continue;
+      try {
+        const pdfUrl = r.pdf_url || `${BASE}/ru/reports/to_pdf${r.id}/`;
+        const pdf = await fetch(pdfUrl, { headers: { "User-Agent": UA["User-Agent"] }, signal: AbortSignal.timeout(120_000) });
+        const buf = Buffer.from(await pdf.arrayBuffer());
+        if (!pdf.ok || buf.subarray(0, 4).toString() !== "%PDF") throw new Error(`PDF olinmadi (${pdf.status})`);
+        const type = p.period === "year" ? "annual" : "quarterly";
+        const name = `${p.year}-${type}-${p.period === "year" ? (r.report_type === "MSFO" ? "msfo" : "nsbu") : p.period}.pdf`;
+        const file = await payload.create({ collection: "files", data: {}, file: { data: buf, mimetype: "application/pdf", name, size: buf.length } });
+        await payload.create({
+          collection: "documents", ...ctx,
+          data: {
+            title: reportTitle(r, p.year, p.period), section: "moliyaviy-hisobotlar", docType: type, year: p.year, period: p.period,
+            publishedAt: day(r.pub_date), file: file.id, source: "openinfo", openinfoKey: key,
+          } as never,
+        });
+        have.add(key);
+        res.reports++;
+      } catch (e) {
+        res.errors.push(`${key}: ${(e as Error).message}`);
+      }
+    }
+    return res;
+  } finally {
+    release();
+  }
+}
+
+/** Server ishga tushganda (1 daqiqadan keyin) va har 6 soatda. OPENINFO_SYNC=off — o‘chirish. */
+export function scheduleOpeninfoSync(payload: Payload) {
+  if (process.env.OPENINFO_SYNC === "off" || process.env.NEXT_PHASE === "phase-production-build" || process.env.NODE_ENV !== "production") return;
+  const run = async () => {
+    try {
+      const r = await syncOpeninfo(payload);
+      if (r && (r.facts || r.reports || r.errors.length))
+        payload.logger.info(`openinfo.uz: +${r.facts} fakt, +${r.reports} hisobot${r.errors.length ? `, ${r.errors.length} xato: ${r.errors.slice(0, 3).join("; ")}` : ""}`);
+    } catch (e) {
+      payload.logger.warn(`openinfo.uz sinxronlash xatosi: ${(e as Error).message} — 30 daqiqadan keyin qayta urinadi`);
+      setTimeout(run, 30 * 60 * 1000).unref();
+    }
+  };
+  setTimeout(run, 60_000).unref();
+  setInterval(run, 6 * 60 * 60 * 1000).unref();
+}

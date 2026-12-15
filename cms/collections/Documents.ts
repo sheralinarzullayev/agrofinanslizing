@@ -8,7 +8,14 @@ export { SECTIONS, DOC_TYPES } from "@/lib/sh-meta";
 export const Documents: CollectionConfig = {
   slug: "documents",
   labels: { singular: "Aksiyadorlar hujjati", plural: "Aksiyadorlar hujjatlari" },
-  admin: { useAsTitle: "titleAdmin", description: TR_DESCRIPTION, group: "Ochiq ma’lumotlar", defaultColumns: ["titleAdmin", "section", "docType", "year", "publishedAt"] },
+  admin: {
+    useAsTitle: "titleAdmin",
+    description:
+      "Hisobotlar va muhim faktlar openinfo.uz’dan avtomatik olinadi (har 6 soatda; manba — “openinfo.uz”). Qo‘lda faqat openinfo.uz’da yo‘q hujjatlarni yuklang. " +
+      TR_DESCRIPTION,
+    group: "Ochiq ma’lumotlar",
+    defaultColumns: ["titleAdmin", "section", "docType", "year", "publishedAt", "source", "hidden"],
+  },
   defaultSort: "-publishedAt",
   access: { read: () => true },
   hooks: { ...revalidateHooks, beforeChange: [autoOzCollection, setTitleAdmin] },
@@ -24,6 +31,21 @@ export const Documents: CollectionConfig = {
       { name: "period", type: "select", label: "Davr", options: PERIODS.map((v) => ({ value: v, label: v === "year" ? "Yil" : v.toUpperCase() })) },
       { name: "publishedAt", type: "date", label: "Nashr sanasi", required: true, admin: { date: { pickerAppearance: "dayOnly", displayFormat: "dd.MM.yyyy" } } },
     ] },
-    { name: "file", type: "upload", relationTo: "files", label: "PDF fayl", required: true },
+    {
+      name: "file", type: "upload", relationTo: "files", label: "PDF fayl",
+      validate: (v: unknown, { siblingData }: { siblingData?: { externalUrl?: string | null } }) =>
+        !!v || !!siblingData?.externalUrl || "PDF fayl yoki tashqi havola kerak",
+    },
+    {
+      name: "externalUrl", type: "text", label: "Tashqi havola (PDF o‘rniga, masalan openinfo.uz’dagi fakt sahifasi)",
+      validate: (v: unknown) => !v || /^https:\/\/\S+$/.test(String(v)) || "Havola https:// bilan boshlanishi kerak",
+    },
+    { name: "hidden", type: "checkbox", label: "Saytda ko‘rsatilmasin", defaultValue: false, admin: { position: "sidebar", description: "Belgilansa hujjat saytdan yashiriladi, lekin o‘chirilmaydi." } },
+    {
+      name: "source", type: "select", label: "Manba", defaultValue: "manual", index: true,
+      options: [{ label: "Qo‘lda yuklangan", value: "manual" }, { label: "openinfo.uz (avtomatik)", value: "openinfo" }],
+      admin: { position: "sidebar", readOnly: true },
+    },
+    { name: "openinfoKey", type: "text", label: "openinfo.uz ID", unique: true, admin: { position: "sidebar", readOnly: true, condition: (d) => !!d?.openinfoKey } },
   ],
 };

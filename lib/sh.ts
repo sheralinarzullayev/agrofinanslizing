@@ -7,6 +7,16 @@ export { docTitleOf };
 export type DocView = {
   id: string; title: string; url: string; filename: string; section: string; sectionLabel: string;
   docType: string; typeLabel: string; year: number; periodLabel: string | null; date: string; sizeLabel: string | null;
+  /** Tashqi sahifa (openinfo.uz) — PDF o‘rniga shu havola ochiladi */
+  external: { url: string; label: string } | null;
+};
+
+// openinfo.uz tillari: uz, ru, en (kirill o‘zbekcha yo‘q — uz)
+const OI_LANG: Record<Locale, string> = { uz: "uz", oz: "uz", ru: "ru", en: "en" };
+const OI_LABEL: Record<Locale, string> = { uz: "openinfo.uz’da ko‘rish", oz: "openinfo.uz’да кўриш", ru: "Смотреть на openinfo.uz", en: "View on openinfo.uz" };
+const externalOf = (url: string, l: Locale) => {
+  const m = /^https:\/\/openinfo\.uz\/(uz|ru|en|oz)(\/.*)$/.exec(url);
+  return { url: m ? `https://openinfo.uz/${OI_LANG[l]}${m[2]}` : url, label: m ? OI_LABEL[l] : url.replace(/^https:\/\/(www\.)?([^/]+).*$/, "$2") };
 };
 
 const ddmmyyyy = (iso: string) => (iso ? iso.split("-").reverse().join(".") : "");
@@ -20,5 +30,6 @@ export function docView(doc: ShDoc, l: Locale, d: Dict): DocView {
     docType: doc.docType, typeLabel: (d.sh.types as Record<string, string>)[doc.docType] ?? doc.docType,
     year: doc.year, periodLabel: doc.period ? (d.sh.periods as Record<string, string>)[doc.period] ?? null : null,
     date: ddmmyyyy(doc.publishedAt), sizeLabel: size(doc.size, d),
+    external: doc.external ? externalOf(doc.external, l) : null,
   };
 }

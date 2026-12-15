@@ -23,6 +23,7 @@ import { Partners } from "./cms/globals/Partners";
 import { siteTextsGlobals, seedSiteTexts } from "./cms/globals/SiteTexts";
 import { migrations } from "./cms/migrations";
 import { importLegacy, formatReport } from "./cms/legacy-import";
+import { scheduleOpeninfoSync } from "./cms/openinfo";
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -73,6 +74,7 @@ export default buildConfig({
   ],
   onInit: async (payload) => {
     try { await seedSiteTexts(payload); } catch (e) { payload.logger.error(e, "Sayt matnlari: seed/sync xatosi"); }
+    scheduleOpeninfoSync(payload);
     const email = process.env.ADMIN_EMAIL, password = process.env.ADMIN_PASSWORD;
     if (!email || !password || password.length < 12) return;
     const { totalDocs } = await payload.count({ collection: "users" });
@@ -82,6 +84,7 @@ export default buildConfig({
   },
   sharp,
   graphQL: { disable: true },
+  telemetry: false, // Payload’ga foydalanish statistikasi yuborilmaydi
   typescript: { outputFile: path.resolve(dirname, "cms/payload-types.ts") },
   upload: { limits: { fileSize: 20 * 1024 * 1024 } },
   plugins: [

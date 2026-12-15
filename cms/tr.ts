@@ -108,6 +108,8 @@ export function latinToCyrillic(s: string): string {
   if (!s) return s;
   return s
     .split(KEEP)
+    // kirillda yil defissiz: 2026-yil → 2026 йил (2026-yilgi → 2026 йилги)
+    .map((part, i) => (i % 2 === 1 ? part : part.replace(/(\d)-(yil)/gi, "$1 $2")))
     .map((part, i) => (i % 2 === 1 ? part : part.replace(/[A-Za-z][A-Za-z0-9‘’ʻʼ'`]*/g, (m) => {
       // Telegram’da → Telegram’да; AJ’dagi → АЖдаги
       const sep = /^([A-Za-z0-9]+)[’']([a-z‘’ʻʼ'`]+)$/.exec(m);

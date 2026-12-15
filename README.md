@@ -44,5 +44,6 @@ BASE=http://localhost:3000 npm run a11y   # axe-core WCAG 2.1 AA, sitemap’dagi
 - 5 ta noto‘g‘ri urinishdan keyin hisob vaqtincha bloklanadi.
 - Tahrirlanadi: modellar (narx, xususiyat, fotogalereya, ko‘rinish), aksiyalar (sanalar, modellar), lizing shartlari (tasdiq belgilari, sug‘urta, muddatidan oldin to‘lash), kompaniya rekvizitlari va aloqa, yangiliklar, vakansiyalar, hujjatlar (PDF), aksiyadorlar bo‘limlari, saytdagi fotolar (hero, kompaniya, agro, OG).
 - Saqlangandan keyin sayt avtomatik yangilanadi (keshi tozalanadi).
+- **openinfo.uz’dan avtomatik**: choraklik/yillik hisobotlar (PDF) va muhim faktlar server ishga tushgandan 1 daqiqa o‘tib va har 6 soatda olinadi (`cms/openinfo.ts`; qo‘lda: `npm run openinfo-sync`; o‘chirish: `OPENINFO_SYNC=off`). Faktlar — 4 tilda nomi va openinfo.uz’dagi rasmiy sahifaga havola; hisobotlar — “Hujjat fayllari”ga saqlanadi. Eski qo‘lda yuklangan hisobot/faktlar yashirilgan (“Saytda ko‘rsatilmasin”), o‘chirilmagan.
 - `content/settings.json` va `content/models.ts` — faqat boshlang‘ich (seed) ma’lumot; ishga tushgandan keyin hammasi admin paneldan.
 - Interfeys matnlari: `dictionaries/{uz,oz,ru,en}.ts`

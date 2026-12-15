@@ -454,7 +454,7 @@ export interface Vacancy {
   createdAt: string;
 }
 /**
- * Har bir matn 4 tilda yonma-yon: O‘Z, ЎЗ, РУ, EN. ЎЗ (kirill) O‘Z dan avtomatik yoziladi — bo‘sh qoldiring yoki O‘Z ni o‘zgartiring; ЎЗ ni o‘zingiz tahrirlasangiz, saqlanadi. Bo‘sh qolgan РУ/EN — saytda O‘Z matni ko‘rsatiladi.
+ * Hisobotlar va muhim faktlar openinfo.uz’dan avtomatik olinadi (har 6 soatda; manba — “openinfo.uz”). Qo‘lda faqat openinfo.uz’da yo‘q hujjatlarni yuklang. Har bir matn 4 tilda yonma-yon: O‘Z, ЎЗ, РУ, EN. ЎЗ (kirill) O‘Z dan avtomatik yoziladi — bo‘sh qoldiring yoki O‘Z ni o‘zgartiring; ЎЗ ni o‘zingiz tahrirlasangiz, saqlanadi. Bo‘sh qolgan РУ/EN — saytda O‘Z matni ko‘rsatiladi.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "documents".
@@ -492,7 +492,14 @@ export interface Document {
   year: number;
   period?: ('year' | 'q1' | 'q2' | 'q3' | 'q4') | null;
   publishedAt: string;
-  file: number | File;
+  file?: (number | null) | File;
+  externalUrl?: string | null;
+  /**
+   * Belgilansa hujjat saytdan yashiriladi, lekin o‘chirilmaydi.
+   */
+  hidden?: boolean | null;
+  source?: ('manual' | 'openinfo') | null;
+  openinfoKey?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -904,6 +911,10 @@ export interface DocumentsSelect<T extends boolean = true> {
   period?: T;
   publishedAt?: T;
   file?: T;
+  externalUrl?: T;
+  hidden?: T;
+  source?: T;
+  openinfoKey?: T;
   updatedAt?: T;
   createdAt?: T;
 }
