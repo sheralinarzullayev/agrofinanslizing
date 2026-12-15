@@ -3,7 +3,6 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { NextResponse, type NextRequest } from "next/server";
 import { getData } from "@/lib/cms";
-import { isLocale } from "@/lib/i18n";
 
 export const runtime = "nodejs";
 
@@ -30,15 +29,11 @@ const loadFonts = () => (fonts ??= als().catch(() => manrope()));
 let logo: Promise<string> | null = null;
 const logoWhite = () => (logo ??= readFile(join(process.cwd(), "public/logo-white.svg")).then((b) => `data:image/svg+xml;base64,${b.toString("base64")}`));
 
-const tagline = { uz: "Elektromobil lizingi · 2006-yildan", oz: "Электромобиль лизинги · 2006 йилдан", ru: "Лизинг электромобилей · с 2006 года", en: "Electric car leasing · since 2006" } as const;
-
 // Ijtimoiy tarmoqlar uchun 1200×630 rasm: /api/og/?lang=uz&t=Sarlavha
 export async function GET(req: NextRequest) {
   const { site } = await getData();
   if (site.photos.og) return NextResponse.redirect(new URL(site.photos.og.large, req.url), 307);
 
-  const lang = req.nextUrl.searchParams.get("lang") ?? "uz";
-  const l = isLocale(lang) ? lang : "uz";
   const title = (req.nextUrl.searchParams.get("t") || "Agro Finans Lizing").slice(0, 110);
   const size = title.length > 60 ? 50 : title.length > 36 ? 60 : 70;
 
@@ -48,8 +43,7 @@ export async function GET(req: NextRequest) {
         {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
         <img src={await logoWhite()} width={438} height={50} />
         <div style={{ display: "flex", fontSize: size, fontWeight: 800, lineHeight: 1.15, maxWidth: 1000 }}>{title}</div>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 26, fontWeight: 700, color: "rgba(255,255,255,0.9)" }}>
-          <span>{tagline[l]}</span>
+        <div style={{ display: "flex", justifyContent: "flex-end", alignItems: "center", fontSize: 26, fontWeight: 700, color: "rgba(255,255,255,0.9)" }}>
           <span style={{ color: "#fff" }}>{site.company.phoneDisplay}</span>
         </div>
       </div>
