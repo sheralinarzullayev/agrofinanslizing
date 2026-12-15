@@ -14,6 +14,7 @@ import { Photo } from "@/components/Photo";
 import { Faq } from "@/components/Faq";
 import { LogoMarquee } from "@/components/LogoMarquee";
 import { ContactCta } from "@/components/ContactCta";
+import { OfficeMap } from "@/components/OfficeMap";
 import { TrackLink } from "@/components/TrackLink";
 import { PromoBanner } from "@/components/PromoBanner";
 import { Rich, Todo } from "@/components/Rich";
@@ -211,6 +212,9 @@ export default async function Home({ params }: { params: Promise<{ lang: Locale 
       <section className="section" aria-label={d.bottomCta.title}>
         <div className="container-x"><ContactCta lang={lang} place="home_bottom" /></div>
       </section>
+
+      {/* 13. Ofis xaritada */}
+      <OfficeMap lang={lang} />
     </>
   );
 }
