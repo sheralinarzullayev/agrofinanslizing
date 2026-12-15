@@ -3,7 +3,7 @@ import { revalidateHooks } from "../hooks";
 import { autoOzCollection, tr } from "../tr";
 import { mediaDir } from "../media-dir";
 
-// Alt-matn yozilmasa — fayl nomidan (byd-qin-ev-1.webp → “Byd qin ev 1”); ЎЗ undan avtomatik, RU/EN bo‘sh bo‘lsa saytda UZ
+// Alt-matn yozilmasa — fayl nomidan (byd-qin-ev-1.webp → “Byd qin ev 1”); ЎЗ undan avtomatik, РУ/EN bo‘sh bo‘lsa saytda O‘Z
 const altFromFilename: CollectionBeforeValidateHook = ({ data, req, originalDoc }) => {
   if (!data) return data;
   const alt = { ...(originalDoc?.alt ?? {}), ...(data.alt ?? {}) };
@@ -31,5 +31,5 @@ export const Media: CollectionConfig = {
     ],
   },
   hooks: { ...revalidateHooks, beforeValidate: [altFromFilename], beforeChange: [autoOzCollection] },
-  fields: [tr("alt", "Alt-matn (tavsif, ixtiyoriy)", { description: "Bitta rasm barcha tillarda ishlatiladi. Tavsif yozilmasa — fayl nomidan olinadi; ЎЗ avtomatik, bo‘sh RU/EN o‘rniga UZ ko‘rsatiladi." })],
+  fields: [tr("alt", "Alt-matn (tavsif, ixtiyoriy)", { description: "Bitta rasm barcha tillarda ishlatiladi. Tavsif yozilmasa — fayl nomidan olinadi; ЎЗ avtomatik, bo‘sh РУ/EN o‘rniga O‘Z ko‘rsatiladi." })],
 };

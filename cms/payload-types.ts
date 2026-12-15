@@ -198,7 +198,7 @@ export interface CarModel {
 export interface Media {
   id: number;
   /**
-   * Bitta rasm barcha tillarda ishlatiladi. Tavsif yozilmasa — fayl nomidan olinadi; ЎЗ avtomatik, bo‘sh RU/EN o‘rniga UZ ko‘rsatiladi.
+   * Bitta rasm barcha tillarda ishlatiladi. Tavsif yozilmasa — fayl nomidan olinadi; ЎЗ avtomatik, bo‘sh РУ/EN o‘rniga O‘Z ko‘rsatiladi.
    */
   alt?: {
     uz?: string | null;
@@ -251,7 +251,7 @@ export interface Promotion {
     en?: string | null;
   };
   /**
-   * UZ sarlavhadan avtomatik
+   * O‘Z sarlavhadan avtomatik
    */
   titleAdmin?: string | null;
   slug: string;
@@ -264,7 +264,7 @@ export interface Promotion {
   createdAt: string;
 }
 /**
- * Har bir matn 4 tilda yonma-yon: UZ, ЎЗ, RU, EN. ЎЗ (kirill) UZ dan avtomatik yoziladi — bo‘sh qoldiring yoki UZ ni o‘zgartiring; ЎЗ ni o‘zingiz tahrirlasangiz, saqlanadi. Bo‘sh qolgan RU/EN — saytda UZ matni ko‘rsatiladi.
+ * Har bir matn 4 tilda yonma-yon: O‘Z, ЎЗ, РУ, EN. ЎЗ (kirill) O‘Z dan avtomatik yoziladi — bo‘sh qoldiring yoki O‘Z ni o‘zgartiring; ЎЗ ni o‘zingiz tahrirlasangiz, saqlanadi. Bo‘sh qolgan РУ/EN — saytda O‘Z matni ko‘rsatiladi.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "news".
@@ -278,7 +278,7 @@ export interface News {
     en?: string | null;
   };
   /**
-   * UZ sarlavhadan avtomatik
+   * O‘Z sarlavhadan avtomatik
    */
   titleAdmin?: string | null;
   slug: string;
@@ -358,7 +358,7 @@ export interface News {
   _status?: ('draft' | 'published') | null;
 }
 /**
- * Har bir matn 4 tilda yonma-yon: UZ, ЎЗ, RU, EN. ЎЗ (kirill) UZ dan avtomatik yoziladi — bo‘sh qoldiring yoki UZ ni o‘zgartiring; ЎЗ ni o‘zingiz tahrirlasangiz, saqlanadi. Bo‘sh qolgan RU/EN — saytda UZ matni ko‘rsatiladi.
+ * Har bir matn 4 tilda yonma-yon: O‘Z, ЎЗ, РУ, EN. ЎЗ (kirill) O‘Z dan avtomatik yoziladi — bo‘sh qoldiring yoki O‘Z ni o‘zgartiring; ЎЗ ni o‘zingiz tahrirlasangiz, saqlanadi. Bo‘sh qolgan РУ/EN — saytda O‘Z matni ko‘rsatiladi.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "vacancies".
@@ -372,7 +372,7 @@ export interface Vacancy {
     en?: string | null;
   };
   /**
-   * UZ sarlavhadan avtomatik
+   * O‘Z sarlavhadan avtomatik
    */
   titleAdmin?: string | null;
   active?: boolean | null;
@@ -454,7 +454,7 @@ export interface Vacancy {
   createdAt: string;
 }
 /**
- * Har bir matn 4 tilda yonma-yon: UZ, ЎЗ, RU, EN. ЎЗ (kirill) UZ dan avtomatik yoziladi — bo‘sh qoldiring yoki UZ ni o‘zgartiring; ЎЗ ni o‘zingiz tahrirlasangiz, saqlanadi. Bo‘sh qolgan RU/EN — saytda UZ matni ko‘rsatiladi.
+ * Har bir matn 4 tilda yonma-yon: O‘Z, ЎЗ, РУ, EN. ЎЗ (kirill) O‘Z dan avtomatik yoziladi — bo‘sh qoldiring yoki O‘Z ni o‘zgartiring; ЎЗ ni o‘zingiz tahrirlasangiz, saqlanadi. Bo‘sh qolgan РУ/EN — saytda O‘Z matni ko‘rsatiladi.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "documents".
@@ -468,7 +468,7 @@ export interface Document {
     en?: string | null;
   };
   /**
-   * UZ sarlavhadan avtomatik
+   * O‘Z sarlavhadan avtomatik
    */
   titleAdmin?: string | null;
   section:
@@ -1193,7 +1193,7 @@ export interface Partner {
   createdAt?: string | null;
 }
 /**
- * Har bir matn 4 tilda yonma-yon: UZ, ЎЗ, RU, EN. ЎЗ (kirill) UZ dan avtomatik yoziladi (o‘zingiz tahrirlasangiz — saqlanadi). Bo‘sh qoldirilgan maydon — standart matn. {model}, {x} kabi jingalak qavsdagi so‘zlarni o‘chirmang — ular o‘rniga avtomatik qiymat qo‘yiladi. [TO‘LDIRING] / [TASDIQLANG] belgilarini haqiqiy matn bilan almashtiring. Maydon sarlavhasi — asl o‘zbekcha matn.
+ * Har bir matn 4 tilda yonma-yon: O‘Z, ЎЗ, РУ, EN. ЎЗ (kirill) O‘Z dan avtomatik yoziladi (o‘zingiz tahrirlasangiz — saqlanadi). Bo‘sh qoldirilgan maydon — standart matn. {model}, {x} kabi jingalak qavsdagi so‘zlarni o‘chirmang — ular o‘rniga avtomatik qiymat qo‘yiladi. [TO‘LDIRING] / [TASDIQLANG] belgilarini haqiqiy matn bilan almashtiring. Maydon sarlavhasi — asl o‘zbekcha matn.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "texts-general".
@@ -1722,7 +1722,7 @@ export interface TextsGeneral {
   createdAt?: string | null;
 }
 /**
- * Har bir matn 4 tilda yonma-yon: UZ, ЎЗ, RU, EN. ЎЗ (kirill) UZ dan avtomatik yoziladi (o‘zingiz tahrirlasangiz — saqlanadi). Bo‘sh qoldirilgan maydon — standart matn. {model}, {x} kabi jingalak qavsdagi so‘zlarni o‘chirmang — ular o‘rniga avtomatik qiymat qo‘yiladi. [TO‘LDIRING] / [TASDIQLANG] belgilarini haqiqiy matn bilan almashtiring. Maydon sarlavhasi — asl o‘zbekcha matn.
+ * Har bir matn 4 tilda yonma-yon: O‘Z, ЎЗ, РУ, EN. ЎЗ (kirill) O‘Z dan avtomatik yoziladi (o‘zingiz tahrirlasangiz — saqlanadi). Bo‘sh qoldirilgan maydon — standart matn. {model}, {x} kabi jingalak qavsdagi so‘zlarni o‘chirmang — ular o‘rniga avtomatik qiymat qo‘yiladi. [TO‘LDIRING] / [TASDIQLANG] belgilarini haqiqiy matn bilan almashtiring. Maydon sarlavhasi — asl o‘zbekcha matn.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "texts-home".
@@ -2316,7 +2316,7 @@ export interface TextsHome {
   createdAt?: string | null;
 }
 /**
- * Har bir matn 4 tilda yonma-yon: UZ, ЎЗ, RU, EN. ЎЗ (kirill) UZ dan avtomatik yoziladi (o‘zingiz tahrirlasangiz — saqlanadi). Bo‘sh qoldirilgan maydon — standart matn. {model}, {x} kabi jingalak qavsdagi so‘zlarni o‘chirmang — ular o‘rniga avtomatik qiymat qo‘yiladi. [TO‘LDIRING] / [TASDIQLANG] belgilarini haqiqiy matn bilan almashtiring. Maydon sarlavhasi — asl o‘zbekcha matn.
+ * Har bir matn 4 tilda yonma-yon: O‘Z, ЎЗ, РУ, EN. ЎЗ (kirill) O‘Z dan avtomatik yoziladi (o‘zingiz tahrirlasangiz — saqlanadi). Bo‘sh qoldirilgan maydon — standart matn. {model}, {x} kabi jingalak qavsdagi so‘zlarni o‘chirmang — ular o‘rniga avtomatik qiymat qo‘yiladi. [TO‘LDIRING] / [TASDIQLANG] belgilarini haqiqiy matn bilan almashtiring. Maydon sarlavhasi — asl o‘zbekcha matn.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "texts-pages".
@@ -2972,7 +2972,7 @@ export interface TextsPage {
   createdAt?: string | null;
 }
 /**
- * Har bir matn 4 tilda yonma-yon: UZ, ЎЗ, RU, EN. ЎЗ (kirill) UZ dan avtomatik yoziladi (o‘zingiz tahrirlasangiz — saqlanadi). Bo‘sh qoldirilgan maydon — standart matn. {model}, {x} kabi jingalak qavsdagi so‘zlarni o‘chirmang — ular o‘rniga avtomatik qiymat qo‘yiladi. [TO‘LDIRING] / [TASDIQLANG] belgilarini haqiqiy matn bilan almashtiring. Maydon sarlavhasi — asl o‘zbekcha matn.
+ * Har bir matn 4 tilda yonma-yon: O‘Z, ЎЗ, РУ, EN. ЎЗ (kirill) O‘Z dan avtomatik yoziladi (o‘zingiz tahrirlasangiz — saqlanadi). Bo‘sh qoldirilgan maydon — standart matn. {model}, {x} kabi jingalak qavsdagi so‘zlarni o‘chirmang — ular o‘rniga avtomatik qiymat qo‘yiladi. [TO‘LDIRING] / [TASDIQLANG] belgilarini haqiqiy matn bilan almashtiring. Maydon sarlavhasi — asl o‘zbekcha matn.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "texts-company".
@@ -3303,7 +3303,7 @@ export interface TextsCompany {
   createdAt?: string | null;
 }
 /**
- * Har bir matn 4 tilda yonma-yon: UZ, ЎЗ, RU, EN. ЎЗ (kirill) UZ dan avtomatik yoziladi (o‘zingiz tahrirlasangiz — saqlanadi). Bo‘sh qoldirilgan maydon — standart matn. {model}, {x} kabi jingalak qavsdagi so‘zlarni o‘chirmang — ular o‘rniga avtomatik qiymat qo‘yiladi. [TO‘LDIRING] / [TASDIQLANG] belgilarini haqiqiy matn bilan almashtiring. Maydon sarlavhasi — asl o‘zbekcha matn.
+ * Har bir matn 4 tilda yonma-yon: O‘Z, ЎЗ, РУ, EN. ЎЗ (kirill) O‘Z dan avtomatik yoziladi (o‘zingiz tahrirlasangiz — saqlanadi). Bo‘sh qoldirilgan maydon — standart matn. {model}, {x} kabi jingalak qavsdagi so‘zlarni o‘chirmang — ular o‘rniga avtomatik qiymat qo‘yiladi. [TO‘LDIRING] / [TASDIQLANG] belgilarini haqiqiy matn bilan almashtiring. Maydon sarlavhasi — asl o‘zbekcha matn.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "texts-shareholders".

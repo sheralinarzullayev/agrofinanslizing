@@ -27,7 +27,7 @@ const TAB_LABELS: Record<string, string> = {
 const short = (s: string) => (s.length > 70 ? `${s.slice(0, 67)}…` : s);
 const isObj = (v: unknown): v is Record<string, unknown> => !!v && typeof v === "object" && !Array.isArray(v);
 
-/** Lug‘atdagi qiymat → Payload maydoni. Har bir matn — 4 tilli guruh (UZ, ЎЗ, RU, EN yonma-yon);
+/** Lug‘atdagi qiymat → Payload maydoni. Har bir matn — 4 tilli guruh (O‘Z, ЎЗ, РУ, EN yonma-yon);
  *  sarlavha — standart o‘zbekcha matn (aniqlash uchun). */
 function toField(key: string, v: unknown): Field | null {
   const name = fieldName(key);
@@ -73,7 +73,7 @@ function toTr(t: unknown, per: PerLocale): unknown {
 }
 
 /** 4 tilli guruhlar → bitta til uchun qiymatlar (site-texts.json shakli).
- *  Ro‘yxat elementi shu tilda butunlay bo‘sh bo‘lsa — tushirib qoldiriladi; qisman bo‘sh maydon — UZ matni. */
+ *  Ro‘yxat elementi shu tilda butunlay bo‘sh bo‘lsa — tushirib qoldiriladi; qisman bo‘sh maydon — O‘Z matni. */
 function fromTr(t: unknown, d: unknown, l: Locale, inRow = false): unknown {
   if (typeof t === "string") {
     const g = isObj(d) ? d : {};
@@ -154,7 +154,7 @@ const afterChange: GlobalAfterChangeHook = async ({ doc, req }) => {
 };
 
 const DESCRIPTION =
-  "Har bir matn 4 tilda yonma-yon: UZ, ЎЗ, RU, EN. ЎЗ (kirill) UZ dan avtomatik yoziladi (o‘zingiz tahrirlasangiz — saqlanadi). Bo‘sh qoldirilgan maydon — standart matn. " +
+  "Har bir matn 4 tilda yonma-yon: O‘Z, ЎЗ, РУ, EN. ЎЗ (kirill) O‘Z dan avtomatik yoziladi (o‘zingiz tahrirlasangiz — saqlanadi). Bo‘sh qoldirilgan maydon — standart matn. " +
   "{model}, {x} kabi jingalak qavsdagi so‘zlarni o‘chirmang — ular o‘rniga avtomatik qiymat qo‘yiladi. " +
   "[TO‘LDIRING] / [TASDIQLANG] belgilarini haqiqiy matn bilan almashtiring. Maydon sarlavhasi — asl o‘zbekcha matn.";
 

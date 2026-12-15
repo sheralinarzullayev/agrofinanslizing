@@ -1,8 +1,8 @@
 // Bir joyda 4 tilda tahrirlash: har bir matn maydoni — { uz, oz, ru, en } guruhi (admin’da yonma-yon).
 // Saytga chiqadigan shakl avvalgi `locale: "all"` natijasi bilan bir xil: { uz: "...", oz: "...", ru: "...", en: "..." }.
 //
-// ЎЗ (kirill) avtomatik: saqlashda ЎЗ bo‘sh bo‘lsa yoki UZ o‘zgarib ЎЗ o‘zgartirilmagan bo‘lsa,
-// ЎЗ UZ (lotin) matnidan o‘giriladi. ЎЗ ni qo‘lda tahrirlasangiz (UZ bilan bir vaqtda yoki alohida) — saqlanadi.
+// ЎЗ (kirill) avtomatik: saqlashda ЎЗ bo‘sh bo‘lsa yoki O‘Z o‘zgarib ЎЗ o‘zgartirilmagan bo‘lsa,
+// ЎЗ O‘Z (lotin) matnidan o‘giriladi. ЎЗ ni qo‘lda tahrirlasangiz (O‘Z bilan bir vaqtda yoki alohida) — saqlanadi.
 import type { CollectionBeforeChangeHook, Field, GlobalBeforeChangeHook } from "payload";
 
 export const TR_LOCALES = ["uz", "oz", "ru", "en"] as const;
@@ -10,11 +10,11 @@ export type TrLocale = (typeof TR_LOCALES)[number];
 type Kind = "text" | "textarea" | "richText";
 type Any = any; // eslint-disable-line @typescript-eslint/no-explicit-any
 
-const SHORT: Record<TrLocale, string> = { uz: "UZ", oz: "ЎЗ (avto)", ru: "RU", en: "EN" };
-const LONG: Record<TrLocale, string> = { uz: "UZ — o‘zbekcha (lotin)", oz: "ЎЗ — ўзбекча (кирилл, avtomatik)", ru: "RU — русский", en: "EN — English" };
-const OZ_HINT = "Bo‘sh qolsa — UZ dan avtomatik";
+const SHORT: Record<TrLocale, string> = { uz: "O‘Z", oz: "ЎЗ (avto)", ru: "РУ", en: "EN" };
+const LONG: Record<TrLocale, string> = { uz: "O‘Z — o‘zbekcha (lotin)", oz: "ЎЗ — ўзбекча (кирилл, avtomatik)", ru: "РУ — русский", en: "EN — English" };
+const OZ_HINT = "Bo‘sh qolsa — O‘Z dan avtomatik";
 
-const requiredUz = (v: unknown) => (typeof v === "string" && v.trim() !== "") || "UZ (lotin) matni majburiy";
+const requiredUz = (v: unknown) => (typeof v === "string" && v.trim() !== "") || "O‘Z (lotin) matni majburiy";
 
 /** 4 tilli maydon (guruh). `name` va saytdagi shakl o‘zgarmaydi. */
 export function tr(name: string, label: string, opts: { type?: Kind; required?: boolean; maxLength?: number; description?: string } = {}): Field {
@@ -185,12 +185,12 @@ export const autoOzCollection: CollectionBeforeChangeHook = ({ data, originalDoc
 export const autoOzGlobal: GlobalBeforeChangeHook = ({ data, originalDoc, context }) =>
   context?.skipAutoOz ? data : fillOz(data, originalDoc);
 
-/** useAsTitle uchun: ro‘yxatda ko‘rinadigan nom (UZ sarlavhadan) */
+/** useAsTitle uchun: ro‘yxatda ko‘rinadigan nom (O‘Z sarlavhadan) */
 export const titleAdminField: Field = {
   name: "titleAdmin",
   type: "text",
   label: "Ro‘yxatdagi nomi",
-  admin: { readOnly: true, position: "sidebar", description: "UZ sarlavhadan avtomatik" },
+  admin: { readOnly: true, position: "sidebar", description: "O‘Z sarlavhadan avtomatik" },
 };
 export const setTitleAdmin: CollectionBeforeChangeHook = ({ data }) => {
   const t = data?.title?.uz;
@@ -199,5 +199,5 @@ export const setTitleAdmin: CollectionBeforeChangeHook = ({ data }) => {
 };
 
 export const TR_DESCRIPTION =
-  "Har bir matn 4 tilda yonma-yon: UZ, ЎЗ, RU, EN. ЎЗ (kirill) UZ dan avtomatik yoziladi — bo‘sh qoldiring yoki UZ ni o‘zgartiring; " +
-  "ЎЗ ni o‘zingiz tahrirlasangiz, saqlanadi. Bo‘sh qolgan RU/EN — saytda UZ matni ko‘rsatiladi.";
+  "Har bir matn 4 tilda yonma-yon: O‘Z, ЎЗ, РУ, EN. ЎЗ (kirill) O‘Z dan avtomatik yoziladi — bo‘sh qoldiring yoki O‘Z ni o‘zgartiring; " +
+  "ЎЗ ni o‘zingiz tahrirlasangiz, saqlanadi. Bo‘sh qolgan РУ/EN — saytda O‘Z matni ko‘rsatiladi.";
