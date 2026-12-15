@@ -20,11 +20,9 @@ function legacy(pathname: string): string | undefined {
   return LEGACY_RU[p.endsWith("/") ? p : `${p}/`];
 }
 
-function detect(req: NextRequest): string {
-  const al = (req.headers.get("accept-language") || "").toLowerCase();
-  if (/uz-cyrl/.test(al)) return "oz";
-  if (/^ru|,\s*ru/.test(al) && !/^uz/.test(al)) return "ru";
-  if (/^en/.test(al)) return "en";
+// Tilsiz manzil (/, /aloqa/ ...) har doim asosiy til — o‘zbekcha (lotin) — versiyaga yo‘naltiriladi.
+// Brauzer tili hisobga olinmaydi: kompaniya qarori, boshqa tillar til almashtirgichdan tanlanadi.
+function detect(): string {
   return "uz";
 }
 
@@ -52,7 +50,7 @@ export function proxy(req: NextRequest) {
     return NextResponse.next({ request: { headers: h } });
   }
   const url = req.nextUrl.clone();
-  url.pathname = `/${detect(req)}${pathname === "/" ? "/" : pathname}`;
+  url.pathname = `/${detect()}${pathname === "/" ? "/" : pathname}`;
   return NextResponse.redirect(url, 307);
 }
 
