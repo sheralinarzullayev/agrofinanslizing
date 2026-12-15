@@ -72,7 +72,7 @@ export default async function PromoPage({ params }: { params: Promise<{ lang: Lo
             </div>
           </section>
 
-          <section className="section bg-white" aria-labelledby="pm-h">
+          <section className="section bg-surface" aria-labelledby="pm-h">
             <div className="container-x">
               <h2 id="pm-h" className="h2 mb-8">{p.modelsTitle}</h2>
               <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">

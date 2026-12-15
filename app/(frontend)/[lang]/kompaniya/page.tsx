@@ -69,7 +69,7 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: Lo
         </div>
       </section>
 
-      <section className="section bg-white">
+      <section className="section bg-surface">
         <div className="container-x">
           <h2 className="h2">{a.activitiesTitle}</h2>
           <ul className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">

@@ -62,7 +62,7 @@ export default async function AgroSubPage({ params }: P) {
         </div>
       </section>
 
-      <section className="section bg-white">
+      <section className="section bg-surface">
         <div className="container-x grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {p.groups.map((g) => (
             <div key={g.t} className="card p-6">

@@ -90,7 +90,7 @@ export default async function Home({ params }: { params: Promise<{ lang: Locale 
 
 
       {/* 4. Mashhur modellar */}
-      <section className="section overflow-x-clip bg-white" aria-labelledby="models-h">
+      <section className="section overflow-x-clip bg-surface" aria-labelledby="models-h">
         <div className="container-x">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -133,7 +133,7 @@ export default async function Home({ params }: { params: Promise<{ lang: Locale 
       </section>
 
       {/* 7. Kimlar uchun */}
-      <section className="section bg-white" aria-labelledby="aud-h">
+      <section className="section bg-surface" aria-labelledby="aud-h">
         <div className="container-x">
           <h2 id="aud-h" className="h2 mb-8">{d.audience.title}</h2>
           <ul className="grid gap-4 md:grid-cols-3">
@@ -164,7 +164,7 @@ export default async function Home({ params }: { params: Promise<{ lang: Locale 
               {d.agro.items.map((a, i) => {
                 const Icon = agroIcons[i];
                 return (
-                  <li key={a.t} className="rounded-2xl bg-white p-5">
+                  <li key={a.t} className="rounded-2xl bg-surface p-5">
                     <Icon className="h-7 w-7 text-brand" aria-hidden="true" />
                     <h3 className="mt-3 font-extrabold">{a.t}</h3>
                     <p className="mt-1 text-[15px] leading-relaxed text-ink-2">{a.d}</p>
@@ -193,7 +193,7 @@ export default async function Home({ params }: { params: Promise<{ lang: Locale 
       <LogoMarquee partners={site.partners} lang={lang} />
 
       {/* 10. FAQ */}
-      <div className="bg-white"><Faq title={d.faq.title} items={d.faq.items} /></div>
+      <div className="bg-surface"><Faq title={d.faq.title} items={d.faq.items} /></div>
 
       {/* 11. So‘nggi 3 ta yangilik (yangilik bo‘lmasa blok ko‘rinmaydi) */}
       {latestNews.length > 0 && (

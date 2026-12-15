@@ -24,7 +24,7 @@ export function Header({ home, items, call, menuLabel, closeLabel }: { home: str
   const isActive = (it: Item): boolean => (!!path?.startsWith(it.href) && it.href !== home) || !!it.children?.some(isActive);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-line bg-surface/95 backdrop-blur">
       <div className="container-x flex h-[68px] items-center justify-between gap-4">
         <Link href={home} className="shrink-0">
           <Logo />
@@ -47,7 +47,7 @@ export function Header({ home, items, call, menuLabel, closeLabel }: { home: str
                     >
                       {it.label}<ChevronDown className={`h-4 w-4 transition ${isOpen ? "rotate-180" : ""}`} aria-hidden="true" />
                     </button>
-                    <ul id={id} hidden={!isOpen} className="absolute left-0 top-full mt-2 min-w-56 rounded-2xl border border-line bg-white p-2 shadow-lg">
+                    <ul id={id} hidden={!isOpen} className="absolute left-0 top-full mt-2 min-w-56 rounded-2xl border border-line bg-surface p-2 shadow-lg">
                       {it.children.map((c) => (
                         <li key={c.href}>
                           <Link href={c.href} aria-current={path === c.href ? "page" : undefined} className={`block rounded-lg px-3 py-2 font-semibold hover:bg-bg ${path?.startsWith(c.href) ? "text-brand" : "text-ink"}`}>
@@ -89,7 +89,7 @@ export function Header({ home, items, call, menuLabel, closeLabel }: { home: str
           </button>
         </div>
       </div>
-      <div id="mobile-nav" hidden={!open} className="border-t border-line bg-white lg:hidden">
+      <div id="mobile-nav" hidden={!open} className="border-t border-line bg-surface lg:hidden">
         <nav aria-label="Mobile">
           <ul className="container-x py-3">
             {items.map((it) =>

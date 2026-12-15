@@ -20,7 +20,7 @@ function Logo({ it, lang, hidden }: { it: Item; lang: Locale; hidden?: boolean }
       <img src={it.logo} alt={hidden ? "" : name} title={name} loading="lazy" decoding="async" className="h-10 w-auto max-w-[220px] object-contain md:h-12" />
     </>
   );
-  const cls = "flex h-20 shrink-0 items-center rounded-2xl px-6 md:px-10";
+  const cls = "flex h-20 shrink-0 items-center rounded-2xl px-6 md:px-10 dark:mx-2 dark:bg-white";
   return (
     <li className="shrink-0" aria-hidden={hidden || undefined}>
       {it.url ? (
@@ -45,7 +45,7 @@ export function LogoMarquee({ partners, lang }: { partners: Site["partners"]; la
   const duration = Math.max(12, set.length * perItem);
 
   return (
-    <section className="relative bg-white py-10 md:py-14" aria-label={title || t.label} data-marquee="" data-paused="false">
+    <section className="relative bg-surface py-10 md:py-14" aria-label={title || t.label} data-marquee="" data-paused="false">
       {title ? (
         <div className="container-x mb-6 flex items-center justify-between gap-4">
           <h2 className="h2">{title}</h2>

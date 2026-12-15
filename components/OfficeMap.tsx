@@ -24,7 +24,7 @@ export async function OfficeMap({ lang }: { lang: Locale }) {
             loading="lazy"
             referrerPolicy="no-referrer"
           />
-          <div className="border-t border-line bg-white p-5 md:absolute md:bottom-5 md:left-5 md:max-w-sm md:rounded-2xl md:border md:shadow-lg">
+          <div className="border-t border-line bg-surface p-5 md:absolute md:bottom-5 md:left-5 md:max-w-sm md:rounded-2xl md:border md:shadow-lg">
             <h2 id="map-h" className="text-lg font-extrabold">{d.contact.address}</h2>
             <p className="relative mt-3 pl-7">
               <MapPin className="absolute left-0 top-0.5 h-5 w-5 text-brand" aria-hidden="true" />

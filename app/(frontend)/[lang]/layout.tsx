@@ -9,6 +9,7 @@ import { loc } from "@/lib/settings";
 import { getData } from "@/lib/cms";
 import { href, isReady, type PageKey } from "@/lib/routes";
 import { Header } from "@/components/Header";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { LangSwitcher } from "@/components/LangSwitcher";
 import { Logo } from "@/components/Logo";
 import { MobileBar } from "@/components/MobileBar";
@@ -68,13 +69,17 @@ export default async function LangLayout({ children, params }: { children: React
   const mapHref = `https://yandex.uz/maps/?pt=${c.geo.lng},${c.geo.lat}&z=17&l=map`;
 
   return (
-    <html lang={htmlLang[lang]}>
+    <html lang={htmlLang[lang]} suppressHydrationWarning>
+      <head>
+        {/* Qorong‘i/yorug‘ rejim sahifa chizilishidan oldin o‘rnatiladi (miltillash bo‘lmasligi uchun) */}
+        <script dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem("theme");if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}` }} />
+      </head>
       <body className="min-h-dvh pb-[76px] lg:pb-0">
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60] focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:font-bold focus:text-ink">
           {d.common.skip}
         </a>
 
-        <div className="bg-ink text-white">
+        <div className="bg-night text-white">
           <div className="container-x flex h-10 items-center justify-between gap-3 text-[13px]">
             <div className="flex items-center gap-4">
               <TrackLink event="phone_click" params={{ place: "topbar" }} href={`tel:${c.phone}`} className="inline-flex items-center gap-1.5 font-bold hover:text-accent">
@@ -93,6 +98,7 @@ export default async function LangLayout({ children, params }: { children: React
                 <Link href={href(lang, "shareholders")} className="hidden font-semibold hover:text-accent md:inline">{d.common.shareholders}</Link>
               )}
               <LangSwitcher current={lang} langs={langs} label={d.common.language} />
+              <ThemeToggle lang={lang} />
             </div>
           </div>
         </div>
@@ -101,7 +107,7 @@ export default async function LangLayout({ children, params }: { children: React
 
         <main id="main" tabIndex={-1} className="outline-none">{children}</main>
 
-        <footer className="mt-10 bg-ink text-white/85">
+        <footer className="mt-10 bg-night text-white/85">
           <div className="container-x grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.3fr_1.2fr]">
             <div>
               <Logo onDark />

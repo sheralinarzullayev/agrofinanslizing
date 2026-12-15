@@ -26,16 +26,43 @@
   --color-accent-dark: #b0001a;
   --color-bg: #f5f5f5;
   --color-line: #e2e2e2;
+  --color-surface: #ffffff; /* kartochka va oq bo‘limlar foni */
+  --color-night: #111111;   /* har doim to‘q bo‘ladigan bloklar: yuqori qator, footer, CTA */
   --font-sans: "ALS Agrofont", "Manrope Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: "ALS Agrofont Expanded", "ALS Agrofont", "Manrope Variable", system-ui, sans-serif;
 }
+
+
+/* ===== Qorong‘i rejim (html[data-theme="dark"]) — components/ThemeToggle.tsx ===== */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+:root { color-scheme: light; }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: #0f0f11;
+  --color-surface: #18181b;
+  --color-night: #1f1f23;
+  --color-ink: #ededed;
+  --color-ink-2: #b4b4b8;
+  --color-line: #2e2e33;
+  --color-grey-2: #9a9aa0;
+  --color-brand-50: #2a1417;
+}
+/* Qizil matn qorong‘i fonda yetarli kontrastli bo‘lishi uchun ochroq (WCAG AA); qizil tugmalar o‘zgarmaydi */
+[data-theme="dark"] :is(.text-brand, .text-brand-dark, .prose-afl a),
+[data-theme="dark"] :is(.hover\:text-brand, .btn-ghost, .btn-white):hover,
+[data-theme="dark"] .group:hover .group-hover\:text-brand { color: #ff6b76; }
+[data-theme="dark"] :focus-visible { outline-color: #ff6b76; }
+[data-theme="dark"] .bg-night { box-shadow: inset 0 0 0 1px #2e2e33; }
+[data-theme="dark"] .field { border-color: #4a4a50; }
+[data-theme="dark"] .todo { background: #3a2f0a; color: #ffd66b; border-color: #8a6a10; }
+[data-theme="dark"] iframe { filter: brightness(.85) contrast(1.05); }
 
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
 body { background: var(--color-bg); color: var(--color-ink); font-family: var(--font-sans); font-feature-settings: "tnum" 0; }
 :focus-visible { outline: 3px solid var(--color-brand); outline-offset: 2px; border-radius: 6px; }
 /* Qizil va qora fonda fokus halqasi oq bo‘ladi */
-.bg-ink :focus-visible, .bg-red :focus-visible, .bg-brand :focus-visible { outline-color: #fff; }
+.bg-ink :focus-visible, .bg-night :focus-visible, .bg-red :focus-visible, .bg-brand :focus-visible { outline-color: #fff !important; }
 h1, .h2, .font-display { font-family: var(--font-display); }
 /* Brendbukdagi diagonal chiziqlar patterni (dekor) */
 .afl-pattern { background-image: repeating-linear-gradient(-45deg, rgba(255,255,255,.08) 0 18px, transparent 18px 54px); }
@@ -50,22 +77,22 @@ h1, .h2, .font-display { font-family: var(--font-display); }
 .btn:active { transform: translateY(1px); }
 .btn-accent { background: var(--color-brand); color: #fff; }
 .btn-accent:hover { background: var(--color-brand-dark); }
-.btn-white { background: #fff; color: var(--color-ink); }
+.btn-white { background: #fff; color: #111; }
 .btn-white:hover { background: #f1f1f1; color: var(--color-brand); }
 .btn-brand { background: var(--color-brand); color: #fff; }
 .btn-brand:hover { background: var(--color-brand-dark); }
-.btn-ghost { background: #fff; color: var(--color-ink); border: 1.5px solid var(--color-line); }
+.btn-ghost { background: var(--color-surface); color: var(--color-ink); border: 1.5px solid var(--color-line); }
 .btn-ghost:hover { border-color: var(--color-brand); color: var(--color-brand); }
 .btn-onDark { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,.55); }
 .btn-onDark:hover { background: rgba(255,255,255,.1); }
 
-.card { background: #fff; border: 1px solid var(--color-line); border-radius: 20px; }
+.card { background: var(--color-surface); border: 1px solid var(--color-line); border-radius: 20px; }
 .h2 { font-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.2rem); font-weight: 700; letter-spacing: -0.01em; line-height: 1.15; }
 .section { padding-block: 56px; }
 @media (min-width: 768px) { .section { padding-block: 88px; } }
 
 .field-label { display: block; font-weight: 600; font-size: .95rem; margin-bottom: .375rem; }
-.field { width: 100%; min-height: 48px; border: 1.5px solid #bdbdbd; border-radius: 12px; padding: .65rem .9rem; background: #fff; color: var(--color-ink); font-size: 1rem; }
+.field { width: 100%; min-height: 48px; border: 1.5px solid #bdbdbd; border-radius: 12px; padding: .65rem .9rem; background: var(--color-surface); color: var(--color-ink); font-size: 1rem; }
 .field:focus { border-color: var(--color-brand); outline: none; box-shadow: 0 0 0 3px rgba(217,0,31,.22); }
 .field[aria-invalid="true"] { border-color: #b42318; }
 .field-error { color: #b42318; font-size: .875rem; margin-top: .25rem; font-weight: 600; }

@@ -81,7 +81,7 @@ export default async function ModelPage({ params }: { params: Promise<{ lang: Lo
             {m.images.length ? (
               <>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={m.images[0].url} alt={m.images[0].alt} width={1600} height={900} fetchPriority="high" className="card aspect-[16/9] h-auto w-full bg-white object-contain" />
+                <img src={m.images[0].url} alt={m.images[0].alt} width={1600} height={900} fetchPriority="high" className="card aspect-[16/9] h-auto w-full bg-surface object-contain" />
                 {m.images.length > 1 && (
                   <ul className="mt-3 grid grid-cols-4 gap-3">
                     {m.images.slice(1).map((img) => (
@@ -94,7 +94,7 @@ export default async function ModelPage({ params }: { params: Promise<{ lang: Lo
               </>
             ) : (
               <>
-                <div className="card bg-gradient-to-b from-brand-50 to-white p-6 md:p-10">
+                <div className="card bg-gradient-to-b from-brand-50 to-surface p-6 md:p-10">
                   <CarArt seed={m.slug} body={m.body} className="h-auto w-full" />
                 </div>
                 <p className="mt-2 text-sm">{T(`FOTO YUKLANG: ${d.models.photoTodo}`)}</p>

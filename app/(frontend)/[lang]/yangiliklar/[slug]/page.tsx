@@ -72,7 +72,7 @@ export default async function NewsArticlePage({ params }: P) {
         </div>
       </article>
       {related.length > 0 && (
-        <section className="section bg-white" aria-labelledby="rel-h">
+        <section className="section bg-surface" aria-labelledby="rel-h">
           <div className="container-x">
             <h2 id="rel-h" className="h2 mb-6">{d.news.related}</h2>
             <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{related.map((r) => <li key={r.slug}><NewsCard n={r} lang={lang} d={d} headingLevel="h3" /></li>)}</ul>

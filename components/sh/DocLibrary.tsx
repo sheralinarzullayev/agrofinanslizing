@@ -34,7 +34,7 @@ export function DocLibrary({ docs, types, sections, t }: { docs: DocView[]; type
     (!needle || d.title.toLocaleLowerCase().includes(needle) || d.filename.includes(needle))
   );
   const active = !!(q || year || type || section);
-  const sel = "w-full rounded-xl border border-line bg-white px-3 py-2.5 font-semibold";
+  const sel = "w-full rounded-xl border border-line bg-surface px-3 py-2.5 font-semibold";
 
   return (
     <div>

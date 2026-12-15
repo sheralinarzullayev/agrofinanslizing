@@ -10,7 +10,7 @@ export async function ContactCta({ lang, place, title, text, email = false }: { 
   const { site } = await getData();
   const c = site.company;
   return (
-    <div className="flex flex-col gap-6 rounded-[28px] bg-ink p-6 text-white md:p-10 lg:flex-row lg:items-center lg:justify-between">
+    <div className="flex flex-col gap-6 rounded-[28px] bg-night p-6 text-white md:p-10 lg:flex-row lg:items-center lg:justify-between">
       <div className="lg:max-w-xl">
         <h2 className="h2">{title ?? d.bottomCta.title}</h2>
         <p className="mt-2 text-lg text-white/80">{text ?? d.bottomCta.text}</p>

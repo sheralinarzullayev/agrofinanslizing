@@ -5,7 +5,7 @@ import { TrackLink } from "./TrackLink";
 export function MobileBar({ phone, telegramUrl, labels }: { phone: string; telegramUrl: string | null; labels: { call: string; telegram: string } }) {
   return (
     <>
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/95 backdrop-blur lg:hidden" style={{ paddingBottom: "env(safe-area-inset-bottom)" }}>
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface/95 backdrop-blur lg:hidden" style={{ paddingBottom: "env(safe-area-inset-bottom)" }}>
         <div className={`grid gap-2 p-2.5 ${telegramUrl ? "grid-cols-[1fr_auto]" : "grid-cols-1"}`}>
           <TrackLink event="phone_click" params={{ place: "mobile_bar" }} href={`tel:${phone}`} className="btn btn-accent !min-h-12 !px-3">
             <Phone className="h-5 w-5" aria-hidden="true" /> {labels.call}

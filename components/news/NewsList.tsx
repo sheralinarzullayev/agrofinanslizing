@@ -9,7 +9,7 @@ export function NewsList({ lang, d, news, active }: { lang: Locale; d: Dict; new
   const base = `/${lang}/yangiliklar/`;
   const used = NEWS_CATS.filter(([v]) => news.some((n) => n.category === v) || v === active);
   const shown = active ? news.filter((n) => n.category === active) : news;
-  const chip = (on: boolean) => `inline-block rounded-full border px-4 py-2 font-semibold ${on ? "border-brand bg-brand text-white" : "border-line bg-white hover:border-brand"}`;
+  const chip = (on: boolean) => `inline-block rounded-full border px-4 py-2 font-semibold ${on ? "border-brand bg-brand text-white" : "border-line bg-surface hover:border-brand"}`;
   return (
     <>
       {used.length > 0 && (

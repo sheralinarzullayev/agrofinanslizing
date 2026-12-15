@@ -63,7 +63,7 @@ export default async function ConditionsPage({ params }: { params: Promise<{ lan
         </div>
       </section>
 
-      <section className="section bg-white">
+      <section className="section bg-surface">
         <div className="container-x grid gap-6 md:grid-cols-2">
           <div id="jismoniy" className="card scroll-mt-24 p-6">
             <h2 className="text-2xl font-extrabold">{c.individualTitle}</h2>
@@ -98,7 +98,7 @@ export default async function ConditionsPage({ params }: { params: Promise<{ lan
         </div>
       </section>
 
-      <div className="bg-white"><Faq title={d.faq.title} items={faq} /></div>
+      <div className="bg-surface"><Faq title={d.faq.title} items={faq} /></div>
 
       <section className="section !pt-0">
         <div className="container-x"><ContactCta lang={lang} place="conditions" /></div>

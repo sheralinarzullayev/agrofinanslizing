@@ -59,7 +59,7 @@ export default async function ShareholdersPage({ params }: { params: Promise<{ l
             </li>
           ))}
           <li className="sm:col-span-2 xl:col-span-3">
-            <Link href={`${base}hujjatlar/`} className="card flex items-center gap-4 border-brand bg-brand-50 p-5 hover:bg-white">
+            <Link href={`${base}hujjatlar/`} className="card flex items-center gap-4 border-brand bg-brand-50 p-5 hover:bg-surface">
               <BookOpen className="h-8 w-8 shrink-0 text-brand" aria-hidden="true" />
               <span className="flex-1"><span className="block font-extrabold">{d.sh.library}</span><span className="text-sm text-ink-2">{d.sh.libraryDesc}</span></span>
               <ArrowRight className="h-5 w-5 text-brand" aria-hidden="true" />

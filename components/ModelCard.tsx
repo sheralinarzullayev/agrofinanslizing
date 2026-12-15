@@ -12,7 +12,7 @@ export function ModelCard({ m, t, detailHref, headingLevel = 3 }: { m: CardModel
   const H = headingLevel === 2 ? "h2" : "h3";
   return (
     <article className="card group relative flex h-full flex-col overflow-hidden">
-      <div className="relative bg-gradient-to-b from-brand-50 to-white px-6 pt-6">
+      <div className="relative bg-gradient-to-b from-brand-50 to-surface px-6 pt-6">
         {m.image ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={m.image.url} alt={m.image.alt} loading="lazy" decoding="async" width={640} height={320} className="aspect-[2/1] h-auto w-full object-contain" />
