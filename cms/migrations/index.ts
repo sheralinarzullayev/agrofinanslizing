@@ -9,6 +9,7 @@ import * as migration_20261215_040316_partners from './20261215_040316_partners'
 import * as migration_20261215_041859_partners_speed from './20261215_041859_partners_speed';
 import * as migration_20261215_114604_tr_fields from './20261215_114604_tr_fields';
 import * as migration_20261215_131930_openinfo_docs from './20261215_131930_openinfo_docs';
+import * as migration_20261215_143711_decorations from './20261215_143711_decorations';
 
 export const migrations = [
   {
@@ -64,6 +65,11 @@ export const migrations = [
   {
     up: migration_20261215_131930_openinfo_docs.up,
     down: migration_20261215_131930_openinfo_docs.down,
-    name: '20261215_131930_openinfo_docs'
+    name: '20261215_131930_openinfo_docs',
+  },
+  {
+    up: migration_20261215_143711_decorations.up,
+    down: migration_20261215_143711_decorations.down,
+    name: '20261215_143711_decorations'
   },
 ];

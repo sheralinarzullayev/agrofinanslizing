@@ -22,6 +22,7 @@ export type Site = {
   analytics: { gtmId: string };
   photos: { hero: Img; about: Img; og: Img; agro: Record<"tayyor-boglar" | "sugorish-tizimi" | "eksport" | "texnika", Img> };
   partners: { title: L10n; speed: "slow" | "medium" | "fast"; items: { logo: string; name: L10n; url: string | null }[] };
+  snow: { amount: "light" | "medium" | "heavy"; until: string | null } | null;
 };
 
 const LOCALES: Locale[] = ["uz", "oz", "ru", "en"];
@@ -39,13 +40,14 @@ const img = (m: any): Img =>
 
 async function load(): Promise<{ site: Site; models: CarModel[] }> {
   const payload = await getPayload({ config });
-  const [c, ls, promos, cars, ph, pt] = await Promise.all([
+  const [c, ls, promos, cars, ph, pt, dc] = await Promise.all([
     payload.findGlobal({ slug: "company", depth: 0 }) as Promise<any>,
     payload.findGlobal({ slug: "leasing", depth: 0 }) as Promise<any>,
     payload.find({ collection: "promotions", depth: 1, limit: 1, sort: "-startDate", where: { enabled: { equals: true } } }),
     payload.find({ collection: "car-models", depth: 1, limit: 500, sort: "order" }),
     payload.findGlobal({ slug: "site-photos", depth: 1 }) as Promise<any>,
     payload.findGlobal({ slug: "partners", depth: 1 }) as Promise<any>,
+    payload.findGlobal({ slug: "decorations", depth: 0 }) as Promise<any>,
   ]);
   const p: any = promos.docs[0];
   const promoSlugs: string[] = (p?.models || []).map((m: any) => (typeof m === "object" ? m.slug : null)).filter(Boolean);
@@ -73,6 +75,9 @@ async function load(): Promise<{ site: Site; models: CarModel[] }> {
         .filter((it: any) => it?.logo && typeof it.logo === "object" && it.logo.url)
         .map((it: any) => ({ logo: fileUrl(it.logo.sizes?.card?.url || it.logo.url), name: l10n(it.name), url: it.url || null })),
     },
+    snow: dc?.snow
+      ? { amount: (["light", "heavy"].includes(dc.snowAmount) ? dc.snowAmount : "medium") as "light" | "medium" | "heavy", until: day(dc.snowUntil) }
+      : null,
   };
 
   const models: CarModel[] = cars.docs.map((d: any) => ({

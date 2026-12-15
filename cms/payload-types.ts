@@ -108,6 +108,7 @@ export interface Config {
     leasing: Leasing;
     'site-photos': SitePhoto;
     partners: Partner;
+    decorations: Decoration;
     'texts-general': TextsGeneral;
     'texts-home': TextsHome;
     'texts-pages': TextsPage;
@@ -119,6 +120,7 @@ export interface Config {
     leasing: LeasingSelect<false> | LeasingSelect<true>;
     'site-photos': SitePhotosSelect<false> | SitePhotosSelect<true>;
     partners: PartnersSelect<false> | PartnersSelect<true>;
+    decorations: DecorationsSelect<false> | DecorationsSelect<true>;
     'texts-general': TextsGeneralSelect<false> | TextsGeneralSelect<true>;
     'texts-home': TextsHomeSelect<false> | TextsHomeSelect<true>;
     'texts-pages': TextsPagesSelect<false> | TextsPagesSelect<true>;
@@ -1200,6 +1202,23 @@ export interface Partner {
         id?: string | null;
       }[]
     | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Saytda qor yog‘ishini yoqish yoki o‘chirish. Qor tugma va havolalarni to‘smaydi; qurilmasida “harakatni kamaytirish” yoqilgan tashrif buyuruvchilarga ko‘rsatilmaydi.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "decorations".
+ */
+export interface Decoration {
+  id: number;
+  snow?: boolean | null;
+  snowAmount?: ('light' | 'medium' | 'heavy') | null;
+  /**
+   * Masalan, 1-mart. Bo‘sh qolsa — qor siz o‘chirmaguningizcha yog‘averadi.
+   */
+  snowUntil?: string | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -3918,6 +3937,18 @@ export interface PartnersSelect<T extends boolean = true> {
         url?: T;
         id?: T;
       };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "decorations_select".
+ */
+export interface DecorationsSelect<T extends boolean = true> {
+  snow?: T;
+  snowAmount?: T;
+  snowUntil?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
