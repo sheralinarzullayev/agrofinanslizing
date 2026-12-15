@@ -4,7 +4,7 @@ import type { Dict } from "@/lib/i18n";
 const oz: Dict = {
   meta: {
     siteName: "Agro Finans Lizing",
-    homeTitle: "Электромобил лизингга Тошкентда — Agro Finans Lizing",
+    homeTitle: "Agro Finans Lizing акциядорлик жамияти",
     homeDesc: "Электромобилни лизингга 5 йилгача муддатга олинг. Қўнғироқ қилинг ёки Telegram’да ёзинг — расмийлаштиришни ўзимиз қиламиз.",
     catalogTitle: "Электромобиллар каталоги — лизингга олиш",
     catalogDesc: "BYD, Volkswagen, Leapmotor, XPENG, Honda электромобиллари: запас ходи, батарея ва нарх. Электромобилни лизингга бўлиб тўлаб олинг.",

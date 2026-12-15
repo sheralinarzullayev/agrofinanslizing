@@ -3,7 +3,7 @@
 const uz = {
   meta: {
     siteName: "Agro Finans Lizing",
-    homeTitle: "Elektromobil lizingga Toshkentda — Agro Finans Lizing",
+    homeTitle: "Agro Finans Lizing aksiyadorlik jamiyati",
     homeDesc: "Elektromobilni lizingga 5 yilgacha muddatga oling. Qo‘ng‘iroq qiling yoki Telegram’da yozing — rasmiylashtirishni o‘zimiz qilamiz.",
     catalogTitle: "Elektromobillar katalogi — lizingga olish",
     catalogDesc: "BYD, Volkswagen, Leapmotor, XPENG, Honda elektromobillari: zapas xodi, batareya va narx. Elektromobilni lizingga bo‘lib to‘lab oling.",

@@ -3,7 +3,7 @@ import type { Dict } from "@/lib/i18n";
 const ru: Dict = {
   meta: {
     siteName: "Agro Finans Lizing",
-    homeTitle: "Лизинг электромобилей в Ташкенте — Agro Finans Lizing",
+    homeTitle: "АО «Agro Finans Lizing»",
     homeDesc: "Электромобиль в лизинг на срок до 5 лет. Позвоните или напишите в Telegram — оформление берём на себя.",
     catalogTitle: "Каталог электромобилей в лизинг",
     catalogDesc: "Электромобили BYD, Volkswagen, Leapmotor, XPENG, Honda: запас хода, батарея и цена. Электромобиль в лизинг в Узбекистане.",

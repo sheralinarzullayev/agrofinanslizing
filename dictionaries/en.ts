@@ -3,7 +3,7 @@ import type { Dict } from "@/lib/i18n";
 const en: Dict = {
   meta: {
     siteName: "Agro Finans Lizing",
-    homeTitle: "Electric Car Leasing in Uzbekistan — Agro Finans Lizing",
+    homeTitle: "Agro Finans Lizing JSC",
     homeDesc: "Lease an electric car for up to 5 years in Tashkent. Call us or message us on Telegram — we handle all the paperwork.",
     catalogTitle: "Electric Cars for Lease — Catalogue",
     catalogDesc: "BYD, Volkswagen, Leapmotor, XPENG and Honda electric cars: range, battery and price. Electric car leasing in Uzbekistan.",
