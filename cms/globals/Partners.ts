@@ -25,7 +25,7 @@ export const Partners: GlobalConfig = {
       fields: [
         { type: "row", fields: [
           { name: "logo", type: "upload", relationTo: "media", label: "Logotip", required: true, admin: { width: "40%" } },
-          { name: "name", type: "text", label: "Nomi (logotip yonida chiqadi)", required: true, localized: true, admin: { width: "60%" } },
+          { name: "name", type: "text", label: "Tashkilot nomi (ekranda ko‘rinmaydi: rasm tavsifi va sichqoncha ustiga kelganda chiqadi)", required: true, localized: true, admin: { width: "60%" } },
         ] },
         {
           name: "url", type: "text", label: "Havola (ixtiyoriy, https://…)",

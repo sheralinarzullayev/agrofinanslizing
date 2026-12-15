@@ -17,11 +17,10 @@ function Logo({ it, lang, hidden }: { it: Item; lang: Locale; hidden?: boolean }
   const body = (
     <>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={it.logo} alt={hidden ? "" : it.url ? "" : name} loading="lazy" decoding="async" className="h-16 w-24 shrink-0 object-contain" />
-      <span className="line-clamp-3 text-sm leading-snug text-ink-2">{name}</span>
+      <img src={it.logo} alt={hidden ? "" : name} title={name} loading="lazy" decoding="async" className="h-10 w-auto max-w-[220px] object-contain md:h-12" />
     </>
   );
-  const cls = "flex w-[300px] shrink-0 items-center gap-4 rounded-2xl px-4 py-3";
+  const cls = "flex h-20 shrink-0 items-center rounded-2xl px-6 md:px-10";
   return (
     <li className="shrink-0" aria-hidden={hidden || undefined}>
       {it.url ? (
