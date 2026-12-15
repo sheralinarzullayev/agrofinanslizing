@@ -21,6 +21,7 @@ export type Site = {
   promo: { slug: string; title: L10n; enabled: boolean; startDate: string | null; endDate: string | null; downPercent: number; models: string[] } | null;
   analytics: { gtmId: string };
   photos: { hero: Img; about: Img; og: Img; agro: Record<"tayyor-boglar" | "sugorish-tizimi" | "eksport" | "texnika", Img> };
+  partners: { title: L10n; items: { logo: string; name: L10n; url: string | null }[] };
 };
 
 const LOCALES: Locale[] = ["uz", "oz", "ru", "en"];
@@ -38,12 +39,13 @@ const img = (m: any): Img =>
 
 async function load(): Promise<{ site: Site; models: CarModel[] }> {
   const payload = await getPayload({ config });
-  const [c, ls, promos, cars, ph] = await Promise.all([
+  const [c, ls, promos, cars, ph, pt] = await Promise.all([
     payload.findGlobal({ slug: "company", locale: "all", depth: 0 }) as Promise<any>,
     payload.findGlobal({ slug: "leasing", locale: "all", depth: 0 }) as Promise<any>,
     payload.find({ collection: "promotions", locale: "all", depth: 1, limit: 1, sort: "-startDate", where: { enabled: { equals: true } } }),
     payload.find({ collection: "car-models", depth: 1, limit: 500, sort: "order", locale: "uz" }),
     payload.findGlobal({ slug: "site-photos", locale: "all", depth: 1 }) as Promise<any>,
+    payload.findGlobal({ slug: "partners", locale: "all", depth: 1 }) as Promise<any>,
   ]);
   const p: any = promos.docs[0];
   const promoSlugs: string[] = (p?.models || []).map((m: any) => (typeof m === "object" ? m.slug : null)).filter(Boolean);
@@ -63,6 +65,12 @@ async function load(): Promise<{ site: Site; models: CarModel[] }> {
     photos: {
       hero: img(ph?.hero), about: img(ph?.about), og: img(ph?.og),
       agro: { "tayyor-boglar": img(ph?.agroGardens), "sugorish-tizimi": img(ph?.agroIrrigation), eksport: img(ph?.agroExport), texnika: img(ph?.agroMachinery) },
+    },
+    partners: {
+      title: l10n(pt?.title),
+      items: (pt?.items || [])
+        .filter((it: any) => it?.logo && typeof it.logo === "object" && it.logo.url)
+        .map((it: any) => ({ logo: fileUrl(it.logo.sizes?.card?.url || it.logo.url), name: l10n(it.name), url: it.url || null })),
     },
   };
 

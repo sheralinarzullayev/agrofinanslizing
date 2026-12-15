@@ -108,6 +108,7 @@ export interface Config {
     company: Company;
     leasing: Leasing;
     'site-photos': SitePhoto;
+    partners: Partner;
     'texts-general': TextsGeneral;
     'texts-home': TextsHome;
     'texts-pages': TextsPage;
@@ -118,6 +119,7 @@ export interface Config {
     company: CompanySelect<false> | CompanySelect<true>;
     leasing: LeasingSelect<false> | LeasingSelect<true>;
     'site-photos': SitePhotosSelect<false> | SitePhotosSelect<true>;
+    partners: PartnersSelect<false> | PartnersSelect<true>;
     'texts-general': TextsGeneralSelect<false> | TextsGeneralSelect<true>;
     'texts-home': TextsHomeSelect<false> | TextsHomeSelect<true>;
     'texts-pages': TextsPagesSelect<false> | TextsPagesSelect<true>;
@@ -850,6 +852,26 @@ export interface SitePhoto {
    * Bo‘sh bo‘lsa, har bir sahifa uchun brend uslubidagi rasm avtomatik yaratiladi.
    */
   og?: (number | null) | Media;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Bosh sahifada qator bo‘lib yurib turadigan logotiplar. Logotipni avval “Rasmlar”ga yuklang (PNG/WebP, shaffof fon, kamida 200 px balandlik), so‘ng shu yerda tanlang. Tartibni sudrab o‘zgartiring. Ro‘yxat bo‘sh bo‘lsa — blok saytda ko‘rinmaydi.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "partners".
+ */
+export interface Partner {
+  id: number;
+  title?: string | null;
+  items?:
+    | {
+        logo: number | Media;
+        name: string;
+        url?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -1592,6 +1614,24 @@ export interface SitePhotosSelect<T extends boolean = true> {
   agroExport?: T;
   agroMachinery?: T;
   og?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "partners_select".
+ */
+export interface PartnersSelect<T extends boolean = true> {
+  title?: T;
+  items?:
+    | T
+    | {
+        logo?: T;
+        name?: T;
+        url?: T;
+        id?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

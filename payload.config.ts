@@ -19,6 +19,7 @@ import { ShareholderPages } from "./cms/collections/ShareholderPages";
 import { Company } from "./cms/globals/Company";
 import { Leasing } from "./cms/globals/Leasing";
 import { SitePhotos } from "./cms/globals/SitePhotos";
+import { Partners } from "./cms/globals/Partners";
 import { siteTextsGlobals, seedSiteTexts } from "./cms/globals/SiteTexts";
 import { migrations } from "./cms/migrations";
 import { importLegacy, formatReport } from "./cms/legacy-import";
@@ -49,7 +50,7 @@ export default buildConfig({
     fallback: true,
   },
   collections: [CarModels, Promotions, News, Vacancies, Documents, ShareholderPages, Media, Files, Users],
-  globals: [Company, Leasing, SitePhotos, ...siteTextsGlobals],
+  globals: [Company, Leasing, SitePhotos, Partners, ...siteTextsGlobals],
   editor: lexicalEditor(),
   db: sqliteAdapter({
     client: { url: process.env.DATABASE_URI || `file:${path.resolve(dirname, "data/cms.db")}` },

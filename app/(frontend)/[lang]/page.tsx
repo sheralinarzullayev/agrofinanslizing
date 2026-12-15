@@ -12,6 +12,7 @@ import { ModelCard } from "@/components/ModelCard";
 import { CarArt } from "@/components/CarArt";
 import { Photo } from "@/components/Photo";
 import { Faq } from "@/components/Faq";
+import { LogoMarquee } from "@/components/LogoMarquee";
 import { ContactCta } from "@/components/ContactCta";
 import { TrackLink } from "@/components/TrackLink";
 import { PromoBanner } from "@/components/PromoBanner";
@@ -186,6 +187,9 @@ export default async function Home({ params }: { params: Promise<{ lang: Locale 
           </dl>
         </div>
       </section>
+
+      {/* 9a. Hamkorlar — yuguruvchi logotiplar (admin → Hamkorlar) */}
+      <LogoMarquee partners={site.partners} lang={lang} />
 
       {/* 10. FAQ */}
       <div className="bg-white"><Faq title={d.faq.title} items={d.faq.items} /></div>
