@@ -21,7 +21,7 @@ export type Site = {
   promo: { slug: string; title: L10n; enabled: boolean; startDate: string | null; endDate: string | null; downPercent: number; models: string[] } | null;
   analytics: { gtmId: string };
   photos: { hero: Img; about: Img; og: Img; agro: Record<"tayyor-boglar" | "sugorish-tizimi" | "eksport" | "texnika", Img> };
-  partners: { title: L10n; items: { logo: string; name: L10n; url: string | null }[] };
+  partners: { title: L10n; speed: "slow" | "medium" | "fast"; items: { logo: string; name: L10n; url: string | null }[] };
 };
 
 const LOCALES: Locale[] = ["uz", "oz", "ru", "en"];
@@ -68,6 +68,7 @@ async function load(): Promise<{ site: Site; models: CarModel[] }> {
     },
     partners: {
       title: l10n(pt?.title),
+      speed: (["slow", "fast"].includes(pt?.speed) ? pt.speed : "medium") as "slow" | "medium" | "fast",
       items: (pt?.items || [])
         .filter((it: any) => it?.logo && typeof it.logo === "object" && it.logo.url)
         .map((it: any) => ({ logo: fileUrl(it.logo.sizes?.card?.url || it.logo.url), name: l10n(it.name), url: it.url || null })),

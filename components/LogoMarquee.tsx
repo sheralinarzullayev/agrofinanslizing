@@ -40,7 +40,9 @@ export function LogoMarquee({ partners, lang }: { partners: Site["partners"]; la
   // Keng ekranni to‘ldirish uchun ro‘yxat kamida ~8 ta elementgacha takrorlanadi, so‘ng uzluksiz aylanish uchun 2 marta
   const reps = Math.max(1, Math.ceil(8 / partners.items.length));
   const set = Array.from({ length: reps }, () => partners.items).flat();
-  const duration = Math.max(20, set.length * 5); // ~5 soniya / logotip
+  // Bir logotipga ketadigan soniya: Sekin 8, O‘rtacha 5, Tez 3
+  const perItem = { slow: 8, medium: 5, fast: 3 }[partners.speed] ?? 5;
+  const duration = Math.max(12, set.length * perItem);
 
   return (
     <section className="relative bg-white py-10 md:py-14" aria-label={title || t.label} data-marquee="" data-paused="false">

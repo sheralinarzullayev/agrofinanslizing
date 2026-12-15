@@ -863,6 +863,7 @@ export interface SitePhoto {
  */
 export interface Partner {
   id: number;
+  speed?: ('slow' | 'medium' | 'fast') | null;
   title?: string | null;
   items?:
     | {
@@ -1623,6 +1624,7 @@ export interface SitePhotosSelect<T extends boolean = true> {
  * via the `definition` "partners_select".
  */
 export interface PartnersSelect<T extends boolean = true> {
+  speed?: T;
   title?: T;
   items?:
     | T

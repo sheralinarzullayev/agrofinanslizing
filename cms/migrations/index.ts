@@ -6,6 +6,7 @@ import * as migration_20261214_090731_remove_fuel_compare from './20261214_09073
 import * as migration_20261214_123123_legacy_files from './20261214_123123_legacy_files';
 import * as migration_20261214_144240_site_texts from './20261214_144240_site_texts';
 import * as migration_20261215_040316_partners from './20261215_040316_partners';
+import * as migration_20261215_041859_partners_speed from './20261215_041859_partners_speed';
 
 export const migrations = [
   {
@@ -46,6 +47,11 @@ export const migrations = [
   {
     up: migration_20261215_040316_partners.up,
     down: migration_20261215_040316_partners.down,
-    name: '20261215_040316_partners'
+    name: '20261215_040316_partners',
+  },
+  {
+    up: migration_20261215_041859_partners_speed.up,
+    down: migration_20261215_041859_partners_speed.down,
+    name: '20261215_041859_partners_speed'
   },
 ];

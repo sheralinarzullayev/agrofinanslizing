@@ -15,6 +15,15 @@ export const Partners: GlobalConfig = {
   access: { read: loggedIn, update: loggedIn },
   hooks: { afterChange: [globalAfterChange] },
   fields: [
+    {
+      name: "speed", type: "radio", label: "Harakat tezligi", defaultValue: "medium",
+      options: [
+        { label: "Sekin", value: "slow" },
+        { label: "O‘rtacha", value: "medium" },
+        { label: "Tez", value: "fast" },
+      ],
+      admin: { layout: "horizontal" },
+    },
     { name: "title", type: "text", label: "Blok sarlavhasi (ixtiyoriy, masalan: “Foydali havolalar”)", localized: true },
     {
       name: "items",
