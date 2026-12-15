@@ -3,9 +3,61 @@ import { useEffect, useRef, useState } from "react";
 
 type Amount = "light" | "medium" | "heavy";
 /** 1440 px enli ekran uchun parchalar soni (torroq ekranda mutanosib kamayadi) */
-const COUNT: Record<Amount, number> = { light: 45, medium: 90, heavy: 160 };
+const COUNT: Record<Amount, number> = { light: 35, medium: 70, heavy: 120 };
 
-type Flake = { x: number; y: number; r: number; vy: number; sway: number; phase: number; a: number };
+type Flake = { x: number; y: number; r: number; vy: number; sway: number; phase: number; a: number; v: number; rot: number; spin: number };
+
+/** Olti qirrali qor parchasi shakllari: har biri qo‘lning shoxchalari [masofa, uzunlik] ro‘yxati (radiusga nisbatan) */
+const SHAPES: { branches: [number, number][]; hex?: number; tip?: number }[] = [
+  { branches: [], hex: 0.22 },
+  { branches: [[0.55, 0.32]] },
+  { branches: [[0.4, 0.26], [0.7, 0.2]], hex: 0.16 },
+  { branches: [[0.5, 0.3]], tip: 0.18 },
+  { branches: [[0.32, 0.18], [0.55, 0.28], [0.78, 0.16]] },
+];
+const SPRITE = 64; // px: parcha bir marta katta o‘lchamda chizilib, kichraytirib ishlatiladi
+
+/** Parcha rasmini oldindan tayyorlash (har kadrda chiziqlarni qayta chizmaslik uchun) */
+function sprite(shape: (typeof SHAPES)[number], outline: boolean): HTMLCanvasElement {
+  const c = document.createElement("canvas");
+  c.width = c.height = SPRITE;
+  const g = c.getContext("2d")!;
+  const R = SPRITE / 2 - 4;
+  g.translate(SPRITE / 2, SPRITE / 2);
+  g.lineCap = "round";
+  g.lineJoin = "round";
+  const path = () => {
+    g.beginPath();
+    for (let i = 0; i < 6; i++) {
+      const a = (i * Math.PI) / 3;
+      const ca = Math.cos(a), sa = Math.sin(a);
+      const P = (d: number, side: number, len: number) => {
+        // qo‘l bo‘ylab d masofadagi nuqtadan 60° burchak ostida shoxcha
+        const bx = ca * d * R, by = sa * d * R;
+        const ba = a + side * (Math.PI / 3);
+        g.moveTo(bx, by);
+        g.lineTo(bx + Math.cos(ba) * len * R, by + Math.sin(ba) * len * R);
+      };
+      g.moveTo(0, 0);
+      g.lineTo(ca * R, sa * R);
+      for (const [d, len] of shape.branches) { P(d, 1, len); P(d, -1, len); }
+      if (shape.tip) { P(1 - shape.tip, 1, shape.tip); P(1 - shape.tip, -1, shape.tip); }
+    }
+    if (shape.hex) {
+      for (let i = 0; i <= 6; i++) {
+        const a = (i * Math.PI) / 3;
+        const x = Math.cos(a) * shape.hex * R, y = Math.sin(a) * shape.hex * R;
+        if (i === 0) g.moveTo(x, y); else g.lineTo(x, y);
+      }
+    }
+  };
+  if (outline) {
+    // Yorug‘ fonda ko‘rinishi uchun oq chiziq ostida moviy-kulrang chegara
+    path(); g.strokeStyle = "rgba(95,125,165,0.75)"; g.lineWidth = 7; g.stroke();
+  }
+  path(); g.strokeStyle = "#ffffff"; g.lineWidth = 3.6; g.stroke();
+  return c;
+}
 
 /** Mavsumiy bezak: yog‘ayotgan qor. Admin panel → “Qor (bezak)” orqali yoqiladi.
  *  Tugma va havolalarni to‘smaydi (pointer-events: none), ekran o‘quvchilardan yashirilgan,
@@ -34,15 +86,20 @@ export function Snow({ amount, until }: { amount: Amount; until: string | null }
     const ctx = cv?.getContext("2d");
     if (!cv || !ctx) return;
     const mq = matchMedia("(prefers-reduced-motion: reduce)");
-    let W = 0, H = 0, raf = 0, last = 0;
+    let W = 0, H = 0, raf = 0, last = 0, dpr = 1;
     let flakes: Flake[] = [];
 
+    const sprites = { light: SHAPES.map((sh) => sprite(sh, true)), dark: SHAPES.map((sh) => sprite(sh, false)) };
     const make = (y?: number): Flake => {
-      const r = 1 + Math.random() * 2.6;
-      return { x: Math.random() * W, y: y ?? Math.random() * H, r, vy: 18 + r * 14 + Math.random() * 12, sway: 8 + Math.random() * 22, phase: Math.random() * Math.PI * 2, a: 0.55 + Math.random() * 0.4 };
+      const r = 3.5 + Math.random() ** 1.6 * 7.5; // asosan mayda, ba’zilari yirik
+      return {
+        x: Math.random() * W, y: y ?? Math.random() * H, r, vy: 22 + r * 5 + Math.random() * 14, sway: 8 + Math.random() * 22,
+        phase: Math.random() * Math.PI * 2, a: 0.6 + Math.random() * 0.35, v: Math.floor(Math.random() * SHAPES.length),
+        rot: Math.random() * Math.PI, spin: (Math.random() - 0.5) * 1.2,
+      };
     };
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
       W = window.innerWidth; H = window.innerHeight;
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -54,22 +111,21 @@ export function Snow({ amount, until }: { amount: Amount; until: string | null }
       const dt = Math.min(0.05, last ? (t - last) / 1000 : 0.016);
       last = t;
       ctx.clearRect(0, 0, W, H);
-      // Oq parcha; yorug‘ rejimda och fonda ham ko‘rinishi uchun ingichka moviy-kulrang chegara
-      const dark = document.documentElement.dataset.theme === "dark";
-      ctx.fillStyle = "#ffffff";
-      ctx.strokeStyle = "rgba(110,140,175,0.6)";
-      ctx.lineWidth = 0.8;
+      const set = document.documentElement.dataset.theme === "dark" ? sprites.dark : sprites.light;
       for (const f of flakes) {
         f.y += f.vy * dt;
         f.phase += dt * 0.9;
+        f.rot += f.spin * dt;
         const x = f.x + Math.sin(f.phase) * f.sway;
         if (f.y - f.r > H) Object.assign(f, make(-f.r * 2));
+        const s = (f.r * 2 * SPRITE) / (SPRITE - 8); // sprite chetidagi bo‘sh joyni hisobga olib
         ctx.globalAlpha = f.a;
-        ctx.beginPath();
-        ctx.arc(x, f.y, f.r, 0, Math.PI * 2);
-        ctx.fill();
-        if (!dark) ctx.stroke();
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.translate(x, f.y);
+        ctx.rotate(f.rot);
+        ctx.drawImage(set[f.v], -s / 2, -s / 2, s, s);
       }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.globalAlpha = 1;
       raf = requestAnimationFrame(frame);
     };
