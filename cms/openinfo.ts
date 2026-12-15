@@ -1,8 +1,8 @@
-// openinfo.uz’dan hisobotlar va muhim faktlarni avtomatik olish (ochiq API, kalitsiz).
+// openinfo.uz’dan hisobotlar, muhim faktlar va e’lonlarni avtomatik olish (ochiq API, kalitsiz).
 // Har bir yozuv “Aksiyadorlar hujjatlari”ga bir marta qo‘shiladi (openinfoKey — takrorlanmaydi);
 // keyin admin panelda nomini o‘zgartirish yoki yashirish mumkin — sinxronlash ularga tegmaydi.
 //   Hisobotlar (choraklik/yillik, NSBU va MSFO) — PDF yuklab olinadi va “Hujjat fayllari”ga saqlanadi.
-//   Muhim faktlar — PDF yo‘q: ro‘yxatda 4 tilda nomi, bosilganda openinfo.uz’dagi rasmiy sahifa ochiladi.
+//   Muhim faktlar va e’lonlar — PDF yo‘q: ro‘yxatda 4 tilda nomi, bosilganda openinfo.uz’dagi rasmiy sahifa ochiladi.
 import fs from "node:fs";
 import path from "node:path";
 import type { Payload } from "payload";
@@ -35,6 +35,31 @@ const FACTS: Record<number, L4 & { section?: string }> = {
   44: { uz: "Ustav kapitalining 20 foizidan ortiq aksiyalar paketini sotib olish", ru: "Приобретение пакета акций более 20% уставного капитала", en: "Acquisition of a stake over 20% of share capital" },
   45: { uz: "50 foizdan ortiq aksiyaga ega aksiyadorning aksiyalarni sotib olish taklifi", ru: "Предложение о выкупе акций акционером, владеющим более 50% акций", en: "Buyback offer by a shareholder holding over 50% of shares" },
 };
+
+type Announcement = { id: number; title: string | null; body: string | null; an_type: string; pub_date: string; meeting_date: string | null; pdf_attachment: string | null; organization: number | { id: number } };
+
+/** E’lon turi va matniga qarab 4 tildagi nom va bo‘lim (openinfo.uz’da nom bitta tilda, ba’zan bo‘sh) */
+function announcementMeta(a: Announcement): L4 & { section: string; docType: "meeting-notice" | "other" } {
+  const text = `${a.title ?? ""} ${(a.body ?? "").replace(/<[^>]+>/g, " ")}`.toLowerCase();
+  const has = (...w: string[]) => w.some((x) => text.includes(x));
+  const md = a.meeting_date ? ` — ${a.meeting_date.slice(0, 10).split("-").reverse().join(".")}` : "";
+  const meeting = (section: string) =>
+    has("навбатдан ташқари", "внеочеред", "navbatdan tashqari")
+      ? { uz: `Aksiyadorlarning navbatdan tashqari umumiy yig‘ilishi to‘g‘risida e’lon${md}`, ru: `Сообщение о проведении внеочередного общего собрания акционеров${md}`, en: `Notice of an extraordinary general meeting of shareholders${md}`, section, docType: "meeting-notice" as const }
+      : has("йиллик", "годов", "yillik", "навбатдаги", "очередн", "navbatdagi")
+        ? { uz: `Aksiyadorlarning yillik umumiy yig‘ilishi to‘g‘risida e’lon${md}`, ru: `Сообщение о проведении годового общего собрания акционеров${md}`, en: `Notice of the annual general meeting of shareholders${md}`, section, docType: "meeting-notice" as const }
+        : { uz: `Aksiyadorlarning umumiy yig‘ilishi to‘g‘risida e’lon${md}`, ru: `Сообщение об общем собрании акционеров${md}`, en: `Notice of the general meeting of shareholders${md}`, section, docType: "meeting-notice" as const };
+  if (a.an_type === "meetings") return meeting("umumiy-yigilish-elonlari");
+  if (a.an_type === "tender")
+    return has("аудитор", "auditor")
+      ? { uz: "Auditorlik tashkilotini tanlash bo‘yicha tanlov", ru: "Конкурс по отбору аудиторской организации", en: "Tender for the selection of an audit firm", section: "tanlovlar-va-tenderlar", docType: "other" }
+      : { uz: "Tanlov (tender) e’loni", ru: "Объявление о конкурсе (тендере)", en: "Tender announcement", section: "tanlovlar-va-tenderlar", docType: "other" };
+  // “Boshqa” e’lonlar: odatda qo‘shimcha aksiyalar chiqarilishi (va imtiyozli huquq) to‘g‘risidagi bildirishnoma
+  if (has("қўшимча акция", "дополнительн", "qo‘shimcha aksiya", "qo'shimcha aksiya", "имтиёзли", "преимуществ", "imtiyozli"))
+    return { uz: "Qo‘shimcha aksiyalar chiqarilishi to‘g‘risida bildirishnoma", ru: "Уведомление о выпуске дополнительных акций", en: "Notice on the issue of additional shares", section: "boshqa-elonlar", docType: "other" };
+  if (has("умумий йиғилиш", "общего собрания", "общее собрание", "umumiy yig")) return meeting("boshqa-elonlar");
+  return { uz: "Jamiyat e’loni", ru: "Объявление общества", en: "Company announcement", section: "boshqa-elonlar", docType: "other" };
+}
 
 type Fact = { id: number; pub_date: string; fact_title: string | null; fact_short_title: string | null; fact_number: number; object_id: number; organization: number };
 type Report = {
@@ -116,12 +141,12 @@ function lock(): (() => void) | null {
   return () => fs.rmSync(dir, { recursive: true, force: true });
 }
 
-export type SyncResult = { facts: number; reports: number; skipped: number; errors: string[] };
+export type SyncResult = { facts: number; announcements: number; reports: number; skipped: number; errors: string[] };
 
 export async function syncOpeninfo(payload: Payload): Promise<SyncResult | null> {
   const release = lock();
   if (!release) return null;
-  const res: SyncResult = { facts: 0, reports: 0, skipped: 0, errors: [] };
+  const res: SyncResult = { facts: 0, announcements: 0, reports: 0, skipped: 0, errors: [] };
   try {
     const existing = await payload.find({
       collection: "documents", where: { openinfoKey: { exists: true } }, limit: 10_000, pagination: false, depth: 0, select: { openinfoKey: true },
@@ -153,7 +178,38 @@ export async function syncOpeninfo(payload: Payload): Promise<SyncResult | null>
       }
     }
 
-    // 2. Hisobotlar (PDF)
+    // 2. E’lonlar (umumiy yig‘ilish, tanlovlar, boshqa) — openinfo.uz’dagi sahifaga havola.
+    //    Shu bo‘limda shu sanada qo‘lda yuklangan hujjat bo‘lsa — takrorlanmasligi uchun saytda yashiriladi.
+    const anns = (await all<Announcement>("/api/v2/announcement/main/")).filter(
+      (a) => (typeof a.organization === "object" ? a.organization?.id : a.organization) === OPENINFO_ORG_ID,
+    );
+    for (const a of anns) {
+      const key = `announce:${a.id}`;
+      if (have.has(key)) { res.skipped++; continue; }
+      const m = announcementMeta(a);
+      const date = day(a.pub_date);
+      try {
+        await payload.create({
+          collection: "documents", ...ctx,
+          data: {
+            title: { uz: m.uz, ru: m.ru, en: m.en }, section: m.section as never, docType: m.docType, year: Number(date.slice(0, 4)), publishedAt: date,
+            externalUrl: `${BASE}/uz/announce/${a.id}`, source: "openinfo", openinfoKey: key,
+          } as never,
+        });
+        const next = new Date(Date.parse(date) + 86_400_000).toISOString().slice(0, 10);
+        await payload.update({
+          collection: "documents", ...ctx,
+          where: { and: [{ source: { equals: "manual" } }, { section: { equals: m.section } }, { hidden: { not_equals: true } }, { publishedAt: { greater_than_equal: date } }, { publishedAt: { less_than: next } }] },
+          data: { hidden: true },
+        });
+        have.add(key);
+        res.announcements++;
+      } catch (e) {
+        res.errors.push(`${key}: ${(e as Error).message}`);
+      }
+    }
+
+    // 3. Hisobotlar (PDF)
     const reports = (await all<Report>("/api/v2/reports/main/")).filter((r) => isOurs(r.organization_name) && r.properties?.report_type);
     const per = periods(reports);
     for (const r of reports) {
@@ -194,8 +250,8 @@ export function scheduleOpeninfoSync(payload: Payload) {
   const run = async () => {
     try {
       const r = await syncOpeninfo(payload);
-      if (r && (r.facts || r.reports || r.errors.length))
-        payload.logger.info(`openinfo.uz: +${r.facts} fakt, +${r.reports} hisobot${r.errors.length ? `, ${r.errors.length} xato: ${r.errors.slice(0, 3).join("; ")}` : ""}`);
+      if (r && (r.facts || r.announcements || r.reports || r.errors.length))
+        payload.logger.info(`openinfo.uz: +${r.facts} fakt, +${r.announcements} e’lon, +${r.reports} hisobot${r.errors.length ? `, ${r.errors.length} xato: ${r.errors.slice(0, 3).join("; ")}` : ""}`);
     } catch (e) {
       payload.logger.warn(`openinfo.uz sinxronlash xatosi: ${(e as Error).message} — 30 daqiqadan keyin qayta urinadi`);
       setTimeout(run, 30 * 60 * 1000).unref();
