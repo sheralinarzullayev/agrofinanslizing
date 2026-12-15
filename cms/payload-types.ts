@@ -102,8 +102,7 @@ export interface Config {
   db: {
     defaultIDType: number;
   };
-  fallbackLocale:
-    ('false' | 'none' | 'null') | false | null | ('uz' | 'oz' | 'ru' | 'en') | ('uz' | 'oz' | 'ru' | 'en')[];
+  fallbackLocale: null;
   globals: {
     company: Company;
     leasing: Leasing;
@@ -126,7 +125,7 @@ export interface Config {
     'texts-company': TextsCompanySelect<false> | TextsCompanySelect<true>;
     'texts-shareholders': TextsShareholdersSelect<false> | TextsShareholdersSelect<true>;
   };
-  locale: 'uz' | 'oz' | 'ru' | 'en';
+  locale: null;
   widgets: {
     collections: CollectionsWidget;
   };
@@ -198,7 +197,12 @@ export interface CarModel {
  */
 export interface Media {
   id: number;
-  alt: string;
+  alt?: {
+    uz?: string | null;
+    oz?: string | null;
+    ru?: string | null;
+    en?: string | null;
+  };
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -237,7 +241,16 @@ export interface Media {
  */
 export interface Promotion {
   id: number;
-  title: string;
+  title?: {
+    uz?: string | null;
+    oz?: string | null;
+    ru?: string | null;
+    en?: string | null;
+  };
+  /**
+   * UZ sarlavhadan avtomatik
+   */
+  titleAdmin?: string | null;
   slug: string;
   enabled?: boolean | null;
   startDate?: string | null;
@@ -248,71 +261,213 @@ export interface Promotion {
   createdAt: string;
 }
 /**
+ * Har bir matn 4 tilda yonma-yon: UZ, ЎЗ, RU, EN. ЎЗ (kirill) UZ dan avtomatik yoziladi — bo‘sh qoldiring yoki UZ ni o‘zgartiring; ЎЗ ni o‘zingiz tahrirlasangiz, saqlanadi. Bo‘sh qolgan RU/EN — saytda UZ matni ko‘rsatiladi.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "news".
  */
 export interface News {
   id: number;
-  title: string;
+  title?: {
+    uz?: string | null;
+    oz?: string | null;
+    ru?: string | null;
+    en?: string | null;
+  };
+  /**
+   * UZ sarlavhadan avtomatik
+   */
+  titleAdmin?: string | null;
   slug: string;
   category: 'company' | 'cars' | 'promo' | 'agro';
   publishedAt: string;
   image?: (number | null) | Media;
-  excerpt?: string | null;
+  excerpt?: {
+    uz?: string | null;
+    oz?: string | null;
+    ru?: string | null;
+    en?: string | null;
+  };
   content?: {
-    root: {
-      type: string;
-      children: {
-        type: any;
+    uz?: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
         version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
+      };
+      [k: string]: unknown;
+    } | null;
+    oz?: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    } | null;
+    ru?: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    } | null;
+    en?: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    } | null;
+  };
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * Har bir matn 4 tilda yonma-yon: UZ, ЎЗ, RU, EN. ЎЗ (kirill) UZ dan avtomatik yoziladi — bo‘sh qoldiring yoki UZ ni o‘zgartiring; ЎЗ ni o‘zingiz tahrirlasangiz, saqlanadi. Bo‘sh qolgan RU/EN — saytda UZ matni ko‘rsatiladi.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "vacancies".
  */
 export interface Vacancy {
   id: number;
-  title: string;
-  location?: string | null;
-  employment?: string | null;
+  title?: {
+    uz?: string | null;
+    oz?: string | null;
+    ru?: string | null;
+    en?: string | null;
+  };
+  /**
+   * UZ sarlavhadan avtomatik
+   */
+  titleAdmin?: string | null;
   active?: boolean | null;
+  location?: {
+    uz?: string | null;
+    oz?: string | null;
+    ru?: string | null;
+    en?: string | null;
+  };
+  employment?: {
+    uz?: string | null;
+    oz?: string | null;
+    ru?: string | null;
+    en?: string | null;
+  };
   description?: {
-    root: {
-      type: string;
-      children: {
-        type: any;
+    uz?: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
         version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
+      };
+      [k: string]: unknown;
+    } | null;
+    oz?: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    } | null;
+    ru?: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    } | null;
+    en?: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    } | null;
+  };
   updatedAt: string;
   createdAt: string;
 }
 /**
+ * Har bir matn 4 tilda yonma-yon: UZ, ЎЗ, RU, EN. ЎЗ (kirill) UZ dan avtomatik yoziladi — bo‘sh qoldiring yoki UZ ni o‘zgartiring; ЎЗ ni o‘zingiz tahrirlasangiz, saqlanadi. Bo‘sh qolgan RU/EN — saytda UZ matni ko‘rsatiladi.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "documents".
  */
 export interface Document {
   id: number;
-  title: string;
+  title?: {
+    uz?: string | null;
+    oz?: string | null;
+    ru?: string | null;
+    en?: string | null;
+  };
+  /**
+   * UZ sarlavhadan avtomatik
+   */
+  titleAdmin?: string | null;
   section:
     | 'jamiyat-boshqaruvi'
     | 'kuzatuv-kengashi'
@@ -385,20 +540,67 @@ export interface ShareholderPage {
     | 'aksiyalar-bilan-ishlash'
     | 'boshqa-elonlar';
   body?: {
-    root: {
-      type: string;
-      children: {
-        type: any;
+    uz?: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
         version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
+      };
+      [k: string]: unknown;
+    } | null;
+    oz?: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    } | null;
+    ru?: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    } | null;
+    en?: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    } | null;
+  };
   updatedAt: string;
   createdAt: string;
 }
@@ -581,7 +783,15 @@ export interface CarModelsSelect<T extends boolean = true> {
  * via the `definition` "promotions_select".
  */
 export interface PromotionsSelect<T extends boolean = true> {
-  title?: T;
+  title?:
+    | T
+    | {
+        uz?: T;
+        oz?: T;
+        ru?: T;
+        en?: T;
+      };
+  titleAdmin?: T;
   slug?: T;
   enabled?: T;
   startDate?: T;
@@ -596,13 +806,35 @@ export interface PromotionsSelect<T extends boolean = true> {
  * via the `definition` "news_select".
  */
 export interface NewsSelect<T extends boolean = true> {
-  title?: T;
+  title?:
+    | T
+    | {
+        uz?: T;
+        oz?: T;
+        ru?: T;
+        en?: T;
+      };
+  titleAdmin?: T;
   slug?: T;
   category?: T;
   publishedAt?: T;
   image?: T;
-  excerpt?: T;
-  content?: T;
+  excerpt?:
+    | T
+    | {
+        uz?: T;
+        oz?: T;
+        ru?: T;
+        en?: T;
+      };
+  content?:
+    | T
+    | {
+        uz?: T;
+        oz?: T;
+        ru?: T;
+        en?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
@@ -612,11 +844,40 @@ export interface NewsSelect<T extends boolean = true> {
  * via the `definition` "vacancies_select".
  */
 export interface VacanciesSelect<T extends boolean = true> {
-  title?: T;
-  location?: T;
-  employment?: T;
+  title?:
+    | T
+    | {
+        uz?: T;
+        oz?: T;
+        ru?: T;
+        en?: T;
+      };
+  titleAdmin?: T;
   active?: T;
-  description?: T;
+  location?:
+    | T
+    | {
+        uz?: T;
+        oz?: T;
+        ru?: T;
+        en?: T;
+      };
+  employment?:
+    | T
+    | {
+        uz?: T;
+        oz?: T;
+        ru?: T;
+        en?: T;
+      };
+  description?:
+    | T
+    | {
+        uz?: T;
+        oz?: T;
+        ru?: T;
+        en?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
 }
@@ -625,7 +886,15 @@ export interface VacanciesSelect<T extends boolean = true> {
  * via the `definition` "documents_select".
  */
 export interface DocumentsSelect<T extends boolean = true> {
-  title?: T;
+  title?:
+    | T
+    | {
+        uz?: T;
+        oz?: T;
+        ru?: T;
+        en?: T;
+      };
+  titleAdmin?: T;
   section?: T;
   docType?: T;
   year?: T;
@@ -641,7 +910,14 @@ export interface DocumentsSelect<T extends boolean = true> {
  */
 export interface ShareholderPagesSelect<T extends boolean = true> {
   section?: T;
-  body?: T;
+  body?:
+    | T
+    | {
+        uz?: T;
+        oz?: T;
+        ru?: T;
+        en?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
 }
@@ -650,7 +926,14 @@ export interface ShareholderPagesSelect<T extends boolean = true> {
  * via the `definition` "media_select".
  */
 export interface MediaSelect<T extends boolean = true> {
-  alt?: T;
+  alt?:
+    | T
+    | {
+        uz?: T;
+        oz?: T;
+        ru?: T;
+        en?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -793,8 +1076,18 @@ export interface Company {
   phoneDisplay: string;
   email?: string | null;
   telegramUrl?: string | null;
-  address?: string | null;
-  hours?: string | null;
+  address?: {
+    uz?: string | null;
+    oz?: string | null;
+    ru?: string | null;
+    en?: string | null;
+  };
+  hours?: {
+    uz?: string | null;
+    oz?: string | null;
+    ru?: string | null;
+    en?: string | null;
+  };
   lat?: number | null;
   lng?: number | null;
   inn?: string | null;
@@ -825,8 +1118,18 @@ export interface Leasing {
    * Belgilanmagan bo‘lsa saytda [TASDIQLANG] belgisi chiqadi
    */
   currencyConfirmed?: boolean | null;
-  insurance?: string | null;
-  earlyRepayment?: string | null;
+  insurance?: {
+    uz?: string | null;
+    oz?: string | null;
+    ru?: string | null;
+    en?: string | null;
+  };
+  earlyRepayment?: {
+    uz?: string | null;
+    oz?: string | null;
+    ru?: string | null;
+    en?: string | null;
+  };
   reviewDays?: number | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -864,11 +1167,21 @@ export interface SitePhoto {
 export interface Partner {
   id: number;
   speed?: ('slow' | 'medium' | 'fast') | null;
-  title?: string | null;
+  title?: {
+    uz?: string | null;
+    oz?: string | null;
+    ru?: string | null;
+    en?: string | null;
+  };
   items?:
     | {
         logo: number | Media;
-        name: string;
+        name?: {
+          uz?: string | null;
+          oz?: string | null;
+          ru?: string | null;
+          en?: string | null;
+        };
         url?: string | null;
         id?: string | null;
       }[]
@@ -877,7 +1190,7 @@ export interface Partner {
   createdAt?: string | null;
 }
 /**
- * Tilni yuqori o‘ngdagi “Локаль” orqali tanlang. Bo‘sh qoldirilgan maydon — standart matn. {model}, {x} kabi jingalak qavsdagi so‘zlarni o‘chirmang — ular o‘rniga avtomatik qiymat qo‘yiladi. [TO‘LDIRING] / [TASDIQLANG] belgilarini haqiqiy matn bilan almashtiring. Maydon sarlavhasi — asl o‘zbekcha matn.
+ * Har bir matn 4 tilda yonma-yon: UZ, ЎЗ, RU, EN. ЎЗ (kirill) UZ dan avtomatik yoziladi (o‘zingiz tahrirlasangiz — saqlanadi). Bo‘sh qoldirilgan maydon — standart matn. {model}, {x} kabi jingalak qavsdagi so‘zlarni o‘chirmang — ular o‘rniga avtomatik qiymat qo‘yiladi. [TO‘LDIRING] / [TASDIQLANG] belgilarini haqiqiy matn bilan almashtiring. Maydon sarlavhasi — asl o‘zbekcha matn.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "texts-general".
@@ -885,108 +1198,528 @@ export interface Partner {
 export interface TextsGeneral {
   id: number;
   common?: {
-    skip?: string | null;
-    call?: string | null;
-    telegram?: string | null;
-    shareholders?: string | null;
-    menu?: string | null;
-    close?: string | null;
-    more?: string | null;
-    priceFrom?: string | null;
-    sum?: string | null;
-    months?: string | null;
-    home?: string | null;
-    allModels?: string | null;
-    language?: string | null;
-    breadcrumbs?: string | null;
-    stock?: string | null;
-    order?: string | null;
+    skip?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    call?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    telegram?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    shareholders?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    menu?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    close?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    more?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    priceFrom?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    sum?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    months?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    home?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    allModels?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    language?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    breadcrumbs?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    stock?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    order?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
   };
   nav?: {
-    home?: string | null;
-    cars?: string | null;
-    conditions?: string | null;
-    promo?: string | null;
-    agro?: string | null;
-    company?: string | null;
-    about?: string | null;
-    news?: string | null;
-    vacancies?: string | null;
-    contact?: string | null;
+    home?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    cars?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    conditions?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    promo?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    agro?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    company?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    about?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    news?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    vacancies?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    contact?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
   };
   footer?: {
-    about?: string | null;
-    menu?: string | null;
-    contacts?: string | null;
-    requisites?: string | null;
-    inn?: string | null;
-    bank?: string | null;
-    license?: string | null;
-    privacy?: string | null;
-    rights?: string | null;
-    social?: string | null;
+    about?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    menu?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    contacts?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    requisites?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    inn?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    bank?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    license?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    privacy?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    rights?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    social?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
   };
   cookies?: {
-    text?: string | null;
-    accept?: string | null;
-    decline?: string | null;
+    text?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    accept?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    decline?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
   };
   units?: {
-    km?: string | null;
-    kmh?: string | null;
-    kwh?: string | null;
-    kw?: string | null;
-    hp?: string | null;
-    s?: string | null;
-    mm?: string | null;
-    min?: string | null;
-    h?: string | null;
+    km?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    kmh?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    kwh?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    kw?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    hp?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    s?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    mm?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    min?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    h?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
   };
   notFound?: {
-    title?: string | null;
-    text?: string | null;
-    home?: string | null;
+    title?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    text?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    home?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
   };
   meta?: {
-    siteName?: string | null;
-    homeTitle?: string | null;
-    homeDesc?: string | null;
-    catalogTitle?: string | null;
-    catalogDesc?: string | null;
-    modelTitle?: string | null;
-    modelDesc?: string | null;
-    conditionsTitle?: string | null;
-    conditionsDesc?: string | null;
-    promoTitle?: string | null;
-    promoDesc?: string | null;
-    contactTitle?: string | null;
-    contactDesc?: string | null;
-    privacyTitle?: string | null;
-    privacyDesc?: string | null;
-    agroTitle?: string | null;
-    agroDesc?: string | null;
-    aboutTitle?: string | null;
-    aboutDesc?: string | null;
-    newsTitle?: string | null;
-    newsDesc?: string | null;
-    newsCatTitle?: string | null;
-    newsCatDesc?: string | null;
-    vacanciesTitle?: string | null;
-    vacanciesDesc?: string | null;
-    archiveTitle?: string | null;
-    archiveDesc?: string | null;
-    shTitle?: string | null;
-    shDesc?: string | null;
-    shSectionTitle?: string | null;
-    shLibTitle?: string | null;
-    shLibDesc?: string | null;
-    notFoundTitle?: string | null;
+    siteName?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    homeTitle?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    homeDesc?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    catalogTitle?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    catalogDesc?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    modelTitle?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    modelDesc?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    conditionsTitle?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    conditionsDesc?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    promoTitle?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    promoDesc?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    contactTitle?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    contactDesc?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    privacyTitle?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    privacyDesc?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    agroTitle?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    agroDesc?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    aboutTitle?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    aboutDesc?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    newsTitle?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    newsDesc?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    newsCatTitle?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    newsCatDesc?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    vacanciesTitle?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    vacanciesDesc?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    archiveTitle?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    archiveDesc?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    shTitle?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    shDesc?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    shSectionTitle?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    shLibTitle?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    shLibDesc?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    notFoundTitle?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
   };
   updatedAt?: string | null;
   createdAt?: string | null;
 }
 /**
- * Tilni yuqori o‘ngdagi “Локаль” orqali tanlang. Bo‘sh qoldirilgan maydon — standart matn. {model}, {x} kabi jingalak qavsdagi so‘zlarni o‘chirmang — ular o‘rniga avtomatik qiymat qo‘yiladi. [TO‘LDIRING] / [TASDIQLANG] belgilarini haqiqiy matn bilan almashtiring. Maydon sarlavhasi — asl o‘zbekcha matn.
+ * Har bir matn 4 tilda yonma-yon: UZ, ЎЗ, RU, EN. ЎЗ (kirill) UZ dan avtomatik yoziladi (o‘zingiz tahrirlasangiz — saqlanadi). Bo‘sh qoldirilgan maydon — standart matn. {model}, {x} kabi jingalak qavsdagi so‘zlarni o‘chirmang — ular o‘rniga avtomatik qiymat qo‘yiladi. [TO‘LDIRING] / [TASDIQLANG] belgilarini haqiqiy matn bilan almashtiring. Maydon sarlavhasi — asl o‘zbekcha matn.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "texts-home".
@@ -994,158 +1727,593 @@ export interface TextsGeneral {
 export interface TextsHome {
   id: number;
   hero?: {
-    eyebrow?: string | null;
-    title?: string | null;
-    lead?: string | null;
-    ctaModels?: string | null;
-    imgAlt?: string | null;
+    eyebrow?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    title?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    lead?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    ctaModels?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    imgAlt?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
   };
   benefits?: {
-    title?: string | null;
+    title?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
     items?:
       | {
-          t?: string | null;
-          d?: string | null;
+          t?: {
+            uz?: string | null;
+            oz?: string | null;
+            ru?: string | null;
+            en?: string | null;
+          };
+          d?: {
+            uz?: string | null;
+            oz?: string | null;
+            ru?: string | null;
+            en?: string | null;
+          };
           id?: string | null;
         }[]
       | null;
   };
   steps?: {
-    title?: string | null;
+    title?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
     items?:
       | {
-          t?: string | null;
-          d?: string | null;
+          t?: {
+            uz?: string | null;
+            oz?: string | null;
+            ru?: string | null;
+            en?: string | null;
+          };
+          d?: {
+            uz?: string | null;
+            oz?: string | null;
+            ru?: string | null;
+            en?: string | null;
+          };
           id?: string | null;
         }[]
       | null;
   };
   audience?: {
-    title?: string | null;
+    title?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
     items?:
       | {
-          t?: string | null;
-          d?: string | null;
-          cta?: string | null;
+          t?: {
+            uz?: string | null;
+            oz?: string | null;
+            ru?: string | null;
+            en?: string | null;
+          };
+          d?: {
+            uz?: string | null;
+            oz?: string | null;
+            ru?: string | null;
+            en?: string | null;
+          };
+          cta?: {
+            uz?: string | null;
+            oz?: string | null;
+            ru?: string | null;
+            en?: string | null;
+          };
           id?: string | null;
         }[]
       | null;
   };
   agro?: {
-    title?: string | null;
-    lead?: string | null;
+    title?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    lead?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
     items?:
       | {
-          t?: string | null;
-          d?: string | null;
+          t?: {
+            uz?: string | null;
+            oz?: string | null;
+            ru?: string | null;
+            en?: string | null;
+          };
+          d?: {
+            uz?: string | null;
+            oz?: string | null;
+            ru?: string | null;
+            en?: string | null;
+          };
           id?: string | null;
         }[]
       | null;
-    cta?: string | null;
+    cta?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
   };
   numbers?: {
-    title?: string | null;
-    since?: string | null;
-    sinceText?: string | null;
-    directions?: string | null;
-    directionsText?: string | null;
-    todo?: string | null;
+    title?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    since?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    sinceText?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    directions?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    directionsText?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    todo?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
   };
   faq?: {
-    title?: string | null;
+    title?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
     items?:
       | {
-          q?: string | null;
-          a?: string | null;
+          q?: {
+            uz?: string | null;
+            oz?: string | null;
+            ru?: string | null;
+            en?: string | null;
+          };
+          a?: {
+            uz?: string | null;
+            oz?: string | null;
+            ru?: string | null;
+            en?: string | null;
+          };
           id?: string | null;
         }[]
       | null;
   };
   bottomCta?: {
-    title?: string | null;
-    text?: string | null;
+    title?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    text?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
   };
   models?: {
-    title?: string | null;
-    subtitle?: string | null;
-    toCatalog?: string | null;
-    h1?: string | null;
-    lead?: string | null;
-    filters?: string | null;
-    brand?: string | null;
-    any?: string | null;
-    priceMax?: string | null;
-    rangeMin?: string | null;
-    seats?: string | null;
-    body?: string | null;
+    title?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    subtitle?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    toCatalog?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    h1?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    lead?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    filters?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    brand?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    any?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    priceMax?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    rangeMin?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    seats?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    body?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
     bodyTypes?: {
-      sedan?: string | null;
-      crossover?: string | null;
-      suv?: string | null;
+      sedan?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      crossover?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      suv?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
     };
-    sort?: string | null;
+    sort?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
     sortOpts?: {
-      popular?: string | null;
-      rangeDesc?: string | null;
-      priceAsc?: string | null;
-      powerDesc?: string | null;
+      popular?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      rangeDesc?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      priceAsc?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      powerDesc?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
     };
-    reset?: string | null;
-    empty?: string | null;
-    found?: string | null;
-    specsTitle?: string | null;
-    galleryTitle?: string | null;
-    photoTodo?: string | null;
+    reset?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    empty?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    found?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    specsTitle?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    galleryTitle?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    photoTodo?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
     spec?: {
-      year?: string | null;
-      range?: string | null;
-      topSpeed?: string | null;
-      battery?: string | null;
-      power?: string | null;
-      accel?: string | null;
-      seats?: string | null;
-      dims?: string | null;
-      chargeNormal?: string | null;
-      chargeFast?: string | null;
-      body?: string | null;
-      availability?: string | null;
+      year?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      range?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      topSpeed?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      battery?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      power?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      accel?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      seats?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      dims?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      chargeNormal?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      chargeFast?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      body?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      availability?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
     };
   };
   promo?: {
-    badge?: string | null;
-    bannerTitle?: string | null;
-    bannerText?: string | null;
-    daysLeft?: string | null;
-    until?: string | null;
-    ended?: string | null;
-    endedText?: string | null;
-    h1?: string | null;
-    lead?: string | null;
-    whoTitle?: string | null;
+    badge?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    bannerTitle?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    bannerText?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    daysLeft?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    until?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    ended?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    endedText?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    h1?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    lead?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    whoTitle?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
     agencies?:
       | {
-          t?: string | null;
-          d?: string | null;
+          t?: {
+            uz?: string | null;
+            oz?: string | null;
+            ru?: string | null;
+            en?: string | null;
+          };
+          d?: {
+            uz?: string | null;
+            oz?: string | null;
+            ru?: string | null;
+            en?: string | null;
+          };
           id?: string | null;
         }[]
       | null;
-    modelsTitle?: string | null;
-    conditionsTitle?: string | null;
+    modelsTitle?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    conditionsTitle?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
     conditions?:
       | {
-          v?: string | null;
+          v?: {
+            uz?: string | null;
+            oz?: string | null;
+            ru?: string | null;
+            en?: string | null;
+          };
           id?: string | null;
         }[]
       | null;
-    verifyTitle?: string | null;
-    verifyText?: string | null;
-    archive?: string | null;
+    verifyTitle?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    verifyText?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    archive?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
   };
   updatedAt?: string | null;
   createdAt?: string | null;
 }
 /**
- * Tilni yuqori o‘ngdagi “Локаль” orqali tanlang. Bo‘sh qoldirilgan maydon — standart matn. {model}, {x} kabi jingalak qavsdagi so‘zlarni o‘chirmang — ular o‘rniga avtomatik qiymat qo‘yiladi. [TO‘LDIRING] / [TASDIQLANG] belgilarini haqiqiy matn bilan almashtiring. Maydon sarlavhasi — asl o‘zbekcha matn.
+ * Har bir matn 4 tilda yonma-yon: UZ, ЎЗ, RU, EN. ЎЗ (kirill) UZ dan avtomatik yoziladi (o‘zingiz tahrirlasangiz — saqlanadi). Bo‘sh qoldirilgan maydon — standart matn. {model}, {x} kabi jingalak qavsdagi so‘zlarni o‘chirmang — ular o‘rniga avtomatik qiymat qo‘yiladi. [TO‘LDIRING] / [TASDIQLANG] belgilarini haqiqiy matn bilan almashtiring. Maydon sarlavhasi — asl o‘zbekcha matn.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "texts-pages".
@@ -1153,90 +2321,365 @@ export interface TextsHome {
 export interface TextsPage {
   id: number;
   conditions?: {
-    h1?: string | null;
-    lead?: string | null;
-    whatTitle?: string | null;
-    whatText?: string | null;
-    tableTitle?: string | null;
+    h1?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    lead?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    whatTitle?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    whatText?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    tableTitle?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
     rows?: {
-      down?: string | null;
-      term?: string | null;
-      currency?: string | null;
-      insurance?: string | null;
-      early?: string | null;
+      down?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      term?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      currency?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      insurance?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      early?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
     };
     values?: {
-      down?: string | null;
-      term?: string | null;
-      currency?: string | null;
-      gov?: string | null;
+      down?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      term?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      currency?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      gov?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
     };
-    individualTitle?: string | null;
+    individualTitle?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
     individualDocs?:
       | {
-          v?: string | null;
+          v?: {
+            uz?: string | null;
+            oz?: string | null;
+            ru?: string | null;
+            en?: string | null;
+          };
           id?: string | null;
         }[]
       | null;
-    legalTitle?: string | null;
+    legalTitle?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
     legalDocs?:
       | {
-          v?: string | null;
+          v?: {
+            uz?: string | null;
+            oz?: string | null;
+            ru?: string | null;
+            en?: string | null;
+          };
           id?: string | null;
         }[]
       | null;
-    stagesTitle?: string | null;
-    reviewTerm?: string | null;
-    earlyTitle?: string | null;
-    installmentTitle?: string | null;
-    installmentText?: string | null;
-    contractTitle?: string | null;
-    contractTodo?: string | null;
-    legalH?: string | null;
-    legalText?: string | null;
+    stagesTitle?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    reviewTerm?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    earlyTitle?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    installmentTitle?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    installmentText?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    contractTitle?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    contractTodo?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    legalH?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    legalText?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
   };
   contact?: {
-    h1?: string | null;
-    lead?: string | null;
-    phone?: string | null;
-    email?: string | null;
-    address?: string | null;
-    hours?: string | null;
-    telegram?: string | null;
-    city?: string | null;
-    openMap?: string | null;
-    mapTitle?: string | null;
-    managersTitle?: string | null;
-    managersTodo?: string | null;
+    h1?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    lead?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    phone?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    email?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    address?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    hours?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    telegram?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    city?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    openMap?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    mapTitle?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    managersTitle?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    managersTodo?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
   };
   agroPages?: {
-    h1?: string | null;
-    lead?: string | null;
-    more?: string | null;
-    offerTitle?: string | null;
-    factsTitle?: string | null;
-    photoTodo?: string | null;
-    otherTitle?: string | null;
-    ctaTitle?: string | null;
-    ctaText?: string | null;
+    h1?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    lead?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    more?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    offerTitle?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    factsTitle?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    photoTodo?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    otherTitle?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    ctaTitle?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    ctaText?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
     pages?: {
       tayyor_boglar?: {
-        t?: string | null;
-        seo?: string | null;
-        lead?: string | null;
-        intro?: string | null;
+        t?: {
+          uz?: string | null;
+          oz?: string | null;
+          ru?: string | null;
+          en?: string | null;
+        };
+        seo?: {
+          uz?: string | null;
+          oz?: string | null;
+          ru?: string | null;
+          en?: string | null;
+        };
+        lead?: {
+          uz?: string | null;
+          oz?: string | null;
+          ru?: string | null;
+          en?: string | null;
+        };
+        intro?: {
+          uz?: string | null;
+          oz?: string | null;
+          ru?: string | null;
+          en?: string | null;
+        };
         offers?:
           | {
-              v?: string | null;
+              v?: {
+                uz?: string | null;
+                oz?: string | null;
+                ru?: string | null;
+                en?: string | null;
+              };
               id?: string | null;
             }[]
           | null;
         groups?:
           | {
-              t?: string | null;
+              t?: {
+                uz?: string | null;
+                oz?: string | null;
+                ru?: string | null;
+                en?: string | null;
+              };
               items?:
                 | {
-                    v?: string | null;
+                    v?: {
+                      uz?: string | null;
+                      oz?: string | null;
+                      ru?: string | null;
+                      en?: string | null;
+                    };
                     id?: string | null;
                   }[]
                 | null;
@@ -1245,29 +2688,74 @@ export interface TextsPage {
           | null;
         facts?:
           | {
-              k?: string | null;
-              v?: string | null;
+              k?: {
+                uz?: string | null;
+                oz?: string | null;
+                ru?: string | null;
+                en?: string | null;
+              };
+              v?: {
+                uz?: string | null;
+                oz?: string | null;
+                ru?: string | null;
+                en?: string | null;
+              };
               id?: string | null;
             }[]
           | null;
       };
       sugorish_tizimi?: {
-        t?: string | null;
-        seo?: string | null;
-        lead?: string | null;
-        intro?: string | null;
+        t?: {
+          uz?: string | null;
+          oz?: string | null;
+          ru?: string | null;
+          en?: string | null;
+        };
+        seo?: {
+          uz?: string | null;
+          oz?: string | null;
+          ru?: string | null;
+          en?: string | null;
+        };
+        lead?: {
+          uz?: string | null;
+          oz?: string | null;
+          ru?: string | null;
+          en?: string | null;
+        };
+        intro?: {
+          uz?: string | null;
+          oz?: string | null;
+          ru?: string | null;
+          en?: string | null;
+        };
         offers?:
           | {
-              v?: string | null;
+              v?: {
+                uz?: string | null;
+                oz?: string | null;
+                ru?: string | null;
+                en?: string | null;
+              };
               id?: string | null;
             }[]
           | null;
         groups?:
           | {
-              t?: string | null;
+              t?: {
+                uz?: string | null;
+                oz?: string | null;
+                ru?: string | null;
+                en?: string | null;
+              };
               items?:
                 | {
-                    v?: string | null;
+                    v?: {
+                      uz?: string | null;
+                      oz?: string | null;
+                      ru?: string | null;
+                      en?: string | null;
+                    };
                     id?: string | null;
                   }[]
                 | null;
@@ -1276,29 +2764,74 @@ export interface TextsPage {
           | null;
         facts?:
           | {
-              k?: string | null;
-              v?: string | null;
+              k?: {
+                uz?: string | null;
+                oz?: string | null;
+                ru?: string | null;
+                en?: string | null;
+              };
+              v?: {
+                uz?: string | null;
+                oz?: string | null;
+                ru?: string | null;
+                en?: string | null;
+              };
               id?: string | null;
             }[]
           | null;
       };
       eksport?: {
-        t?: string | null;
-        seo?: string | null;
-        lead?: string | null;
-        intro?: string | null;
+        t?: {
+          uz?: string | null;
+          oz?: string | null;
+          ru?: string | null;
+          en?: string | null;
+        };
+        seo?: {
+          uz?: string | null;
+          oz?: string | null;
+          ru?: string | null;
+          en?: string | null;
+        };
+        lead?: {
+          uz?: string | null;
+          oz?: string | null;
+          ru?: string | null;
+          en?: string | null;
+        };
+        intro?: {
+          uz?: string | null;
+          oz?: string | null;
+          ru?: string | null;
+          en?: string | null;
+        };
         offers?:
           | {
-              v?: string | null;
+              v?: {
+                uz?: string | null;
+                oz?: string | null;
+                ru?: string | null;
+                en?: string | null;
+              };
               id?: string | null;
             }[]
           | null;
         groups?:
           | {
-              t?: string | null;
+              t?: {
+                uz?: string | null;
+                oz?: string | null;
+                ru?: string | null;
+                en?: string | null;
+              };
               items?:
                 | {
-                    v?: string | null;
+                    v?: {
+                      uz?: string | null;
+                      oz?: string | null;
+                      ru?: string | null;
+                      en?: string | null;
+                    };
                     id?: string | null;
                   }[]
                 | null;
@@ -1307,29 +2840,74 @@ export interface TextsPage {
           | null;
         facts?:
           | {
-              k?: string | null;
-              v?: string | null;
+              k?: {
+                uz?: string | null;
+                oz?: string | null;
+                ru?: string | null;
+                en?: string | null;
+              };
+              v?: {
+                uz?: string | null;
+                oz?: string | null;
+                ru?: string | null;
+                en?: string | null;
+              };
               id?: string | null;
             }[]
           | null;
       };
       texnika?: {
-        t?: string | null;
-        seo?: string | null;
-        lead?: string | null;
-        intro?: string | null;
+        t?: {
+          uz?: string | null;
+          oz?: string | null;
+          ru?: string | null;
+          en?: string | null;
+        };
+        seo?: {
+          uz?: string | null;
+          oz?: string | null;
+          ru?: string | null;
+          en?: string | null;
+        };
+        lead?: {
+          uz?: string | null;
+          oz?: string | null;
+          ru?: string | null;
+          en?: string | null;
+        };
+        intro?: {
+          uz?: string | null;
+          oz?: string | null;
+          ru?: string | null;
+          en?: string | null;
+        };
         offers?:
           | {
-              v?: string | null;
+              v?: {
+                uz?: string | null;
+                oz?: string | null;
+                ru?: string | null;
+                en?: string | null;
+              };
               id?: string | null;
             }[]
           | null;
         groups?:
           | {
-              t?: string | null;
+              t?: {
+                uz?: string | null;
+                oz?: string | null;
+                ru?: string | null;
+                en?: string | null;
+              };
               items?:
                 | {
-                    v?: string | null;
+                    v?: {
+                      uz?: string | null;
+                      oz?: string | null;
+                      ru?: string | null;
+                      en?: string | null;
+                    };
                     id?: string | null;
                   }[]
                 | null;
@@ -1338,8 +2916,18 @@ export interface TextsPage {
           | null;
         facts?:
           | {
-              k?: string | null;
-              v?: string | null;
+              k?: {
+                uz?: string | null;
+                oz?: string | null;
+                ru?: string | null;
+                en?: string | null;
+              };
+              v?: {
+                uz?: string | null;
+                oz?: string | null;
+                ru?: string | null;
+                en?: string | null;
+              };
               id?: string | null;
             }[]
           | null;
@@ -1347,12 +2935,32 @@ export interface TextsPage {
     };
   };
   privacy?: {
-    h1?: string | null;
-    updated?: string | null;
+    h1?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    updated?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
     sections?:
       | {
-          t?: string | null;
-          p?: string | null;
+          t?: {
+            uz?: string | null;
+            oz?: string | null;
+            ru?: string | null;
+            en?: string | null;
+          };
+          p?: {
+            uz?: string | null;
+            oz?: string | null;
+            ru?: string | null;
+            en?: string | null;
+          };
           id?: string | null;
         }[]
       | null;
@@ -1361,7 +2969,7 @@ export interface TextsPage {
   createdAt?: string | null;
 }
 /**
- * Tilni yuqori o‘ngdagi “Локаль” orqali tanlang. Bo‘sh qoldirilgan maydon — standart matn. {model}, {x} kabi jingalak qavsdagi so‘zlarni o‘chirmang — ular o‘rniga avtomatik qiymat qo‘yiladi. [TO‘LDIRING] / [TASDIQLANG] belgilarini haqiqiy matn bilan almashtiring. Maydon sarlavhasi — asl o‘zbekcha matn.
+ * Har bir matn 4 tilda yonma-yon: UZ, ЎЗ, RU, EN. ЎЗ (kirill) UZ dan avtomatik yoziladi (o‘zingiz tahrirlasangiz — saqlanadi). Bo‘sh qoldirilgan maydon — standart matn. {model}, {x} kabi jingalak qavsdagi so‘zlarni o‘chirmang — ular o‘rniga avtomatik qiymat qo‘yiladi. [TO‘LDIRING] / [TASDIQLANG] belgilarini haqiqiy matn bilan almashtiring. Maydon sarlavhasi — asl o‘zbekcha matn.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "texts-company".
@@ -1369,80 +2977,330 @@ export interface TextsPage {
 export interface TextsCompany {
   id: number;
   about?: {
-    h1?: string | null;
-    lead?: string | null;
-    intro?: string | null;
-    timelineTitle?: string | null;
+    h1?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    lead?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    intro?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    timelineTitle?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
     timeline?:
       | {
-          date?: string | null;
-          t?: string | null;
+          date?: {
+            uz?: string | null;
+            oz?: string | null;
+            ru?: string | null;
+            en?: string | null;
+          };
+          t?: {
+            uz?: string | null;
+            oz?: string | null;
+            ru?: string | null;
+            en?: string | null;
+          };
           id?: string | null;
         }[]
       | null;
-    activitiesTitle?: string | null;
+    activitiesTitle?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
     activities?:
       | {
-          v?: string | null;
+          v?: {
+            uz?: string | null;
+            oz?: string | null;
+            ru?: string | null;
+            en?: string | null;
+          };
           id?: string | null;
         }[]
       | null;
-    missionTitle?: string | null;
-    mission?: string | null;
-    leadershipTitle?: string | null;
-    leadership?: string | null;
-    partnersTitle?: string | null;
-    partners?: string | null;
-    requisitesTitle?: string | null;
-    fullName?: string | null;
-    fullNameValue?: string | null;
-    moreTitle?: string | null;
+    missionTitle?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    mission?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    leadershipTitle?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    leadership?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    partnersTitle?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    partners?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    requisitesTitle?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    fullName?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    fullNameValue?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    moreTitle?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
   };
   news?: {
-    h1?: string | null;
-    lead?: string | null;
-    all?: string | null;
-    categories?: {
-      company?: string | null;
-      cars?: string | null;
-      promo?: string | null;
-      agro?: string | null;
+    h1?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
     };
-    filter?: string | null;
-    empty?: string | null;
-    read?: string | null;
-    back?: string | null;
-    related?: string | null;
-    latestTitle?: string | null;
-    page?: string | null;
-    prev?: string | null;
-    next?: string | null;
+    lead?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    all?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    categories?: {
+      company?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      cars?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      promo?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      agro?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+    };
+    filter?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    empty?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    read?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    back?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    related?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    latestTitle?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    page?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    prev?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    next?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
   };
   vac?: {
-    h1?: string | null;
-    lead?: string | null;
-    empty?: string | null;
-    details?: string | null;
-    resumeTitle?: string | null;
-    resumeText?: string | null;
-    resumeSubject?: string | null;
-    emailMissing?: string | null;
+    h1?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    lead?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    empty?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    details?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    resumeTitle?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    resumeText?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    resumeSubject?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    emailMissing?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
   };
   archive?: {
-    h1?: string | null;
-    lead?: string | null;
-    empty?: string | null;
-    period?: string | null;
-    down?: string | null;
-    models?: string | null;
-    link?: string | null;
-    current?: string | null;
+    h1?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    lead?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    empty?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    period?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    down?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    models?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    link?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    current?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
   };
   updatedAt?: string | null;
   createdAt?: string | null;
 }
 /**
- * Tilni yuqori o‘ngdagi “Локаль” orqali tanlang. Bo‘sh qoldirilgan maydon — standart matn. {model}, {x} kabi jingalak qavsdagi so‘zlarni o‘chirmang — ular o‘rniga avtomatik qiymat qo‘yiladi. [TO‘LDIRING] / [TASDIQLANG] belgilarini haqiqiy matn bilan almashtiring. Maydon sarlavhasi — asl o‘zbekcha matn.
+ * Har bir matn 4 tilda yonma-yon: UZ, ЎЗ, RU, EN. ЎЗ (kirill) UZ dan avtomatik yoziladi (o‘zingiz tahrirlasangiz — saqlanadi). Bo‘sh qoldirilgan maydon — standart matn. {model}, {x} kabi jingalak qavsdagi so‘zlarni o‘chirmang — ular o‘rniga avtomatik qiymat qo‘yiladi. [TO‘LDIRING] / [TASDIQLANG] belgilarini haqiqiy matn bilan almashtiring. Maydon sarlavhasi — asl o‘zbekcha matn.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "texts-shareholders".
@@ -1450,116 +3308,486 @@ export interface TextsCompany {
 export interface TextsShareholder {
   id: number;
   sh?: {
-    h1?: string | null;
-    lead?: string | null;
-    legal?: string | null;
-    openinfo?: string | null;
-    openinfoMissing?: string | null;
-    menu?: string | null;
-    sectionsTitle?: string | null;
-    latestTitle?: string | null;
-    library?: string | null;
-    libraryDesc?: string | null;
-    openLibrary?: string | null;
-    contactTitle?: string | null;
-    contactText?: string | null;
-    docsTitle?: string | null;
-    noDocs?: string | null;
-    noText?: string | null;
-    inLibrary?: string | null;
-    download?: string | null;
-    published?: string | null;
-    kb?: string | null;
-    mb?: string | null;
-    search?: string | null;
-    year?: string | null;
-    type_?: string | null;
-    section?: string | null;
-    all?: string | null;
-    reset?: string | null;
-    found?: string | null;
-    none?: string | null;
+    h1?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    lead?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    legal?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    openinfo?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    openinfoMissing?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    menu?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    sectionsTitle?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    latestTitle?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    library?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    libraryDesc?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    openLibrary?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    contactTitle?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    contactText?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    docsTitle?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    noDocs?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    noText?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    inLibrary?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    download?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    published?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    kb?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    mb?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    search?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    year?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    type_?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    section?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    all?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    reset?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    found?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    none?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
     types?: {
-      annual?: string | null;
-      quarterly?: string | null;
-      audit?: string | null;
-      fact?: string | null;
-      meeting_notice?: string | null;
-      minutes?: string | null;
-      charter?: string | null;
-      other?: string | null;
+      annual?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      quarterly?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      audit?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      fact?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      meeting_notice?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      minutes?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      charter?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      other?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
     };
     periods?: {
-      year?: string | null;
-      q1?: string | null;
-      q2?: string | null;
-      q3?: string | null;
-      q4?: string | null;
+      year?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      q1?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      q2?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      q3?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      q4?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
     };
     sections?: {
       jamiyat_boshqaruvi?: {
-        t?: string | null;
-        d?: string | null;
+        t?: {
+          uz?: string | null;
+          oz?: string | null;
+          ru?: string | null;
+          en?: string | null;
+        };
+        d?: {
+          uz?: string | null;
+          oz?: string | null;
+          ru?: string | null;
+          en?: string | null;
+        };
       };
       kuzatuv_kengashi?: {
-        t?: string | null;
-        d?: string | null;
+        t?: {
+          uz?: string | null;
+          oz?: string | null;
+          ru?: string | null;
+          en?: string | null;
+        };
+        d?: {
+          uz?: string | null;
+          oz?: string | null;
+          ru?: string | null;
+          en?: string | null;
+        };
       };
       taftish_komissiyasi?: {
-        t?: string | null;
-        d?: string | null;
+        t?: {
+          uz?: string | null;
+          oz?: string | null;
+          ru?: string | null;
+          en?: string | null;
+        };
+        d?: {
+          uz?: string | null;
+          oz?: string | null;
+          ru?: string | null;
+          en?: string | null;
+        };
       };
       nizomlar?: {
-        t?: string | null;
-        d?: string | null;
+        t?: {
+          uz?: string | null;
+          oz?: string | null;
+          ru?: string | null;
+          en?: string | null;
+        };
+        d?: {
+          uz?: string | null;
+          oz?: string | null;
+          ru?: string | null;
+          en?: string | null;
+        };
       };
       tashkiliy_tuzilma?: {
-        t?: string | null;
-        d?: string | null;
+        t?: {
+          uz?: string | null;
+          oz?: string | null;
+          ru?: string | null;
+          en?: string | null;
+        };
+        d?: {
+          uz?: string | null;
+          oz?: string | null;
+          ru?: string | null;
+          en?: string | null;
+        };
       };
       muhim_faktlar?: {
-        t?: string | null;
-        d?: string | null;
+        t?: {
+          uz?: string | null;
+          oz?: string | null;
+          ru?: string | null;
+          en?: string | null;
+        };
+        d?: {
+          uz?: string | null;
+          oz?: string | null;
+          ru?: string | null;
+          en?: string | null;
+        };
       };
       moliyaviy_hisobotlar?: {
-        t?: string | null;
-        d?: string | null;
+        t?: {
+          uz?: string | null;
+          oz?: string | null;
+          ru?: string | null;
+          en?: string | null;
+        };
+        d?: {
+          uz?: string | null;
+          oz?: string | null;
+          ru?: string | null;
+          en?: string | null;
+        };
       };
       audit_xulosalari?: {
-        t?: string | null;
-        d?: string | null;
+        t?: {
+          uz?: string | null;
+          oz?: string | null;
+          ru?: string | null;
+          en?: string | null;
+        };
+        d?: {
+          uz?: string | null;
+          oz?: string | null;
+          ru?: string | null;
+          en?: string | null;
+        };
       };
       umumiy_yigilish_elonlari?: {
-        t?: string | null;
-        d?: string | null;
+        t?: {
+          uz?: string | null;
+          oz?: string | null;
+          ru?: string | null;
+          en?: string | null;
+        };
+        d?: {
+          uz?: string | null;
+          oz?: string | null;
+          ru?: string | null;
+          en?: string | null;
+        };
       };
       umumiy_yigilish_bayonnomalari?: {
-        t?: string | null;
-        d?: string | null;
+        t?: {
+          uz?: string | null;
+          oz?: string | null;
+          ru?: string | null;
+          en?: string | null;
+        };
+        d?: {
+          uz?: string | null;
+          oz?: string | null;
+          ru?: string | null;
+          en?: string | null;
+        };
       };
       affillangan_shaxslar?: {
-        t?: string | null;
-        d?: string | null;
+        t?: {
+          uz?: string | null;
+          oz?: string | null;
+          ru?: string | null;
+          en?: string | null;
+        };
+        d?: {
+          uz?: string | null;
+          oz?: string | null;
+          ru?: string | null;
+          en?: string | null;
+        };
       };
       dividendlar?: {
-        t?: string | null;
-        d?: string | null;
+        t?: {
+          uz?: string | null;
+          oz?: string | null;
+          ru?: string | null;
+          en?: string | null;
+        };
+        d?: {
+          uz?: string | null;
+          oz?: string | null;
+          ru?: string | null;
+          en?: string | null;
+        };
       };
       biznes_reja?: {
-        t?: string | null;
-        d?: string | null;
+        t?: {
+          uz?: string | null;
+          oz?: string | null;
+          ru?: string | null;
+          en?: string | null;
+        };
+        d?: {
+          uz?: string | null;
+          oz?: string | null;
+          ru?: string | null;
+          en?: string | null;
+        };
       };
       tanlovlar_va_tenderlar?: {
-        t?: string | null;
-        d?: string | null;
+        t?: {
+          uz?: string | null;
+          oz?: string | null;
+          ru?: string | null;
+          en?: string | null;
+        };
+        d?: {
+          uz?: string | null;
+          oz?: string | null;
+          ru?: string | null;
+          en?: string | null;
+        };
       };
       aksiyalar_bilan_ishlash?: {
-        t?: string | null;
-        d?: string | null;
+        t?: {
+          uz?: string | null;
+          oz?: string | null;
+          ru?: string | null;
+          en?: string | null;
+        };
+        d?: {
+          uz?: string | null;
+          oz?: string | null;
+          ru?: string | null;
+          en?: string | null;
+        };
       };
       boshqa_elonlar?: {
-        t?: string | null;
-        d?: string | null;
+        t?: {
+          uz?: string | null;
+          oz?: string | null;
+          ru?: string | null;
+          en?: string | null;
+        };
+        d?: {
+          uz?: string | null;
+          oz?: string | null;
+          ru?: string | null;
+          en?: string | null;
+        };
       };
     };
   };
@@ -1575,8 +3803,22 @@ export interface CompanySelect<T extends boolean = true> {
   phoneDisplay?: T;
   email?: T;
   telegramUrl?: T;
-  address?: T;
-  hours?: T;
+  address?:
+    | T
+    | {
+        uz?: T;
+        oz?: T;
+        ru?: T;
+        en?: T;
+      };
+  hours?:
+    | T
+    | {
+        uz?: T;
+        oz?: T;
+        ru?: T;
+        en?: T;
+      };
   lat?: T;
   lng?: T;
   inn?: T;
@@ -1596,8 +3838,22 @@ export interface LeasingSelect<T extends boolean = true> {
   downConfirmed?: T;
   termConfirmed?: T;
   currencyConfirmed?: T;
-  insurance?: T;
-  earlyRepayment?: T;
+  insurance?:
+    | T
+    | {
+        uz?: T;
+        oz?: T;
+        ru?: T;
+        en?: T;
+      };
+  earlyRepayment?:
+    | T
+    | {
+        uz?: T;
+        oz?: T;
+        ru?: T;
+        en?: T;
+      };
   reviewDays?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -1625,12 +3881,26 @@ export interface SitePhotosSelect<T extends boolean = true> {
  */
 export interface PartnersSelect<T extends boolean = true> {
   speed?: T;
-  title?: T;
+  title?:
+    | T
+    | {
+        uz?: T;
+        oz?: T;
+        ru?: T;
+        en?: T;
+      };
   items?:
     | T
     | {
         logo?: T;
-        name?: T;
+        name?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
         url?: T;
         id?: T;
       };
@@ -1646,114 +3916,702 @@ export interface TextsGeneralSelect<T extends boolean = true> {
   common?:
     | T
     | {
-        skip?: T;
-        call?: T;
-        telegram?: T;
-        shareholders?: T;
-        menu?: T;
-        close?: T;
-        more?: T;
-        priceFrom?: T;
-        sum?: T;
-        months?: T;
-        home?: T;
-        allModels?: T;
-        language?: T;
-        breadcrumbs?: T;
-        stock?: T;
-        order?: T;
+        skip?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        call?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        telegram?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        shareholders?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        menu?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        close?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        more?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        priceFrom?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        sum?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        months?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        home?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        allModels?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        language?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        breadcrumbs?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        stock?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        order?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
       };
   nav?:
     | T
     | {
-        home?: T;
-        cars?: T;
-        conditions?: T;
-        promo?: T;
-        agro?: T;
-        company?: T;
-        about?: T;
-        news?: T;
-        vacancies?: T;
-        contact?: T;
+        home?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        cars?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        conditions?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        promo?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        agro?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        company?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        about?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        news?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        vacancies?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        contact?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
       };
   footer?:
     | T
     | {
-        about?: T;
-        menu?: T;
-        contacts?: T;
-        requisites?: T;
-        inn?: T;
-        bank?: T;
-        license?: T;
-        privacy?: T;
-        rights?: T;
-        social?: T;
+        about?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        menu?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        contacts?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        requisites?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        inn?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        bank?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        license?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        privacy?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        rights?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        social?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
       };
   cookies?:
     | T
     | {
-        text?: T;
-        accept?: T;
-        decline?: T;
+        text?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        accept?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        decline?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
       };
   units?:
     | T
     | {
-        km?: T;
-        kmh?: T;
-        kwh?: T;
-        kw?: T;
-        hp?: T;
-        s?: T;
-        mm?: T;
-        min?: T;
-        h?: T;
+        km?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        kmh?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        kwh?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        kw?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        hp?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        s?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        mm?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        min?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        h?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
       };
   notFound?:
     | T
     | {
-        title?: T;
-        text?: T;
-        home?: T;
+        title?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        text?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        home?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
       };
   meta?:
     | T
     | {
-        siteName?: T;
-        homeTitle?: T;
-        homeDesc?: T;
-        catalogTitle?: T;
-        catalogDesc?: T;
-        modelTitle?: T;
-        modelDesc?: T;
-        conditionsTitle?: T;
-        conditionsDesc?: T;
-        promoTitle?: T;
-        promoDesc?: T;
-        contactTitle?: T;
-        contactDesc?: T;
-        privacyTitle?: T;
-        privacyDesc?: T;
-        agroTitle?: T;
-        agroDesc?: T;
-        aboutTitle?: T;
-        aboutDesc?: T;
-        newsTitle?: T;
-        newsDesc?: T;
-        newsCatTitle?: T;
-        newsCatDesc?: T;
-        vacanciesTitle?: T;
-        vacanciesDesc?: T;
-        archiveTitle?: T;
-        archiveDesc?: T;
-        shTitle?: T;
-        shDesc?: T;
-        shSectionTitle?: T;
-        shLibTitle?: T;
-        shLibDesc?: T;
-        notFoundTitle?: T;
+        siteName?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        homeTitle?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        homeDesc?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        catalogTitle?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        catalogDesc?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        modelTitle?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        modelDesc?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        conditionsTitle?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        conditionsDesc?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        promoTitle?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        promoDesc?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        contactTitle?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        contactDesc?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        privacyTitle?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        privacyDesc?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        agroTitle?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        agroDesc?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        aboutTitle?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        aboutDesc?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        newsTitle?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        newsDesc?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        newsCatTitle?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        newsCatDesc?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        vacanciesTitle?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        vacanciesDesc?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        archiveTitle?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        archiveDesc?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        shTitle?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        shDesc?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        shSectionTitle?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        shLibTitle?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        shLibDesc?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        notFoundTitle?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
       };
   updatedAt?: T;
   createdAt?: T;
@@ -1767,176 +4625,785 @@ export interface TextsHomeSelect<T extends boolean = true> {
   hero?:
     | T
     | {
-        eyebrow?: T;
-        title?: T;
-        lead?: T;
-        ctaModels?: T;
-        imgAlt?: T;
+        eyebrow?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        title?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        lead?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        ctaModels?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        imgAlt?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
       };
   benefits?:
     | T
     | {
-        title?: T;
+        title?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
         items?:
           | T
           | {
-              t?: T;
-              d?: T;
+              t?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              d?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
               id?: T;
             };
       };
   steps?:
     | T
     | {
-        title?: T;
+        title?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
         items?:
           | T
           | {
-              t?: T;
-              d?: T;
+              t?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              d?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
               id?: T;
             };
       };
   audience?:
     | T
     | {
-        title?: T;
+        title?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
         items?:
           | T
           | {
-              t?: T;
-              d?: T;
-              cta?: T;
+              t?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              d?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              cta?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
               id?: T;
             };
       };
   agro?:
     | T
     | {
-        title?: T;
-        lead?: T;
+        title?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        lead?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
         items?:
           | T
           | {
-              t?: T;
-              d?: T;
+              t?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              d?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
               id?: T;
             };
-        cta?: T;
+        cta?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
       };
   numbers?:
     | T
     | {
-        title?: T;
-        since?: T;
-        sinceText?: T;
-        directions?: T;
-        directionsText?: T;
-        todo?: T;
+        title?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        since?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        sinceText?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        directions?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        directionsText?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        todo?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
       };
   faq?:
     | T
     | {
-        title?: T;
+        title?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
         items?:
           | T
           | {
-              q?: T;
-              a?: T;
+              q?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              a?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
               id?: T;
             };
       };
   bottomCta?:
     | T
     | {
-        title?: T;
-        text?: T;
+        title?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        text?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
       };
   models?:
     | T
     | {
-        title?: T;
-        subtitle?: T;
-        toCatalog?: T;
-        h1?: T;
-        lead?: T;
-        filters?: T;
-        brand?: T;
-        any?: T;
-        priceMax?: T;
-        rangeMin?: T;
-        seats?: T;
-        body?: T;
+        title?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        subtitle?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        toCatalog?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        h1?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        lead?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        filters?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        brand?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        any?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        priceMax?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        rangeMin?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        seats?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        body?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
         bodyTypes?:
           | T
           | {
-              sedan?: T;
-              crossover?: T;
-              suv?: T;
+              sedan?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              crossover?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              suv?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
             };
-        sort?: T;
+        sort?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
         sortOpts?:
           | T
           | {
-              popular?: T;
-              rangeDesc?: T;
-              priceAsc?: T;
-              powerDesc?: T;
+              popular?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              rangeDesc?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              priceAsc?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              powerDesc?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
             };
-        reset?: T;
-        empty?: T;
-        found?: T;
-        specsTitle?: T;
-        galleryTitle?: T;
-        photoTodo?: T;
+        reset?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        empty?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        found?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        specsTitle?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        galleryTitle?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        photoTodo?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
         spec?:
           | T
           | {
-              year?: T;
-              range?: T;
-              topSpeed?: T;
-              battery?: T;
-              power?: T;
-              accel?: T;
-              seats?: T;
-              dims?: T;
-              chargeNormal?: T;
-              chargeFast?: T;
-              body?: T;
-              availability?: T;
+              year?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              range?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              topSpeed?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              battery?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              power?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              accel?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              seats?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              dims?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              chargeNormal?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              chargeFast?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              body?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              availability?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
             };
       };
   promo?:
     | T
     | {
-        badge?: T;
-        bannerTitle?: T;
-        bannerText?: T;
-        daysLeft?: T;
-        until?: T;
-        ended?: T;
-        endedText?: T;
-        h1?: T;
-        lead?: T;
-        whoTitle?: T;
+        badge?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        bannerTitle?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        bannerText?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        daysLeft?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        until?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        ended?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        endedText?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        h1?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        lead?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        whoTitle?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
         agencies?:
           | T
           | {
-              t?: T;
-              d?: T;
+              t?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              d?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
               id?: T;
             };
-        modelsTitle?: T;
-        conditionsTitle?: T;
+        modelsTitle?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        conditionsTitle?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
         conditions?:
           | T
           | {
-              v?: T;
+              v?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
               id?: T;
             };
-        verifyTitle?: T;
-        verifyText?: T;
-        archive?: T;
+        verifyTitle?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        verifyText?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        archive?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
       };
   updatedAt?: T;
   createdAt?: T;
@@ -1950,104 +5417,489 @@ export interface TextsPagesSelect<T extends boolean = true> {
   conditions?:
     | T
     | {
-        h1?: T;
-        lead?: T;
-        whatTitle?: T;
-        whatText?: T;
-        tableTitle?: T;
+        h1?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        lead?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        whatTitle?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        whatText?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        tableTitle?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
         rows?:
           | T
           | {
-              down?: T;
-              term?: T;
-              currency?: T;
-              insurance?: T;
-              early?: T;
+              down?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              term?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              currency?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              insurance?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              early?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
             };
         values?:
           | T
           | {
-              down?: T;
-              term?: T;
-              currency?: T;
-              gov?: T;
+              down?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              term?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              currency?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              gov?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
             };
-        individualTitle?: T;
+        individualTitle?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
         individualDocs?:
           | T
           | {
-              v?: T;
+              v?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
               id?: T;
             };
-        legalTitle?: T;
+        legalTitle?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
         legalDocs?:
           | T
           | {
-              v?: T;
+              v?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
               id?: T;
             };
-        stagesTitle?: T;
-        reviewTerm?: T;
-        earlyTitle?: T;
-        installmentTitle?: T;
-        installmentText?: T;
-        contractTitle?: T;
-        contractTodo?: T;
-        legalH?: T;
-        legalText?: T;
+        stagesTitle?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        reviewTerm?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        earlyTitle?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        installmentTitle?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        installmentText?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        contractTitle?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        contractTodo?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        legalH?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        legalText?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
       };
   contact?:
     | T
     | {
-        h1?: T;
-        lead?: T;
-        phone?: T;
-        email?: T;
-        address?: T;
-        hours?: T;
-        telegram?: T;
-        city?: T;
-        openMap?: T;
-        mapTitle?: T;
-        managersTitle?: T;
-        managersTodo?: T;
+        h1?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        lead?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        phone?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        email?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        address?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        hours?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        telegram?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        city?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        openMap?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        mapTitle?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        managersTitle?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        managersTodo?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
       };
   agroPages?:
     | T
     | {
-        h1?: T;
-        lead?: T;
-        more?: T;
-        offerTitle?: T;
-        factsTitle?: T;
-        photoTodo?: T;
-        otherTitle?: T;
-        ctaTitle?: T;
-        ctaText?: T;
+        h1?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        lead?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        more?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        offerTitle?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        factsTitle?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        photoTodo?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        otherTitle?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        ctaTitle?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        ctaText?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
         pages?:
           | T
           | {
               tayyor_boglar?:
                 | T
                 | {
-                    t?: T;
-                    seo?: T;
-                    lead?: T;
-                    intro?: T;
+                    t?:
+                      | T
+                      | {
+                          uz?: T;
+                          oz?: T;
+                          ru?: T;
+                          en?: T;
+                        };
+                    seo?:
+                      | T
+                      | {
+                          uz?: T;
+                          oz?: T;
+                          ru?: T;
+                          en?: T;
+                        };
+                    lead?:
+                      | T
+                      | {
+                          uz?: T;
+                          oz?: T;
+                          ru?: T;
+                          en?: T;
+                        };
+                    intro?:
+                      | T
+                      | {
+                          uz?: T;
+                          oz?: T;
+                          ru?: T;
+                          en?: T;
+                        };
                     offers?:
                       | T
                       | {
-                          v?: T;
+                          v?:
+                            | T
+                            | {
+                                uz?: T;
+                                oz?: T;
+                                ru?: T;
+                                en?: T;
+                              };
                           id?: T;
                         };
                     groups?:
                       | T
                       | {
-                          t?: T;
+                          t?:
+                            | T
+                            | {
+                                uz?: T;
+                                oz?: T;
+                                ru?: T;
+                                en?: T;
+                              };
                           items?:
                             | T
                             | {
-                                v?: T;
+                                v?:
+                                  | T
+                                  | {
+                                      uz?: T;
+                                      oz?: T;
+                                      ru?: T;
+                                      en?: T;
+                                    };
                                 id?: T;
                               };
                           id?: T;
@@ -2055,32 +5907,95 @@ export interface TextsPagesSelect<T extends boolean = true> {
                     facts?:
                       | T
                       | {
-                          k?: T;
-                          v?: T;
+                          k?:
+                            | T
+                            | {
+                                uz?: T;
+                                oz?: T;
+                                ru?: T;
+                                en?: T;
+                              };
+                          v?:
+                            | T
+                            | {
+                                uz?: T;
+                                oz?: T;
+                                ru?: T;
+                                en?: T;
+                              };
                           id?: T;
                         };
                   };
               sugorish_tizimi?:
                 | T
                 | {
-                    t?: T;
-                    seo?: T;
-                    lead?: T;
-                    intro?: T;
+                    t?:
+                      | T
+                      | {
+                          uz?: T;
+                          oz?: T;
+                          ru?: T;
+                          en?: T;
+                        };
+                    seo?:
+                      | T
+                      | {
+                          uz?: T;
+                          oz?: T;
+                          ru?: T;
+                          en?: T;
+                        };
+                    lead?:
+                      | T
+                      | {
+                          uz?: T;
+                          oz?: T;
+                          ru?: T;
+                          en?: T;
+                        };
+                    intro?:
+                      | T
+                      | {
+                          uz?: T;
+                          oz?: T;
+                          ru?: T;
+                          en?: T;
+                        };
                     offers?:
                       | T
                       | {
-                          v?: T;
+                          v?:
+                            | T
+                            | {
+                                uz?: T;
+                                oz?: T;
+                                ru?: T;
+                                en?: T;
+                              };
                           id?: T;
                         };
                     groups?:
                       | T
                       | {
-                          t?: T;
+                          t?:
+                            | T
+                            | {
+                                uz?: T;
+                                oz?: T;
+                                ru?: T;
+                                en?: T;
+                              };
                           items?:
                             | T
                             | {
-                                v?: T;
+                                v?:
+                                  | T
+                                  | {
+                                      uz?: T;
+                                      oz?: T;
+                                      ru?: T;
+                                      en?: T;
+                                    };
                                 id?: T;
                               };
                           id?: T;
@@ -2088,32 +6003,95 @@ export interface TextsPagesSelect<T extends boolean = true> {
                     facts?:
                       | T
                       | {
-                          k?: T;
-                          v?: T;
+                          k?:
+                            | T
+                            | {
+                                uz?: T;
+                                oz?: T;
+                                ru?: T;
+                                en?: T;
+                              };
+                          v?:
+                            | T
+                            | {
+                                uz?: T;
+                                oz?: T;
+                                ru?: T;
+                                en?: T;
+                              };
                           id?: T;
                         };
                   };
               eksport?:
                 | T
                 | {
-                    t?: T;
-                    seo?: T;
-                    lead?: T;
-                    intro?: T;
+                    t?:
+                      | T
+                      | {
+                          uz?: T;
+                          oz?: T;
+                          ru?: T;
+                          en?: T;
+                        };
+                    seo?:
+                      | T
+                      | {
+                          uz?: T;
+                          oz?: T;
+                          ru?: T;
+                          en?: T;
+                        };
+                    lead?:
+                      | T
+                      | {
+                          uz?: T;
+                          oz?: T;
+                          ru?: T;
+                          en?: T;
+                        };
+                    intro?:
+                      | T
+                      | {
+                          uz?: T;
+                          oz?: T;
+                          ru?: T;
+                          en?: T;
+                        };
                     offers?:
                       | T
                       | {
-                          v?: T;
+                          v?:
+                            | T
+                            | {
+                                uz?: T;
+                                oz?: T;
+                                ru?: T;
+                                en?: T;
+                              };
                           id?: T;
                         };
                     groups?:
                       | T
                       | {
-                          t?: T;
+                          t?:
+                            | T
+                            | {
+                                uz?: T;
+                                oz?: T;
+                                ru?: T;
+                                en?: T;
+                              };
                           items?:
                             | T
                             | {
-                                v?: T;
+                                v?:
+                                  | T
+                                  | {
+                                      uz?: T;
+                                      oz?: T;
+                                      ru?: T;
+                                      en?: T;
+                                    };
                                 id?: T;
                               };
                           id?: T;
@@ -2121,32 +6099,95 @@ export interface TextsPagesSelect<T extends boolean = true> {
                     facts?:
                       | T
                       | {
-                          k?: T;
-                          v?: T;
+                          k?:
+                            | T
+                            | {
+                                uz?: T;
+                                oz?: T;
+                                ru?: T;
+                                en?: T;
+                              };
+                          v?:
+                            | T
+                            | {
+                                uz?: T;
+                                oz?: T;
+                                ru?: T;
+                                en?: T;
+                              };
                           id?: T;
                         };
                   };
               texnika?:
                 | T
                 | {
-                    t?: T;
-                    seo?: T;
-                    lead?: T;
-                    intro?: T;
+                    t?:
+                      | T
+                      | {
+                          uz?: T;
+                          oz?: T;
+                          ru?: T;
+                          en?: T;
+                        };
+                    seo?:
+                      | T
+                      | {
+                          uz?: T;
+                          oz?: T;
+                          ru?: T;
+                          en?: T;
+                        };
+                    lead?:
+                      | T
+                      | {
+                          uz?: T;
+                          oz?: T;
+                          ru?: T;
+                          en?: T;
+                        };
+                    intro?:
+                      | T
+                      | {
+                          uz?: T;
+                          oz?: T;
+                          ru?: T;
+                          en?: T;
+                        };
                     offers?:
                       | T
                       | {
-                          v?: T;
+                          v?:
+                            | T
+                            | {
+                                uz?: T;
+                                oz?: T;
+                                ru?: T;
+                                en?: T;
+                              };
                           id?: T;
                         };
                     groups?:
                       | T
                       | {
-                          t?: T;
+                          t?:
+                            | T
+                            | {
+                                uz?: T;
+                                oz?: T;
+                                ru?: T;
+                                en?: T;
+                              };
                           items?:
                             | T
                             | {
-                                v?: T;
+                                v?:
+                                  | T
+                                  | {
+                                      uz?: T;
+                                      oz?: T;
+                                      ru?: T;
+                                      en?: T;
+                                    };
                                 id?: T;
                               };
                           id?: T;
@@ -2154,8 +6195,22 @@ export interface TextsPagesSelect<T extends boolean = true> {
                     facts?:
                       | T
                       | {
-                          k?: T;
-                          v?: T;
+                          k?:
+                            | T
+                            | {
+                                uz?: T;
+                                oz?: T;
+                                ru?: T;
+                                en?: T;
+                              };
+                          v?:
+                            | T
+                            | {
+                                uz?: T;
+                                oz?: T;
+                                ru?: T;
+                                en?: T;
+                              };
                           id?: T;
                         };
                   };
@@ -2164,13 +6219,41 @@ export interface TextsPagesSelect<T extends boolean = true> {
   privacy?:
     | T
     | {
-        h1?: T;
-        updated?: T;
+        h1?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        updated?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
         sections?:
           | T
           | {
-              t?: T;
-              p?: T;
+              t?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              p?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
               id?: T;
             };
       };
@@ -2186,82 +6269,432 @@ export interface TextsCompanySelect<T extends boolean = true> {
   about?:
     | T
     | {
-        h1?: T;
-        lead?: T;
-        intro?: T;
-        timelineTitle?: T;
+        h1?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        lead?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        intro?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        timelineTitle?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
         timeline?:
           | T
           | {
-              date?: T;
-              t?: T;
+              date?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              t?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
               id?: T;
             };
-        activitiesTitle?: T;
+        activitiesTitle?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
         activities?:
           | T
           | {
-              v?: T;
+              v?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
               id?: T;
             };
-        missionTitle?: T;
-        mission?: T;
-        leadershipTitle?: T;
-        leadership?: T;
-        partnersTitle?: T;
-        partners?: T;
-        requisitesTitle?: T;
-        fullName?: T;
-        fullNameValue?: T;
-        moreTitle?: T;
+        missionTitle?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        mission?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        leadershipTitle?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        leadership?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        partnersTitle?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        partners?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        requisitesTitle?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        fullName?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        fullNameValue?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        moreTitle?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
       };
   news?:
     | T
     | {
-        h1?: T;
-        lead?: T;
-        all?: T;
+        h1?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        lead?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        all?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
         categories?:
           | T
           | {
-              company?: T;
-              cars?: T;
-              promo?: T;
-              agro?: T;
+              company?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              cars?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              promo?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              agro?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
             };
-        filter?: T;
-        empty?: T;
-        read?: T;
-        back?: T;
-        related?: T;
-        latestTitle?: T;
-        page?: T;
-        prev?: T;
-        next?: T;
+        filter?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        empty?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        read?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        back?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        related?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        latestTitle?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        page?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        prev?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        next?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
       };
   vac?:
     | T
     | {
-        h1?: T;
-        lead?: T;
-        empty?: T;
-        details?: T;
-        resumeTitle?: T;
-        resumeText?: T;
-        resumeSubject?: T;
-        emailMissing?: T;
+        h1?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        lead?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        empty?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        details?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        resumeTitle?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        resumeText?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        resumeSubject?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        emailMissing?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
       };
   archive?:
     | T
     | {
-        h1?: T;
-        lead?: T;
-        empty?: T;
-        period?: T;
-        down?: T;
-        models?: T;
-        link?: T;
-        current?: T;
+        h1?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        lead?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        empty?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        period?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        down?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        models?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        link?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        current?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
       };
   updatedAt?: T;
   createdAt?: T;
@@ -2275,55 +6708,349 @@ export interface TextsShareholdersSelect<T extends boolean = true> {
   sh?:
     | T
     | {
-        h1?: T;
-        lead?: T;
-        legal?: T;
-        openinfo?: T;
-        openinfoMissing?: T;
-        menu?: T;
-        sectionsTitle?: T;
-        latestTitle?: T;
-        library?: T;
-        libraryDesc?: T;
-        openLibrary?: T;
-        contactTitle?: T;
-        contactText?: T;
-        docsTitle?: T;
-        noDocs?: T;
-        noText?: T;
-        inLibrary?: T;
-        download?: T;
-        published?: T;
-        kb?: T;
-        mb?: T;
-        search?: T;
-        year?: T;
-        type_?: T;
-        section?: T;
-        all?: T;
-        reset?: T;
-        found?: T;
-        none?: T;
+        h1?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        lead?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        legal?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        openinfo?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        openinfoMissing?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        menu?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        sectionsTitle?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        latestTitle?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        library?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        libraryDesc?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        openLibrary?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        contactTitle?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        contactText?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        docsTitle?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        noDocs?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        noText?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        inLibrary?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        download?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        published?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        kb?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        mb?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        search?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        year?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        type_?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        section?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        all?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        reset?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        found?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        none?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
         types?:
           | T
           | {
-              annual?: T;
-              quarterly?: T;
-              audit?: T;
-              fact?: T;
-              meeting_notice?: T;
-              minutes?: T;
-              charter?: T;
-              other?: T;
+              annual?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              quarterly?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              audit?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              fact?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              meeting_notice?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              minutes?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              charter?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              other?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
             };
         periods?:
           | T
           | {
-              year?: T;
-              q1?: T;
-              q2?: T;
-              q3?: T;
-              q4?: T;
+              year?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              q1?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              q2?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              q3?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              q4?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
             };
         sections?:
           | T
@@ -2331,98 +7058,322 @@ export interface TextsShareholdersSelect<T extends boolean = true> {
               jamiyat_boshqaruvi?:
                 | T
                 | {
-                    t?: T;
-                    d?: T;
+                    t?:
+                      | T
+                      | {
+                          uz?: T;
+                          oz?: T;
+                          ru?: T;
+                          en?: T;
+                        };
+                    d?:
+                      | T
+                      | {
+                          uz?: T;
+                          oz?: T;
+                          ru?: T;
+                          en?: T;
+                        };
                   };
               kuzatuv_kengashi?:
                 | T
                 | {
-                    t?: T;
-                    d?: T;
+                    t?:
+                      | T
+                      | {
+                          uz?: T;
+                          oz?: T;
+                          ru?: T;
+                          en?: T;
+                        };
+                    d?:
+                      | T
+                      | {
+                          uz?: T;
+                          oz?: T;
+                          ru?: T;
+                          en?: T;
+                        };
                   };
               taftish_komissiyasi?:
                 | T
                 | {
-                    t?: T;
-                    d?: T;
+                    t?:
+                      | T
+                      | {
+                          uz?: T;
+                          oz?: T;
+                          ru?: T;
+                          en?: T;
+                        };
+                    d?:
+                      | T
+                      | {
+                          uz?: T;
+                          oz?: T;
+                          ru?: T;
+                          en?: T;
+                        };
                   };
               nizomlar?:
                 | T
                 | {
-                    t?: T;
-                    d?: T;
+                    t?:
+                      | T
+                      | {
+                          uz?: T;
+                          oz?: T;
+                          ru?: T;
+                          en?: T;
+                        };
+                    d?:
+                      | T
+                      | {
+                          uz?: T;
+                          oz?: T;
+                          ru?: T;
+                          en?: T;
+                        };
                   };
               tashkiliy_tuzilma?:
                 | T
                 | {
-                    t?: T;
-                    d?: T;
+                    t?:
+                      | T
+                      | {
+                          uz?: T;
+                          oz?: T;
+                          ru?: T;
+                          en?: T;
+                        };
+                    d?:
+                      | T
+                      | {
+                          uz?: T;
+                          oz?: T;
+                          ru?: T;
+                          en?: T;
+                        };
                   };
               muhim_faktlar?:
                 | T
                 | {
-                    t?: T;
-                    d?: T;
+                    t?:
+                      | T
+                      | {
+                          uz?: T;
+                          oz?: T;
+                          ru?: T;
+                          en?: T;
+                        };
+                    d?:
+                      | T
+                      | {
+                          uz?: T;
+                          oz?: T;
+                          ru?: T;
+                          en?: T;
+                        };
                   };
               moliyaviy_hisobotlar?:
                 | T
                 | {
-                    t?: T;
-                    d?: T;
+                    t?:
+                      | T
+                      | {
+                          uz?: T;
+                          oz?: T;
+                          ru?: T;
+                          en?: T;
+                        };
+                    d?:
+                      | T
+                      | {
+                          uz?: T;
+                          oz?: T;
+                          ru?: T;
+                          en?: T;
+                        };
                   };
               audit_xulosalari?:
                 | T
                 | {
-                    t?: T;
-                    d?: T;
+                    t?:
+                      | T
+                      | {
+                          uz?: T;
+                          oz?: T;
+                          ru?: T;
+                          en?: T;
+                        };
+                    d?:
+                      | T
+                      | {
+                          uz?: T;
+                          oz?: T;
+                          ru?: T;
+                          en?: T;
+                        };
                   };
               umumiy_yigilish_elonlari?:
                 | T
                 | {
-                    t?: T;
-                    d?: T;
+                    t?:
+                      | T
+                      | {
+                          uz?: T;
+                          oz?: T;
+                          ru?: T;
+                          en?: T;
+                        };
+                    d?:
+                      | T
+                      | {
+                          uz?: T;
+                          oz?: T;
+                          ru?: T;
+                          en?: T;
+                        };
                   };
               umumiy_yigilish_bayonnomalari?:
                 | T
                 | {
-                    t?: T;
-                    d?: T;
+                    t?:
+                      | T
+                      | {
+                          uz?: T;
+                          oz?: T;
+                          ru?: T;
+                          en?: T;
+                        };
+                    d?:
+                      | T
+                      | {
+                          uz?: T;
+                          oz?: T;
+                          ru?: T;
+                          en?: T;
+                        };
                   };
               affillangan_shaxslar?:
                 | T
                 | {
-                    t?: T;
-                    d?: T;
+                    t?:
+                      | T
+                      | {
+                          uz?: T;
+                          oz?: T;
+                          ru?: T;
+                          en?: T;
+                        };
+                    d?:
+                      | T
+                      | {
+                          uz?: T;
+                          oz?: T;
+                          ru?: T;
+                          en?: T;
+                        };
                   };
               dividendlar?:
                 | T
                 | {
-                    t?: T;
-                    d?: T;
+                    t?:
+                      | T
+                      | {
+                          uz?: T;
+                          oz?: T;
+                          ru?: T;
+                          en?: T;
+                        };
+                    d?:
+                      | T
+                      | {
+                          uz?: T;
+                          oz?: T;
+                          ru?: T;
+                          en?: T;
+                        };
                   };
               biznes_reja?:
                 | T
                 | {
-                    t?: T;
-                    d?: T;
+                    t?:
+                      | T
+                      | {
+                          uz?: T;
+                          oz?: T;
+                          ru?: T;
+                          en?: T;
+                        };
+                    d?:
+                      | T
+                      | {
+                          uz?: T;
+                          oz?: T;
+                          ru?: T;
+                          en?: T;
+                        };
                   };
               tanlovlar_va_tenderlar?:
                 | T
                 | {
-                    t?: T;
-                    d?: T;
+                    t?:
+                      | T
+                      | {
+                          uz?: T;
+                          oz?: T;
+                          ru?: T;
+                          en?: T;
+                        };
+                    d?:
+                      | T
+                      | {
+                          uz?: T;
+                          oz?: T;
+                          ru?: T;
+                          en?: T;
+                        };
                   };
               aksiyalar_bilan_ishlash?:
                 | T
                 | {
-                    t?: T;
-                    d?: T;
+                    t?:
+                      | T
+                      | {
+                          uz?: T;
+                          oz?: T;
+                          ru?: T;
+                          en?: T;
+                        };
+                    d?:
+                      | T
+                      | {
+                          uz?: T;
+                          oz?: T;
+                          ru?: T;
+                          en?: T;
+                        };
                   };
               boshqa_elonlar?:
                 | T
                 | {
-                    t?: T;
-                    d?: T;
+                    t?:
+                      | T
+                      | {
+                          uz?: T;
+                          oz?: T;
+                          ru?: T;
+                          en?: T;
+                        };
+                    d?:
+                      | T
+                      | {
+                          uz?: T;
+                          oz?: T;
+                          ru?: T;
+                          en?: T;
+                        };
                   };
             };
       };

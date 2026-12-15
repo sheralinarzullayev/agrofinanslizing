@@ -38,17 +38,7 @@ export default buildConfig({
   },
   // Admin interfeysi tili (Payload’da o‘zbek tili yo‘q — rus yoki ingliz; maydon nomlari o‘zbekcha)
   i18n: { supportedLanguages: { ru, en }, fallbackLanguage: "ru" },
-  // Sayt kontenti tillari
-  localization: {
-    locales: [
-      { code: "uz", label: "O‘zbekcha (lotin)" },
-      { code: "oz", label: "Ўзбекча (кирилл)" },
-      { code: "ru", label: "Русский" },
-      { code: "en", label: "English" },
-    ],
-    defaultLocale: "uz",
-    fallback: true,
-  },
+  // Sayt kontenti tillari: har bir matn maydonida 4 til yonma-yon (cms/tr.ts) — Payload localization ishlatilmaydi
   collections: [CarModels, Promotions, News, Vacancies, Documents, ShareholderPages, Media, Files, Users],
   globals: [Company, Leasing, SitePhotos, Partners, ...siteTextsGlobals],
   editor: lexicalEditor(),

@@ -40,12 +40,12 @@ const img = (m: any): Img =>
 async function load(): Promise<{ site: Site; models: CarModel[] }> {
   const payload = await getPayload({ config });
   const [c, ls, promos, cars, ph, pt] = await Promise.all([
-    payload.findGlobal({ slug: "company", locale: "all", depth: 0 }) as Promise<any>,
-    payload.findGlobal({ slug: "leasing", locale: "all", depth: 0 }) as Promise<any>,
-    payload.find({ collection: "promotions", locale: "all", depth: 1, limit: 1, sort: "-startDate", where: { enabled: { equals: true } } }),
-    payload.find({ collection: "car-models", depth: 1, limit: 500, sort: "order", locale: "uz" }),
-    payload.findGlobal({ slug: "site-photos", locale: "all", depth: 1 }) as Promise<any>,
-    payload.findGlobal({ slug: "partners", locale: "all", depth: 1 }) as Promise<any>,
+    payload.findGlobal({ slug: "company", depth: 0 }) as Promise<any>,
+    payload.findGlobal({ slug: "leasing", depth: 0 }) as Promise<any>,
+    payload.find({ collection: "promotions", depth: 1, limit: 1, sort: "-startDate", where: { enabled: { equals: true } } }),
+    payload.find({ collection: "car-models", depth: 1, limit: 500, sort: "order" }),
+    payload.findGlobal({ slug: "site-photos", depth: 1 }) as Promise<any>,
+    payload.findGlobal({ slug: "partners", depth: 1 }) as Promise<any>,
   ]);
   const p: any = promos.docs[0];
   const promoSlugs: string[] = (p?.models || []).map((m: any) => (typeof m === "object" ? m.slug : null)).filter(Boolean);
@@ -101,8 +101,8 @@ export type ShData = { docs: ShDoc[]; pages: Record<string, Record<Locale, unkno
 async function loadSh(): Promise<ShData> {
   const payload = await getPayload({ config });
   const [docs, pages] = await Promise.all([
-    payload.find({ collection: "documents", locale: "all", depth: 1, limit: 5000, sort: "-publishedAt", pagination: false }),
-    payload.find({ collection: "shareholder-pages", locale: "all", depth: 1, limit: 100, pagination: false }),
+    payload.find({ collection: "documents", depth: 1, limit: 5000, sort: "-publishedAt", pagination: false }),
+    payload.find({ collection: "shareholder-pages", depth: 1, limit: 100, pagination: false }),
   ]);
   return {
     docs: (docs.docs as any[])
@@ -129,9 +129,9 @@ const perLocale = (v: any): Record<Locale, unknown | null> => Object.fromEntries
 async function loadContent(): Promise<Content> {
   const payload = await getPayload({ config });
   const [news, vac, promos] = await Promise.all([
-    payload.find({ collection: "news", locale: "all", depth: 1, limit: 1000, pagination: false, sort: "-publishedAt", where: { _status: { equals: "published" } } }),
-    payload.find({ collection: "vacancies", locale: "all", depth: 0, limit: 200, pagination: false, sort: "-createdAt", where: { active: { equals: true } } }),
-    payload.find({ collection: "promotions", locale: "all", depth: 1, limit: 200, pagination: false, sort: "-startDate" }),
+    payload.find({ collection: "news", depth: 1, limit: 1000, pagination: false, sort: "-publishedAt", where: { _status: { equals: "published" } } }),
+    payload.find({ collection: "vacancies", depth: 0, limit: 200, pagination: false, sort: "-createdAt", where: { active: { equals: true } } }),
+    payload.find({ collection: "promotions", depth: 1, limit: 200, pagination: false, sort: "-startDate" }),
   ]);
   return {
     news: (news.docs as any[]).map((n) => ({

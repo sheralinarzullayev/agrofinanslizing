@@ -1,13 +1,14 @@
 import type { GlobalConfig } from "payload";
 import { globalAfterChange } from "../hooks";
 import { loggedIn } from "../access";
+import { autoOzGlobal, tr } from "../tr";
 
 export const Company: GlobalConfig = {
   slug: "company",
   label: "Kompaniya va aloqa",
   admin: { group: "Sozlamalar", description: "Bo‘sh maydonlar saytda [TO‘LDIRING] bo‘lib ko‘rinadi." },
   access: { read: loggedIn, update: loggedIn },
-  hooks: { afterChange: [globalAfterChange] },
+  hooks: { beforeChange: [autoOzGlobal], afterChange: [globalAfterChange] },
   fields: [
     { type: "row", fields: [
       { name: "phone", type: "text", label: "Telefon (havola uchun, +998…)", required: true, defaultValue: "+998781134349" },
@@ -17,8 +18,8 @@ export const Company: GlobalConfig = {
       { name: "email", type: "email", label: "Email" },
       { name: "telegramUrl", type: "text", label: "Telegram havolasi (https://t.me/…)", validate: (v: unknown) => !v || /^https:\/\/t\.me\/\w+/.test(String(v)) || "https://t.me/… ko‘rinishida bo‘lsin" },
     ] },
-    { name: "address", type: "text", label: "To‘liq manzil", localized: true },
-    { name: "hours", type: "text", label: "Ish vaqti", localized: true },
+    tr("address", "To‘liq manzil"),
+    tr("hours", "Ish vaqti"),
     { type: "row", fields: [
       { name: "lat", type: "number", label: "Xarita: kenglik", defaultValue: 41.283011 },
       { name: "lng", type: "number", label: "Xarita: uzunlik", defaultValue: 69.220139 },

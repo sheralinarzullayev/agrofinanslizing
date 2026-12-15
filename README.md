@@ -38,6 +38,7 @@ BASE=http://localhost:3000 npm run a11y   # axe-core WCAG 2.1 AA, sitemap’dagi
 
 ## Admin panel (`/admin/`)
 - Payload CMS, ma’lumotlar SQLite bazasida. Interfeys tili — rus/ingliz, maydon nomlari o‘zbekcha, kontent 4 tilda.
+- **4 til bitta joyda**: har bir matn maydonida UZ, ЎЗ, RU, EN yonma-yon turadi — til almashtirgich yo‘q. ЎЗ (kirill) UZ dan avtomatik o‘giriladi (bo‘sh bo‘lsa yoki UZ o‘zgarib ЎЗ o‘zgarmagan bo‘lsa); ЎЗ ni qo‘lda tahrirlash saqlanadi. Bo‘sh RU/EN — saytda UZ matni. Kod: `cms/tr.ts` (`tr()` maydoni, `latinToCyrillic`, `autoOz*` hooklar).
 - **Ochiq ro‘yxatdan o‘tish yo‘q**: xodim hisobini faqat administrator yaratadi. Rollar: `admin` (hammasi), `editor` (kontent).
 - **2FA majburiy**: birinchi kirishda Google Authenticator / Microsoft Authenticator’da QR kod skanerlanadi.
 - 5 ta noto‘g‘ri urinishdan keyin hisob vaqtincha bloklanadi.

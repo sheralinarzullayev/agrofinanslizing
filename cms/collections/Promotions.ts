@@ -1,14 +1,16 @@
 import type { CollectionConfig } from "payload";
 import { revalidateHooks } from "../hooks";
+import { autoOzCollection, setTitleAdmin, titleAdminField, tr, } from "../tr";
 
 export const Promotions: CollectionConfig = {
   slug: "promotions",
   labels: { singular: "Aksiya", plural: "Aksiyalar" },
-  admin: { useAsTitle: "title", group: "Kontent", defaultColumns: ["title", "startDate", "endDate", "enabled"], description: "Tugash sanasi o‘tgach aksiya saytda avtomatik “Aksiya yakunlandi” holatiga o‘tadi va bannerlar yashiriladi." },
+  admin: { useAsTitle: "titleAdmin", group: "Kontent", defaultColumns: ["titleAdmin", "startDate", "endDate", "enabled"], description: "Tugash sanasi o‘tgach aksiya saytda avtomatik “Aksiya yakunlandi” holatiga o‘tadi va bannerlar yashiriladi." },
   access: { read: () => true },
-  hooks: revalidateHooks,
+  hooks: { ...revalidateHooks, beforeChange: [autoOzCollection, setTitleAdmin] },
   fields: [
-    { name: "title", type: "text", label: "Nomi", required: true, localized: true },
+    tr("title", "Nomi", { required: true }),
+    titleAdminField,
     { name: "slug", type: "text", label: "Slug", required: true, unique: true },
     { type: "row", fields: [
       { name: "enabled", type: "checkbox", label: "Yoqilgan", defaultValue: true },

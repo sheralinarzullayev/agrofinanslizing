@@ -7,6 +7,7 @@ import * as migration_20261214_123123_legacy_files from './20261214_123123_legac
 import * as migration_20261214_144240_site_texts from './20261214_144240_site_texts';
 import * as migration_20261215_040316_partners from './20261215_040316_partners';
 import * as migration_20261215_041859_partners_speed from './20261215_041859_partners_speed';
+import * as migration_20261215_114604_tr_fields from './20261215_114604_tr_fields';
 
 export const migrations = [
   {
@@ -52,6 +53,11 @@ export const migrations = [
   {
     up: migration_20261215_041859_partners_speed.up,
     down: migration_20261215_041859_partners_speed.down,
-    name: '20261215_041859_partners_speed'
+    name: '20261215_041859_partners_speed',
+  },
+  {
+    up: migration_20261215_114604_tr_fields.up,
+    down: migration_20261215_114604_tr_fields.down,
+    name: '20261215_114604_tr_fields'
   },
 ];

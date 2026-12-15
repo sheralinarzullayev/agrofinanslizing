@@ -1,6 +1,7 @@
 import type { GlobalConfig } from "payload";
 import { globalAfterChange } from "../hooks";
 import { loggedIn } from "../access";
+import { autoOzGlobal, tr } from "../tr";
 
 // Bosh sahifadagi yuguruvchi logotiplar qatori (“Raqamlarda kompaniya” va “Savol-javob” orasida).
 export const Partners: GlobalConfig = {
@@ -13,7 +14,7 @@ export const Partners: GlobalConfig = {
       "so‘ng shu yerda tanlang. Tartibni sudrab o‘zgartiring. Ro‘yxat bo‘sh bo‘lsa — blok saytda ko‘rinmaydi.",
   },
   access: { read: loggedIn, update: loggedIn },
-  hooks: { afterChange: [globalAfterChange] },
+  hooks: { beforeChange: [autoOzGlobal], afterChange: [globalAfterChange] },
   fields: [
     {
       name: "speed", type: "radio", label: "Harakat tezligi", defaultValue: "medium",
@@ -24,7 +25,7 @@ export const Partners: GlobalConfig = {
       ],
       admin: { layout: "horizontal" },
     },
-    { name: "title", type: "text", label: "Blok sarlavhasi (ixtiyoriy, masalan: “Foydali havolalar”)", localized: true },
+    tr("title", "Blok sarlavhasi (ixtiyoriy, masalan: “Foydali havolalar”)"),
     {
       name: "items",
       type: "array",
@@ -32,10 +33,8 @@ export const Partners: GlobalConfig = {
       labels: { singular: "Logotip", plural: "Logotiplar" },
       admin: { initCollapsed: false },
       fields: [
-        { type: "row", fields: [
-          { name: "logo", type: "upload", relationTo: "media", label: "Logotip", required: true, admin: { width: "40%" } },
-          { name: "name", type: "text", label: "Tashkilot nomi (ekranda ko‘rinmaydi: rasm tavsifi va sichqoncha ustiga kelganda chiqadi)", required: true, localized: true, admin: { width: "60%" } },
-        ] },
+        { name: "logo", type: "upload", relationTo: "media", label: "Logotip", required: true },
+        tr("name", "Tashkilot nomi (ekranda ko‘rinmaydi: rasm tavsifi va sichqoncha ustiga kelganda chiqadi)", { required: true }),
         {
           name: "url", type: "text", label: "Havola (ixtiyoriy, https://…)",
           validate: (v: unknown) => !v || /^https?:\/\/\S+$/i.test(String(v)) || "Havola https:// bilan boshlanishi kerak",

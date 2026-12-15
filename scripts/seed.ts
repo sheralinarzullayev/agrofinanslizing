@@ -15,9 +15,7 @@ if (existing.totalDocs > 0) {
 
 const C = settings.company;
 await payload.updateGlobal({ slug: "company", data: { phone: C.phone, phoneDisplay: C.phoneDisplay, email: C.email, telegramUrl: C.telegramUrl, inn: C.inn, bankDetails: C.bankDetails, license: C.license, openinfoUrl: C.openinfoUrl, lat: C.geo.lat, lng: C.geo.lng, gtmId: settings.analytics.gtmId } });
-for (const locale of ["uz", "oz", "ru", "en"] as const) {
-  await payload.updateGlobal({ slug: "company", locale, data: { address: C.address[locale], hours: C.hours[locale] } });
-}
+await payload.updateGlobal({ slug: "company", data: { address: C.address, hours: C.hours }, context: { skipAutoOz: true } });
 await payload.updateGlobal({
   slug: "leasing",
   data: {
@@ -42,11 +40,11 @@ for (const [i, m] of models.entries()) {
 }
 
 const titles = { uz: "Davlat xizmatchilari uchun boshlang‘ich to‘lovsiz lizing", oz: "Давлат хизматчилари учун бошланғич тўловсиз лизинг", ru: "Лизинг без первоначального взноса для госслужащих", en: "Zero down payment leasing for civil servants" } as const;
-const promo = await payload.create({
-  collection: "promotions", locale: "uz",
-  data: { title: titles.uz, slug: settings.promo.id, enabled: settings.promo.enabled, downPercent: settings.promo.downPercent, models: settings.promo.models.map((s) => ids[s]).filter(Boolean) as number[] },
+await payload.create({
+  collection: "promotions",
+  context: { skipAutoOz: true },
+  data: { title: { ...titles }, slug: settings.promo.id, enabled: settings.promo.enabled, downPercent: settings.promo.downPercent, models: settings.promo.models.map((s) => ids[s]).filter(Boolean) as number[] },
 });
-for (const l of ["oz", "ru", "en"] as const) await payload.update({ collection: "promotions", id: promo.id, locale: l, data: { title: titles[l] } });
 
 payload.logger.info(`Seed tayyor: ${models.length} ta model, 1 ta aksiya, 3 ta global sozlama.`);
 process.exit(0);

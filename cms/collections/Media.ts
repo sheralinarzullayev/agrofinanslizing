@@ -1,5 +1,6 @@
 import type { CollectionConfig } from "payload";
 import { revalidateHooks } from "../hooks";
+import { autoOzCollection, tr } from "../tr";
 import { mediaDir } from "../media-dir";
 
 export const Media: CollectionConfig = {
@@ -17,6 +18,6 @@ export const Media: CollectionConfig = {
       { name: "large", width: 1600, formatOptions: { format: "webp", options: { quality: 82 } } },
     ],
   },
-  hooks: revalidateHooks,
-  fields: [{ name: "alt", type: "text", label: "Alt-matn (tavsif)", required: true, localized: true }],
+  hooks: { ...revalidateHooks, beforeChange: [autoOzCollection] },
+  fields: [tr("alt", "Alt-matn (tavsif)", { required: true })],
 };

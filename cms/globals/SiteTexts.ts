@@ -5,13 +5,15 @@ import ru from "../../dictionaries/ru";
 import en from "../../dictionaries/en";
 import { loggedIn } from "../access";
 import { bumpCmsVersion } from "../../lib/cms-version";
-import { FIXED_KEYS, acquireSeedLock, fieldName, toPayload, writeSiteTexts } from "../../lib/site-texts";
+import { FIXED_KEYS, acquireSeedLock, fieldName, readSiteTexts, toPayload, writeSiteTexts } from "../../lib/site-texts";
+import { autoOzGlobal, tr } from "../tr";
 
 // “Sayt matnlari”: koddagi lug‘at (dictionaries/uz.ts) tuzilmasidan admin maydonlari avtomatik yaratiladi.
 // Lug‘atga yangi matn qo‘shilsa — shu yerda ham avtomatik paydo bo‘ladi (migratsiya kerak bo‘ladi).
 
 const DICTS = { uz, oz, ru, en } as const;
-const LOCALES = Object.keys(DICTS) as (keyof typeof DICTS)[];
+type Locale = keyof typeof DICTS;
+const LOCALES = Object.keys(DICTS) as Locale[];
 
 const TAB_LABELS: Record<string, string> = {
   meta: "SEO", common: "Umumiy", nav: "Menyu", units: "Birliklar", hero: "Bosh sahifa: yuqori blok",
@@ -25,29 +27,75 @@ const TAB_LABELS: Record<string, string> = {
 const short = (s: string) => (s.length > 70 ? `${s.slice(0, 67)}…` : s);
 const isObj = (v: unknown): v is Record<string, unknown> => !!v && typeof v === "object" && !Array.isArray(v);
 
-/** Lug‘atdagi qiymat → Payload maydoni (sarlavha — standart o‘zbekcha matn, aniqlash uchun) */
-function toField(key: string, v: unknown, localized: boolean): Field | null {
+/** Lug‘atdagi qiymat → Payload maydoni. Har bir matn — 4 tilli guruh (UZ, ЎЗ, RU, EN yonma-yon);
+ *  sarlavha — standart o‘zbekcha matn (aniqlash uchun). */
+function toField(key: string, v: unknown): Field | null {
   const name = fieldName(key);
-  if (typeof v === "string") {
-    return (v.length > 80 ? { name, type: "textarea", label: short(v) || key, localized } : { name, type: "text", label: short(v) || key, localized }) as Field;
-  }
+  if (typeof v === "string") return tr(name, short(v) || key, { type: v.length > 80 ? "textarea" : "text" });
   if (Array.isArray(v)) {
     const first = v[0];
     const fields: Field[] = typeof first === "string"
-      ? [(v.some((s) => String(s).length > 80) ? { name: "v", type: "textarea", label: "Matn" } : { name: "v", type: "text", label: "Matn" }) as Field]
-      : isObj(first) ? objFields(first, false) : [];
-    return { name, type: "array", label: key, localized, labels: { singular: "Element", plural: "Elementlar" }, fields };
+      ? [tr("v", "Matn", { type: v.some((s) => String(s).length > 80) ? "textarea" : "text" })]
+      : isObj(first) ? objFields(first) : [];
+    return { name, type: "array", label: key, labels: { singular: "Element", plural: "Elementlar" }, fields };
   }
-  if (isObj(v)) return { name, type: "group", label: key, fields: objFields(v, localized) };
+  if (isObj(v)) return { name, type: "group", label: key, fields: objFields(v) };
   return null;
 }
 
-function objFields(o: Record<string, unknown>, localized: boolean): Field[] {
-  return Object.entries(o).filter(([k]) => !FIXED_KEYS.has(k)).map(([k, x]) => toField(k, x, localized)).filter(Boolean) as Field[];
+function objFields(o: Record<string, unknown>): Field[] {
+  return Object.entries(o).filter(([k]) => !FIXED_KEYS.has(k)).map(([k, x]) => toField(k, x)).filter(Boolean) as Field[];
 }
 
-// SQLite’da bitta jadvalda ~120 dan ortiq tilga bog‘liq ustun bo‘lishi mumkin emas (json_array argumentlari limiti),
-// shuning uchun matnlar sahifalar bo‘yicha bir nechta bo‘limga ajratilgan.
+type PerLocale = Record<Locale, unknown>;
+const perMap = (f: (l: Locale) => unknown): PerLocale => Object.fromEntries(LOCALES.map((l) => [l, f(l)])) as PerLocale;
+const str = (v: unknown) => (typeof v === "string" ? v : "");
+const hasText = (v: unknown): boolean =>
+  typeof v === "string" ? v.trim() !== "" : Array.isArray(v) ? v.some(hasText) : isObj(v) ? Object.values(v).some(hasText) : false;
+
+/** Til bo‘yicha alohida qiymatlar (eski shakl) → 4 tilli guruhlar (admin shakli) */
+function toTr(t: unknown, per: PerLocale): unknown {
+  if (typeof t === "string") return perMap((l) => str(per[l]));
+  if (Array.isArray(t)) {
+    const n = Math.max(0, ...LOCALES.map((l) => (Array.isArray(per[l]) ? (per[l] as unknown[]).length : 0)));
+    const strArr = typeof t[0] === "string";
+    return Array.from({ length: n }, (_, i) => {
+      const row = (l: Locale) => (per[l] as Record<string, unknown>[] | undefined)?.[i];
+      return strArr ? { v: perMap((l) => str(row(l)?.v)) } : toTr(t[i] ?? t[0], perMap(row));
+    });
+  }
+  if (isObj(t)) {
+    const o: Record<string, unknown> = {};
+    for (const [k, x] of Object.entries(t)) if (!FIXED_KEYS.has(k)) o[fieldName(k)] = toTr(x, perMap((l) => (per[l] as Record<string, unknown> | undefined)?.[fieldName(k)]));
+    return o;
+  }
+  return undefined;
+}
+
+/** 4 tilli guruhlar → bitta til uchun qiymatlar (site-texts.json shakli).
+ *  Ro‘yxat elementi shu tilda butunlay bo‘sh bo‘lsa — tushirib qoldiriladi; qisman bo‘sh maydon — UZ matni. */
+function fromTr(t: unknown, d: unknown, l: Locale, inRow = false): unknown {
+  if (typeof t === "string") {
+    const g = isObj(d) ? d : {};
+    return str(g[l]) || (inRow ? str(g.uz) : "");
+  }
+  if (Array.isArray(t)) {
+    const rows = Array.isArray(d) ? (d as Record<string, unknown>[]) : [];
+    if (typeof t[0] === "string") return rows.map((r) => ({ v: str((r?.v as Record<string, unknown> | undefined)?.[l]) }));
+    return rows
+      .filter((r) => hasText(fromTr(t[0], r, l, false)))
+      .map((r, i) => fromTr(t[i] ?? t[0], r, l, true));
+  }
+  if (isObj(t)) {
+    const o: Record<string, unknown> = {};
+    const g = isObj(d) ? d : {};
+    for (const [k, x] of Object.entries(t)) if (!FIXED_KEYS.has(k)) o[fieldName(k)] = fromTr(x, g[fieldName(k)], l, inRow);
+    return o;
+  }
+  return undefined;
+}
+
+// Matnlar sahifalar bo‘yicha bir nechta bo‘limga ajratilgan (admin’da qulay va SQLite jadval cheklovlari uchun).
 const PARTS: { slug: string; label: string; sections: (keyof typeof uz)[] }[] = [
   { slug: "texts-general", label: "Matnlar: umumiy (menyu, futer, SEO)", sections: ["common", "nav", "footer", "cookies", "units", "notFound", "meta"] },
   { slug: "texts-home", label: "Matnlar: bosh sahifa va modellar", sections: ["hero", "benefits", "steps", "audience", "agro", "numbers", "faq", "bottomCta", "models", "promo"] },
@@ -65,13 +113,10 @@ type TextsSlug = "texts-general" | "texts-home" | "texts-pages" | "texts-company
 
 /** Barcha tillardagi matnlarni bitta faylga yozish (barcha server jarayonlari o‘qiydi) */
 export async function syncSiteTexts(payload: Payload, req?: Partial<PayloadRequest>): Promise<void> {
-  const data: Record<string, Record<string, unknown>> = {};
-  for (const l of LOCALES) {
-    data[l] = {};
-    for (const p of PARTS) {
-      const g = (await payload.findGlobal({ slug: p.slug as TextsSlug, locale: l, fallbackLocale: false, depth: 0, req, overrideAccess: true })) as unknown as Record<string, unknown>;
-      for (const sec of p.sections) data[l][fieldName(sec)] = g?.[fieldName(sec)];
-    }
+  const data: Record<string, Record<string, unknown>> = Object.fromEntries(LOCALES.map((l) => [l, {}]));
+  for (const p of PARTS) {
+    const g = (await payload.findGlobal({ slug: p.slug as TextsSlug, depth: 0, req, overrideAccess: true })) as unknown as Record<string, unknown>;
+    for (const sec of p.sections) for (const l of LOCALES) data[l][fieldName(sec)] = fromTr(uz[sec], g?.[fieldName(sec)], l);
   }
   writeSiteTexts(data);
   bumpCmsVersion();
@@ -85,16 +130,17 @@ export async function seedSiteTexts(payload: Payload): Promise<void> {
   const unlock = acquireSeedLock();
   if (!unlock) return;
   try {
+    // Avvalgi versiyadan qolgan matnlar (site-texts.json) — yangi tuzilmaga ko‘chiriladi; bo‘lmasa koddagi lug‘at
+    const saved = readSiteTexts();
     for (const p of PARTS) {
-      const first = fieldName(p.sections[0]);
-      for (const l of LOCALES) {
-        const cur = (await payload.findGlobal({ slug: p.slug as TextsSlug, locale: l, fallbackLocale: false, depth: 0, overrideAccess: true })) as unknown as Record<string, unknown>;
-        const filled = isObj(cur?.[first]) && Object.values(cur[first] as object).some((v) => typeof v === "string" && v.trim());
-        if (filled) continue;
-        const data = Object.fromEntries(p.sections.map((sec) => [fieldName(sec), toPayload(DICTS[l][sec])]));
-        await payload.updateGlobal({ slug: p.slug as TextsSlug, locale: l, data: data as never, overrideAccess: true, context: { skipSiteTextsSync: true } });
-        payload.logger.info(`${p.label} (${l}): koddagi matnlar bilan to‘ldirildi`);
-      }
+      const cur = (await payload.findGlobal({ slug: p.slug as TextsSlug, depth: 0, overrideAccess: true })) as unknown as Record<string, unknown>;
+      if (p.sections.some((sec) => hasText(cur?.[fieldName(sec)]))) continue;
+      const data = Object.fromEntries(p.sections.map((sec) => [
+        fieldName(sec),
+        toTr(uz[sec], perMap((l) => (hasText(saved[l]?.[fieldName(sec)]) ? saved[l][fieldName(sec)] : toPayload(DICTS[l][sec])))),
+      ]));
+      await payload.updateGlobal({ slug: p.slug as TextsSlug, data: data as never, overrideAccess: true, context: { skipSiteTextsSync: true, skipAutoOz: true } });
+      payload.logger.info(`${p.label}: matnlar to‘ldirildi (${Object.keys(saved).length ? "avvalgi saqlangan matnlardan" : "koddagi matnlardan"})`);
     }
     await syncSiteTexts(payload);
   } finally {
@@ -108,7 +154,7 @@ const afterChange: GlobalAfterChangeHook = async ({ doc, req }) => {
 };
 
 const DESCRIPTION =
-  "Tilni yuqori o‘ngdagi “Локаль” orqali tanlang. Bo‘sh qoldirilgan maydon — standart matn. " +
+  "Har bir matn 4 tilda yonma-yon: UZ, ЎЗ, RU, EN. ЎЗ (kirill) UZ dan avtomatik yoziladi (o‘zingiz tahrirlasangiz — saqlanadi). Bo‘sh qoldirilgan maydon — standart matn. " +
   "{model}, {x} kabi jingalak qavsdagi so‘zlarni o‘chirmang — ular o‘rniga avtomatik qiymat qo‘yiladi. " +
   "[TO‘LDIRING] / [TASDIQLANG] belgilarini haqiqiy matn bilan almashtiring. Maydon sarlavhasi — asl o‘zbekcha matn.";
 
@@ -117,14 +163,14 @@ export const siteTextsGlobals: GlobalConfig[] = PARTS.map((p) => ({
   label: p.label,
   admin: { group: "Sayt matnlari", description: DESCRIPTION },
   access: { read: loggedIn, update: loggedIn },
-  hooks: { afterChange: [afterChange] },
+  hooks: { beforeChange: [autoOzGlobal], afterChange: [afterChange] },
   fields: [
     {
       type: "tabs",
       tabs: p.sections.map((k) => ({
         name: fieldName(k),
         label: TAB_LABELS[k] ?? k,
-        fields: isObj(uz[k]) ? objFields(uz[k] as Record<string, unknown>, true) : [],
+        fields: isObj(uz[k]) ? objFields(uz[k] as Record<string, unknown>) : [],
       })),
     },
   ],

@@ -28,17 +28,21 @@ export async function importLegacy(payload: Payload, docsDir?: string): Promise<
 
   // 1. Bo‘limlar matni (bo‘sh bo‘lsa yoki yozuv yo‘q bo‘lsa)
   for (const [section, body] of Object.entries(sections)) {
-    const find = async () => (await payload.find({ collection: "shareholder-pages", where: { section: { equals: section } }, locale: "all", limit: 1 })).docs[0] as { id: number; body?: Record<string, unknown> } | undefined;
+    const find = async () => (await payload.find({ collection: "shareholder-pages", where: { section: { equals: section } }, limit: 1 })).docs[0] as { id: number; body?: Record<string, unknown> } | undefined;
     let cur = await find();
     if (!cur) {
-      await payload.create({ collection: "shareholder-pages", locale: "uz", data: { section: section as never } });
+      await payload.create({ collection: "shareholder-pages", data: { section: section as never } });
       cur = (await find())!;
     }
+    const next: Record<string, unknown> = { ...(cur.body ?? {}) };
+    let changed = false;
     for (const [locale, value] of Object.entries(body)) {
       if (!empty(cur.body?.[locale])) continue;
-      await payload.update({ collection: "shareholder-pages", id: cur.id, locale: locale as "uz", data: { body: value as never } });
+      next[locale] = value;
+      changed = true;
       report.sections.push(`${section} (${locale})`);
     }
+    if (changed) await payload.update({ collection: "shareholder-pages", id: cur.id, data: { body: next as never } });
   }
   if (!docsDir) return report;
 
@@ -82,11 +86,10 @@ export async function importLegacy(payload: Payload, docsDir?: string): Promise<
 
       const dup = await payload.find({ collection: "documents", where: { and: [{ file: { equals: fileId } }, { section: { equals: d.section } }] }, limit: 1 });
       if (dup.docs[0]) continue;
-      const doc = await payload.create({
-        collection: "documents", locale: "uz",
-        data: { title: d.title.uz, section: d.section as never, docType: d.docType as never, year: d.year, publishedAt: d.publishedAt, file: fileId },
+      await payload.create({
+        collection: "documents",
+        data: { title: { uz: d.title.uz, ...(d.title.oz ? { oz: d.title.oz } : {}) } as never, section: d.section as never, docType: d.docType as never, year: d.year, publishedAt: d.publishedAt, file: fileId },
       });
-      if (d.title.oz) await payload.update({ collection: "documents", id: doc.id, locale: "oz" as never, data: { title: d.title.oz } });
       report.documents++;
     } catch (e) {
       report.errors.push(`${d.oldPath}: ${(e as Error).message}`);

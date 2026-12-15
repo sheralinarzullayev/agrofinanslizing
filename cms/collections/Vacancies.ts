@@ -1,19 +1,19 @@
 import type { CollectionConfig } from "payload";
 import { revalidateHooks } from "../hooks";
+import { autoOzCollection, setTitleAdmin, titleAdminField, tr, TR_DESCRIPTION } from "../tr";
 
 export const Vacancies: CollectionConfig = {
   slug: "vacancies",
   labels: { singular: "Vakansiya", plural: "Vakansiyalar" },
-  admin: { useAsTitle: "title", group: "Kontent", defaultColumns: ["title", "location", "active"] },
+  admin: { useAsTitle: "titleAdmin", description: TR_DESCRIPTION, group: "Kontent", defaultColumns: ["titleAdmin", "active"] },
   access: { read: () => true },
-  hooks: revalidateHooks,
+  hooks: { ...revalidateHooks, beforeChange: [autoOzCollection, setTitleAdmin] },
   fields: [
-    { name: "title", type: "text", label: "Lavozim", required: true, localized: true },
-    { type: "row", fields: [
-      { name: "location", type: "text", label: "Joylashuv", localized: true },
-      { name: "employment", type: "text", label: "Bandlik turi", localized: true },
-      { name: "active", type: "checkbox", label: "Faol", defaultValue: true },
-    ] },
-    { name: "description", type: "richText", label: "Talablar va shartlar", localized: true },
+    tr("title", "Lavozim", { required: true }),
+    titleAdminField,
+    { name: "active", type: "checkbox", label: "Faol", defaultValue: true },
+    tr("location", "Joylashuv"),
+    tr("employment", "Bandlik turi"),
+    tr("description", "Talablar va shartlar", { type: "richText" }),
   ],
 };
