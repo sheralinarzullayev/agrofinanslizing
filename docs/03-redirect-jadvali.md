@@ -16,7 +16,7 @@ Amalda: `content/redirects.mjs` (Next.js `redirects()`, status **301**). Tekshir
 | `/author/{...}/` | `/uz/kompaniya/` | ✅ |
 | `/feed/` | `/uz/yangiliklar/` | ✅ |
 | `/uz-cyrl/{...}` | `/oz/{...}` | ✅ [TEKSHIRING: eski saytda shunday prefiks bormi] |
-| Tilsiz har qanday yangi URL (`/elektromobillar/`) | `/{brauzer tili}/elektromobillar/` | ✅ (`proxy.ts`, 307 — til tanlovi uchun) |
+| Tilsiz har qanday yangi URL (`/`, `/elektromobillar/`) | `/uz/…` (har doim o‘zbekcha; brauzer tili hisobga olinmaydi) | ✅ (`proxy.ts`, 307) |
 
 ## Eski saytning sahifalari (WordPress eksporti, 2026-12-14 bo‘yicha)
 Manba: eski saytning “Инструменты → Экспорт” fayli (37 sahifa, 5 post, menyular). Hammasi 301.
