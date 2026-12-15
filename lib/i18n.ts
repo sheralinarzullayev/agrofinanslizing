@@ -10,7 +10,7 @@ export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = "uz";
 export const htmlLang: Record<Locale, string> = { uz: "uz-Latn", oz: "uz-Cyrl", ru: "ru", en: "en" };
 export const hreflang: Record<Locale, string> = { uz: "uz", oz: "uz-Cyrl", ru: "ru", en: "en" };
-export const localeLabel: Record<Locale, string> = { uz: "UZ", oz: "ЎЗ", ru: "RU", en: "EN" };
+export const localeLabel: Record<Locale, string> = { uz: "O‘Z", oz: "ЎЗ", ru: "РУ", en: "EN" };
 export const localeName: Record<Locale, string> = { uz: "O‘zbekcha", oz: "Ўзбекча", ru: "Русский", en: "English" };
 
 const dicts = { uz, oz, ru, en };
