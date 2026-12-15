@@ -10,6 +10,9 @@ Amalda: `content/redirects.mjs` (Next.js `redirects()`, status **301**). Tekshir
 | `/2022/05/10/%d1%84...%d1%8b/` va har qanday `/YYYY/MM/DD/{slug}/` | `/uz/yangiliklar/` | ✅ |
 | `/YYYY/MM/` (sana arxivi) | `/uz/yangiliklar/` | ✅ |
 | `/category/{...}/`, `/tag/{...}/` | `/uz/yangiliklar/` | ✅ |
+| `/{til}/category/mahsulotlar/`, `/category/mahsulotlar/` | `/{til}/elektromobillar/` | ✅ |
+| `/{til}/category/…`, `/{til}/tag/…`, `/{til}/YYYY/MM/…`, `/{til}/feed` | `/{til}/yangiliklar/` | ✅ |
+| `/{til}/author/…` | `/{til}/kompaniya/` | ✅ |
 | `/author/{...}/` | `/uz/kompaniya/` | ✅ |
 | `/feed/` | `/uz/yangiliklar/` | ✅ |
 | `/uz-cyrl/{...}` | `/oz/{...}` | ✅ [TEKSHIRING: eski saytda shunday prefiks bormi] |

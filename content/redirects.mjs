@@ -41,10 +41,18 @@ const redirects = [
   // WordPress sana bo‘yicha postlar (/2022/05/10/...) va arxivlar -> yangiliklar
   { source: "/:y(\\d{4})/:m(\\d{2})/:d(\\d{2})/:slug*", destination: "/uz/yangiliklar/", statusCode: 301 },
   { source: "/:y(\\d{4})/:m(\\d{2})", destination: "/uz/yangiliklar/", statusCode: 301 },
+  { source: "/category/mahsulotlar/:rest*", destination: "/uz/elektromobillar/", statusCode: 301 },
   { source: "/category/:slug*", destination: "/uz/yangiliklar/", statusCode: 301 },
   { source: "/tag/:slug*", destination: "/uz/yangiliklar/", statusCode: 301 },
   { source: "/author/:slug*", destination: "/uz/kompaniya/", statusCode: 301 },
   { source: "/feed", destination: "/uz/yangiliklar/", statusCode: 301 },
+  // Eski saytning til prefiksli WordPress arxivlari (/uz/category/mahsulotlar/ va h.k.)
+  { source: "/:lang(uz|oz|ru|en)/category/mahsulotlar/:rest*", destination: "/:lang/elektromobillar/", statusCode: 301 },
+  { source: "/:lang(uz|oz|ru|en)/category/:slug*", destination: "/:lang/yangiliklar/", statusCode: 301 },
+  { source: "/:lang(uz|oz|ru|en)/tag/:slug*", destination: "/:lang/yangiliklar/", statusCode: 301 },
+  { source: "/:lang(uz|oz|ru|en)/author/:slug*", destination: "/:lang/kompaniya/", statusCode: 301 },
+  { source: "/:lang(uz|oz|ru|en)/feed", destination: "/:lang/yangiliklar/", statusCode: 301 },
+  { source: "/:lang(uz|oz|ru|en)/:y(\\d{4})/:m(\\d{2})/:rest*", destination: "/:lang/yangiliklar/", statusCode: 301 },
   // Eski WordPress yuklamalari (rasmlar, PDF) → hujjatlar kutubxonasi
   { source: "/wp-content/uploads/:path(.*\\.pdf)", destination: "/uz/aksiyadorlarga/hujjatlar/", statusCode: 301 },
 ];
