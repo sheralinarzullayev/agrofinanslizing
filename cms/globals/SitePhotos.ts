@@ -8,7 +8,7 @@ const photo = (name: string, label: string, description?: string) => ({ name, ty
 export const SitePhotos: GlobalConfig = {
   slug: "site-photos",
   label: "Saytdagi fotolar",
-  admin: { group: "Kontent", description: "Real fotolar (kamida 1600 px eniga). Avval “Rasmlar”ga yuklanadi, so‘ng shu yerda tanlanadi. Alt-matnni 4 tilda to‘ldiring." },
+  admin: { group: "Kontent", description: "Real fotolar (kamida 1600 px eniga). Avval “Rasmlar”ga yuklanadi, so‘ng shu yerda tanlanadi. Bitta tanlov barcha 4 til uchun amal qiladi." },
   access: { read: loggedIn, update: loggedIn },
   hooks: { afterChange: [globalAfterChange] },
   fields: [

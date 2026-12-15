@@ -190,13 +190,16 @@ export interface CarModel {
   createdAt: string;
 }
 /**
- * Fayl nomi modelga mos bo‘lsin: byd-qin-ev-1.webp. Alt-matn — 4 tilda.
+ * Fayl nomi modelga mos bo‘lsin: byd-qin-ev-1.webp. Bitta rasm — barcha tillar uchun.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media".
  */
 export interface Media {
   id: number;
+  /**
+   * Bitta rasm barcha tillarda ishlatiladi. Tavsif yozilmasa — fayl nomidan olinadi; ЎЗ avtomatik, bo‘sh RU/EN o‘rniga UZ ko‘rsatiladi.
+   */
   alt?: {
     uz?: string | null;
     oz?: string | null;
@@ -1135,7 +1138,7 @@ export interface Leasing {
   createdAt?: string | null;
 }
 /**
- * Real fotolar (kamida 1600 px eniga). Avval “Rasmlar”ga yuklanadi, so‘ng shu yerda tanlanadi. Alt-matnni 4 tilda to‘ldiring.
+ * Real fotolar (kamida 1600 px eniga). Avval “Rasmlar”ga yuklanadi, so‘ng shu yerda tanlanadi. Bitta tanlov barcha 4 til uchun amal qiladi.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "site-photos".

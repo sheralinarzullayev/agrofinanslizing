@@ -83,7 +83,7 @@ async function load(): Promise<{ site: Site; models: CarModel[] }> {
     dimensionsMm: d.lengthMm && d.widthMm && d.heightMm ? [d.lengthMm, d.widthMm, d.heightMm] : null,
     chargeNormalH: d.chargeNormalH ?? null, chargeFastMin: d.chargeFastMin ?? null,
     chargeFastRange: d.chargeFastFrom != null && d.chargeFastTo != null ? [d.chargeFastFrom, d.chargeFastTo] : null,
-    images: (d.gallery || []).filter((g: any) => g && typeof g === "object" && g.url).map((g: any) => ({ url: fileUrl(g.sizes?.large?.url || g.url), alt: g.alt || d.name })),
+    images: (d.gallery || []).filter((g: any) => g && typeof g === "object" && g.url).map((g: any) => ({ url: fileUrl(g.sizes?.large?.url || g.url), alt: (typeof g.alt === "object" ? g.alt?.uz : g.alt) || d.name })),
   }));
   return { site, models };
 }

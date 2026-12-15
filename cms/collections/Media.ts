@@ -1,12 +1,24 @@
-import type { CollectionConfig } from "payload";
+import type { CollectionBeforeValidateHook, CollectionConfig } from "payload";
 import { revalidateHooks } from "../hooks";
 import { autoOzCollection, tr } from "../tr";
 import { mediaDir } from "../media-dir";
 
+// Alt-matn yozilmasa — fayl nomidan (byd-qin-ev-1.webp → “Byd qin ev 1”); ЎЗ undan avtomatik, RU/EN bo‘sh bo‘lsa saytda UZ
+const altFromFilename: CollectionBeforeValidateHook = ({ data, req, originalDoc }) => {
+  if (!data) return data;
+  const alt = { ...(originalDoc?.alt ?? {}), ...(data.alt ?? {}) };
+  if (!String(alt.uz ?? "").trim()) {
+    const name = String(req.file?.name || data.filename || originalDoc?.filename || "").replace(/\.[a-z0-9]+$/i, "");
+    const t = name.replace(/[-_]+/g, " ").replace(/\s+/g, " ").trim();
+    if (t) data.alt = { ...alt, uz: t[0].toUpperCase() + t.slice(1) };
+  }
+  return data;
+};
+
 export const Media: CollectionConfig = {
   slug: "media",
   labels: { singular: "Rasm", plural: "Rasmlar" },
-  admin: { group: "Fayllar", description: "Fayl nomi modelga mos bo‘lsin: byd-qin-ev-1.webp. Alt-matn — 4 tilda." },
+  admin: { group: "Fayllar", description: "Fayl nomi modelga mos bo‘lsin: byd-qin-ev-1.webp. Bitta rasm — barcha tillar uchun." },
   access: { read: () => true },
   custom: { totp: { disableAccessWrapper: { read: true } } },
   upload: {
@@ -18,6 +30,6 @@ export const Media: CollectionConfig = {
       { name: "large", width: 1600, formatOptions: { format: "webp", options: { quality: 82 } } },
     ],
   },
-  hooks: { ...revalidateHooks, beforeChange: [autoOzCollection] },
-  fields: [tr("alt", "Alt-matn (tavsif)", { required: true })],
+  hooks: { ...revalidateHooks, beforeValidate: [altFromFilename], beforeChange: [autoOzCollection] },
+  fields: [tr("alt", "Alt-matn (tavsif, ixtiyoriy)", { description: "Bitta rasm barcha tillarda ishlatiladi. Tavsif yozilmasa — fayl nomidan olinadi; ЎЗ avtomatik, bo‘sh RU/EN o‘rniga UZ ko‘rsatiladi." })],
 };
