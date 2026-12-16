@@ -13,6 +13,8 @@ export type Site = {
     phone: string; phoneDisplay: string; email: string | null; telegramUrl: string | null;
     address: L10n; hours: L10n; geo: { lat: number; lng: number };
     inn: string | null; bankDetails: string | null; license: string | null; openinfoUrl: string | null;
+    /** Guvohnoma fayli (PDF yoki rasm) manzili */
+    licenseUrl: string | null;
   };
   leasing: {
     termConfirmed: boolean; downConfirmed: boolean; currencyConfirmed: boolean;
@@ -43,7 +45,7 @@ const img = (m: any): Img =>
 async function load(): Promise<{ site: Site; models: CarModel[] }> {
   const payload = await getPayload({ config });
   const [c, ls, promos, cars, ph, pt, dc] = await Promise.all([
-    payload.findGlobal({ slug: "company", depth: 0 }) as Promise<any>,
+    payload.findGlobal({ slug: "company", depth: 1 }) as Promise<any>,
     payload.findGlobal({ slug: "leasing", depth: 0 }) as Promise<any>,
     payload.find({ collection: "promotions", depth: 1, limit: 1, sort: "-startDate", where: { enabled: { equals: true } } }),
     payload.find({ collection: "car-models", depth: 1, limit: 500, sort: "order" }),
@@ -59,6 +61,7 @@ async function load(): Promise<{ site: Site; models: CarModel[] }> {
       phone: c.phone, phoneDisplay: c.phoneDisplay, email: c.email || null, telegramUrl: c.telegramUrl || null,
       address: l10n(c.address), hours: l10n(c.hours), geo: { lat: c.lat ?? 41.283011, lng: c.lng ?? 69.220139 },
       inn: c.inn || null, bankDetails: c.bankDetails || null, license: c.license || null, openinfoUrl: c.openinfoUrl || null,
+      licenseUrl: typeof c.licenseFile?.value === "object" && c.licenseFile.value?.url ? fileUrl(c.licenseFile.value.url) : null,
     },
     leasing: {
       termConfirmed: !!ls.termConfirmed, downConfirmed: !!ls.downConfirmed, currencyConfirmed: !!ls.currencyConfirmed,

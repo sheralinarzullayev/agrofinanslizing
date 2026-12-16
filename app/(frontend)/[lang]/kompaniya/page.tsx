@@ -1,3 +1,4 @@
+import { LicenseLink } from "@/components/LicenseLink";
 import type { Metadata } from "next";
 import { og } from "@/lib/og";
 import Link from "next/link";
@@ -27,7 +28,11 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: Lo
   const a = d.about;
   const { site } = await getData();
   const c = site.company;
-  const req: [string, string | null][] = [[d.footer.inn, c.inn], [d.footer.bank, c.bankDetails], [d.footer.license, c.license]];
+  const req: [string, React.ReactNode | null][] = [
+    [d.footer.inn, c.inn],
+    [d.footer.bank, c.bankDetails],
+    [d.footer.license, c.license ? <LicenseLink number={c.license} url={c.licenseUrl} lang={lang} className="hover:text-brand" /> : null],
+  ];
   const more: [PageKey, string][] = [["news", d.nav.news], ["vacancies", d.nav.vacancies], ["shareholders", d.common.shareholders], ["contact", d.nav.contact]];
 
   return (

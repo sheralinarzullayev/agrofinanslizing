@@ -19,6 +19,7 @@ import { TopProgress } from "@/components/TopProgress";
 import { TrackLink } from "@/components/TrackLink";
 import { JsonLd } from "@/components/JsonLd";
 import { Todo } from "@/components/Rich";
+import { LicenseLink } from "@/components/LicenseLink";
 
 // dynamicParams bu yerda cheklanmaydi: aks holda ichki sahifalardagi (masalan, yangilik) dynamicParams = true ishlamaydi.
 // Noma’lum til middleware’da /uz/... ga yo‘naltiriladi, layout’da isLocale tekshiruvi ham bor.
@@ -137,7 +138,7 @@ export default async function LangLayout({ children, params }: { children: React
               <dl className="space-y-1.5 text-sm">
                 <div><dt className="inline text-white/60">{d.footer.inn}: </dt><dd className="inline">{c.inn ?? <Todo>TO‘LDIRING</Todo>}</dd></div>
                 <div><dt className="inline text-white/60">{d.footer.bank}: </dt><dd className="inline">{c.bankDetails ?? <Todo>TO‘LDIRING</Todo>}</dd></div>
-                <div><dt className="inline text-white/60">{d.footer.license}: </dt><dd className="inline">{c.license ?? <Todo>TO‘LDIRING</Todo>}</dd></div>
+                <div><dt className="inline text-white/60">{d.footer.license}: </dt><dd className="inline">{c.license ? <LicenseLink number={c.license} url={c.licenseUrl} lang={lang} className="hover:text-accent" /> : <Todo>TO‘LDIRING</Todo>}</dd></div>
               </dl>
             </div>
           </div>

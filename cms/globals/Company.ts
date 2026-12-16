@@ -27,7 +27,15 @@ export const Company: GlobalConfig = {
     { type: "collapsible", label: "Rekvizitlar", fields: [
       { name: "inn", type: "text", label: "STIR (INN)" },
       { name: "bankDetails", type: "textarea", label: "Bank rekvizitlari" },
-      { name: "license", type: "text", label: "Litsenziya" },
+      { name: "license", type: "text", label: "Litsenziya / guvohnoma raqami" },
+      {
+        name: "licenseFile", type: "upload", relationTo: ["files", "media"], label: "Guvohnoma fayli (PDF yoki rasm)",
+        admin: {
+          description:
+            "Saytda guvohnoma raqami bosilganda shu fayl yangi oynada ochiladi. PDF — “Hujjat fayllari”ga, nomi masalan 2006-guvohnoma.pdf; " +
+            "rasm (JPG/PNG) — “Rasmlar”ga istalgan nom bilan. Bo‘sh bo‘lsa, raqam oddiy matn bo‘lib turadi.",
+        },
+      },
       { name: "openinfoUrl", type: "text", label: "openinfo.uz sahifasi URL" },
     ] },
     { name: "gtmId", type: "text", label: "Google Tag Manager ID", defaultValue: "GTM-MKSWHB9", access: { update: ({ req: { user } }) => (user as { role?: string })?.role === "admin" } },

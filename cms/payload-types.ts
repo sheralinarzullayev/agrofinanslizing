@@ -1109,6 +1109,18 @@ export interface Company {
   inn?: string | null;
   bankDetails?: string | null;
   license?: string | null;
+  /**
+   * Saytda guvohnoma raqami bosilganda shu fayl yangi oynada ochiladi. PDF — “Hujjat fayllari”ga, nomi masalan 2006-guvohnoma.pdf; rasm (JPG/PNG) — “Rasmlar”ga istalgan nom bilan. Bo‘sh bo‘lsa, raqam oddiy matn bo‘lib turadi.
+   */
+  licenseFile?:
+    | ({
+        relationTo: 'files';
+        value: number | File;
+      } | null)
+    | ({
+        relationTo: 'media';
+        value: number | Media;
+      } | null);
   openinfoUrl?: string | null;
   gtmId?: string | null;
   updatedAt?: string | null;
@@ -3858,6 +3870,7 @@ export interface CompanySelect<T extends boolean = true> {
   inn?: T;
   bankDetails?: T;
   license?: T;
+  licenseFile?: T;
   openinfoUrl?: T;
   gtmId?: T;
   updatedAt?: T;
