@@ -192,7 +192,7 @@ export interface CarModel {
   createdAt: string;
 }
 /**
- * Fayl nomi modelga mos bo‘lsin: byd-qin-ev-1.webp. Bitta rasm — barcha tillar uchun.
+ * JPG, PNG, WebP, AVIF yoki SVG (logotiplar uchun). Fayl nomi modelga mos bo‘lsin: byd-qin-ev-1.webp. Bitta rasm — barcha tillar uchun.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media".
