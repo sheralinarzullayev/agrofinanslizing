@@ -18,12 +18,14 @@ const altFromFilename: CollectionBeforeValidateHook = ({ data, req, originalDoc 
 export const Media: CollectionConfig = {
   slug: "media",
   labels: { singular: "Rasm", plural: "Rasmlar" },
-  admin: { group: "Fayllar", description: "Fayl nomi modelga mos bo‘lsin: byd-qin-ev-1.webp. Bitta rasm — barcha tillar uchun." },
+  admin: { group: "Fayllar", description: "JPG, PNG, WebP, AVIF yoki SVG (logotiplar uchun). Fayl nomi modelga mos bo‘lsin: byd-qin-ev-1.webp. Bitta rasm — barcha tillar uchun." },
   access: { read: () => true },
   custom: { totp: { disableAccessWrapper: { read: true } } },
   upload: {
     staticDir: mediaDir("images"),
-    mimeTypes: ["image/jpeg", "image/png", "image/webp", "image/avif"],
+    // SVG (logotiplar uchun): Payload yuklashda ichidagi skript/tashqi havolalarni rad etadi va faylni
+    // himoya sarlavhasi (CSP) bilan beradi; o‘lchami o‘zgartirilmaydi, asl holicha saqlanadi.
+    mimeTypes: ["image/jpeg", "image/png", "image/webp", "image/avif", "image/svg+xml"],
     formatOptions: { format: "webp", options: { quality: 82 } },
     imageSizes: [
       { name: "card", width: 640, formatOptions: { format: "webp", options: { quality: 80 } } },
