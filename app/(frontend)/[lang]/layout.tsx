@@ -15,6 +15,7 @@ import { Logo } from "@/components/Logo";
 import { MobileBar } from "@/components/MobileBar";
 import { CookieConsent } from "@/components/CookieConsent";
 import { Snow } from "@/components/Snow";
+import { TopProgress } from "@/components/TopProgress";
 import { TrackLink } from "@/components/TrackLink";
 import { JsonLd } from "@/components/JsonLd";
 import { Todo } from "@/components/Rich";
@@ -148,6 +149,7 @@ export default async function LangLayout({ children, params }: { children: React
           </div>
         </footer>
 
+        {site.progressBar && <TopProgress />}
         {site.snow && <Snow amount={site.snow.amount} until={site.snow.until} />}
         <MobileBar phone={c.phone} telegramUrl={c.telegramUrl} labels={{ call: d.common.call, telegram: d.common.telegram }} />
         <CookieConsent gtmId={site.analytics.gtmId} text={d.cookies.text} accept={d.cookies.accept} decline={d.cookies.decline} privacyHref={href(lang, "privacy")} privacyLabel={d.footer.privacy} />

@@ -1206,13 +1206,14 @@ export interface Partner {
   createdAt?: string | null;
 }
 /**
- * Saytda qor yog‘ishini yoqish yoki o‘chirish. Qor tugma va havolalarni to‘smaydi; qurilmasida “harakatni kamaytirish” yoqilgan tashrif buyuruvchilarga ko‘rsatilmaydi.
+ * Yuklanish chizig‘i — sahifadan sahifaga o‘tganda yuqorida yuguradigan ingichka qizil chiziq. Qor tugma va havolalarni to‘smaydi; qurilmasida “harakatni kamaytirish” yoqilgan tashrif buyuruvchilarga ko‘rsatilmaydi.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "decorations".
  */
 export interface Decoration {
   id: number;
+  progressBar?: boolean | null;
   snow?: boolean | null;
   snowAmount?: ('light' | 'medium' | 'heavy') | null;
   /**
@@ -3946,6 +3947,7 @@ export interface PartnersSelect<T extends boolean = true> {
  * via the `definition` "decorations_select".
  */
 export interface DecorationsSelect<T extends boolean = true> {
+  progressBar?: T;
   snow?: T;
   snowAmount?: T;
   snowUntil?: T;

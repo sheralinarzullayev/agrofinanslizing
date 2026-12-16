@@ -2,18 +2,22 @@ import type { GlobalConfig } from "payload";
 import { globalAfterChange } from "../hooks";
 import { loggedIn } from "../access";
 
-// Mavsumiy bezak: saytda qor yog‘ishi (components/Snow.tsx). Barcha 4 til uchun bitta sozlama.
+// Bezaklar: sahifa yuklanish chizig‘i (components/TopProgress.tsx) va mavsumiy qor (components/Snow.tsx). Barcha 4 til uchun bitta sozlama.
 export const Decorations: GlobalConfig = {
   slug: "decorations",
-  label: "Qor (bezak)",
+  label: "Bezaklar (qor, yuklanish chizig‘i)",
   admin: {
     group: "Kontent",
     description:
-      "Saytda qor yog‘ishini yoqish yoki o‘chirish. Qor tugma va havolalarni to‘smaydi; qurilmasida “harakatni kamaytirish” yoqilgan tashrif buyuruvchilarga ko‘rsatilmaydi.",
+      "Yuklanish chizig‘i — sahifadan sahifaga o‘tganda yuqorida yuguradigan ingichka qizil chiziq. " +
+      "Qor tugma va havolalarni to‘smaydi; qurilmasida “harakatni kamaytirish” yoqilgan tashrif buyuruvchilarga ko‘rsatilmaydi.",
   },
   access: { read: loggedIn, update: loggedIn },
   hooks: { afterChange: [globalAfterChange] },
   fields: [
+    {
+      name: "progressBar", type: "checkbox", label: "Sahifa yuklanayotganda yuqorida chiziq ko‘rsatilsin", defaultValue: true,
+    },
     { name: "snow", type: "checkbox", label: "Saytda qor yog‘sin", defaultValue: false },
     {
       name: "snowAmount", type: "radio", label: "Qor miqdori", defaultValue: "medium",

@@ -23,6 +23,8 @@ export type Site = {
   photos: { hero: Img; about: Img; og: Img; agro: Record<"tayyor-boglar" | "sugorish-tizimi" | "eksport" | "texnika", Img> };
   partners: { title: L10n; speed: "slow" | "medium" | "fast"; items: { logo: string; name: L10n; url: string | null }[] };
   snow: { amount: "light" | "medium" | "heavy"; until: string | null } | null;
+  /** Sahifalar orasida o‘tishda yuqoridagi yuklanish chizig‘i (standart: yoqilgan) */
+  progressBar: boolean;
 };
 
 const LOCALES: Locale[] = ["uz", "oz", "ru", "en"];
@@ -78,6 +80,7 @@ async function load(): Promise<{ site: Site; models: CarModel[] }> {
     snow: dc?.snow
       ? { amount: (["light", "heavy"].includes(dc.snowAmount) ? dc.snowAmount : "medium") as "light" | "medium" | "heavy", until: day(dc.snowUntil) }
       : null,
+    progressBar: dc?.progressBar !== false,
   };
 
   const models: CarModel[] = cars.docs.map((d: any) => ({
