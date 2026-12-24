@@ -6,6 +6,10 @@ import { notFound } from "next/navigation";
 import { Phone, Send, MapPin, Mail, Clock } from "lucide-react";
 import { locales, isLocale, getDict, htmlLang, hreflang, localeLabel, localeName, SITE_URL, type Locale } from "@/lib/i18n";
 import { loc } from "@/lib/settings";
+import { scheduleText } from "@/lib/schedule";
+import { holidayNow } from "@/lib/holiday";
+import { HolidayBanner } from "@/components/HolidayBanner";
+import { A11yPanel } from "@/components/A11yPanel";
 import { yandexLink } from "@/lib/map";
 import { getData } from "@/lib/cms";
 import { href, isReady, type PageKey } from "@/lib/routes";
@@ -74,6 +78,7 @@ export default async function LangLayout({ children, params }: { children: React
   const hours = loc(c.hours, lang);
   // Yangi alifbo yoqilgan bo‘lsa O‘Z versiya va uning nomi (O‘Z → ÖZ) ham yangi yozuvda
   const abcOn = newAbcOn();
+  const hol = holidayNow(site.holiday);
   const nu = (l: Locale, s: string) => (l === "uz" && abcOn ? toNewAbc(s) : s);
   const langs = locales.map((l) => ({ code: l, label: nu(l, localeLabel[l]), name: nu(l, localeName[l]), hreflang: hreflang[l] }));
   const mapHref = yandexLink(c.geo.lat, c.geo.lng);
@@ -82,6 +87,9 @@ export default async function LangLayout({ children, params }: { children: React
     <html lang={htmlLang[lang]} suppressHydrationWarning>
       <head>
         {/* Qorong‘i/yorug‘ rejim sahifa chizilishidan oldin o‘rnatiladi (miltillash bo‘lmasligi uchun) */}
+        {hol && <script dangerouslySetInnerHTML={{ __html: `try{if(localStorage.getItem("holiday-closed")===${JSON.stringify(hol.id)})document.documentElement.classList.add("hb-closed")}catch(e){}` }} />}
+        {/* Maxsus imkoniyatlar (components/A11yPanel.tsx) — sahifa chizilishidan oldin */}
+        <script dangerouslySetInnerHTML={{ __html: `try{var a=JSON.parse(localStorage.getItem("a11y")||"{}"),h=document.documentElement;if(a.fs)h.dataset.fs=a.fs;a.contrast&&h.classList.add("a11y-contrast");a.links&&h.classList.add("a11y-links");a.still&&h.classList.add("a11y-still")}catch(e){}` }} />
         <script dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem("theme");if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}` }} />
       </head>
       <body className="min-h-dvh pb-[76px] lg:pb-0">
@@ -90,10 +98,11 @@ export default async function LangLayout({ children, params }: { children: React
           {d.common.skip}
         </a>
 
+        {hol && <HolidayBanner kind={hol.kind} id={hol.id} text={d.common.holiday[hol.kind]} closeLabel={d.common.holiday.close} />}
         <div className="bg-night text-white">
           <div className="container-x flex h-10 items-center justify-between gap-3 text-[13px]">
             <div className="flex items-center gap-4">
-              <TrackLink event="phone_click" params={{ place: "topbar" }} href={`tel:${c.phone}`} className="inline-flex items-center gap-1.5 font-bold hover:text-accent">
+              <TrackLink event="phone_click" params={{ place: "topbar" }} href={`tel:${c.phone}`} className="inline-flex items-center gap-1.5 whitespace-nowrap font-bold hover:text-accent">
                 <Phone className="h-3.5 w-3.5" aria-hidden="true" /> {c.phoneDisplay}
               </TrackLink>
               {c.telegramUrl ? (
@@ -104,17 +113,18 @@ export default async function LangLayout({ children, params }: { children: React
                 <span className="hidden sm:inline"><Todo>TO‘LDIRING: Telegram</Todo></span>
               )}
             </div>
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-1.5 sm:gap-3">
               {isReady("shareholders") && (
                 <Link href={href(lang, "shareholders")} className="hidden font-semibold hover:text-accent md:inline">{d.common.shareholders}</Link>
               )}
               <LangSwitcher current={lang} langs={langs} label={d.common.language} />
+              <A11yPanel lang={lang} />
               <ThemeToggle lang={lang} />
             </div>
           </div>
         </div>
 
-        <Header home={`/${lang}/`} items={nav} call={{ label: d.common.call, href: `tel:${c.phone}` }} menuLabel={d.common.menu} closeLabel={d.common.close} />
+        <Header home={`/${lang}/`} items={nav} call={{ label: d.common.call, href: `tel:${c.phone}` }} search={{ label: d.search.open, href: href(lang, "search") }} menuLabel={d.common.menu} closeLabel={d.common.close} />
 
         <main id="main" tabIndex={-1} className="outline-none">{children}</main>
 
@@ -137,7 +147,7 @@ export default async function LangLayout({ children, params }: { children: React
                 <li className="flex gap-2"><Phone className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" /><TrackLink event="phone_click" params={{ place: "footer" }} href={`tel:${c.phone}`} className="hover:text-accent">{c.phoneDisplay}</TrackLink></li>
                 <li className="flex gap-2"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" /><span>{address ? `${d.contact.city}, ${address}` : <Todo>TO‘LDIRING: to‘liq manzil</Todo>}{" · "}<a href={mapHref} target="_blank" rel="noopener" className="underline hover:text-accent">{d.contact.openMap}</a></span></li>
                 <li className="flex gap-2"><Mail className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />{c.email ? <a href={`mailto:${c.email}`} className="hover:text-accent">{c.email}</a> : <Todo>TO‘LDIRING: email</Todo>}</li>
-                <li className="flex gap-2"><Clock className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />{hours ?? <Todo>TO‘LDIRING: ish vaqti</Todo>}</li>
+                <li className="flex gap-2"><Clock className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />{hours ?? (c.schedule ? scheduleText(c.schedule, d.contact.sched) : <Todo>TO‘LDIRING: ish vaqti</Todo>)}</li>
               </ul>
               <p className="mt-4 text-sm"><span className="font-semibold text-white">{d.footer.social}:</span> {c.telegramUrl ? <TrackLink event="telegram_click" params={{ place: "footer" }} href={c.telegramUrl} target="_blank" rel="noopener" className="underline hover:text-accent">Telegram</TrackLink> : <Todo>TO‘LDIRING</Todo>}</p>
             </div>
@@ -179,6 +189,15 @@ export default async function LangLayout({ children, params }: { children: React
             address: { "@type": "PostalAddress", addressLocality: "Tashkent", addressCountry: "UZ", ...(address ? { streetAddress: address } : {}) },
             geo: { "@type": "GeoCoordinates", latitude: c.geo.lat, longitude: c.geo.lng },
             ...(c.email ? { email: c.email } : {}),
+            ...(c.schedule
+              ? {
+                  openingHoursSpecification: (
+                    [[["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], c.schedule.wd], [["Saturday"], c.schedule.sat], [["Sunday"], c.schedule.sun]] as const
+                  )
+                    .filter(([, r]) => r)
+                    .map(([dayOfWeek, r]) => ({ "@type": "OpeningHoursSpecification", dayOfWeek, opens: r![0], closes: r![1] })),
+                }
+              : {}),
           }}
         />
         </AbcProvider>

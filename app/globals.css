@@ -125,3 +125,19 @@ input[type="range"] { accent-color: var(--color-brand); width: 100%; height: 32p
 :is(a[href], button:not(:disabled), [role="button"], summary, label[for], select) { cursor: pointer; }
 :is(button, input, select):disabled { cursor: not-allowed; }
 
+
+/* Bayram banneri yopilgan (components/HolidayBanner.tsx) */
+.hb-closed .holiday-bar { display: none; }
+
+/* ===== Maxsus imkoniyatlar (components/A11yPanel.tsx) ===== */
+html[data-fs="1"] { font-size: 115%; }
+html[data-fs="2"] { font-size: 130%; }
+html.a11y-contrast { --color-ink: #000; --color-ink-2: #000; --color-line: #000; --color-grey-2: #222; --color-brand: #a30017; --color-brand-dark: #7a0011; --color-bg: #fff; }
+html.a11y-contrast[data-theme="dark"] { --color-ink: #fff; --color-ink-2: #fff; --color-line: #fff; --color-grey-2: #ddd; --color-bg: #000; --color-surface: #000; --color-night: #000; }
+html.a11y-contrast[data-theme="dark"] :is(.text-brand, .text-brand-dark, .prose-afl a) { color: #ffd400; }
+html.a11y-contrast .card { border-width: 2px; }
+html.a11y-contrast :focus-visible { outline: 4px solid #ffbf00; outline-offset: 2px; }
+html.a11y-contrast .text-white\/85, html.a11y-contrast .text-white\/70 { color: #fff; }
+html.a11y-links a:not(.btn) { text-decoration: underline; text-underline-offset: 3px; }
+html.a11y-still *, html.a11y-still *::before, html.a11y-still *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+html.a11y-still .snow-canvas { display: none; }

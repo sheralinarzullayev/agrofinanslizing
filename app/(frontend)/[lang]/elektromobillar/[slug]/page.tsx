@@ -5,6 +5,7 @@ import { getDict, alternates, locales, SITE_URL, type Locale } from "@/lib/i18n"
 import { kwToHp } from "@/content/models";
 import { publishedModels } from "@/lib/settings";
 import { getData } from "@/lib/cms";
+import { YouTube } from "@/components/YouTube";
 import { num, dec } from "@/lib/format";
 import { fill } from "@/lib/t";
 import { PageHead } from "@/components/PageHead";
@@ -119,6 +120,15 @@ export default async function ModelPage({ params }: { params: Promise<{ lang: Lo
       </section>
 
 
+
+      {m.video && (
+        <section className="section !pt-0" aria-labelledby="video-h">
+          <div className="container-x max-w-4xl">
+            <h2 id="video-h" className="h2 mb-5">{d.models.videoTitle}</h2>
+            <YouTube id={m.video} title={m.name} playLabel={d.models.videoPlay} />
+          </div>
+        </section>
+      )}
 
       {show.modelCta && (
         <section className="section">

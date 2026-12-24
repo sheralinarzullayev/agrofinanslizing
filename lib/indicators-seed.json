@@ -1,0 +1,90 @@
+[
+ {
+  "year": 2015,
+  "reportId": 3104,
+  "assets": 14977075.6,
+  "equity": 4101655.6,
+  "netProfit": 214649.1,
+  "dividend": 1877.83
+ },
+ {
+  "year": 2016,
+  "reportId": 5936,
+  "assets": 13149172,
+  "equity": 4179447,
+  "netProfit": 292446.7,
+  "dividend": 69.06
+ },
+ {
+  "year": 2017,
+  "reportId": 8729,
+  "assets": 71469354.7,
+  "equity": 4190211.4,
+  "netProfit": 320599.5,
+  "dividend": 69.7
+ },
+ {
+  "year": 2018,
+  "reportId": 11141,
+  "assets": 20250062.6,
+  "equity": 7402642.3,
+  "netProfit": 3370984,
+  "dividend": 146.55
+ },
+ {
+  "year": 2019,
+  "reportId": 14500,
+  "assets": 24077575,
+  "equity": 7292918,
+  "netProfit": 197506.7,
+  "dividend": 146.55
+ },
+ {
+  "year": 2020,
+  "reportId": 15546,
+  "assets": 104447612,
+  "equity": 6885461,
+  "netProfit": -304204,
+  "dividend": 42.95
+ },
+ {
+  "year": 2021,
+  "reportId": 17804,
+  "assets": 307507100,
+  "equity": 275106137,
+  "netProfit": 3042324,
+  "dividend": 0
+ },
+ {
+  "year": 2022,
+  "reportId": 20536,
+  "assets": 786175419,
+  "equity": 292814113,
+  "netProfit": 19307916.99,
+  "dividend": 6.83
+ },
+ {
+  "year": 2023,
+  "reportId": 22876,
+  "assets": 2255669036.61,
+  "equity": 449843644.31,
+  "netProfit": 16646527.67,
+  "dividend": 0
+ },
+ {
+  "year": 2024,
+  "reportId": 25176,
+  "assets": 2952872668.63,
+  "equity": 634294077.55,
+  "netProfit": 64458208.89,
+  "dividend": 31.22
+ },
+ {
+  "year": 2025,
+  "reportId": 30613,
+  "assets": 3058922938.5,
+  "equity": 1616161830.89,
+  "netProfit": 96034715.35,
+  "dividend": 11.81
+ }
+]

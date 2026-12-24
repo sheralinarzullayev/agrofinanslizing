@@ -2,12 +2,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { Menu, X, Phone, ChevronDown } from "lucide-react";
+import { Menu, X, Phone, ChevronDown, Search } from "lucide-react";
 import { TrackLink } from "./TrackLink";
 import { Logo } from "./Logo";
 
 type Item = { label: string; href: string; children?: Item[] };
-export function Header({ home, items, call, menuLabel, closeLabel }: { home: string; items: Item[]; call: Item; menuLabel: string; closeLabel: string }) {
+export function Header({ home, items, call, search, menuLabel, closeLabel }: { home: string; items: Item[]; call: Item; search: Item; menuLabel: string; closeLabel: string }) {
   const [open, setOpen] = useState(false);
   const [sub, setSub] = useState<string | null>(null);
   const navRef = useRef<HTMLElement>(null);
@@ -74,6 +74,9 @@ export function Header({ home, items, call, menuLabel, closeLabel }: { home: str
           </ul>
         </nav>
         <div className="flex items-center gap-2">
+          <Link href={search.href} className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-line hover:border-brand hover:text-brand" aria-label={search.label} title={search.label}>
+            <Search className="h-5 w-5" aria-hidden="true" />
+          </Link>
           <TrackLink event="phone_click" params={{ place: "header" }} href={call.href} className="btn btn-accent hidden sm:inline-flex !min-h-11 !py-2">
             <Phone className="h-4 w-4" aria-hidden="true" /> {call.label}
           </TrackLink>

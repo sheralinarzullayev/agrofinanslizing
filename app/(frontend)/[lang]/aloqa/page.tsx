@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import { og } from "@/lib/og";
-import { Phone, Mail, MapPin, Clock, Send } from "lucide-react";
+import { Phone, Mail, MapPin, Clock, Send, Download } from "lucide-react";
 import { getDict, alternates, type Locale } from "@/lib/i18n";
 import { loc } from "@/lib/settings";
 import { yandexEmbed, yandexLink } from "@/lib/map";
 import { getData } from "@/lib/cms";
+import { OpenNow } from "@/components/OpenNow";
+import { vcardQr } from "@/lib/vcard";
+import { scheduleText } from "@/lib/schedule";
 import { PageHead } from "@/components/PageHead";
 import { TrackLink } from "@/components/TrackLink";
 import { Rich, Todo } from "@/components/Rich";
@@ -24,6 +27,7 @@ export default async function ContactPage({ params }: { params: Promise<{ lang: 
   const { lat, lng } = c.geo;
   const address = loc(c.address, lang);
   const hours = loc(c.hours, lang);
+  const qr = show.contactQr ? await vcardQr(c) : "";
   const item = "border-b border-line py-4 last:border-0";
   return (
     <>
@@ -34,10 +38,20 @@ export default async function ContactPage({ params }: { params: Promise<{ lang: 
             <dl>
               <div className={item}><dt className="relative pl-8 text-sm text-ink-2"><Phone className="absolute left-0 top-0.5 h-5 w-5 text-brand" aria-hidden="true" />{d.contact.phone}</dt><dd className="pl-8"><TrackLink event="phone_click" params={{ place: "contact" }} href={`tel:${c.phone}`} className="text-xl font-extrabold hover:text-brand">{c.phoneDisplay}</TrackLink></dd></div>
               <div className={item}><dt className="relative pl-8 text-sm text-ink-2"><MapPin className="absolute left-0 top-0.5 h-5 w-5 text-brand" aria-hidden="true" />{d.contact.address}</dt><dd className="pl-8 font-semibold">{d.contact.city}{address ? `, ${address}` : <>, <Todo>TO‘LDIRING: to‘liq manzil</Todo></>}</dd></div>
-              <div className={item}><dt className="relative pl-8 text-sm text-ink-2"><Clock className="absolute left-0 top-0.5 h-5 w-5 text-brand" aria-hidden="true" />{d.contact.hours}</dt><dd className="pl-8 font-semibold">{hours ?? <Todo>TO‘LDIRING</Todo>}</dd></div>
+              <div className={item}><dt className="relative pl-8 text-sm text-ink-2"><Clock className="absolute left-0 top-0.5 h-5 w-5 text-brand" aria-hidden="true" />{d.contact.hours}</dt><dd className="pl-8 font-semibold">{hours ?? (c.schedule ? scheduleText(c.schedule, d.contact.sched) : <Todo>TO‘LDIRING</Todo>)}{c.schedule && <OpenNow s={c.schedule} t={d.contact.sched} className="mt-1.5 flex" />}</dd></div>
               <div className={item}><dt className="relative pl-8 text-sm text-ink-2"><Mail className="absolute left-0 top-0.5 h-5 w-5 text-brand" aria-hidden="true" />{d.contact.email}</dt><dd className="pl-8 font-semibold">{c.email ? <a href={`mailto:${c.email}`} className="hover:text-brand">{c.email}</a> : <Todo>TO‘LDIRING</Todo>}</dd></div>
               <div className={item}><dt className="relative pl-8 text-sm text-ink-2"><Send className="absolute left-0 top-0.5 h-5 w-5 text-brand" aria-hidden="true" />{d.contact.telegram}</dt><dd className="pl-8 font-semibold">{c.telegramUrl ? <TrackLink event="telegram_click" params={{ place: "contact" }} href={c.telegramUrl} target="_blank" rel="noopener" className="hover:text-brand">@{c.telegramUrl.replace(/^https:\/\/t\.me\//, "")}</TrackLink> : <Todo>TO‘LDIRING</Todo>}</dd></div>
             </dl>
+            {show.contactQr && (
+              <div className="flex items-center gap-4 border-t border-line py-4">
+                <div role="img" aria-label={d.contact.qrAlt} className="h-36 w-36 shrink-0 rounded-lg bg-white [&>svg]:h-full [&>svg]:w-full" dangerouslySetInnerHTML={{ __html: qr }} />
+                <div>
+                  <p className="font-extrabold">{d.contact.qrTitle}</p>
+                  <p className="mt-1 text-sm leading-snug text-ink-2">{d.contact.qrText}</p>
+                  <a href="/kontakt.vcf" download className="mt-2 inline-flex items-center gap-1.5 text-sm font-bold text-brand hover:underline"><Download className="h-4 w-4" aria-hidden="true" />{d.contact.vcf}</a>
+                </div>
+              </div>
+            )}
           </div>
           {show.contactMap && (
             <div className="card overflow-hidden">

@@ -27,6 +27,7 @@ export type CarModel = {
   chargeFastMin: number | null;
   chargeFastRange: [number, number] | null; // %dan %gacha
   images: { url: string; alt: string }[]; // galereya (admin paneldan)
+  video?: string | null; // YouTube video ID (admin paneldan)
 };
 
 export const models: CarModel[] = [

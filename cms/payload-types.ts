@@ -192,6 +192,10 @@ export interface CarModel {
   chargeFastFrom?: number | null;
   chargeFastTo?: number | null;
   gallery?: (number | Media)[] | null;
+  /**
+   * Masalan: https://www.youtube.com/watch?v=… yoki https://youtu.be/… — model sahifasida foto ostida chiqadi. Bo‘sh — video ko‘rsatilmaydi.
+   */
+  video?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -791,6 +795,7 @@ export interface CarModelsSelect<T extends boolean = true> {
   chargeFastFrom?: T;
   chargeFastTo?: T;
   gallery?: T;
+  video?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -1102,12 +1107,21 @@ export interface Company {
     ru?: string | null;
     en?: string | null;
   };
+  /**
+   * Bo‘sh qoldirsangiz, saytda pastdagi ish jadvalidan avtomatik yoziladi.
+   */
   hours?: {
     uz?: string | null;
     oz?: string | null;
     ru?: string | null;
     en?: string | null;
   };
+  wdFrom?: string | null;
+  wdTo?: string | null;
+  satFrom?: string | null;
+  satTo?: string | null;
+  sunFrom?: string | null;
+  sunTo?: string | null;
   lat?: number | null;
   lng?: number | null;
   inn?: string | null;
@@ -1260,8 +1274,10 @@ export interface HomeBlock {
   aboutMission?: boolean | null;
   aboutRequisites?: boolean | null;
   aboutCta?: boolean | null;
+  shIndicators?: boolean | null;
   contactMap?: boolean | null;
   contactManagers?: boolean | null;
+  contactQr?: boolean | null;
   modelCta?: boolean | null;
   newsRelated?: boolean | null;
   updatedAt?: string | null;
@@ -1276,6 +1292,10 @@ export interface HomeBlock {
 export interface Decoration {
   id: number;
   progressBar?: boolean | null;
+  /**
+   * Avtomatik: Navro‘z — 15–25-mart, Mustaqillik kuni — 25-avgust – 3-sentabr, Yangi yil — 20-dekabr – 5-yanvar (Toshkent vaqti). Tabrik matnlari — “Sayt matnlari → Umumiy → holiday”. Tashrif buyuruvchi bannerni yopsa, shu bayramda qayta ko‘rsatilmaydi.
+   */
+  holiday?: ('auto' | 'off' | 'navruz' | 'mustaqillik' | 'yangiyil') | null;
   snow?: boolean | null;
   snowAmount?: ('light' | 'medium' | 'heavy') | null;
   /**
@@ -1310,6 +1330,32 @@ export interface Alphabet {
 export interface TextsGeneral {
   id: number;
   common?: {
+    holiday?: {
+      navruz?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      mustaqillik?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      yangiyil?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      close?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+    };
     skip?: {
       uz?: string | null;
       oz?: string | null;
@@ -1827,6 +1873,80 @@ export interface TextsGeneral {
       en?: string | null;
     };
   };
+  search?: {
+    title?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    open?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    placeholder?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    button?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    results?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    none?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    short?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    pages?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    models?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    news?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    docs?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    more?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+  };
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -2209,6 +2329,18 @@ export interface TextsHome {
       en?: string | null;
     };
     specsTitle?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    videoTitle?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    videoPlay?: {
       uz?: string | null;
       oz?: string | null;
       ru?: string | null;
@@ -2611,6 +2743,109 @@ export interface TextsPage {
     };
   };
   contact?: {
+    qrTitle?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    qrText?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    vcf?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    qrAlt?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    sched?: {
+      title?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      wd?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      sat?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      sun?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      off?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      open?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      closed?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      until?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      opens?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      today?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      tomorrow?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      days?:
+        | {
+            v?: {
+              uz?: string | null;
+              oz?: string | null;
+              ru?: string | null;
+              en?: string | null;
+            };
+            id?: string | null;
+          }[]
+        | null;
+    };
     h1?: {
       uz?: string | null;
       oz?: string | null;
@@ -3420,6 +3655,68 @@ export interface TextsCompany {
 export interface TextsShareholder {
   id: number;
   sh?: {
+    ind?: {
+      title?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      lead?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      assets?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      equity?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      netProfit?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      dividend?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      unit?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      year?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      table?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      source?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+    };
     h1?: {
       uz?: string | null;
       oz?: string | null;
@@ -3931,6 +4228,12 @@ export interface CompanySelect<T extends boolean = true> {
         ru?: T;
         en?: T;
       };
+  wdFrom?: T;
+  wdTo?: T;
+  satFrom?: T;
+  satTo?: T;
+  sunFrom?: T;
+  sunTo?: T;
   lat?: T;
   lng?: T;
   inn?: T;
@@ -4057,8 +4360,10 @@ export interface HomeBlocksSelect<T extends boolean = true> {
   aboutMission?: T;
   aboutRequisites?: T;
   aboutCta?: T;
+  shIndicators?: T;
   contactMap?: T;
   contactManagers?: T;
+  contactQr?: T;
   modelCta?: T;
   newsRelated?: T;
   updatedAt?: T;
@@ -4071,6 +4376,7 @@ export interface HomeBlocksSelect<T extends boolean = true> {
  */
 export interface DecorationsSelect<T extends boolean = true> {
   progressBar?: T;
+  holiday?: T;
   snow?: T;
   snowAmount?: T;
   snowUntil?: T;
@@ -4097,6 +4403,42 @@ export interface TextsGeneralSelect<T extends boolean = true> {
   common?:
     | T
     | {
+        holiday?:
+          | T
+          | {
+              navruz?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              mustaqillik?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              yangiyil?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              close?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+            };
         skip?:
           | T
           | {
@@ -4794,6 +5136,106 @@ export interface TextsGeneralSelect<T extends boolean = true> {
               en?: T;
             };
       };
+  search?:
+    | T
+    | {
+        title?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        open?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        placeholder?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        button?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        results?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        none?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        short?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        pages?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        models?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        news?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        docs?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        more?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -5304,6 +5746,22 @@ export interface TextsHomeSelect<T extends boolean = true> {
               en?: T;
             };
         specsTitle?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        videoTitle?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        videoPlay?:
           | T
           | {
               uz?: T;
@@ -5836,6 +6294,143 @@ export interface TextsPagesSelect<T extends boolean = true> {
   contact?:
     | T
     | {
+        qrTitle?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        qrText?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        vcf?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        qrAlt?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        sched?:
+          | T
+          | {
+              title?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              wd?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              sat?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              sun?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              off?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              open?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              closed?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              until?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              opens?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              today?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              tomorrow?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              days?:
+                | T
+                | {
+                    v?:
+                      | T
+                      | {
+                          uz?: T;
+                          oz?: T;
+                          ru?: T;
+                          en?: T;
+                        };
+                    id?: T;
+                  };
+            };
         h1?:
           | T
           | {
@@ -6889,6 +7484,90 @@ export interface TextsShareholdersSelect<T extends boolean = true> {
   sh?:
     | T
     | {
+        ind?:
+          | T
+          | {
+              title?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              lead?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              assets?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              equity?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              netProfit?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              dividend?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              unit?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              year?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              table?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              source?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+            };
         h1?:
           | T
           | {

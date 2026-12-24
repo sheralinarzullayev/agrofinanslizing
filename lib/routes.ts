@@ -15,6 +15,7 @@ export const pages = {
   contact: { path: "/aloqa/", ready: true },
   privacy: { path: "/maxfiylik-siyosati/", ready: true },
   shareholders: { path: "/aksiyadorlarga/", ready: true },
+  search: { path: "/qidiruv/", ready: true },
 } as const;
 
 export type PageKey = keyof typeof pages;

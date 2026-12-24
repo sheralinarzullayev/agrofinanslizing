@@ -10,6 +10,8 @@ import { PageHead } from "@/components/PageHead";
 import { ShShell } from "@/components/sh/ShNav";
 import { DocRow } from "@/components/sh/DocRow";
 import { Rich } from "@/components/Rich";
+import { Indicators } from "@/components/sh/Indicators";
+import { readIndicators } from "@/lib/indicators";
 
 export const dynamic = "force-dynamic"; // ma’lumot har so‘rovda (jarayonlararo kesh: lib/cms-version.ts)
 
@@ -43,6 +45,8 @@ export default async function ShareholdersPage({ params }: { params: Promise<{ l
             )}
           </p>
         </div>
+
+        {site.blocks.shIndicators && <Indicators data={readIndicators()} t={d.sh.ind} />}
 
         <h2 className="h2 mt-10">{d.sh.sectionsTitle}</h2>
         <ul className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">

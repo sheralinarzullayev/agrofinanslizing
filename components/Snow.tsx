@@ -148,5 +148,5 @@ export function Snow({ amount, until }: { amount: Amount; until: string | null }
   }, [on, amount]);
 
   if (!on) return null;
-  return <canvas ref={ref} aria-hidden="true" className="pointer-events-none fixed inset-0 z-30 h-full w-full print:hidden" />;
+  return <canvas ref={ref} aria-hidden="true" className="snow-canvas pointer-events-none fixed inset-0 z-30 h-full w-full print:hidden" />;
 }

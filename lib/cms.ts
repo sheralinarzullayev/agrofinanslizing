@@ -1,6 +1,7 @@
 import "server-only";
 import { versioned } from "@/lib/cms-version";
 import { tashkentDay } from "@/lib/alphabet";
+import { youtubeId } from "@/lib/youtube";
 import { ALL_BLOCKS, type PageBlock } from "@/cms/globals/HomeBlocks";
 import { getPayload } from "payload";
 import config from "@payload-config";
@@ -10,6 +11,9 @@ import type { Locale } from "@/lib/i18n";
 type L10n = Record<Locale, string | null>;
 export type Img = { url: string; large: string; alt: L10n; width: number | null; height: number | null } | null;
 
+export type Holiday = "navruz" | "mustaqillik" | "yangiyil";
+export type Schedule = { wd: [string, string]; sat: [string, string] | null; sun: [string, string] | null };
+
 export type Site = {
   company: {
     phone: string; phoneDisplay: string; email: string | null; telegramUrl: string | null;
@@ -17,6 +21,8 @@ export type Site = {
     inn: string | null; bankDetails: string | null; license: string | null; openinfoUrl: string | null;
     /** Guvohnoma fayli (PDF yoki rasm) manzili */
     licenseUrl: string | null;
+    /** Ish jadvali (Toshkent vaqti): [dan, gacha] yoki null — dam olish. Dushanba–Juma bo‘sh bo‘lsa — null */
+    schedule: Schedule | null;
   };
   leasing: {
     termConfirmed: boolean; downConfirmed: boolean; currencyConfirmed: boolean;
@@ -26,6 +32,8 @@ export type Site = {
   analytics: { gtmId: string };
   photos: { hero: Img; about: Img; og: Img; agro: Record<"tayyor-boglar" | "sugorish-tizimi" | "eksport" | "texnika", Img> };
   partners: { title: L10n; speed: "slow" | "medium" | "fast"; items: { logo: string; name: L10n; url: string | null }[] };
+  /** Bayram banneri: auto (sanaga qarab) yoki aniq bayram; off — yo‘q */
+  holiday: "auto" | "off" | Holiday;
   snow: { amount: "light" | "medium" | "heavy"; until: string | null } | null;
   /** Sahifalar orasida o‘tishda yuqoridagi yuklanish chizig‘i (standart: yoqilgan) */
   progressBar: boolean;
@@ -46,6 +54,12 @@ const img = (m: any): Img =>
     ? { url: fileUrl(m.sizes?.card?.url || m.url), large: fileUrl(m.sizes?.large?.url || m.url), alt: l10n(m.alt), width: m.sizes?.card?.width ?? m.width ?? null, height: m.sizes?.card?.height ?? m.height ?? null }
     : null;
 
+const span = (a?: string | null, b?: string | null): [string, string] | null => (a && b ? [a, b] : null);
+const schedule = (c: any): Schedule | null => {
+  const wd = span(c?.wdFrom, c?.wdTo);
+  return wd ? { wd, sat: span(c?.satFrom, c?.satTo), sun: span(c?.sunFrom, c?.sunTo) } : null;
+};
+
 async function load(): Promise<{ site: Site; models: CarModel[] }> {
   const payload = await getPayload({ config });
   const [c, ls, promos, cars, ph, pt, dc, hb] = await Promise.all([
@@ -64,7 +78,7 @@ async function load(): Promise<{ site: Site; models: CarModel[] }> {
   const site: Site = {
     company: {
       phone: c.phone, phoneDisplay: c.phoneDisplay, email: c.email || null, telegramUrl: c.telegramUrl || null,
-      address: l10n(c.address), hours: l10n(c.hours), geo: { lat: c.lat ?? 41.283011, lng: c.lng ?? 69.220139 },
+      address: l10n(c.address), hours: l10n(c.hours), schedule: schedule(c), geo: { lat: c.lat ?? 41.283011, lng: c.lng ?? 69.220139 },
       inn: c.inn || null, bankDetails: c.bankDetails || null, license: c.license || null, openinfoUrl: c.openinfoUrl || null,
       licenseUrl: typeof c.licenseFile?.value === "object" && c.licenseFile.value?.url ? fileUrl(c.licenseFile.value.url) : null,
     },
@@ -85,6 +99,7 @@ async function load(): Promise<{ site: Site; models: CarModel[] }> {
         .filter((it: any) => it?.logo && typeof it.logo === "object" && it.logo.url)
         .map((it: any) => ({ logo: fileUrl(it.logo.sizes?.card?.url || it.logo.url), name: l10n(it.name), url: it.url || null })),
     },
+    holiday: (["off", "navruz", "mustaqillik", "yangiyil"].includes(dc?.holiday) ? dc.holiday : "auto") as Site["holiday"],
     snow: dc?.snow
       ? { amount: (["light", "heavy"].includes(dc.snowAmount) ? dc.snowAmount : "medium") as "light" | "medium" | "heavy", until: dc.snowUntil ? tashkentDay(dc.snowUntil) : null }
       : null,
@@ -100,6 +115,7 @@ async function load(): Promise<{ site: Site; models: CarModel[] }> {
     dimensionsMm: d.lengthMm && d.widthMm && d.heightMm ? [d.lengthMm, d.widthMm, d.heightMm] : null,
     chargeNormalH: d.chargeNormalH ?? null, chargeFastMin: d.chargeFastMin ?? null,
     chargeFastRange: d.chargeFastFrom != null && d.chargeFastTo != null ? [d.chargeFastFrom, d.chargeFastTo] : null,
+    video: d.video ? youtubeId(d.video) : null,
     images: (d.gallery || []).filter((g: any) => g && typeof g === "object" && g.url).map((g: any) => ({ url: fileUrl(g.sizes?.large?.url || g.url), alt: (typeof g.alt === "object" ? g.alt?.uz : g.alt) || d.name })),
   }));
   return { site, models };

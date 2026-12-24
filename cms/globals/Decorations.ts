@@ -5,7 +5,7 @@ import { loggedIn } from "../access";
 // Bezaklar: sahifa yuklanish chizig‘i (components/TopProgress.tsx) va mavsumiy qor (components/Snow.tsx). Barcha 4 til uchun bitta sozlama.
 export const Decorations: GlobalConfig = {
   slug: "decorations",
-  label: "Bezaklar (qor, yuklanish chizig‘i)",
+  label: "Bezaklar (qor, bayram banneri, yuklanish chizig‘i)",
   admin: {
     group: "Kontent",
     description:
@@ -17,6 +17,21 @@ export const Decorations: GlobalConfig = {
   fields: [
     {
       name: "progressBar", type: "checkbox", label: "Sahifa yuklanayotganda yuqorida chiziq ko‘rsatilsin", defaultValue: true,
+    },
+    {
+      name: "holiday", type: "radio", label: "Bayram banneri (sayt tepasida tabrik qatori)", defaultValue: "auto",
+      options: [
+        { label: "Avtomatik — sanaga qarab", value: "auto" },
+        { label: "O‘chiq", value: "off" },
+        { label: "Navro‘z", value: "navruz" },
+        { label: "Mustaqillik kuni", value: "mustaqillik" },
+        { label: "Yangi yil", value: "yangiyil" },
+      ],
+      admin: {
+        description:
+          "Avtomatik: Navro‘z — 15–25-mart, Mustaqillik kuni — 25-avgust – 3-sentabr, Yangi yil — 20-dekabr – 5-yanvar (Toshkent vaqti). " +
+          "Tabrik matnlari — “Sayt matnlari → Umumiy → holiday”. Tashrif buyuruvchi bannerni yopsa, shu bayramda qayta ko‘rsatilmaydi.",
+      },
     },
     { name: "snow", type: "checkbox", label: "Saytda qor yog‘sin", defaultValue: false },
     {

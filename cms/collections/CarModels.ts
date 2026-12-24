@@ -1,3 +1,4 @@
+import { youtubeId } from "../../lib/youtube";
 import type { CollectionConfig } from "payload";
 import { revalidateHooks } from "../hooks";
 
@@ -36,5 +37,10 @@ export const CarModels: CollectionConfig = {
       { type: "row", fields: [num("chargeFastFrom", "Tezkor zaryad: %dan"), num("chargeFastTo", "Tezkor zaryad: %gacha")] },
     ] },
     { name: "gallery", type: "upload", relationTo: "media", hasMany: true, label: "Galereya (5+ foto)" },
+    {
+      name: "video", type: "text", label: "Video (YouTube havolasi)",
+      admin: { description: "Masalan: https://www.youtube.com/watch?v=… yoki https://youtu.be/… — model sahifasida foto ostida chiqadi. Bo‘sh — video ko‘rsatilmaydi." },
+      validate: (v: unknown) => !v || !!youtubeId(String(v)) || "YouTube havolasini kiriting (youtube.com/watch?v=…, youtu.be/…, youtube.com/shorts/…)",
+    },
   ],
 };

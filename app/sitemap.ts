@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic"; // ma’lumot har so‘rovda (jarayonlar
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [{ models }, { news }] = await Promise.all([getData(), getContent()]);
   const paths = [
-    ...Object.entries(pages).filter(([, p]) => p.ready).map(([, p]) => p.path),
+    ...Object.entries(pages).filter(([k, p]) => p.ready && k !== "search").map(([, p]) => p.path),
     ...publishedModels(models).map((m) => `/elektromobillar/${m.slug}/`),
     ...SECTION_SLUGS.map((s) => `/aksiyadorlarga/${s}/`),
     "/aksiyadorlarga/hujjatlar/",

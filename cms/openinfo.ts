@@ -6,6 +6,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { Payload } from "payload";
+import { writeIndicators } from "../lib/indicators";
 
 const BASE = "https://openinfo.uz";
 export const OPENINFO_ORG_ID = 609; // “AGRO FINANS LIZING” AJ
@@ -141,6 +142,44 @@ function lock(): (() => void) | null {
   return () => fs.rmSync(dir, { recursive: true, force: true });
 }
 
+/** Yillik hisobot (BHMS/NSBU) asosiy ko‘rsatkichlari, ming so‘mda. Aksiyadorlar sahifasidagi grafik uchun. */
+export type Indicator = { year: number; assets: number; equity: number; netProfit: number; dividend: number | null; reportId: number };
+
+const num = (s: unknown) => {
+  const n = Number(String(s ?? "").replace(/\s/g, "").replace(",", "."));
+  return Number.isFinite(n) ? n : 0;
+};
+
+type Row = { tnum?: string; title?: string; value?: string; value1?: string; value2?: string; value3?: string; value4?: string };
+
+/** openinfo.uz’dagi har bir yillik hisobotning tuzilgan ma’lumotlari (balans 400/480, moliyaviy natija 270, dividend) */
+export async function fetchIndicators(): Promise<Indicator[]> {
+  const list = (await all<Report & { content_type?: number }>("/api/v2/reports/main/")).filter(
+    (r) => isOurs(r.organization_name) && r.report_type === "NSBU" && r.properties?.report_type === "annual" && r.object_id,
+  );
+  const byYear = new Map<number, Indicator & { pub: string }>();
+  for (const r of list) {
+    const d = await getJson<{
+      reporting_year?: string | null; pub_date: string;
+      balance_sheet_report?: Row[]; financial_results_report?: Row[]; accrued_income_report?: Row[];
+    }>(`${BASE}/api/v2/reports/jsc/annual/${r.object_id}/`);
+    const B = new Map((d.balance_sheet_report ?? []).map((x) => [x.tnum, x]));
+    const F = new Map((d.financial_results_report ?? []).map((x) => [x.tnum, x]));
+    if (!B.get("400") || !F.get("270")) continue;
+    const year = d.reporting_year ? Number(d.reporting_year.slice(0, 4)) : Number(d.pub_date.slice(0, 4)) - 1;
+    const div = (d.accrued_income_report ?? []).find((x) => /прост/i.test(x.title ?? "") && /одну акцию/i.test(x.title ?? ""));
+    const it = {
+      year, reportId: r.id, pub: d.pub_date,
+      assets: num(B.get("400")!.value2), equity: num(B.get("480")?.value2),
+      netProfit: num(F.get("270")!.value3) - num(F.get("270")!.value4),
+      dividend: div ? num(div.value) : null,
+    };
+    const prev = byYear.get(year);
+    if (!prev || prev.pub < it.pub) byYear.set(year, it);
+  }
+  return [...byYear.values()].sort((a, b) => a.year - b.year).map(({ pub: _p, ...x }) => x);
+}
+
 export type SyncResult = { facts: number; announcements: number; reports: number; skipped: number; errors: string[] };
 
 export async function syncOpeninfo(payload: Payload): Promise<SyncResult | null> {
@@ -237,6 +276,13 @@ export async function syncOpeninfo(payload: Payload): Promise<SyncResult | null>
       } catch (e) {
         res.errors.push(`${key}: ${(e as Error).message}`);
       }
+    }
+    // 4. Asosiy ko‘rsatkichlar (aksiyadorlar sahifasidagi grafik) — data/openinfo-indicators.json
+    try {
+      const ind = await fetchIndicators();
+      if (ind.length) writeIndicators(ind);
+    } catch (e) {
+      res.errors.push(`indicators: ${(e as Error).message}`);
     }
     return res;
   } finally {

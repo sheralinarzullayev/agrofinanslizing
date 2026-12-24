@@ -63,10 +63,15 @@ export const PAGE_BLOCKS = [
     ],
   },
   {
+    label: "Aksiyadorlarga",
+    blocks: [["shIndicators", "Asosiy ko‘rsatkichlar (openinfo.uz’dan grafik va jadval)"]],
+  },
+  {
     label: "Aloqa",
     blocks: [
       ["contactMap", "Xarita"],
       ["contactManagers", "Viloyat menejerlari"],
+      ["contactQr", "Kontakt QR-kodi va .vcf fayl"],
     ],
   },
   {

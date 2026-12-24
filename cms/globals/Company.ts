@@ -3,6 +3,12 @@ import { globalAfterChange } from "../hooks";
 import { loggedIn } from "../access";
 import { autoOzGlobal, tr } from "../tr";
 
+const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
+const time = (name: string, label: string) => ({
+  name, type: "text" as const, label, admin: { width: "50%", placeholder: "09:00" },
+  validate: (v: unknown) => !v || TIME.test(String(v)) || "Vaqtni 09:00 ko‘rinishida yozing",
+});
+
 export const Company: GlobalConfig = {
   slug: "company",
   label: "Kompaniya va aloqa",
@@ -19,7 +25,16 @@ export const Company: GlobalConfig = {
       { name: "telegramUrl", type: "text", label: "Telegram havolasi (https://t.me/…)", validate: (v: unknown) => !v || /^https:\/\/t\.me\/\w+/.test(String(v)) || "https://t.me/… ko‘rinishida bo‘lsin" },
     ] },
     tr("address", "To‘liq manzil"),
-    tr("hours", "Ish vaqti"),
+    tr("hours", "Ish vaqti (matn)", { description: "Bo‘sh qoldirsangiz, saytda pastdagi ish jadvalidan avtomatik yoziladi." }),
+    {
+      type: "collapsible", label: "Ish jadvali — “Hozir ochiq / yopiq” belgisi uchun",
+      admin: { description: "Vaqt 24 soatlik ko‘rinishda: 09:00, 18:00. Kun bo‘sh qolsa — dam olish kuni. Dushanba–Juma bo‘sh bo‘lsa, belgi ko‘rsatilmaydi. Toshkent vaqti bo‘yicha hisoblanadi." },
+      fields: [
+        { type: "row", fields: [time("wdFrom", "Dushanba–Juma: dan"), time("wdTo", "Dushanba–Juma: gacha")] },
+        { type: "row", fields: [time("satFrom", "Shanba: dan"), time("satTo", "Shanba: gacha")] },
+        { type: "row", fields: [time("sunFrom", "Yakshanba: dan"), time("sunTo", "Yakshanba: gacha")] },
+      ],
+    },
     { type: "row", fields: [
       { name: "lat", type: "number", label: "Xarita: kenglik", defaultValue: 41.283011 },
       { name: "lng", type: "number", label: "Xarita: uzunlik", defaultValue: 69.220139 },
