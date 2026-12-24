@@ -16,6 +16,7 @@ import * as migration_20261224_200824_alphabet from './20261224_200824_alphabet'
 import * as migration_20261224_202144_home_blocks from './20261224_202144_home_blocks';
 import * as migration_20261224_202603_page_blocks from './20261224_202603_page_blocks';
 import * as migration_20261224_211918_site_extras from './20261224_211918_site_extras';
+import * as migration_20261224_212656_hayit from './20261224_212656_hayit';
 
 export const migrations = [
   {
@@ -106,6 +107,11 @@ export const migrations = [
   {
     up: migration_20261224_211918_site_extras.up,
     down: migration_20261224_211918_site_extras.down,
-    name: '20261224_211918_site_extras'
+    name: '20261224_211918_site_extras',
+  },
+  {
+    up: migration_20261224_212656_hayit.up,
+    down: migration_20261224_212656_hayit.down,
+    name: '20261224_212656_hayit'
   },
 ];

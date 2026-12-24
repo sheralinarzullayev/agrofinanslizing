@@ -48,7 +48,7 @@ BASE=http://localhost:3000 npm run a11y   # axe-core WCAG 2.1 AA, sitemap’dagi
 - **Qidiruv**: header’dagi lupa → `/{til}/qidiruv/?q=…` — sahifalar, elektromobillar, yangiliklar va aksiyadorlar hujjatlari bo‘yicha (`lib/search.ts`).
 - **Model videosi**: admin → Elektromobillar → “Video (YouTube havolasi)”; sahifada muqova, bosilganda youtube-nocookie pleyeri (`components/YouTube.tsx`).
 - **Asosiy ko‘rsatkichlar**: aksiyadorlar sahifasida aktivlar, xususiy kapital, sof foyda grafiklari va dividendlar jadvali — openinfo.uz yillik hisobotlaridan, sinxronlash bilan har 6 soatda yangilanadi (`data/openinfo-indicators.json`, `lib/indicators.ts`).
-- **Bayram banneri**: admin → Bezaklar → “Bayram banneri” (avtomatik sanaga qarab yoki qo‘lda: Navro‘z, Mustaqillik kuni, Yangi yil).
+- **Bayram banneri**: admin → Bezaklar → “Bayram banneri” (avtomatik sanaga qarab yoki qo‘lda: Navro‘z, Mustaqillik kuni, Yangi yil, Ramazon va Qurbon hayiti — hayit sanalari har yili admin panelda kiritiladi).
 - **Maxsus imkoniyatlar**: yuqori qatordagi belgi — matn o‘lchami, yuqori kontrast, havolalar tagiga chizish, animatsiyani to‘xtatish (`components/A11yPanel.tsx`).
 - **Hozir ochiq / yopiq**: admin → Kompaniya va aloqa → “Ish jadvali”; Aloqa sahifasida belgi, futerda jadval, JSON-LD’da openingHours.
 - **Kontakt QR-kodi**: Aloqa sahifasida vCard QR-kodi va `/kontakt.vcf`.

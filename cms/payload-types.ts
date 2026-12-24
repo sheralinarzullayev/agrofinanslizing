@@ -1293,9 +1293,17 @@ export interface Decoration {
   id: number;
   progressBar?: boolean | null;
   /**
-   * Avtomatik: Navro‘z — 15–25-mart, Mustaqillik kuni — 25-avgust – 3-sentabr, Yangi yil — 20-dekabr – 5-yanvar (Toshkent vaqti). Tabrik matnlari — “Sayt matnlari → Umumiy → holiday”. Tashrif buyuruvchi bannerni yopsa, shu bayramda qayta ko‘rsatilmaydi.
+   * Avtomatik: Navro‘z — 15–25-mart, Mustaqillik kuni — 25-avgust – 3-sentabr, Yangi yil — 20-dekabr – 5-yanvar (Toshkent vaqti); Ramazon va Qurbon hayiti — pastda kiritilgan sanadan 1 kun oldin va 2 kun keyingacha. Tabrik matnlari — “Sayt matnlari → Umumiy → holiday”. Tashrif buyuruvchi bannerni yopsa, shu bayramda qayta ko‘rsatilmaydi.
    */
-  holiday?: ('auto' | 'off' | 'navruz' | 'mustaqillik' | 'yangiyil') | null;
+  holiday?: ('auto' | 'off' | 'navruz' | 'mustaqillik' | 'yangiyil' | 'ramazon' | 'qurbon') | null;
+  /**
+   * Sana oy kalendariga ko‘ra har yili o‘zgaradi — O‘zbekiston musulmonlari idorasi e’lon qilgach kiriting.
+   */
+  ramazonDate?: string | null;
+  /**
+   * Bo‘sh qolsa — avtomatik rejimda bu bayram banneri chiqmaydi.
+   */
+  qurbonDate?: string | null;
   snow?: boolean | null;
   snowAmount?: ('light' | 'medium' | 'heavy') | null;
   /**
@@ -1344,6 +1352,18 @@ export interface TextsGeneral {
         en?: string | null;
       };
       yangiyil?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      ramazon?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      qurbon?: {
         uz?: string | null;
         oz?: string | null;
         ru?: string | null;
@@ -4377,6 +4397,8 @@ export interface HomeBlocksSelect<T extends boolean = true> {
 export interface DecorationsSelect<T extends boolean = true> {
   progressBar?: T;
   holiday?: T;
+  ramazonDate?: T;
+  qurbonDate?: T;
   snow?: T;
   snowAmount?: T;
   snowUntil?: T;
@@ -4423,6 +4445,22 @@ export interface TextsGeneralSelect<T extends boolean = true> {
                     en?: T;
                   };
               yangiyil?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              ramazon?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              qurbon?:
                 | T
                 | {
                     uz?: T;

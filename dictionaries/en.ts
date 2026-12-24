@@ -41,6 +41,8 @@ const en: Dict = {
       navruz: "Happy Navruz! We wish you peace, prosperity and abundance.",
       mustaqillik: "Happy Independence Day! May the holiday bring joy to all of us.",
       yangiyil: "Happy New Year! We wish you health, good luck and new achievements.",
+      ramazon: "Happy Ramazan Hayit (Eid al-Fitr)! May your prayers be answered and your homes be filled with peace.",
+      qurbon: "Happy Qurbon Hayit (Eid al-Adha)! May the holiday bring peace, blessings and joy.",
       close: "Close",
     },
     skip: "Skip to content",

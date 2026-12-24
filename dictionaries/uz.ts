@@ -41,6 +41,8 @@ const uz = {
       navruz: "Navro‘z bayrami muborak! Yurtimizga tinchlik, xonadonlaringizga fayz va baraka tilaymiz.",
       mustaqillik: "Mustaqillik kuni muborak! Bayram barchamizga quvonch va ko‘tarinki kayfiyat olib kelsin.",
       yangiyil: "Yangi yil muborak! Sizga sog‘lik, omad va yangi marralar tilaymiz.",
+      ramazon: "Ramazon hayiti muborak! Duolaringiz ijobat, xonadonlaringiz tinch va farovon bo‘lsin.",
+      qurbon: "Qurbon hayiti muborak! Bayram barchamizga tinchlik, baraka va quvonch olib kelsin.",
       close: "Yopish",
     },
     skip: "Kontentga o‘tish",

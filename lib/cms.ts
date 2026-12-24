@@ -11,7 +11,7 @@ import type { Locale } from "@/lib/i18n";
 type L10n = Record<Locale, string | null>;
 export type Img = { url: string; large: string; alt: L10n; width: number | null; height: number | null } | null;
 
-export type Holiday = "navruz" | "mustaqillik" | "yangiyil";
+export type Holiday = "navruz" | "mustaqillik" | "yangiyil" | "ramazon" | "qurbon";
 export type Schedule = { wd: [string, string]; sat: [string, string] | null; sun: [string, string] | null };
 
 export type Site = {
@@ -34,6 +34,8 @@ export type Site = {
   partners: { title: L10n; speed: "slow" | "medium" | "fast"; items: { logo: string; name: L10n; url: string | null }[] };
   /** Bayram banneri: auto (sanaga qarab) yoki aniq bayram; off — yo‘q */
   holiday: "auto" | "off" | Holiday;
+  /** Hayitlar sanasi (Toshkent kuni, YYYY-MM-DD) — har yili admin kiritadi */
+  holidayDates: { ramazon: string | null; qurbon: string | null };
   snow: { amount: "light" | "medium" | "heavy"; until: string | null } | null;
   /** Sahifalar orasida o‘tishda yuqoridagi yuklanish chizig‘i (standart: yoqilgan) */
   progressBar: boolean;
@@ -99,7 +101,8 @@ async function load(): Promise<{ site: Site; models: CarModel[] }> {
         .filter((it: any) => it?.logo && typeof it.logo === "object" && it.logo.url)
         .map((it: any) => ({ logo: fileUrl(it.logo.sizes?.card?.url || it.logo.url), name: l10n(it.name), url: it.url || null })),
     },
-    holiday: (["off", "navruz", "mustaqillik", "yangiyil"].includes(dc?.holiday) ? dc.holiday : "auto") as Site["holiday"],
+    holiday: (["off", "navruz", "mustaqillik", "yangiyil", "ramazon", "qurbon"].includes(dc?.holiday) ? dc.holiday : "auto") as Site["holiday"],
+    holidayDates: { ramazon: dc?.ramazonDate ? tashkentDay(dc.ramazonDate) : null, qurbon: dc?.qurbonDate ? tashkentDay(dc.qurbonDate) : null },
     snow: dc?.snow
       ? { amount: (["light", "heavy"].includes(dc.snowAmount) ? dc.snowAmount : "medium") as "light" | "medium" | "heavy", until: dc.snowUntil ? tashkentDay(dc.snowUntil) : null }
       : null,

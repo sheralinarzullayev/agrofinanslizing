@@ -78,7 +78,7 @@ export default async function LangLayout({ children, params }: { children: React
   const hours = loc(c.hours, lang);
   // Yangi alifbo yoqilgan bo‘lsa O‘Z versiya va uning nomi (O‘Z → ÖZ) ham yangi yozuvda
   const abcOn = newAbcOn();
-  const hol = holidayNow(site.holiday);
+  const hol = holidayNow(site.holiday, site.holidayDates);
   const nu = (l: Locale, s: string) => (l === "uz" && abcOn ? toNewAbc(s) : s);
   const langs = locales.map((l) => ({ code: l, label: nu(l, localeLabel[l]), name: nu(l, localeName[l]), hreflang: hreflang[l] }));
   const mapHref = yandexLink(c.geo.lat, c.geo.lng);

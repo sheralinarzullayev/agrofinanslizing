@@ -26,12 +26,29 @@ export const Decorations: GlobalConfig = {
         { label: "Navro‘z", value: "navruz" },
         { label: "Mustaqillik kuni", value: "mustaqillik" },
         { label: "Yangi yil", value: "yangiyil" },
+        { label: "Ramazon hayiti", value: "ramazon" },
+        { label: "Qurbon hayiti", value: "qurbon" },
       ],
       admin: {
         description:
-          "Avtomatik: Navro‘z — 15–25-mart, Mustaqillik kuni — 25-avgust – 3-sentabr, Yangi yil — 20-dekabr – 5-yanvar (Toshkent vaqti). " +
+          "Avtomatik: Navro‘z — 15–25-mart, Mustaqillik kuni — 25-avgust – 3-sentabr, Yangi yil — 20-dekabr – 5-yanvar (Toshkent vaqti); " +
+          "Ramazon va Qurbon hayiti — pastda kiritilgan sanadan 1 kun oldin va 2 kun keyingacha. " +
           "Tabrik matnlari — “Sayt matnlari → Umumiy → holiday”. Tashrif buyuruvchi bannerni yopsa, shu bayramda qayta ko‘rsatilmaydi.",
       },
+    },
+    {
+      type: "row",
+      admin: { condition: (d) => d?.holiday !== "off" },
+      fields: [
+        {
+          name: "ramazonDate", type: "date", label: "Ramazon hayiti sanasi (shu yil)",
+          admin: { width: "50%", date: { pickerAppearance: "dayOnly", displayFormat: "dd.MM.yyyy" }, description: "Sana oy kalendariga ko‘ra har yili o‘zgaradi — O‘zbekiston musulmonlari idorasi e’lon qilgach kiriting." },
+        },
+        {
+          name: "qurbonDate", type: "date", label: "Qurbon hayiti sanasi (shu yil)",
+          admin: { width: "50%", date: { pickerAppearance: "dayOnly", displayFormat: "dd.MM.yyyy" }, description: "Bo‘sh qolsa — avtomatik rejimda bu bayram banneri chiqmaydi." },
+        },
+      ],
     },
     { name: "snow", type: "checkbox", label: "Saytda qor yog‘sin", defaultValue: false },
     {
