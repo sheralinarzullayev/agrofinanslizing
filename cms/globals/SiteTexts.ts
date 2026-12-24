@@ -31,13 +31,20 @@ const isObj = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 
  *  sarlavha — standart o‘zbekcha matn (aniqlash uchun). */
 function toField(key: string, v: unknown): Field | null {
   const name = fieldName(key);
-  if (typeof v === "string") return tr(name, short(v) || key, { type: v.length > 80 ? "textarea" : "text" });
+  if (typeof v === "string") {
+    const f = tr(name, short(v) || key, { type: v.length > 80 ? "textarea" : "text" }) as Field & { admin?: Record<string, unknown> };
+    f.admin = { ...f.admin, components: { Label: "/cms/components/TextLabel#TextGroupLabel" } };
+    return f;
+  }
   if (Array.isArray(v)) {
     const first = v[0];
     const fields: Field[] = typeof first === "string"
       ? [tr("v", "Matn", { type: v.some((s) => String(s).length > 80) ? "textarea" : "text" })]
       : isObj(first) ? objFields(first) : [];
-    return { name, type: "array", label: key, labels: { singular: "Element", plural: "Elementlar" }, fields };
+    return {
+      name, type: "array", label: key, labels: { singular: "Element", plural: "Elementlar" }, fields,
+      admin: { components: { RowLabel: "/cms/components/TextLabel#TextRowLabel" } },
+    };
   }
   if (isObj(v)) return { name, type: "group", label: key, fields: objFields(v) };
   return null;
@@ -156,7 +163,7 @@ const afterChange: GlobalAfterChangeHook = async ({ doc, req }) => {
 const DESCRIPTION =
   "Har bir matn 4 tilda yonma-yon: O‘Z, ЎЗ, РУ, EN. ЎЗ (kirill) O‘Z dan avtomatik yoziladi (o‘zingiz tahrirlasangiz — saqlanadi). Bo‘sh qoldirilgan maydon — standart matn. " +
   "{model}, {x} kabi jingalak qavsdagi so‘zlarni o‘chirmang — ular o‘rniga avtomatik qiymat qo‘yiladi. " +
-  "[TO‘LDIRING] / [TASDIQLANG] belgilarini haqiqiy matn bilan almashtiring. Maydon sarlavhasi — asl o‘zbekcha matn.";
+  "[TO‘LDIRING] / [TASDIQLANG] belgilarini haqiqiy matn bilan almashtiring. Maydon sarlavhasi — hozirgi o‘zbekcha matn (yozganingiz sari yangilanadi).";
 
 export const siteTextsGlobals: GlobalConfig[] = PARTS.map((p) => ({
   slug: p.slug,
