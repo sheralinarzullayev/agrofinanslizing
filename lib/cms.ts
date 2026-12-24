@@ -1,6 +1,7 @@
 import "server-only";
 import { versioned } from "@/lib/cms-version";
 import { tashkentDay } from "@/lib/alphabet";
+import { HOME_BLOCKS, type HomeBlock } from "@/cms/globals/HomeBlocks";
 import { getPayload } from "payload";
 import config from "@payload-config";
 import type { CarModel } from "@/content/models";
@@ -28,6 +29,8 @@ export type Site = {
   snow: { amount: "light" | "medium" | "heavy"; until: string | null } | null;
   /** Sahifalar orasida o‘tishda yuqoridagi yuklanish chizig‘i (standart: yoqilgan) */
   progressBar: boolean;
+  /** Bosh sahifa bloklari: false — yashirilgan (admin → Bosh sahifa bloklari) */
+  blocks: Record<HomeBlock, boolean>;
 };
 
 const LOCALES: Locale[] = ["uz", "oz", "ru", "en"];
@@ -45,7 +48,7 @@ const img = (m: any): Img =>
 
 async function load(): Promise<{ site: Site; models: CarModel[] }> {
   const payload = await getPayload({ config });
-  const [c, ls, promos, cars, ph, pt, dc] = await Promise.all([
+  const [c, ls, promos, cars, ph, pt, dc, hb] = await Promise.all([
     payload.findGlobal({ slug: "company", depth: 1 }) as Promise<any>,
     payload.findGlobal({ slug: "leasing", depth: 0 }) as Promise<any>,
     payload.find({ collection: "promotions", depth: 1, limit: 1, sort: "-startDate", where: { enabled: { equals: true } } }),
@@ -53,6 +56,7 @@ async function load(): Promise<{ site: Site; models: CarModel[] }> {
     payload.findGlobal({ slug: "site-photos", depth: 1 }) as Promise<any>,
     payload.findGlobal({ slug: "partners", depth: 1 }) as Promise<any>,
     payload.findGlobal({ slug: "decorations", depth: 0 }) as Promise<any>,
+    payload.findGlobal({ slug: "home-blocks", depth: 0 }) as Promise<any>,
   ]);
   const p: any = promos.docs[0];
   const promoSlugs: string[] = (p?.models || []).map((m: any) => (typeof m === "object" ? m.slug : null)).filter(Boolean);
@@ -85,6 +89,7 @@ async function load(): Promise<{ site: Site; models: CarModel[] }> {
       ? { amount: (["light", "heavy"].includes(dc.snowAmount) ? dc.snowAmount : "medium") as "light" | "medium" | "heavy", until: dc.snowUntil ? tashkentDay(dc.snowUntil) : null }
       : null,
     progressBar: dc?.progressBar !== false,
+    blocks: Object.fromEntries(HOME_BLOCKS.map(([k]) => [k, hb?.[k] !== false])) as Record<HomeBlock, boolean>,
   };
 
   const models: CarModel[] = cars.docs.map((d: any) => ({

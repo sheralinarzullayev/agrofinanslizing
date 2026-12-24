@@ -108,6 +108,7 @@ export interface Config {
     leasing: Leasing;
     'site-photos': SitePhoto;
     partners: Partner;
+    'home-blocks': HomeBlock;
     decorations: Decoration;
     alphabet: Alphabet;
     'texts-general': TextsGeneral;
@@ -121,6 +122,7 @@ export interface Config {
     leasing: LeasingSelect<false> | LeasingSelect<true>;
     'site-photos': SitePhotosSelect<false> | SitePhotosSelect<true>;
     partners: PartnersSelect<false> | PartnersSelect<true>;
+    'home-blocks': HomeBlocksSelect<false> | HomeBlocksSelect<true>;
     decorations: DecorationsSelect<false> | DecorationsSelect<true>;
     alphabet: AlphabetSelect<false> | AlphabetSelect<true>;
     'texts-general': TextsGeneralSelect<false> | TextsGeneralSelect<true>;
@@ -1216,6 +1218,29 @@ export interface Partner {
         id?: string | null;
       }[]
     | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Belgi qo‘yilgan bloklar bosh sahifada ko‘rinadi, belgisi olinganlari yashiriladi (o‘chirilmaydi — matnlari saqlanib qoladi). Barcha 4 til uchun bir xil. Birinchi qizil blok har doim ko‘rinadi.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "home-blocks".
+ */
+export interface HomeBlock {
+  id: number;
+  benefits?: boolean | null;
+  models?: boolean | null;
+  promo?: boolean | null;
+  steps?: boolean | null;
+  audience?: boolean | null;
+  agro?: boolean | null;
+  numbers?: boolean | null;
+  partners?: boolean | null;
+  faq?: boolean | null;
+  news?: boolean | null;
+  cta?: boolean | null;
+  map?: boolean | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -3969,6 +3994,27 @@ export interface PartnersSelect<T extends boolean = true> {
         url?: T;
         id?: T;
       };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "home-blocks_select".
+ */
+export interface HomeBlocksSelect<T extends boolean = true> {
+  benefits?: T;
+  models?: T;
+  promo?: T;
+  steps?: T;
+  audience?: T;
+  agro?: T;
+  numbers?: T;
+  partners?: T;
+  faq?: T;
+  news?: T;
+  cta?: T;
+  map?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
