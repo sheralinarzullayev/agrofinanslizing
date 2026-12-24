@@ -1,6 +1,7 @@
 "use client";
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
+import { useAbc } from "@/components/AbcProvider";
 
 const t = {
   uz: { title: "Xatolik yuz berdi", text: "Sahifani yuklashda kutilmagan xato yuz berdi. Qaytadan urinib ko‘ring yoki bizga qo‘ng‘iroq qiling.", retry: "Qayta urinish", home: "Bosh sahifa" },
@@ -11,7 +12,9 @@ const t = {
 
 export default function Error({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   const lang = (usePathname()?.split("/")[1] ?? "uz") as keyof typeof t;
-  const x = t[lang] ?? t.uz;
+  const abc = useAbc(); // O‘Z + yangi alifbo yoqilgan bo‘lsa
+  const r = t[lang] ?? t.uz;
+  const x = { title: abc(r.title), text: abc(r.text), retry: abc(r.retry), home: abc(r.home) };
   useEffect(() => { console.error(error); }, [error]);
   return (
     <section className="section">

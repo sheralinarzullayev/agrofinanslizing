@@ -1,5 +1,6 @@
 import "server-only";
 import { versioned } from "@/lib/cms-version";
+import { tashkentDay } from "@/lib/alphabet";
 import { getPayload } from "payload";
 import config from "@payload-config";
 import type { CarModel } from "@/content/models";
@@ -81,7 +82,7 @@ async function load(): Promise<{ site: Site; models: CarModel[] }> {
         .map((it: any) => ({ logo: fileUrl(it.logo.sizes?.card?.url || it.logo.url), name: l10n(it.name), url: it.url || null })),
     },
     snow: dc?.snow
-      ? { amount: (["light", "heavy"].includes(dc.snowAmount) ? dc.snowAmount : "medium") as "light" | "medium" | "heavy", until: day(dc.snowUntil) }
+      ? { amount: (["light", "heavy"].includes(dc.snowAmount) ? dc.snowAmount : "medium") as "light" | "medium" | "heavy", until: dc.snowUntil ? tashkentDay(dc.snowUntil) : null }
       : null,
     progressBar: dc?.progressBar !== false,
   };

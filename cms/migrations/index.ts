@@ -12,6 +12,7 @@ import * as migration_20261215_131930_openinfo_docs from './20261215_131930_open
 import * as migration_20261215_143711_decorations from './20261215_143711_decorations';
 import * as migration_20261216_060012_progress_bar from './20261216_060012_progress_bar';
 import * as migration_20261216_062146_license_file from './20261216_062146_license_file';
+import * as migration_20261224_200824_alphabet from './20261224_200824_alphabet';
 
 export const migrations = [
   {
@@ -82,6 +83,11 @@ export const migrations = [
   {
     up: migration_20261216_062146_license_file.up,
     down: migration_20261216_062146_license_file.down,
-    name: '20261216_062146_license_file'
+    name: '20261216_062146_license_file',
+  },
+  {
+    up: migration_20261224_200824_alphabet.up,
+    down: migration_20261224_200824_alphabet.down,
+    name: '20261224_200824_alphabet'
   },
 ];

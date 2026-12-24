@@ -1,10 +1,11 @@
 import type { Locale } from "@/lib/i18n";
 import type { Site } from "@/lib/cms";
 import type { CarModel } from "@/content/models";
+import { abcText } from "@/lib/alphabet";
 
 export type { Site };
 /** Til bo‘yicha qiymat yoki null (null → [TO‘LDIRING]) */
-export const loc = (v: Record<string, string | null> | null | undefined, l: Locale) => (v ? v[l] ?? null : null);
+export const loc = (v: Record<string, string | null> | null | undefined, l: Locale) => (v && v[l] != null ? abcText(v[l]!, l) : null);
 
 export type PromoState = { state: "active" | "ended" | "nodate" | "off"; daysLeft?: number; endDate?: string };
 export function promoState(site: Site, now = new Date()): PromoState {

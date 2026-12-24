@@ -20,6 +20,9 @@ import { TrackLink } from "@/components/TrackLink";
 import { JsonLd } from "@/components/JsonLd";
 import { Todo } from "@/components/Rich";
 import { LicenseLink } from "@/components/LicenseLink";
+import { AbcProvider } from "@/components/AbcProvider";
+import { newAbcOn } from "@/lib/alphabet";
+import { toNewAbc } from "@/lib/abc";
 
 // dynamicParams bu yerda cheklanmaydi: aks holda ichki sahifalardagi (masalan, yangilik) dynamicParams = true ishlamaydi.
 // Noma’lum til middleware’da /uz/... ga yo‘naltiriladi, layout’da isLocale tekshiruvi ham bor.
@@ -68,7 +71,10 @@ export default async function LangLayout({ children, params }: { children: React
     .map((k) => ({ href: href(lang, k), label: d.nav[k as keyof typeof d.nav] }));
   const address = loc(c.address, lang);
   const hours = loc(c.hours, lang);
-  const langs = locales.map((l) => ({ code: l, label: localeLabel[l], name: localeName[l], hreflang: hreflang[l] }));
+  // Yangi alifbo yoqilgan bo‘lsa O‘Z versiya va uning nomi (O‘Z → ÖZ) ham yangi yozuvda
+  const abcOn = newAbcOn();
+  const nu = (l: Locale, s: string) => (l === "uz" && abcOn ? toNewAbc(s) : s);
+  const langs = locales.map((l) => ({ code: l, label: nu(l, localeLabel[l]), name: nu(l, localeName[l]), hreflang: hreflang[l] }));
   const mapHref = `https://yandex.uz/maps/?pt=${c.geo.lng},${c.geo.lat}&z=17&l=map`;
 
   return (
@@ -78,6 +84,7 @@ export default async function LangLayout({ children, params }: { children: React
         <script dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem("theme");if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}` }} />
       </head>
       <body className="min-h-dvh pb-[76px] lg:pb-0">
+        <AbcProvider on={lang === "uz" && abcOn}>
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60] focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:font-bold focus:text-ink">
           {d.common.skip}
         </a>
@@ -173,6 +180,7 @@ export default async function LangLayout({ children, params }: { children: React
             ...(c.email ? { email: c.email } : {}),
           }}
         />
+        </AbcProvider>
       </body>
     </html>
   );

@@ -2,7 +2,7 @@
 import { useMemo, useState } from "react";
 import { ModelCard, type CardModel, type CardText } from "./ModelCard";
 import type { Dict } from "@/lib/i18n";
-import { fill } from "@/lib/t";
+import { fill } from "@/lib/fill";
 
 type M = CardModel & { seats: number | null; powerKw: number | null; popular: boolean };
 type Sort = "popular" | "rangeDesc" | "priceAsc" | "powerDesc";

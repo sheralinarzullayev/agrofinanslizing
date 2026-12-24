@@ -1,6 +1,7 @@
 import type { Site } from "@/lib/cms";
 import type { Locale } from "@/lib/i18n";
 import { pick } from "@/lib/t";
+import { abcDeep } from "@/lib/alphabet";
 import { MarqueePause } from "./MarqueePause";
 
 const T: Record<Locale, { label: string; pause: string; play: string }> = {
@@ -35,7 +36,7 @@ function Logo({ it, lang, hidden }: { it: Item; lang: Locale; hidden?: boolean }
 /** Bosh sahifa: qator bo‘lib yurib turadigan logotiplar (admin → “Hamkorlar (logotiplar)”) */
 export function LogoMarquee({ partners, lang }: { partners: Site["partners"]; lang: Locale }) {
   if (!partners.items.length) return null;
-  const t = T[lang];
+  const t = abcDeep(T[lang], lang);
   const title = pick(partners.title, lang);
   // Keng ekranni to‘ldirish uchun ro‘yxat kamida ~8 ta elementgacha takrorlanadi, so‘ng uzluksiz aylanish uchun 2 marta
   const reps = Math.max(1, Math.ceil(8 / partners.items.length));

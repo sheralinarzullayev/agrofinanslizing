@@ -1,6 +1,7 @@
 import type { Dict, Locale } from "@/lib/i18n";
 import type { ShDoc } from "@/lib/cms";
 import { docTitleOf } from "@/lib/sh-view";
+import { abcText } from "@/lib/alphabet";
 export { docTitleOf };
 
 /** Hujjat ko‘rinishi (server va client komponentlar uchun oddiy obyekt) */
@@ -16,7 +17,7 @@ const OI_LANG: Record<Locale, string> = { uz: "uz", oz: "uz", ru: "ru", en: "en"
 const OI_LABEL: Record<Locale, string> = { uz: "openinfo.uz’da ko‘rish", oz: "openinfo.uz’да кўриш", ru: "Смотреть на openinfo.uz", en: "View on openinfo.uz" };
 const externalOf = (url: string, l: Locale) => {
   const m = /^https:\/\/openinfo\.uz\/(uz|ru|en|oz)(\/.*)$/.exec(url);
-  return { url: m ? `https://openinfo.uz/${OI_LANG[l]}${m[2]}` : url, label: m ? OI_LABEL[l] : url.replace(/^https:\/\/(www\.)?([^/]+).*$/, "$2") };
+  return { url: m ? `https://openinfo.uz/${OI_LANG[l]}${m[2]}` : url, label: m ? abcText(OI_LABEL[l], l) : url.replace(/^https:\/\/(www\.)?([^/]+).*$/, "$2") };
 };
 
 const ddmmyyyy = (iso: string) => (iso ? iso.split("-").reverse().join(".") : "");

@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { Moon, Sun } from "lucide-react";
+import { useAbc } from "@/components/AbcProvider";
 
 type Theme = "light" | "dark";
 const L: Record<string, { dark: string; light: string }> = {
@@ -27,7 +28,9 @@ export function ThemeToggle({ lang }: { lang: string }) {
     mq.addEventListener("change", onChange);
     return () => mq.removeEventListener("change", onChange);
   }, []);
-  const t = L[lang] ?? L.uz;
+  const abc = useAbc();
+  const l = L[lang] ?? L.uz;
+  const t = { dark: abc(l.dark), light: abc(l.light) };
   const next: Theme = theme === "dark" ? "light" : "dark";
   const toggle = () => {
     document.documentElement.dataset.theme = next;

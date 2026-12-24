@@ -7,7 +7,7 @@ import { getDict, alternates, locales, type Locale } from "@/lib/i18n";
 import { getShData } from "@/lib/cms";
 import { docView } from "@/lib/sh";
 import { SECTION_SLUGS, isSection } from "@/lib/sh-meta";
-import { fill } from "@/lib/t";
+import { fill, pickRich } from "@/lib/t";
 import { PageHead } from "@/components/PageHead";
 import { ShShell } from "@/components/sh/ShNav";
 import { DocRow } from "@/components/sh/DocRow";
@@ -50,7 +50,7 @@ export default async function ShSectionPage({ params }: P) {
       />
       <ShShell lang={lang} d={d} active={section}>
         <div className="card p-5 md:p-7">
-          <CmsRichText data={pages[section]?.[lang] ?? pages[section]?.uz ?? null} fallback={d.sh.noText} />
+          <CmsRichText data={pickRich(pages[section], lang)} fallback={d.sh.noText} />
         </div>
 
         <h2 className="h2 mt-10">{d.sh.docsTitle}</h2>

@@ -109,6 +109,7 @@ export interface Config {
     'site-photos': SitePhoto;
     partners: Partner;
     decorations: Decoration;
+    alphabet: Alphabet;
     'texts-general': TextsGeneral;
     'texts-home': TextsHome;
     'texts-pages': TextsPage;
@@ -121,6 +122,7 @@ export interface Config {
     'site-photos': SitePhotosSelect<false> | SitePhotosSelect<true>;
     partners: PartnersSelect<false> | PartnersSelect<true>;
     decorations: DecorationsSelect<false> | DecorationsSelect<true>;
+    alphabet: AlphabetSelect<false> | AlphabetSelect<true>;
     'texts-general': TextsGeneralSelect<false> | TextsGeneralSelect<true>;
     'texts-home': TextsHomeSelect<false> | TextsHomeSelect<true>;
     'texts-pages': TextsPagesSelect<false> | TextsPagesSelect<true>;
@@ -1232,6 +1234,22 @@ export interface Decoration {
    * Masalan, 1-mart. Bo‘sh qolsa — qor siz o‘chirmaguningizcha yog‘averadi.
    */
   snowUntil?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Yangi o‘zbek lotin alifbosi (21.10.2026 dagi O‘RQ–1184-son Qonun, 22.04.2027 dan kuchga kiradi): o‘ → ö, g‘ → ğ, sh → ş, ch → ç. Yoqilganda saytning O‘Z versiyasidagi barcha matnlar avtomatik yangi alifboda chiqadi. Admin panelda matnlarni avvalgidek eski alifboda yozasiz; brend nomlari (Chery, Changan), havolalar va email o‘zgarmaydi. ЎЗ, РУ, EN versiyalariga ta’sir qilmaydi. Istalgan payt o‘chirib qo‘yish mumkin.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "alphabet".
+ */
+export interface Alphabet {
+  id: number;
+  enabled?: boolean | null;
+  /**
+   * Masalan, 22.04.2027 — Qonun kuchga kiradigan kun. Bo‘sh qolsa — saqlangan zahoti yangi alifboga o‘tadi.
+   */
+  fromDate?: string | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -3964,6 +3982,17 @@ export interface DecorationsSelect<T extends boolean = true> {
   snow?: T;
   snowAmount?: T;
   snowUntil?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "alphabet_select".
+ */
+export interface AlphabetSelect<T extends boolean = true> {
+  enabled?: T;
+  fromDate?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

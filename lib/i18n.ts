@@ -4,6 +4,8 @@ import oz from "@/dictionaries/oz";
 import ru from "@/dictionaries/ru";
 import en from "@/dictionaries/en";
 import { mergeTexts, readSiteTexts } from "@/lib/site-texts";
+import { newAbcOn } from "@/lib/alphabet";
+import { deepNewAbc } from "@/lib/abc";
 
 export const locales = ["uz", "oz", "ru", "en"] as const;
 export type Locale = (typeof locales)[number];
@@ -20,6 +22,16 @@ const merged = new Map<Locale, { src: unknown; dict: Dict }>();
 /** Lug‘at: koddagi matnlar + admin paneldagi “Sayt matnlari” (lib/site-texts.ts).
  *  Noma’lum til (masalan, /favicon.ico yoki botlarning /wp-login.php so‘rovi [lang] ga tushsa) — 500 emas, 404 */
 export const getDict = (l: Locale): Dict => {
+  const dict = mergedDict(l);
+  if (l !== "uz" || !newAbcOn()) return dict;
+  // Yangi alifbo (admin → Sozlamalar → “Yangi alifbo”): O‘Z lug‘ati o‘girilgan nusxasi keshlanadi
+  let n = newAbc.get(dict);
+  if (!n) { n = deepNewAbc(dict); newAbc.set(dict, n); }
+  return n;
+};
+const newAbc = new WeakMap<Dict, Dict>();
+
+const mergedDict = (l: Locale): Dict => {
   const base = dicts[l];
   if (!base) notFound();
   const src = readSiteTexts()[l];

@@ -3,7 +3,7 @@ import { BatteryCharging, Gauge } from "lucide-react";
 import { CarArt } from "./CarArt";
 import { Todo } from "./Rich";
 import { num, dec } from "@/lib/format";
-import { fill } from "@/lib/t";
+import { fill } from "@/lib/fill";
 
 export type CardModel = { slug: string; name: string; brand: string; body: string | null; rangeKm: number | null; batteryKwh: number | null; priceFrom: number | null; image?: { url: string; alt: string } };
 export type CardText = { priceFrom: string; sum: string; more: string; km: string; kwh: string; bodyLabel?: string };
