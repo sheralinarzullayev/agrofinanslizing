@@ -3,6 +3,7 @@ import { og } from "@/lib/og";
 import { Phone, Mail, MapPin, Clock, Send } from "lucide-react";
 import { getDict, alternates, type Locale } from "@/lib/i18n";
 import { loc } from "@/lib/settings";
+import { yandexEmbed, yandexLink } from "@/lib/map";
 import { getData } from "@/lib/cms";
 import { PageHead } from "@/components/PageHead";
 import { TrackLink } from "@/components/TrackLink";
@@ -20,7 +21,6 @@ export default async function ContactPage({ params }: { params: Promise<{ lang: 
   const { site } = await getData();
   const c = site.company;
   const { lat, lng } = c.geo;
-  const bbox = [lng - 0.006, lat - 0.0035, lng + 0.006, lat + 0.0035].join(",");
   const address = loc(c.address, lang);
   const hours = loc(c.hours, lang);
   const item = "border-b border-line py-4 last:border-0";
@@ -41,13 +41,14 @@ export default async function ContactPage({ params }: { params: Promise<{ lang: 
           <div className="card overflow-hidden">
             <iframe
               title={d.contact.mapTitle}
-              src={`https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${lat},${lng}`}
+              src={yandexEmbed(lat, lng, lang)}
               className="h-[340px] w-full border-0 md:h-full md:min-h-[380px]"
               loading="lazy"
-              referrerPolicy="no-referrer"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
             />
             <div className="flex flex-wrap gap-4 p-4 text-sm font-bold">
-              <a href={`https://yandex.uz/maps/?pt=${lng},${lat}&z=17&l=map`} target="_blank" rel="noopener" className="text-brand hover:underline">{d.contact.openMap}: Yandex</a>
+              <a href={yandexLink(lat, lng)} target="_blank" rel="noopener" className="text-brand hover:underline">{d.contact.openMap}: Yandex</a>
               <a href={`https://www.google.com/maps?q=${lat},${lng}`} target="_blank" rel="noopener" className="text-brand hover:underline">{d.contact.openMap}: Google</a>
             </div>
           </div>

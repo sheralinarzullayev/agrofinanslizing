@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { Phone, Send, MapPin, Mail, Clock } from "lucide-react";
 import { locales, isLocale, getDict, htmlLang, hreflang, localeLabel, localeName, SITE_URL, type Locale } from "@/lib/i18n";
 import { loc } from "@/lib/settings";
+import { yandexLink } from "@/lib/map";
 import { getData } from "@/lib/cms";
 import { href, isReady, type PageKey } from "@/lib/routes";
 import { Header } from "@/components/Header";
@@ -75,7 +76,7 @@ export default async function LangLayout({ children, params }: { children: React
   const abcOn = newAbcOn();
   const nu = (l: Locale, s: string) => (l === "uz" && abcOn ? toNewAbc(s) : s);
   const langs = locales.map((l) => ({ code: l, label: nu(l, localeLabel[l]), name: nu(l, localeName[l]), hreflang: hreflang[l] }));
-  const mapHref = `https://yandex.uz/maps/?pt=${c.geo.lng},${c.geo.lat}&z=17&l=map`;
+  const mapHref = yandexLink(c.geo.lat, c.geo.lng);
 
   return (
     <html lang={htmlLang[lang]} suppressHydrationWarning>

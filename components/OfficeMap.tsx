@@ -2,14 +2,14 @@ import { MapPin, Clock, ExternalLink } from "lucide-react";
 import { getDict, type Locale } from "@/lib/i18n";
 import { getData } from "@/lib/cms";
 import { loc } from "@/lib/settings";
+import { yandexEmbed, yandexLink } from "@/lib/map";
 
-// Sahifa oxiridagi ofis xaritasi (OpenStreetMap, sekin yuklanadi). Koordinatalar: admin → “Kompaniya va aloqa”.
+// Sahifa oxiridagi ofis xaritasi (Yandex Xaritalar, sekin yuklanadi). Koordinatalar: admin → “Kompaniya va aloqa”.
 export async function OfficeMap({ lang }: { lang: Locale }) {
   const d = getDict(lang);
   const { site } = await getData();
   const c = site.company;
   const { lat, lng } = c.geo;
-  const bbox = [lng - 0.008, lat - 0.004, lng + 0.008, lat + 0.004].join(",");
   const address = loc(c.address, lang);
   const hours = loc(c.hours, lang);
   const link = "inline-flex items-center gap-1.5 font-bold text-brand hover:underline";
@@ -19,10 +19,11 @@ export async function OfficeMap({ lang }: { lang: Locale }) {
         <div className="card relative overflow-hidden p-0">
           <iframe
             title={d.contact.mapTitle}
-            src={`https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${lat},${lng}`}
+            src={yandexEmbed(lat, lng, lang)}
             className="block h-[320px] w-full border-0 md:h-[420px]"
             loading="lazy"
-            referrerPolicy="no-referrer"
+            referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
           />
           <div className="border-t border-line bg-surface p-5 md:absolute md:bottom-5 md:left-5 md:max-w-sm md:rounded-2xl md:border md:shadow-lg">
             <h2 id="map-h" className="text-lg font-extrabold">{d.contact.address}</h2>
@@ -37,7 +38,7 @@ export async function OfficeMap({ lang }: { lang: Locale }) {
               </p>
             )}
             <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-              <a href={`https://yandex.uz/maps/?pt=${lng},${lat}&z=17&l=map`} target="_blank" rel="noopener" className={link}>
+              <a href={yandexLink(lat, lng)} target="_blank" rel="noopener" className={link}>
                 {d.contact.openMap}: Yandex <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
               <a href={`https://www.google.com/maps?q=${lat},${lng}`} target="_blank" rel="noopener" className={link}>
