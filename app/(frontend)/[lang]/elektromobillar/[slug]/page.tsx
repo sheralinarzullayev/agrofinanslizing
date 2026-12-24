@@ -36,6 +36,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: Loc
 export default async function ModelPage({ params }: { params: Promise<{ lang: Locale; slug: string }> }) {
   const { lang, slug } = await params;
   const { site, models } = await getData();
+  const show = site.blocks; // admin → Sahifa bloklari
   const m = models.find((x) => x.slug === slug);
   if (!m || !m.published) notFound();
   const d = getDict(lang);
@@ -119,9 +120,11 @@ export default async function ModelPage({ params }: { params: Promise<{ lang: Lo
 
 
 
-      <section className="section">
-        <div className="container-x"><ContactCta lang={lang} place="model" /></div>
-      </section>
+      {show.modelCta && (
+        <section className="section">
+          <div className="container-x"><ContactCta lang={lang} place="model" /></div>
+        </section>
+      )}
 
       <JsonLd
         data={{

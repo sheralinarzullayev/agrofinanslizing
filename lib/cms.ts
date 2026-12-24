@@ -1,7 +1,7 @@
 import "server-only";
 import { versioned } from "@/lib/cms-version";
 import { tashkentDay } from "@/lib/alphabet";
-import { HOME_BLOCKS, type HomeBlock } from "@/cms/globals/HomeBlocks";
+import { ALL_BLOCKS, type PageBlock } from "@/cms/globals/HomeBlocks";
 import { getPayload } from "payload";
 import config from "@payload-config";
 import type { CarModel } from "@/content/models";
@@ -29,8 +29,8 @@ export type Site = {
   snow: { amount: "light" | "medium" | "heavy"; until: string | null } | null;
   /** Sahifalar orasida o‘tishda yuqoridagi yuklanish chizig‘i (standart: yoqilgan) */
   progressBar: boolean;
-  /** Bosh sahifa bloklari: false — yashirilgan (admin → Bosh sahifa bloklari) */
-  blocks: Record<HomeBlock, boolean>;
+  /** Sahifa bloklari: false — yashirilgan (admin → Sahifa bloklari) */
+  blocks: Record<PageBlock, boolean>;
 };
 
 const LOCALES: Locale[] = ["uz", "oz", "ru", "en"];
@@ -89,7 +89,7 @@ async function load(): Promise<{ site: Site; models: CarModel[] }> {
       ? { amount: (["light", "heavy"].includes(dc.snowAmount) ? dc.snowAmount : "medium") as "light" | "medium" | "heavy", until: dc.snowUntil ? tashkentDay(dc.snowUntil) : null }
       : null,
     progressBar: dc?.progressBar !== false,
-    blocks: Object.fromEntries(HOME_BLOCKS.map(([k]) => [k, hb?.[k] !== false])) as Record<HomeBlock, boolean>,
+    blocks: Object.fromEntries(ALL_BLOCKS.map((k) => [k, hb?.[k] !== false])) as Record<PageBlock, boolean>,
   };
 
   const models: CarModel[] = cars.docs.map((d: any) => ({

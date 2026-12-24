@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { getDict, alternates, locales, SITE_URL, type Locale } from "@/lib/i18n";
-import { getContent } from "@/lib/cms";
+import { getContent, getData } from "@/lib/cms";
 import { catSlug } from "@/lib/content-meta";
 import { pick, pickRich } from "@/lib/t";
 import { PageHead } from "@/components/PageHead";
@@ -37,6 +37,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
 
 export default async function NewsArticlePage({ params }: P) {
   const { lang, slug } = await params;
+  const show = (await getData()).site.blocks; // admin → Sahifa bloklari
   const d = getDict(lang);
   const { news } = await getContent();
   const n = news.find((x) => x.slug === slug);
@@ -71,7 +72,7 @@ export default async function NewsArticlePage({ params }: P) {
           <Link href={`/${lang}/yangiliklar/`} className="btn btn-ghost mt-10"><ArrowLeft className="h-4 w-4" aria-hidden="true" />{d.news.back}</Link>
         </div>
       </article>
-      {related.length > 0 && (
+      {show.newsRelated && related.length > 0 && (
         <section className="section bg-surface" aria-labelledby="rel-h">
           <div className="container-x">
             <h2 id="rel-h" className="h2 mb-6">{d.news.related}</h2>

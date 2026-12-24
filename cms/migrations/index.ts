@@ -14,6 +14,7 @@ import * as migration_20261216_060012_progress_bar from './20261216_060012_progr
 import * as migration_20261216_062146_license_file from './20261216_062146_license_file';
 import * as migration_20261224_200824_alphabet from './20261224_200824_alphabet';
 import * as migration_20261224_202144_home_blocks from './20261224_202144_home_blocks';
+import * as migration_20261224_202603_page_blocks from './20261224_202603_page_blocks';
 
 export const migrations = [
   {
@@ -94,6 +95,11 @@ export const migrations = [
   {
     up: migration_20261224_202144_home_blocks.up,
     down: migration_20261224_202144_home_blocks.down,
-    name: '20261224_202144_home_blocks'
+    name: '20261224_202144_home_blocks',
+  },
+  {
+    up: migration_20261224_202603_page_blocks.up,
+    down: migration_20261224_202603_page_blocks.down,
+    name: '20261224_202603_page_blocks'
   },
 ];

@@ -23,6 +23,7 @@ export default async function AgroPage({ params }: { params: Promise<{ lang: Loc
   const d = getDict(lang);
   const a = d.agroPages;
   const { site } = await getData();
+  const show = site.blocks; // admin → Sahifa bloklari
   return (
     <>
       <PageHead crumbsLabel={d.common.breadcrumbs} crumbs={[{ name: d.common.home, href: `/${lang}/` }, { name: d.nav.agro, href: `/${lang}/agro/` }]} title={a.h1} lead={a.lead} />
@@ -50,9 +51,11 @@ export default async function AgroPage({ params }: { params: Promise<{ lang: Loc
           </ul>
         </div>
       </section>
-      <section className="section !pt-0">
-        <div className="container-x"><ContactCta lang={lang} place="agro" title={a.ctaTitle} text={a.ctaText} email /></div>
-      </section>
+      {show.agroCta && (
+        <section className="section !pt-0">
+          <div className="container-x"><ContactCta lang={lang} place="agro" title={a.ctaTitle} text={a.ctaText} email /></div>
+        </section>
+      )}
     </>
   );
 }

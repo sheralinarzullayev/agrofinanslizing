@@ -19,6 +19,7 @@ export default async function ContactPage({ params }: { params: Promise<{ lang: 
   const { lang } = await params;
   const d = getDict(lang);
   const { site } = await getData();
+  const show = site.blocks; // admin → Sahifa bloklari
   const c = site.company;
   const { lat, lng } = c.geo;
   const address = loc(c.address, lang);
@@ -38,28 +39,32 @@ export default async function ContactPage({ params }: { params: Promise<{ lang: 
               <div className={item}><dt className="relative pl-8 text-sm text-ink-2"><Send className="absolute left-0 top-0.5 h-5 w-5 text-brand" aria-hidden="true" />{d.contact.telegram}</dt><dd className="pl-8 font-semibold">{c.telegramUrl ? <TrackLink event="telegram_click" params={{ place: "contact" }} href={c.telegramUrl} target="_blank" rel="noopener" className="hover:text-brand">@{c.telegramUrl.replace(/^https:\/\/t\.me\//, "")}</TrackLink> : <Todo>TO‘LDIRING</Todo>}</dd></div>
             </dl>
           </div>
-          <div className="card overflow-hidden">
-            <iframe
-              title={d.contact.mapTitle}
-              src={yandexEmbed(lat, lng, lang)}
-              className="h-[340px] w-full border-0 md:h-full md:min-h-[380px]"
-              loading="lazy"
-              referrerPolicy="strict-origin-when-cross-origin"
-              allowFullScreen
-            />
-            <div className="flex flex-wrap gap-4 p-4 text-sm font-bold">
-              <a href={yandexLink(lat, lng)} target="_blank" rel="noopener" className="text-brand hover:underline">{d.contact.openMap}: Yandex</a>
-              <a href={`https://www.google.com/maps?q=${lat},${lng}`} target="_blank" rel="noopener" className="text-brand hover:underline">{d.contact.openMap}: Google</a>
+          {show.contactMap && (
+            <div className="card overflow-hidden">
+              <iframe
+                title={d.contact.mapTitle}
+                src={yandexEmbed(lat, lng, lang)}
+                className="h-[340px] w-full border-0 md:h-full md:min-h-[380px]"
+                loading="lazy"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+              />
+              <div className="flex flex-wrap gap-4 p-4 text-sm font-bold">
+                <a href={yandexLink(lat, lng)} target="_blank" rel="noopener" className="text-brand hover:underline">{d.contact.openMap}: Yandex</a>
+                <a href={`https://www.google.com/maps?q=${lat},${lng}`} target="_blank" rel="noopener" className="text-brand hover:underline">{d.contact.openMap}: Google</a>
+              </div>
             </div>
+          )}
+        </div>
+      </section>
+      {show.contactManagers && (
+        <section className="section !pt-0">
+          <div className="container-x">
+            <h2 className="h2">{d.contact.managersTitle}</h2>
+            <p className="mt-4"><Rich text={d.contact.managersTodo} /></p>
           </div>
-        </div>
-      </section>
-      <section className="section !pt-0">
-        <div className="container-x">
-          <h2 className="h2">{d.contact.managersTitle}</h2>
-          <p className="mt-4"><Rich text={d.contact.managersTodo} /></p>
-        </div>
-      </section>
+        </section>
+      )}
     </>
   );
 }

@@ -1222,7 +1222,7 @@ export interface Partner {
   createdAt?: string | null;
 }
 /**
- * Belgi qo‘yilgan bloklar bosh sahifada ko‘rinadi, belgisi olinganlari yashiriladi (o‘chirilmaydi — matnlari saqlanib qoladi). Barcha 4 til uchun bir xil. Birinchi qizil blok har doim ko‘rinadi.
+ * Belgi qo‘yilgan bloklar saytda ko‘rinadi, belgisi olinganlari yashiriladi (o‘chirilmaydi — matnlari saqlanib qoladi). Barcha 4 til uchun bir xil. Sahifa sarlavhasi, bosh sahifaning birinchi qizil bloki va asosiy ro‘yxatlar (katalog, yangiliklar, hujjatlar) har doim ko‘rinadi.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "home-blocks".
@@ -1241,6 +1241,29 @@ export interface HomeBlock {
   news?: boolean | null;
   cta?: boolean | null;
   map?: boolean | null;
+  condMain?: boolean | null;
+  condDocs?: boolean | null;
+  condStages?: boolean | null;
+  condFaq?: boolean | null;
+  condCta?: boolean | null;
+  promoWho?: boolean | null;
+  promoModels?: boolean | null;
+  promoConditions?: boolean | null;
+  promoCta?: boolean | null;
+  agroCta?: boolean | null;
+  agroOffer?: boolean | null;
+  agroGroups?: boolean | null;
+  agroOther?: boolean | null;
+  agroPageCta?: boolean | null;
+  aboutIntro?: boolean | null;
+  aboutActivities?: boolean | null;
+  aboutMission?: boolean | null;
+  aboutRequisites?: boolean | null;
+  aboutCta?: boolean | null;
+  contactMap?: boolean | null;
+  contactManagers?: boolean | null;
+  modelCta?: boolean | null;
+  newsRelated?: boolean | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -4015,6 +4038,29 @@ export interface HomeBlocksSelect<T extends boolean = true> {
   news?: T;
   cta?: T;
   map?: T;
+  condMain?: T;
+  condDocs?: T;
+  condStages?: T;
+  condFaq?: T;
+  condCta?: T;
+  promoWho?: T;
+  promoModels?: T;
+  promoConditions?: T;
+  promoCta?: T;
+  agroCta?: T;
+  agroOffer?: T;
+  agroGroups?: T;
+  agroOther?: T;
+  agroPageCta?: T;
+  aboutIntro?: T;
+  aboutActivities?: T;
+  aboutMission?: T;
+  aboutRequisites?: T;
+  aboutCta?: T;
+  contactMap?: T;
+  contactManagers?: T;
+  modelCta?: T;
+  newsRelated?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
