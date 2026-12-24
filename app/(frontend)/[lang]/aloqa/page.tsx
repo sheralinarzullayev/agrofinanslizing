@@ -7,6 +7,10 @@ import { yandexEmbed, yandexLink } from "@/lib/map";
 import { getData } from "@/lib/cms";
 import { OpenNow } from "@/components/OpenNow";
 import { vcardQr } from "@/lib/vcard";
+import { ManagersMap } from "@/components/ManagersMap";
+import { REGIONS, type RegionId } from "@/lib/uz-regions";
+import { latinToCyrillic } from "@/cms/tr";
+import { abcText } from "@/lib/alphabet";
 import { scheduleText } from "@/lib/schedule";
 import { PageHead } from "@/components/PageHead";
 import { TrackLink } from "@/components/TrackLink";
@@ -75,7 +79,16 @@ export default async function ContactPage({ params }: { params: Promise<{ lang: 
         <section className="section !pt-0">
           <div className="container-x">
             <h2 className="h2">{d.contact.managersTitle}</h2>
-            <p className="mt-4"><Rich text={d.contact.managersTodo} /></p>
+            {site.managers.length ? (
+              <ManagersMap
+                managers={site.managers.map((m) => ({ ...m, name: lang === "oz" ? latinToCyrillic(m.name) : abcText(m.name, lang) }))}
+                names={Object.fromEntries(REGIONS.map((r) => [r.id, abcText(r.name[lang], lang)])) as Record<RegionId, string>}
+                t={d.contact.mgr}
+                office={{ phone: c.phone, display: c.phoneDisplay }}
+              />
+            ) : (
+              <p className="mt-4"><Rich text={d.contact.managersTodo} /></p>
+            )}
           </div>
         </section>
       )}

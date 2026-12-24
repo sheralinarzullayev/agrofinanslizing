@@ -113,6 +113,9 @@ const en: Dict = {
     specsTitle: "Specifications",
     videoTitle: "Video",
     videoPlay: "Play video",
+    zoom: "Enlarge",
+    prev: "Previous photo",
+    next: "Next photo",
     galleryTitle: "Photo gallery",
     photoTodo: "Real photos of the model (5+, WebP)",
     spec: {
@@ -242,6 +245,12 @@ const en: Dict = {
     legalText: "We lease electric cars for corporate fleets, as well as modern technology and equipment, on short- and long-term contracts.",
   },
   contact: {
+    mgr: {
+      select: "Choose a region",
+      hint: "Click a region on the map or pick it from the list. Regions with a manager are highlighted.",
+      none: "For this region, please call our head office:",
+      manager: "Regional manager",
+    },
     qrTitle: "Save the contact to your phone",
     qrText: "Scan the QR code with your phone camera to add the company’s number, email and address to your contacts.",
     vcf: "Download the contact file (.vcf)",

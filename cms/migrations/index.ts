@@ -17,6 +17,7 @@ import * as migration_20261224_202144_home_blocks from './20261224_202144_home_b
 import * as migration_20261224_202603_page_blocks from './20261224_202603_page_blocks';
 import * as migration_20261224_211918_site_extras from './20261224_211918_site_extras';
 import * as migration_20261224_212656_hayit from './20261224_212656_hayit';
+import * as migration_20261224_214821_managers_health from './20261224_214821_managers_health';
 
 export const migrations = [
   {
@@ -112,6 +113,11 @@ export const migrations = [
   {
     up: migration_20261224_212656_hayit.up,
     down: migration_20261224_212656_hayit.down,
-    name: '20261224_212656_hayit'
+    name: '20261224_212656_hayit',
+  },
+  {
+    up: migration_20261224_214821_managers_health.up,
+    down: migration_20261224_214821_managers_health.down,
+    name: '20261224_214821_managers_health'
   },
 ];

@@ -2,6 +2,8 @@ import "server-only";
 import { versioned } from "@/lib/cms-version";
 import { tashkentDay } from "@/lib/alphabet";
 import { youtubeId } from "@/lib/youtube";
+import { formatPhone, phoneDigits } from "@/lib/format";
+import type { RegionId } from "@/lib/uz-regions";
 import { ALL_BLOCKS, type PageBlock } from "@/cms/globals/HomeBlocks";
 import { getPayload } from "payload";
 import config from "@payload-config";
@@ -11,6 +13,7 @@ import type { Locale } from "@/lib/i18n";
 type L10n = Record<Locale, string | null>;
 export type Img = { url: string; large: string; alt: L10n; width: number | null; height: number | null } | null;
 
+export type Manager = { name: string; phone: string; phoneDisplay: string; regions: RegionId[]; telegramUrl: string | null };
 export type Holiday = "navruz" | "mustaqillik" | "yangiyil" | "ramazon" | "qurbon";
 export type Schedule = { wd: [string, string]; sat: [string, string] | null; sun: [string, string] | null };
 
@@ -32,6 +35,8 @@ export type Site = {
   analytics: { gtmId: string };
   photos: { hero: Img; about: Img; og: Img; agro: Record<"tayyor-boglar" | "sugorish-tizimi" | "eksport" | "texnika", Img> };
   partners: { title: L10n; speed: "slow" | "medium" | "fast"; items: { logo: string; name: L10n; url: string | null }[] };
+  /** Viloyat menejerlari (admin → Viloyat menejerlari) */
+  managers: Manager[];
   /** Bayram banneri: auto (sanaga qarab) yoki aniq bayram; off — yo‘q */
   holiday: "auto" | "off" | Holiday;
   /** Hayitlar sanasi (Toshkent kuni, YYYY-MM-DD) — har yili admin kiritadi */
@@ -64,7 +69,7 @@ const schedule = (c: any): Schedule | null => {
 
 async function load(): Promise<{ site: Site; models: CarModel[] }> {
   const payload = await getPayload({ config });
-  const [c, ls, promos, cars, ph, pt, dc, hb] = await Promise.all([
+  const [c, ls, promos, cars, ph, pt, dc, hb, mg] = await Promise.all([
     payload.findGlobal({ slug: "company", depth: 1 }) as Promise<any>,
     payload.findGlobal({ slug: "leasing", depth: 0 }) as Promise<any>,
     payload.find({ collection: "promotions", depth: 1, limit: 1, sort: "-startDate", where: { enabled: { equals: true } } }),
@@ -73,6 +78,7 @@ async function load(): Promise<{ site: Site; models: CarModel[] }> {
     payload.findGlobal({ slug: "partners", depth: 1 }) as Promise<any>,
     payload.findGlobal({ slug: "decorations", depth: 0 }) as Promise<any>,
     payload.findGlobal({ slug: "home-blocks", depth: 0 }) as Promise<any>,
+    payload.findGlobal({ slug: "managers", depth: 0 }) as Promise<any>,
   ]);
   const p: any = promos.docs[0];
   const promoSlugs: string[] = (p?.models || []).map((m: any) => (typeof m === "object" ? m.slug : null)).filter(Boolean);
@@ -101,6 +107,10 @@ async function load(): Promise<{ site: Site; models: CarModel[] }> {
         .filter((it: any) => it?.logo && typeof it.logo === "object" && it.logo.url)
         .map((it: any) => ({ logo: fileUrl(it.logo.sizes?.card?.url || it.logo.url), name: l10n(it.name), url: it.url || null })),
     },
+    managers: (mg?.items ?? []).filter((m: any) => m?.name && m?.phone && m?.regions?.length).map((m: any) => {
+      const phone = String(m.phone).replace(/[\s()-]/g, "");
+      return { name: m.name, phone, phoneDisplay: formatPhone(phoneDigits(phone)), regions: m.regions, telegramUrl: m.telegram || null };
+    }),
     holiday: (["off", "navruz", "mustaqillik", "yangiyil", "ramazon", "qurbon"].includes(dc?.holiday) ? dc.holiday : "auto") as Site["holiday"],
     holidayDates: { ramazon: dc?.ramazonDate ? tashkentDay(dc.ramazonDate) : null, qurbon: dc?.qurbonDate ? tashkentDay(dc.qurbonDate) : null },
     snow: dc?.snow

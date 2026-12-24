@@ -49,6 +49,10 @@ BASE=http://localhost:3000 npm run a11y   # axe-core WCAG 2.1 AA, sitemap’dagi
 - **Model videosi**: admin → Elektromobillar → “Video (YouTube havolasi)”; sahifada muqova, bosilganda youtube-nocookie pleyeri (`components/YouTube.tsx`).
 - **Asosiy ko‘rsatkichlar**: aksiyadorlar sahifasida aktivlar, xususiy kapital, sof foyda grafiklari va dividendlar jadvali — openinfo.uz yillik hisobotlaridan, sinxronlash bilan har 6 soatda yangilanadi (`data/openinfo-indicators.json`, `lib/indicators.ts`).
 - **Bayram banneri**: admin → Bezaklar → “Bayram banneri” (avtomatik sanaga qarab yoki qo‘lda: Navro‘z, Mustaqillik kuni, Yangi yil, Ramazon va Qurbon hayiti — hayit sanalari har yili admin panelda kiritiladi).
+- **Zaxira nusxa (kunlik)**: baza va sayt matnlari har kuni `data/backups/` ga (cms-SANA.db, site-texts-SANA.json), oxirgi 14 kun saqlanadi (`cms/backup.ts`). Internetdan ochilmaydi — cPanel File Manager orqali yuklab olinadi. `BACKUP=off` — o‘chirish. Rasm/PDF (media/) nusxaga kirmaydi.
+- **Sayt holati**: admin → Sozlamalar → “Sayt holati” — saytdagi barcha [TO‘LDIRING]/[TASDIQLANG]/[FOTO YUKLANG] belgilari ro‘yxati, har biri qayerda tuzatilishi bilan (`cms/todo-scan.ts`); zaxira nusxalar ro‘yxati va “Hozir nusxa olish” tugmasi.
+- **Viloyat menejerlari**: admin → Kontent → “Viloyat menejerlari” → Aloqa sahifasida O‘zbekiston xaritasi (14 hudud; chegaralar Natural Earth, public domain — `lib/uz-regions.ts`). Ro‘yxat bo‘sh bo‘lsa — [TO‘LDIRING] eslatmasi.
+- **Galereya**: model rasmlari bosilganda to‘liq ekranli ko‘rgich (strelkalar, klaviatura, telefonda surish, Esc).
 - **Maxsus imkoniyatlar**: yuqori qatordagi belgi — matn o‘lchami, yuqori kontrast, havolalar tagiga chizish, animatsiyani to‘xtatish (`components/A11yPanel.tsx`).
 - **Hozir ochiq / yopiq**: admin → Kompaniya va aloqa → “Ish jadvali”; Aloqa sahifasida belgi, futerda jadval, JSON-LD’da openingHours.
 - **Kontakt QR-kodi**: Aloqa sahifasida vCard QR-kodi va `/kontakt.vcf`.

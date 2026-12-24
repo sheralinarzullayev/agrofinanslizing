@@ -6,6 +6,7 @@ import { kwToHp } from "@/content/models";
 import { publishedModels } from "@/lib/settings";
 import { getData } from "@/lib/cms";
 import { YouTube } from "@/components/YouTube";
+import { Gallery } from "@/components/Gallery";
 import { num, dec } from "@/lib/format";
 import { fill } from "@/lib/t";
 import { PageHead } from "@/components/PageHead";
@@ -82,16 +83,7 @@ export default async function ModelPage({ params }: { params: Promise<{ lang: Lo
             <h2 id="gal-h" className="sr-only">{d.models.galleryTitle}</h2>
             {m.images.length ? (
               <>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={m.images[0].url} alt={m.images[0].alt} width={1600} height={900} fetchPriority="high" className="card aspect-[16/9] h-auto w-full bg-surface object-contain" />
-                {m.images.length > 1 && (
-                  <ul className="mt-3 grid grid-cols-4 gap-3">
-                    {m.images.slice(1).map((img) => (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <li key={img.url}><img src={img.url} alt={img.alt} loading="lazy" width={400} height={225} className="aspect-[16/9] h-auto w-full rounded-xl border border-line bg-white object-cover" /></li>
-                    ))}
-                  </ul>
-                )}
+                <Gallery images={m.images} t={{ zoom: d.models.zoom, prev: d.models.prev, next: d.models.next, close: d.common.close }} />
                 {m.images.length < 5 && <p className="mt-2 text-sm">{T(`FOTO YUKLANG: ${d.models.photoTodo}`)}</p>}
               </>
             ) : (

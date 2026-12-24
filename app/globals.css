@@ -141,3 +141,9 @@ html.a11y-contrast .text-white\/85, html.a11y-contrast .text-white\/70 { color: 
 html.a11y-links a:not(.btn) { text-decoration: underline; text-underline-offset: 3px; }
 html.a11y-still *, html.a11y-still *::before, html.a11y-still *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 html.a11y-still .snow-canvas { display: none; }
+
+/* Viloyat menejerlari xaritasi: fokus — hudud chegarasi qalinlashadi (to‘rtburchak ramka o‘rniga) */
+.mgr-map :focus-visible { outline: none; stroke: var(--color-ink); stroke-width: 4; }
+/* Galereya ko‘rgichi foni */
+.lightbox { background: rgb(0 0 0 / 0.95); color: #fff; }
+.lightbox::backdrop { background: rgb(0 0 0 / 0.8); }

@@ -113,6 +113,9 @@ const uz = {
     specsTitle: "Texnik xususiyatlar",
     videoTitle: "Video",
     videoPlay: "Videoni ko‘rish",
+    zoom: "Kattalashtirish",
+    prev: "Oldingi rasm",
+    next: "Keyingi rasm",
     galleryTitle: "Foto galereya",
     photoTodo: "Modelning real fotolari (5+ ta, WebP)",
     spec: {
@@ -242,6 +245,12 @@ const uz = {
     legalText: "Kompaniyalarga korporativ avtopark uchun elektromobillar, shuningdek zamonaviy texnologiya va uskunalarni qisqa va uzoq muddatli lizingga beramiz.",
   },
   contact: {
+    mgr: {
+      select: "Viloyatni tanlang",
+      hint: "Xaritada viloyatni bosing yoki ro‘yxatdan tanlang. Menejeri bor hududlar ajratib ko‘rsatilgan.",
+      none: "Bu hudud bo‘yicha markaziy ofisimizga qo‘ng‘iroq qiling:",
+      manager: "Viloyat menejeri",
+    },
     qrTitle: "Kontaktni telefonga saqlash",
     qrText: "Telefon kamerasi bilan QR-kodni skanerlang — kompaniya raqami, email va manzili kontaktlarga qo‘shiladi.",
     vcf: "Kontakt faylini yuklab olish (.vcf)",

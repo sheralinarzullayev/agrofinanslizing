@@ -15,7 +15,7 @@ const DICTS = { uz, oz, ru, en } as const;
 type Locale = keyof typeof DICTS;
 const LOCALES = Object.keys(DICTS) as Locale[];
 
-const TAB_LABELS: Record<string, string> = {
+export const TAB_LABELS: Record<string, string> = {
   meta: "SEO", common: "Umumiy", nav: "Menyu", units: "Birliklar", hero: "Bosh sahifa: yuqori blok",
   benefits: "Bosh sahifa: afzalliklar", models: "Modellar", promo: "Aksiya", steps: "Bosh sahifa: bosqichlar",
   audience: "Bosh sahifa: kimlar uchun", agro: "Bosh sahifa: agro", numbers: "Raqamlar", faq: "Savol-javob",
@@ -96,7 +96,7 @@ function fromTr(t: unknown, d: unknown, l: Locale, inRow = false): unknown {
 }
 
 // Matnlar sahifalar bo‘yicha bir nechta bo‘limga ajratilgan (admin’da qulay va SQLite jadval cheklovlari uchun).
-const PARTS: { slug: string; label: string; sections: (keyof typeof uz)[] }[] = [
+export const PARTS: { slug: string; label: string; sections: (keyof typeof uz)[] }[] = [
   { slug: "texts-general", label: "Matnlar: umumiy (menyu, futer, SEO)", sections: ["common", "nav", "footer", "cookies", "units", "notFound", "meta", "search"] },
   { slug: "texts-home", label: "Matnlar: bosh sahifa va modellar", sections: ["hero", "benefits", "steps", "audience", "agro", "numbers", "faq", "bottomCta", "models", "promo"] },
   { slug: "texts-pages", label: "Matnlar: shartlar, aloqa, agro", sections: ["conditions", "contact", "agroPages", "privacy"] },

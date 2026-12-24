@@ -108,9 +108,11 @@ export interface Config {
     leasing: Leasing;
     'site-photos': SitePhoto;
     partners: Partner;
+    managers: Manager;
     'home-blocks': HomeBlock;
     decorations: Decoration;
     alphabet: Alphabet;
+    'site-health': SiteHealth;
     'texts-general': TextsGeneral;
     'texts-home': TextsHome;
     'texts-pages': TextsPage;
@@ -122,9 +124,11 @@ export interface Config {
     leasing: LeasingSelect<false> | LeasingSelect<true>;
     'site-photos': SitePhotosSelect<false> | SitePhotosSelect<true>;
     partners: PartnersSelect<false> | PartnersSelect<true>;
+    managers: ManagersSelect<false> | ManagersSelect<true>;
     'home-blocks': HomeBlocksSelect<false> | HomeBlocksSelect<true>;
     decorations: DecorationsSelect<false> | DecorationsSelect<true>;
     alphabet: AlphabetSelect<false> | AlphabetSelect<true>;
+    'site-health': SiteHealthSelect<false> | SiteHealthSelect<true>;
     'texts-general': TextsGeneralSelect<false> | TextsGeneralSelect<true>;
     'texts-home': TextsHomeSelect<false> | TextsHomeSelect<true>;
     'texts-pages': TextsPagesSelect<false> | TextsPagesSelect<true>;
@@ -1236,6 +1240,26 @@ export interface Partner {
   createdAt?: string | null;
 }
 /**
+ * Aloqa sahifasidagi xaritada viloyat bosilganda shu viloyat menejeri chiqadi. Bitta menejer bir nechta viloyatga javob berishi mumkin. Menejeri yo‘q viloyat uchun markaziy ofis raqami ko‘rsatiladi. Ismlar ЎЗ versiyada avtomatik kirill yozuvida chiqadi.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "managers".
+ */
+export interface Manager {
+  id: number;
+  items?:
+    | {
+        name: string;
+        phone: string;
+        regions: ('TK' | 'TO' | 'AN' | 'BU' | 'JI' | 'QA' | 'NW' | 'NG' | 'SA' | 'SU' | 'SI' | 'FA' | 'XO' | 'QR')[];
+        telegram?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * Belgi qo‘yilgan bloklar saytda ko‘rinadi, belgisi olinganlari yashiriladi (o‘chirilmaydi — matnlari saqlanib qoladi). Barcha 4 til uchun bir xil. Sahifa sarlavhasi, bosh sahifaning birinchi qizil bloki va asosiy ro‘yxatlar (katalog, yangiliklar, hujjatlar) har doim ko‘rinadi.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1326,6 +1350,17 @@ export interface Alphabet {
    * Masalan, 22.04.2027 — Qonun kuchga kiradigan kun. Bo‘sh qolsa — saqlangan zahoti yangi alifboga o‘tadi.
    */
   fromDate?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Saytdagi to‘ldirilmagan joylar va zaxira nusxalar. Bu sahifada saqlash shart emas.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-health".
+ */
+export interface SiteHealth {
+  id: number;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -2366,6 +2401,24 @@ export interface TextsHome {
       ru?: string | null;
       en?: string | null;
     };
+    zoom?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    prev?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    next?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
     galleryTitle?: {
       uz?: string | null;
       oz?: string | null;
@@ -2763,6 +2816,32 @@ export interface TextsPage {
     };
   };
   contact?: {
+    mgr?: {
+      select?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      hint?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      none?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      manager?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+    };
     qrTitle?: {
       uz?: string | null;
       oz?: string | null;
@@ -4346,6 +4425,24 @@ export interface PartnersSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "managers_select".
+ */
+export interface ManagersSelect<T extends boolean = true> {
+  items?:
+    | T
+    | {
+        name?: T;
+        phone?: T;
+        regions?: T;
+        telegram?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "home-blocks_select".
  */
 export interface HomeBlocksSelect<T extends boolean = true> {
@@ -4413,6 +4510,15 @@ export interface DecorationsSelect<T extends boolean = true> {
 export interface AlphabetSelect<T extends boolean = true> {
   enabled?: T;
   fromDate?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-health_select".
+ */
+export interface SiteHealthSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -5807,6 +5913,30 @@ export interface TextsHomeSelect<T extends boolean = true> {
               ru?: T;
               en?: T;
             };
+        zoom?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        prev?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        next?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
         galleryTitle?:
           | T
           | {
@@ -6332,6 +6462,42 @@ export interface TextsPagesSelect<T extends boolean = true> {
   contact?:
     | T
     | {
+        mgr?:
+          | T
+          | {
+              select?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              hint?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              none?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              manager?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+            };
         qrTitle?:
           | T
           | {

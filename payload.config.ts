@@ -23,6 +23,10 @@ import { Partners } from "./cms/globals/Partners";
 import { Decorations } from "./cms/globals/Decorations";
 import { Alphabet, syncAlphabet } from "./cms/globals/Alphabet";
 import { HomeBlocks } from "./cms/globals/HomeBlocks";
+import { Managers } from "./cms/globals/Managers";
+import { scheduleBackups, runBackup, listBackups, KEEP } from "./cms/backup";
+import { SiteHealth } from "./cms/globals/SiteHealth";
+import { scanTodos } from "./cms/todo-scan";
 import { siteTextsGlobals, seedSiteTexts } from "./cms/globals/SiteTexts";
 import { migrations } from "./cms/migrations";
 import { importLegacy, formatReport } from "./cms/legacy-import";
@@ -44,7 +48,7 @@ export default buildConfig({
   i18n: { supportedLanguages: { ru, en }, fallbackLanguage: "ru" },
   // Sayt kontenti tillari: har bir matn maydonida 4 til yonma-yon (cms/tr.ts) — Payload localization ishlatilmaydi
   collections: [CarModels, Promotions, News, Vacancies, Documents, ShareholderPages, Media, Files, Users],
-  globals: [Company, Leasing, SitePhotos, Partners, HomeBlocks, Decorations, Alphabet, ...siteTextsGlobals],
+  globals: [Company, Leasing, SitePhotos, Partners, Managers, HomeBlocks, Decorations, Alphabet, SiteHealth, ...siteTextsGlobals],
   editor: lexicalEditor(),
   db: sqliteAdapter({
     client: { url: process.env.DATABASE_URI || `file:${path.resolve(dirname, "data/cms.db")}` },
@@ -56,6 +60,34 @@ export default buildConfig({
   // Birinchi administrator: baza bo‘sh bo‘lsa va ADMIN_EMAIL + ADMIN_PASSWORD (≥12 belgi) berilgan bo‘lsa,
   // ishga tushishda yaratiladi. Hostingda shu yo‘l bilan: o‘zgaruvchilarni qo‘shing → Restart → kiring → parolni o‘chiring.
   endpoints: [
+    {
+      // Admin → Sozlamalar → “Sayt holati”: to‘ldirilmagan joylar
+      path: "/site-health/todo",
+      method: "get",
+      handler: async (req) => {
+        if (!req.user) return Response.json({ error: "Avval admin panelga kiring" }, { status: 401 });
+        const l = new URL(req.url ?? "http://x/").searchParams.get("lang");
+        const lang = (["uz", "oz", "ru", "en"].includes(l ?? "") ? l : "uz") as "uz" | "oz" | "ru" | "en";
+        return Response.json(await scanTodos(lang), { headers: { "Cache-Control": "no-store" } });
+      },
+    },
+    {
+      path: "/site-health/backups",
+      method: "get",
+      handler: async (req) => {
+        if (!req.user) return Response.json({ error: "Avval admin panelga kiring" }, { status: 401 });
+        return Response.json({ keep: KEEP, items: listBackups() }, { headers: { "Cache-Control": "no-store" } });
+      },
+    },
+    {
+      path: "/site-health/backups",
+      method: "post",
+      handler: async (req) => {
+        if (!req.user) return Response.json({ error: "Avval admin panelga kiring" }, { status: 401 });
+        await runBackup(req.payload, true);
+        return Response.json({ keep: KEEP, items: listBackups() }, { headers: { "Cache-Control": "no-store" } });
+      },
+    },
     {
       // Eski saytdagi hujjatlarni serverning o‘zidan ko‘chirish (hostingda CLI yo‘q).
       // Sozlash: LEGACY_DOCS_DIR=/home/<login>/public_html/documents → Restart → administrator sifatida /api/legacy-import/ ni oching.
@@ -79,6 +111,7 @@ export default buildConfig({
     try { await seedSiteTexts(payload); } catch (e) { payload.logger.error(e, "Sayt matnlari: seed/sync xatosi"); }
     try { await syncAlphabet(payload); } catch (e) { payload.logger.error(e, "Yangi alifbo sozlamasi: sinxronlash xatosi"); }
     scheduleOpeninfoSync(payload);
+    scheduleBackups(payload);
     const email = process.env.ADMIN_EMAIL, password = process.env.ADMIN_PASSWORD;
     if (!email || !password || password.length < 12) return;
     const { totalDocs } = await payload.count({ collection: "users" });
