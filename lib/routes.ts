@@ -16,6 +16,7 @@ export const pages = {
   privacy: { path: "/maxfiylik-siyosati/", ready: true },
   shareholders: { path: "/aksiyadorlarga/", ready: true },
   search: { path: "/qidiruv/", ready: true },
+  glossary: { path: "/lugat/", ready: true },
 } as const;
 
 export type PageKey = keyof typeof pages;

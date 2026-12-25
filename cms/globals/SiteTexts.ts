@@ -21,7 +21,7 @@ export const TAB_LABELS: Record<string, string> = {
   audience: "Bosh sahifa: kimlar uchun", agro: "Bosh sahifa: agro", numbers: "Raqamlar", faq: "Savol-javob",
   bottomCta: "Pastki blok", conditions: "Lizing shartlari", contact: "Aloqa", footer: "Futer", cookies: "Cookie",
   privacy: "Maxfiylik siyosati", agroPages: "Agro sahifalari", about: "Kompaniya", news: "Yangiliklar",
-  vac: "Vakansiyalar", archive: "Aksiyalar arxivi", sh: "Aksiyadorlarga", search: "Qidiruv", notFound: "404 sahifa",
+  vac: "Vakansiyalar", archive: "Aksiyalar arxivi", sh: "Aksiyadorlarga", search: "Qidiruv", glossary: "Lug‘at", notFound: "404 sahifa",
 };
 
 const short = (s: string) => (s.length > 70 ? `${s.slice(0, 67)}…` : s);
@@ -106,7 +106,7 @@ function fromTr(t: unknown, d: unknown, l: Locale, inRow = false): unknown {
 export const PARTS: { slug: string; label: string; sections: (keyof typeof uz)[] }[] = [
   { slug: "texts-general", label: "Matnlar: umumiy (menyu, futer, SEO)", sections: ["common", "nav", "footer", "cookies", "units", "notFound", "meta", "search"] },
   { slug: "texts-home", label: "Matnlar: bosh sahifa va modellar", sections: ["hero", "benefits", "steps", "audience", "agro", "numbers", "faq", "bottomCta", "models", "promo"] },
-  { slug: "texts-pages", label: "Matnlar: shartlar, aloqa, agro", sections: ["conditions", "contact", "agroPages", "privacy"] },
+  { slug: "texts-pages", label: "Matnlar: shartlar, aloqa, agro", sections: ["conditions", "contact", "agroPages", "privacy", "glossary"] },
   { slug: "texts-company", label: "Matnlar: kompaniya, yangiliklar, vakansiyalar", sections: ["about", "news", "vac", "archive"] },
   { slug: "texts-shareholders", label: "Matnlar: aksiyadorlarga", sections: ["sh"] },
 ];

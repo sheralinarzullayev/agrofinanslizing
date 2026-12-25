@@ -36,12 +36,12 @@ export function Gallery({ images, t }: { images: Img[]; t: T }) {
       <button type="button" onClick={() => open(0)} className="group relative block w-full" aria-label={`${t.zoom}: ${images[0].alt}`}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={images[0].url} alt={images[0].alt} width={1600} height={900} fetchPriority="high" className="card aspect-[16/9] h-auto w-full cursor-zoom-in bg-surface object-contain" />
-        <span className="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full bg-night/70 text-white opacity-80 transition group-hover:opacity-100" aria-hidden="true">
+        <span className="no-print absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full bg-night/70 text-white opacity-80 transition group-hover:opacity-100" aria-hidden="true">
           <Maximize2 className="h-5 w-5" />
         </span>
       </button>
       {n > 1 && (
-        <ul className="mt-3 grid grid-cols-4 gap-3">
+        <ul className="no-print mt-3 grid grid-cols-4 gap-3">
           {images.slice(1).map((img, k) => (
             <li key={img.url}>
               <button type="button" onClick={() => open(k + 1)} className="block w-full cursor-zoom-in" aria-label={`${t.zoom}: ${img.alt}`}>

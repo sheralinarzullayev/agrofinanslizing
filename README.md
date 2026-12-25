@@ -53,6 +53,10 @@ BASE=http://localhost:3000 npm run a11y   # axe-core WCAG 2.1 AA, sitemap’dagi
 - **Sayt holati**: admin → Sozlamalar → “Sayt holati” — saytdagi barcha [TO‘LDIRING]/[TASDIQLANG]/[FOTO YUKLANG] belgilari ro‘yxati, har biri qayerda tuzatilishi bilan (`cms/todo-scan.ts`); zaxira nusxalar ro‘yxati va “Hozir nusxa olish” tugmasi.
 - **Viloyat menejerlari**: admin → Kontent → “Viloyat menejerlari” → Aloqa sahifasida O‘zbekiston xaritasi (14 hudud; chegaralar Natural Earth, public domain — `lib/uz-regions.ts`). Ro‘yxat bo‘sh bo‘lsa — [TO‘LDIRING] eslatmasi.
 - **Galereya**: model rasmlari bosilganda to‘liq ekranli ko‘rgich (strelkalar, klaviatura, telefonda surish, Esc).
+- **Lizing atamalari lug‘ati**: `/{til}/lugat/` (futerda havola), matnlar — admin → Sayt matnlari → “Matnlar: shartlar, aloqa, agro” → “Lug‘at” (atama qo‘shish/o‘chirish mumkin). DefinedTermSet JSON-LD, qidiruvga kiritilgan.
+- **Chop etish / PDF**: model sahifasidagi tugma — faqat rasm, xususiyatlar, aloqa va sahifaga QR-kod (`@media print`, app/globals.css).
+- **PWA**: telefon ekraniga o‘rnatish (`/manifest.webmanifest?lang=..`), internet yo‘q bo‘lsa — `/offline.html` (service worker `public/sw.js`; sahifalar keshlanmaydi, /admin va /api ga aralashmaydi).
+- **O‘zgarishlar jurnali**: admin → Tizim → “O‘zgarishlar jurnali” — kim, qachon, nimani o‘zgartirgani (avval → keyin) va tizimga kirishlar (`cms/audit.ts`). Faqat administratorlar ko‘radi, o‘zgartirib/o‘chirib bo‘lmaydi, 1 yil saqlanadi.
 - **Maxsus imkoniyatlar**: yuqori qatordagi belgi — matn o‘lchami, yuqori kontrast, havolalar tagiga chizish, animatsiyani to‘xtatish (`components/A11yPanel.tsx`).
 - **Hozir ochiq / yopiq**: admin → Kompaniya va aloqa → “Ish jadvali”; Aloqa sahifasida belgi, futerda jadval, JSON-LD’da openingHours.
 - **Kontakt QR-kodi**: Aloqa sahifasida vCard QR-kodi va `/kontakt.vcf`.

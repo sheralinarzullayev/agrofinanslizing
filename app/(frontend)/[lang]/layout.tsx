@@ -26,6 +26,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { Todo } from "@/components/Rich";
 import { LicenseLink } from "@/components/LicenseLink";
 import { AbcProvider } from "@/components/AbcProvider";
+import { PwaRegister } from "@/components/PwaRegister";
 import { newAbcOn } from "@/lib/alphabet";
 import { toNewAbc } from "@/lib/abc";
 
@@ -47,6 +48,8 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     applicationName: d.meta.siteName,
     openGraph: og(lang as Locale, d.meta.homeTitle, d.meta.homeDesc),
     twitter: { card: "summary_large_image" },
+    manifest: `/manifest.webmanifest?lang=${lang}`,
+    appleWebApp: { capable: true, title: "Agro Finans", statusBarStyle: "default" },
     icons: { icon: [{ url: "/favicon.ico", sizes: "48x48" }, { url: "/icon.svg", type: "image/svg+xml" }, { url: "/icon-192.png", type: "image/png", sizes: "192x192" }, { url: "/icon-512.png", type: "image/png", sizes: "512x512" }], apple: "/apple-touch-icon.png" },
   };
 }
@@ -163,13 +166,17 @@ export default async function LangLayout({ children, params }: { children: React
           <div className="border-t border-white/10">
             <div className="container-x flex flex-col gap-2 py-5 text-sm text-white/65 md:flex-row md:items-center md:justify-between">
               <p>© 2006–{new Date().getFullYear()} {d.footer.rights}</p>
-              <Link href={href(lang, "privacy")} className="hover:text-accent">{d.footer.privacy}</Link>
+              <div className="flex flex-wrap gap-x-5 gap-y-2">
+                <Link href={href(lang, "glossary")} className="hover:text-accent">{d.glossary.title}</Link>
+                <Link href={href(lang, "privacy")} className="hover:text-accent">{d.footer.privacy}</Link>
+              </div>
             </div>
           </div>
         </footer>
 
         {site.progressBar && <TopProgress />}
         {site.snow && <Snow amount={site.snow.amount} until={site.snow.until} />}
+        <PwaRegister lang={lang} />
         <MobileBar phone={c.phone} telegramUrl={c.telegramUrl} labels={{ call: d.common.call, telegram: d.common.telegram }} />
         <CookieConsent gtmId={site.analytics.gtmId} text={d.cookies.text} accept={d.cookies.accept} decline={d.cookies.decline} privacyHref={href(lang, "privacy")} privacyLabel={d.footer.privacy} />
 

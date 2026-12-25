@@ -7,6 +7,8 @@ import { publishedModels } from "@/lib/settings";
 import { getData } from "@/lib/cms";
 import { YouTube } from "@/components/YouTube";
 import { Gallery } from "@/components/Gallery";
+import { PrintButton } from "@/components/PrintButton";
+import QRCode from "qrcode";
 import { num, dec } from "@/lib/format";
 import { fill } from "@/lib/t";
 import { PageHead } from "@/components/PageHead";
@@ -46,6 +48,9 @@ export default async function ModelPage({ params }: { params: Promise<{ lang: Lo
   const s = d.models.spec;
   const T = (label = "TO‘LDIRING") => <Todo>{label}</Todo>;
 
+  const pageUrl = `${SITE_URL}/${lang}/elektromobillar/${m.slug}/`;
+  const pageQr = await QRCode.toString(pageUrl, { type: "svg", errorCorrectionLevel: "M", margin: 1 });
+
   const specs: [string, React.ReactNode][] = [
     [s.year, m.year ?? T()],
     [s.body, m.body ? d.models.bodyTypes[m.body] : T()],
@@ -70,10 +75,11 @@ export default async function ModelPage({ params }: { params: Promise<{ lang: Lo
       >
         <div className="mt-3 flex flex-wrap items-baseline gap-x-6 gap-y-1 text-lg">
           {m.year && <span className="text-ink-2">{m.year}</span>}
-          <span className="font-extrabold">{m.priceFrom ? fill(d.common.priceFrom, { x: `${num(m.priceFrom)} ${d.common.sum}` }) : <>{fill(d.common.priceFrom, { x: "…" })} {T("TO‘LDIRING: narx")}</>}</span>
+          <span className="font-extrabold">{m.priceFrom ? fill(d.common.priceFrom, { x: `${num(m.priceFrom)} ${d.common.sum}` }) : <span className="no-print">{fill(d.common.priceFrom, { x: "…" })} {T("TO‘LDIRING: narx")}</span>}</span>
         </div>
-        <div className="mt-6 flex flex-wrap gap-3">
+        <div className="no-print mt-6 flex flex-wrap gap-3">
           <TrackLink event="phone_click" params={{ place: "model_head" }} href={`tel:${site.company.phone}`} className="btn btn-accent"><Phone className="h-5 w-5" aria-hidden="true" />{d.common.call}</TrackLink>
+          <PrintButton label={d.models.print} />
         </div>
       </PageHead>
 
@@ -113,8 +119,23 @@ export default async function ModelPage({ params }: { params: Promise<{ lang: Lo
 
 
 
+      {/* Faqat chop etilganda: aloqa va sahifaga QR-kod */}
+      <section className="print-only print-card">
+        <div className="container-x">
+          <div className="flex items-center gap-6 border-t border-line pt-4">
+            <div className="h-28 w-28 shrink-0" dangerouslySetInnerHTML={{ __html: pageQr }} />
+            <div className="text-sm leading-relaxed">
+              <p className="text-base font-extrabold">“Agro Finans Lizing” AJ</p>
+              <p>{d.common.call}: <b>{site.company.phoneDisplay}</b>{site.company.telegramUrl ? <> · Telegram: {site.company.telegramUrl.replace(/^https:\/\//, "")}</> : null}</p>
+              <p>{pageUrl.replace(/^https?:\/\//, "")}</p>
+              <p className="mt-1 text-ink-2">{d.models.printNote} · {new Date().toLocaleDateString(lang === "en" ? "en-GB" : lang === "ru" ? "ru-RU" : "uz-UZ", { timeZone: "Asia/Tashkent" })}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {m.video && (
-        <section className="section !pt-0" aria-labelledby="video-h">
+        <section className="no-print section !pt-0" aria-labelledby="video-h">
           <div className="container-x max-w-4xl">
             <h2 id="video-h" className="h2 mb-5">{d.models.videoTitle}</h2>
             <YouTube id={m.video} title={m.name} playLabel={d.models.videoPlay} />
@@ -123,7 +144,7 @@ export default async function ModelPage({ params }: { params: Promise<{ lang: Lo
       )}
 
       {show.modelCta && (
-        <section className="section">
+        <section className="no-print section">
           <div className="container-x"><ContactCta lang={lang} place="model" /></div>
         </section>
       )}

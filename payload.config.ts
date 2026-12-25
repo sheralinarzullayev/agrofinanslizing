@@ -26,6 +26,8 @@ import { HomeBlocks } from "./cms/globals/HomeBlocks";
 import { Managers } from "./cms/globals/Managers";
 import { scheduleBackups, runBackup, listBackups, KEEP } from "./cms/backup";
 import { SiteHealth } from "./cms/globals/SiteHealth";
+import { AuditLog } from "./cms/collections/AuditLog";
+import { auditCollection, auditGlobal } from "./cms/audit";
 import { scanTodos } from "./cms/todo-scan";
 import { siteTextsGlobals, seedSiteTexts } from "./cms/globals/SiteTexts";
 import { migrations } from "./cms/migrations";
@@ -47,8 +49,8 @@ export default buildConfig({
   // Admin interfeysi tili (Payload’da o‘zbek tili yo‘q — rus yoki ingliz; maydon nomlari o‘zbekcha)
   i18n: { supportedLanguages: { ru, en }, fallbackLanguage: "ru" },
   // Sayt kontenti tillari: har bir matn maydonida 4 til yonma-yon (cms/tr.ts) — Payload localization ishlatilmaydi
-  collections: [CarModels, Promotions, News, Vacancies, Documents, ShareholderPages, Media, Files, Users],
-  globals: [Company, Leasing, SitePhotos, Partners, Managers, HomeBlocks, Decorations, Alphabet, SiteHealth, ...siteTextsGlobals],
+  collections: [CarModels, Promotions, News, Vacancies, Documents, ShareholderPages, Media, Files, Users, AuditLog].map(auditCollection),
+  globals: [Company, Leasing, SitePhotos, Partners, Managers, HomeBlocks, Decorations, Alphabet, SiteHealth, ...siteTextsGlobals].map(auditGlobal),
   editor: lexicalEditor(),
   db: sqliteAdapter({
     client: { url: process.env.DATABASE_URI || `file:${path.resolve(dirname, "data/cms.db")}` },

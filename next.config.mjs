@@ -36,6 +36,8 @@ const nextConfig = {
       // CSP faqat sayt sahifalari uchun (admin panel o‘z skriptlaridan foydalanadi)
       { source: "/:lang(uz|oz|ru|en)/:path*", headers: [{ key: "Content-Security-Policy", value: csp }] },
       { source: "/:lang(uz|oz|ru|en)", headers: [{ key: "Content-Security-Policy", value: csp }] },
+      // Service worker: har safar yangisi tekshiriladi
+      { source: "/sw.js", headers: [{ key: "Cache-Control", value: "no-cache" }, { key: "Content-Type", value: "application/javascript; charset=utf-8" }] },
       // Brend shriftlari: fayl nomi o‘zgarmaydi, lekin kamdan-kam yangilanadi — 30 kun
       { source: "/fonts/:file*", headers: [{ key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=86400" }] },
       {

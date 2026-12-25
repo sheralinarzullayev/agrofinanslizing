@@ -147,3 +147,22 @@ html.a11y-still .snow-canvas { display: none; }
 /* Galereya ko‘rgichi foni */
 .lightbox { background: rgb(0 0 0 / 0.95); color: #fff; }
 .lightbox::backdrop { background: rgb(0 0 0 / 0.8); }
+
+/* Chop etish / PDF (model sahifasi “Chop etish” tugmasi): faqat asosiy kontent, oq fon, qora matn */
+.print-only { display: none; }
+@media print {
+  @page { margin: 14mm; }
+  html, html[data-theme="dark"] {
+    --color-surface: #fff; --color-ink: #111; --color-ink-2: #444; --color-line: #ddd; --color-brand-50: #fff;
+    color-scheme: light;
+  }
+  body { background: #fff !important; color: #111 !important; padding: 0 !important; font-size: 11pt; }
+  body > :not(main) { display: none !important; }
+  .no-print, mark.todo { display: none !important; }
+  .print-only { display: block !important; }
+  .section { padding-top: 10pt !important; padding-bottom: 10pt !important; }
+  .card { box-shadow: none !important; }
+  a { color: inherit !important; text-decoration: none !important; }
+  h1, h2, table, .print-card { break-inside: avoid; }
+  img { max-height: 90mm; object-fit: contain; }
+}

@@ -76,6 +76,7 @@ export interface Config {
     media: Media;
     files: File;
     users: User;
+    'audit-log': AuditLog;
     'totp-attempts': TotpAttempt;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
@@ -93,6 +94,7 @@ export interface Config {
     media: MediaSelect<false> | MediaSelect<true>;
     files: FilesSelect<false> | FilesSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
+    'audit-log': AuditLogSelect<false> | AuditLogSelect<true>;
     'totp-attempts': TotpAttemptsSelect<false> | TotpAttemptsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -659,6 +661,25 @@ export interface User {
   collection: 'users';
 }
 /**
+ * Admin panelda kim, qachon va nimani o‘zgartirgani. Faqat administratorlar ko‘radi; yozuvlarni o‘zgartirib yoki o‘chirib bo‘lmaydi. 1 yil saqlanadi.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "audit-log".
+ */
+export interface AuditLog {
+  id: number;
+  user?: string | null;
+  action?: ('create' | 'update' | 'delete' | 'login') | null;
+  section?: string | null;
+  title?: string | null;
+  changes?: string | null;
+  slugRef?: string | null;
+  docId?: string | null;
+  summary?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "totp-attempts".
  */
@@ -726,6 +747,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'users';
         value: number | User;
+      } | null)
+    | ({
+        relationTo: 'audit-log';
+        value: number | AuditLog;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -1043,6 +1068,22 @@ export interface UsersSelect<T extends boolean = true> {
         createdAt?: T;
         expiresAt?: T;
       };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "audit-log_select".
+ */
+export interface AuditLogSelect<T extends boolean = true> {
+  user?: T;
+  action?: T;
+  section?: T;
+  title?: T;
+  changes?: T;
+  slugRef?: T;
+  docId?: T;
+  summary?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1921,6 +1962,18 @@ export interface TextsGeneral {
       ru?: string | null;
       en?: string | null;
     };
+    glossaryTitle?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    glossaryDesc?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
     notFoundTitle?: {
       uz?: string | null;
       oz?: string | null;
@@ -2396,6 +2449,18 @@ export interface TextsHome {
       en?: string | null;
     };
     videoPlay?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    print?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    printNote?: {
       uz?: string | null;
       oz?: string | null;
       ru?: string | null;
@@ -3402,6 +3467,55 @@ export interface TextsPage {
             en?: string | null;
           };
           p?: {
+            uz?: string | null;
+            oz?: string | null;
+            ru?: string | null;
+            en?: string | null;
+          };
+          id?: string | null;
+        }[]
+      | null;
+  };
+  glossary?: {
+    title?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    lead?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    note?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    index?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    related?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    items?:
+      | {
+          t?: {
+            uz?: string | null;
+            oz?: string | null;
+            ru?: string | null;
+            en?: string | null;
+          };
+          d?: {
             uz?: string | null;
             oz?: string | null;
             ru?: string | null;
@@ -5271,6 +5385,22 @@ export interface TextsGeneralSelect<T extends boolean = true> {
               ru?: T;
               en?: T;
             };
+        glossaryTitle?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        glossaryDesc?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
         notFoundTitle?:
           | T
           | {
@@ -5906,6 +6036,22 @@ export interface TextsHomeSelect<T extends boolean = true> {
               en?: T;
             };
         videoPlay?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        print?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        printNote?:
           | T
           | {
               uz?: T;
@@ -7227,6 +7373,71 @@ export interface TextsPagesSelect<T extends boolean = true> {
                     en?: T;
                   };
               p?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              id?: T;
+            };
+      };
+  glossary?:
+    | T
+    | {
+        title?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        lead?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        note?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        index?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        related?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        items?:
+          | T
+          | {
+              t?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              d?:
                 | T
                 | {
                     uz?: T;

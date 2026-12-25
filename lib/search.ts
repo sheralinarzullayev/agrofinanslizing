@@ -51,6 +51,8 @@ export async function search(q: string, l: Locale, d: Dict, limit = 30): Promise
     { title: d.sh.library, text: d.sh.libraryDesc, href: `${sh}hujjatlar/` },
     ...d.faq.items.map((f) => ({ title: f.q, text: f.a, href: `${href(l, "conditions")}#faq-h` })),
     { title: d.privacy.h1, href: href(l, "privacy") },
+    { title: d.glossary.title, text: d.glossary.lead, href: href(l, "glossary") },
+    ...d.glossary.items.map((x) => ({ title: x.t, text: x.d, href: `${href(l, "glossary")}` })),
   ];
 
   const modelHits: Hit[] = publishedModels(models).map((m) => ({ title: m.name, meta: m.brand, href: modelHref(l, m.slug) }));
