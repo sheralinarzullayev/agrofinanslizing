@@ -101,7 +101,7 @@ export function acquireSeedLock(): (() => void) | null {
 
 // ===== Matnlarga qo‘yiladigan sozlama qiymatlari (masalan, boshlang‘ich to‘lov foizi) =====
 // Admin → Lizing shartlari saqlanganda data/site-vars.json ga yoziladi; getDict sinxron o‘qiydi.
-export type SiteVars = { downPercent: number | null };
+export type SiteVars = { downPercent: number | null; termMin?: number | null; termMax?: number | null };
 const varsFile = path.join(path.dirname(siteTextsFile), "site-vars.json");
 let varsCache: { mtime: number; data: SiteVars } | null = null;
 const NO_VARS: SiteVars = Object.freeze({ downPercent: null }); // doimiy obyekt — getDict keshi ishlashi uchun
@@ -121,16 +121,45 @@ export function writeSiteVars(v: SiteVars): void {
   fs.renameSync(tmp, varsFile);
 }
 
-/** Boshlang‘ich to‘lov foizi qatnashgan matnlar: birinchi “N%” o‘rniga admin’dagi qiymat qo‘yiladi */
+const fmtNum = (x: number, lang: string) => String(Math.round(x * 10) / 10).replace(".", lang === "en" ? "." : ",");
+
+/** Muddat yillarda: “5 yilgacha / до 5 лет / up to 5 years” — son va (rus/ingliz) so‘z shakli */
+const yearsSub = (s: string, years: number, lang: string): string => {
+  const y = fmtNum(years, lang), frac = !Number.isInteger(years);
+  if (lang === "ru") return s.replace(/\d+(?:[.,]\d+)?\s?(?:лет|года?)(?![а-яё])/, `${y} ${years === 1 || frac ? "года" : "лет"}`);
+  if (lang === "en") return s.replace(/\d+(?:[.,]\d+)?\s?years?\b/, `${y} ${years === 1 ? "year" : "years"}`);
+  return s.replace(/\d+(?:[.,]\d+)?(?=\s?(?:yil|йил))/, y);
+};
+/** Muddat oylarda: “12 oydan 60 oygacha / от 12 до 60 месяцев / 12 to 60 months” */
+const monthsSub = (s: string, min: number, max: number, lang: string): string => {
+  if (lang === "ru") return s.replace(/от \d+ до \d+ месяц[а-яё]*/i, (m) => `${m[0]}т ${min} до ${max} ${max % 10 === 1 && max % 100 !== 11 ? "месяца" : "месяцев"}`);
+  if (lang === "en") return s.replace(/(\d+)( to )(\d+)(?= months)/i, `${min}$2${max}`);
+  return s.replace(/\d+(\s?(?:oydan|ойдан)\s?)\d+/, `${min}$1${max}`);
+};
+
+/** Admin sozlamalari qatnashgan matnlar: boshlang‘ich to‘lov foizi va lizing muddati (Lizing shartlari) */
 export function applySiteVars<T>(dict: T, lang: string, v: SiteVars): T {
-  const p = v.downPercent;
-  if (p == null || !Number.isFinite(p)) return dict;
-  const n = String(p).replace(".", lang === "en" ? "." : ",");
-  const sub = (s: unknown) => (typeof s === "string" ? s.replace(/\d+(?:[.,]\d+)?(?=\s?%)/, n) : s);
+  const p = v.downPercent, lo = v.termMin, hi = v.termMax;
+  const hasDown = p != null && Number.isFinite(p), hasTerm = !!lo && !!hi && hi >= lo;
+  if (!hasDown && !hasTerm) return dict;
   const d = structuredClone(dict) as Any;
-  if (d.hero) d.hero.lead = sub(d.hero.lead);
-  if (d.benefits?.items?.[0]) d.benefits.items[0].t = sub(d.benefits.items[0].t);
-  if (d.conditions?.values) d.conditions.values.down = sub(d.conditions.values.down);
-  for (const it of d.faq?.items ?? []) if (/boshlang|бошланғич|первонач|down payment/i.test(it?.q ?? "")) it.a = sub(it.a);
+  if (hasDown) {
+    const n = fmtNum(p!, lang);
+    const sub = (s: unknown) => (typeof s === "string" ? s.replace(/\d+(?:[.,]\d+)?(?=\s?%)/, n) : s);
+    if (d.hero) d.hero.lead = sub(d.hero.lead);
+    if (d.benefits?.items?.[0]) d.benefits.items[0].t = sub(d.benefits.items[0].t);
+    if (d.conditions?.values) d.conditions.values.down = sub(d.conditions.values.down);
+    for (const it of d.faq?.items ?? []) if (/boshlang|бошланғич|первонач|down payment/i.test(it?.q ?? "")) it.a = sub(it.a);
+  }
+  if (hasTerm) {
+    const Y = (s: unknown) => (typeof s === "string" ? yearsSub(s, hi! / 12, lang) : s);
+    const M = (s: unknown) => (typeof s === "string" ? monthsSub(s, lo!, hi!, lang) : s);
+    if (d.meta) d.meta.homeDesc = Y(d.meta.homeDesc);
+    if (d.hero) d.hero.title = Y(d.hero.title);
+    if (d.benefits?.items?.[1]) { d.benefits.items[1].t = Y(d.benefits.items[1].t); d.benefits.items[1].d = M(d.benefits.items[1].d); }
+    if (Array.isArray(d.promo?.conditions)) d.promo.conditions = d.promo.conditions.map((c: unknown) => (typeof c === "string" && /muddat|муддат|срок|term/i.test(c) ? Y(c) : c));
+    if (d.conditions?.values) d.conditions.values.term = M(d.conditions.values.term);
+    for (const it of d.faq?.items ?? []) if (/muddat|муддат|срок|lease terms|term/i.test(it?.q ?? "")) it.a = Y(M(it.a));
+  }
   return d as T;
 }

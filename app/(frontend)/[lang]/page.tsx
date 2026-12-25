@@ -57,7 +57,7 @@ export default async function Home({ params }: { params: Promise<{ lang: Locale 
             <p className="inline-flex rounded-full bg-black/20 px-3 py-1 text-sm font-semibold text-white">{d.hero.eyebrow}</p>
             <h1 className="mt-4 text-[clamp(1.8rem,1.2rem+2.6vw,3.1rem)] font-bold leading-[1.1]">{d.hero.title}</h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-white">{d.hero.lead}</p>
-            {unconfirmedTerms && <p className="mt-3 text-sm"><Todo>{`TASDIQLANG: ${String(L.downPercent).replace(".", ",")}% / 5 yil shartlari`}</Todo></p>}
+            {unconfirmedTerms && <p className="mt-3 text-sm"><Todo>{`TASDIQLANG: ${String(L.downPercent).replace(".", ",")}% / ${String(Math.round((L.termMax / 12) * 10) / 10).replace(".", ",")} yil shartlari`}</Todo></p>}
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link href={href(lang, "cars")} className="btn btn-white text-[17px]"><CarFront className="h-5 w-5" aria-hidden="true" />{d.hero.ctaModels}</Link>
               <TrackLink event="phone_click" params={{ place: "hero" }} href={`tel:${site.company.phone}`} className="btn btn-onDark text-[17px]"><Phone className="h-5 w-5" aria-hidden="true" />{d.common.call}</TrackLink>

@@ -67,7 +67,7 @@ BASE=http://localhost:3000 npm run a11y   # axe-core WCAG 2.1 AA, sitemap’dagi
 - **Fasl manzarasi**: jonli elektromobil yo‘lida qish/bahor/yoz/kuz (`HeroDrive.tsx`, Toshkent oyi bo‘yicha; sinov uchun `HERO_SEASON=spring|summer|autumn|winter`); Sahifa bloklari → “heroSeason”.
 - **Sanab chiqadigan raqamlar**: `components/CountUp.tsx`; bozordagi yillar har yili o‘zi yangilanadi (`yearsSince`, Sayt matnlari → numbers.years, rus/ingliz shakllari “|” bilan).
 - **Logotip syurprizi**: logotip 3 s ichida 5 marta bosilsa — “Bip-bip!” (`components/LogoEgg.tsx`).
-- **Boshlang‘ich to‘lov foizi**: Sozlamalar → Lizing shartlari → “Boshlang‘ich to‘lov, % dan”; matnlardagi birinchi “N%” shu qiymatga almashtiriladi (`applySiteVars`, `data/site-vars.json`).
+- **Boshlang‘ich to‘lov foizi va muddat**: Sozlamalar → Lizing shartlari → “Boshlang‘ich to‘lov, % dan”, “Muddat: eng kami / eng ko‘pi, oy”; tegishli matnlardagi sonlar shu qiymatlarga almashtiriladi, yillar = eng ko‘p oy / 12 (`applySiteVars`, `data/site-vars.json`).
 - **Sahifalar orasida silliq o‘tish**: React `ViewTransition` — model kartochkasidagi rasm model sahifasiga “uchib” o‘tadi.
 - **Bloklarning ohista paydo bo‘lishi**: CSS scroll-driven animation (`globals.css`, `afl-reveal`).
 - **Navro‘z / Mustaqillik bezagi**: gul barglari va bayroq ranglaridagi konfetti (`components/Snow.tsx`, `kind`); Bezaklar → “Bayram bezagi”.

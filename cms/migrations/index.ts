@@ -25,6 +25,7 @@ import * as migration_20261225_093140_lights_progress from './20261225_093140_li
 import * as migration_20261225_094350_sun_season_tilt from './20261225_094350_sun_season_tilt';
 import * as migration_20261225_095128_drive_car_photo from './20261225_095128_drive_car_photo';
 import * as migration_20261225_102015_down_percent from './20261225_102015_down_percent';
+import * as migration_20261225_102453_lease_term from './20261225_102453_lease_term';
 
 export const migrations = [
   {
@@ -160,6 +161,11 @@ export const migrations = [
   {
     up: migration_20261225_102015_down_percent.up,
     down: migration_20261225_102015_down_percent.down,
-    name: '20261225_102015_down_percent'
+    name: '20261225_102015_down_percent',
+  },
+  {
+    up: migration_20261225_102453_lease_term.up,
+    down: migration_20261225_102453_lease_term.down,
+    name: '20261225_102453_lease_term'
   },
 ];

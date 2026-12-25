@@ -1207,6 +1207,8 @@ export interface Leasing {
    * Belgilanmagan bo‘lsa saytda [TASDIQLANG] belgisi chiqadi
    */
   downConfirmed?: boolean | null;
+  termMin: number;
+  termMax: number;
   /**
    * Belgilanmagan bo‘lsa saytda [TASDIQLANG] belgisi chiqadi
    */
@@ -4669,6 +4671,8 @@ export interface CompanySelect<T extends boolean = true> {
 export interface LeasingSelect<T extends boolean = true> {
   downPercent?: T;
   downConfirmed?: T;
+  termMin?: T;
+  termMax?: T;
   termConfirmed?: T;
   currencyConfirmed?: T;
   insurance?:

@@ -28,7 +28,7 @@ export type Site = {
     schedule: Schedule | null;
   };
   leasing: {
-    termConfirmed: boolean; downConfirmed: boolean; currencyConfirmed: boolean; downPercent: number;
+    termConfirmed: boolean; downConfirmed: boolean; currencyConfirmed: boolean; downPercent: number; termMin: number; termMax: number;
     insurance: L10n; earlyRepayment: L10n; reviewDays: number | null;
   };
   promo: { slug: string; title: L10n; enabled: boolean; startDate: string | null; endDate: string | null; downPercent: number; models: string[] } | null;
@@ -93,7 +93,7 @@ async function load(): Promise<{ site: Site; models: CarModel[] }> {
       licenseUrl: typeof c.licenseFile?.value === "object" && c.licenseFile.value?.url ? fileUrl(c.licenseFile.value.url) : null,
     },
     leasing: {
-      termConfirmed: !!ls.termConfirmed, downConfirmed: !!ls.downConfirmed, currencyConfirmed: !!ls.currencyConfirmed, downPercent: typeof ls.downPercent === "number" ? ls.downPercent : 10,
+      termConfirmed: !!ls.termConfirmed, downConfirmed: !!ls.downConfirmed, currencyConfirmed: !!ls.currencyConfirmed, downPercent: typeof ls.downPercent === "number" ? ls.downPercent : 10, termMin: typeof ls.termMin === "number" ? ls.termMin : 12, termMax: typeof ls.termMax === "number" ? ls.termMax : 60,
       insurance: l10n(ls.insurance), earlyRepayment: l10n(ls.earlyRepayment), reviewDays: ls.reviewDays ?? null,
     },
     promo: p ? { slug: p.slug, title: l10n(p.title), enabled: !!p.enabled, startDate: day(p.startDate), endDate: day(p.endDate), downPercent: p.downPercent ?? 0, models: promoSlugs } : null,
