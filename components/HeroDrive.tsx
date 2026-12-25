@@ -41,7 +41,54 @@ function Scenery({ season }: { season: Season }) {
   );
 }
 
-export function HeroDrive({ season }: { season?: Season }) {
+/** Chizilgan oq krossover (o‘ngga qaragan): tonlangan oynalar, eshik chiziqlari, ko‘zgu, LED faralar, zaryadlash qopqog‘i, aylanuvchi disklar */
+function DrawnCar() {
+  const wheel = (cx: number) => (
+    <g className="hero-drive-wheel" style={{ transformOrigin: `${cx}px 44px` }}>
+      <circle cx={cx} cy="44" r="10" fill="#1B232D" />
+      <circle cx={cx} cy="44" r="6.6" fill="#C9CFD6" />
+      {[0, 72, 144, 216, 288].map((a) => <rect key={a} x={cx - 0.9} y="38" width="1.8" height="6" rx=".9" fill="#7D8892" transform={`rotate(${a} ${cx} 44)`} />)}
+      <circle cx={cx} cy="44" r="1.8" fill="#5E6872" />
+    </g>
+  );
+  return (
+    <svg viewBox="0 0 160 56" className="hero-drive-body block w-full overflow-visible">
+      <defs>
+        <linearGradient id="hd-body" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#FFFFFF" /><stop offset=".65" stopColor="#F3F5F8" /><stop offset="1" stopColor="#DDE2E8" /></linearGradient>
+        <linearGradient id="hd-glass" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stopColor="#3A4654" /><stop offset=".55" stopColor="#1E2731" /><stop offset="1" stopColor="#2C3744" /></linearGradient>
+      </defs>
+      <ellipse cx="80" cy="54" rx="70" ry="2.4" fill="#000" opacity=".18" />
+      {/* g‘ildirak o‘yiqlari (to‘q) */}
+      <path d="M24 43 A12 12 0 0 1 48 43 Z M112 43 A12 12 0 0 1 136 43 Z" fill="#2A2F36" />
+      {/* kuzov */}
+      <path d="M8 40 L8 30 C8 26 10 23 14 22 L22 20 C30 12 40 9 58 8 L96 8 C106 8 114 12 122 19 L144 23 C150 24 153 28 153 33 L153 40 C153 42 152 43 150 43 L136 43 A12 12 0 0 0 112 43 L48 43 A12 12 0 0 0 24 43 L10 43 C9 43 8 42 8 40 Z" fill="url(#hd-body)" stroke="#C9CFD6" strokeWidth=".6" />
+      {/* oynalar va ustunlar */}
+      <path d="M28 21 C35 14 44 11.5 58 11.2 L95 11.2 C103 11.2 109 14 116 20.4 L116 21.4 L28 21.4 Z" fill="url(#hd-glass)" />
+      <path d="M40 13.6 L48 12.2 L44 21.4 L38 21.4 Z" fill="#fff" opacity=".12" />
+      <rect x="71.5" y="11" width="3" height="10.6" fill="#F3F5F8" />
+      <path d="M28 21.4 L116 21.4" stroke="#C9CFD6" strokeWidth=".6" />
+      {/* eshik chiziqlari va dastalar */}
+      <path d="M73 22 L73 41 M110 21.6 C111 28 111.5 34 111 40 M44 21.6 C43 28 43.5 34 46 40" stroke="#C9CFD6" strokeWidth=".7" fill="none" />
+      <rect x="61" y="25" width="7" height="1.6" rx=".8" fill="#AEB6BF" />
+      <rect x="97" y="25" width="7" height="1.6" rx=".8" fill="#AEB6BF" />
+      {/* ko‘zgu */}
+      <path d="M112 18.5 L118.5 16.8 C119.6 16.6 120.2 17.4 119.8 18.4 L118.8 20.8 L113 21.4 Z" fill="#fff" stroke="#AEB6BF" strokeWidth=".6" />
+      {/* pastki qoplama */}
+      <path d="M48 38.5 L112 38.5 L112 43 L48 43 Z M137 38.5 L152.6 38.5 L152.6 40 C152.6 42 151.8 43 150 43 L137 43 Z M8.4 38.5 L23.5 38.5 L23.5 43 L10 43 C8.9 43 8.4 42 8.4 40 Z" fill="#5B6470" opacity=".85" />
+      {/* faralar: old LED chiziq, orqa qizil chiroq */}
+      <path className="hero-lamp" d="M139.5 25.2 L151.6 28.4 L151.2 30.4 L140 28 Z" fill="#DCE6F0" />
+      <rect x="8.6" y="24.6" width="4.2" height="4.6" rx="1.4" fill="#E70023" />
+      {/* zaryadlash qopqog‘i */}
+      <rect x="27" y="25" width="8" height="6.4" rx="1.6" fill="#fff" stroke="#C9CFD6" strokeWidth=".6" />
+      <path d="M31.6 26 l-2.2 2.6 h1.6 l-.8 2 2.4-2.8 h-1.6 l.8-1.8z" fill="#E70023" />
+      {/* g‘ildiraklar */}
+      {wheel(36)}
+      {wheel(124)}
+    </svg>
+  );
+}
+
+export function HeroDrive({ season, image }: { season?: Season; image?: string | null }) {
   return (
     <div className="hero-drive pointer-events-none relative h-16 overflow-hidden md:h-20" aria-hidden="true">
       {season && <Scenery season={season} />}
@@ -56,20 +103,23 @@ export function HeroDrive({ season }: { season?: Season }) {
         <path d="M20 16c5 0 6 4 6 8v10" fill="none" stroke="#fff" strokeWidth="2" opacity=".9" />
       </svg>
       {/* avtomobil */}
-      <div className="hero-drive-car absolute bottom-3 left-0 w-24 md:w-28">
-        {/* Qorong‘i rejimda faralar yonadi: avtomobil oldidagi yorug‘lik nuri */}
-        <span className="hero-beam absolute bottom-[14%] left-[93%] h-10 w-28 md:w-36" />
+      <div className="hero-drive-car absolute bottom-3 left-0 w-28 md:w-32">
         <div className="hero-drive-battery mx-auto mb-1 flex h-3 w-9 items-center rounded-[3px] border-2 border-white p-[1px]">
           <span className="block h-full rounded-[1px] bg-white" />
         </div>
-        <svg viewBox="0 0 120 48" className="hero-drive-body w-full">
-          <path d="M12 30 C18 16 34 10 58 10 C76 10 88 16 98 26 L108 28 C113 29 115 33 114 37 L113 40 L8 40 L7 35 C7 32 9 30 12 30 Z" fill="#fff" />
-          <path d="M30 27 C35 18 44 15 56 15 L57 27 Z M62 15 C74 15 82 19 89 27 L62 27 Z" fill="#E70023" opacity=".35" />
-          <rect className="hero-lamp" x="106" y="30" width="7" height="3.5" rx="1.75" fill="#E70023" opacity=".55" />
-          <path d="M57 29 l-3 6 h3.5 l-1.5 5 5-7 h-3.5 l2-4z" fill="#E70023" />
-          <g className="hero-drive-wheel" style={{ transformOrigin: "30px 40px" }}><circle cx="30" cy="40" r="8" fill="#1B232D" /><circle cx="30" cy="40" r="3.5" fill="#c8ced6" /><rect x="29" y="33" width="2" height="14" fill="#c8ced6" opacity=".6" /></g>
-          <g className="hero-drive-wheel" style={{ transformOrigin: "92px 40px" }}><circle cx="92" cy="40" r="8" fill="#1B232D" /><circle cx="92" cy="40" r="3.5" fill="#c8ced6" /><rect x="91" y="33" width="2" height="14" fill="#c8ced6" opacity=".6" /></g>
-        </svg>
+        <div className="relative">
+          {image ? (
+            // Admin → Saytdagi fotolar → “Yo‘lda yuradigan kichik elektromobil” (foni shaffof, o‘ngga qaragan)
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={image} alt="" className="hero-drive-body block h-auto w-full" />
+          ) : (
+            <>
+              {/* Qorong‘i rejimda faralar yonadi: avtomobil oldidagi yorug‘lik nuri */}
+              <span className="hero-beam absolute left-[94%] h-6 w-28 md:w-36" style={{ bottom: "calc(52% - 12px)" }} />
+              <DrawnCar />
+            </>
+          )}
+        </div>
       </div>
     </div>
   );

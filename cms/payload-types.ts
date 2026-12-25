@@ -1239,6 +1239,10 @@ export interface SitePhoto {
    * Fon bilan uyg‘un, yorug‘ foto; avtomobil kadr markazida.
    */
   hero?: (number | null) | Media;
+  /**
+   * Foni shaffof PNG yoki SVG; avtomobil yon tomondan va o‘ngga qarab, rasm chetiga yaqin kesilgan. Bo‘sh bo‘lsa — chizilgan oq avtomobil (faralari kechasi yonadi).
+   */
+  driveCar?: (number | null) | Media;
   about?: (number | null) | Media;
   agroGardens?: (number | null) | Media;
   agroIrrigation?: (number | null) | Media;
@@ -4689,6 +4693,7 @@ export interface LeasingSelect<T extends boolean = true> {
  */
 export interface SitePhotosSelect<T extends boolean = true> {
   hero?: T;
+  driveCar?: T;
   about?: T;
   agroGardens?: T;
   agroIrrigation?: T;

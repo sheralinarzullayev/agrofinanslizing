@@ -174,7 +174,7 @@ html.a11y-still .snow-canvas { display: none; }
 .hero-drive-wheel { animation: hd-spin .5s linear infinite; }
 .hero-drive-battery span { animation: hd-charge 10s ease-in-out infinite; }
 @keyframes hd-road { to { background-position: -56px 0; } }
-@keyframes hd-drive { 0% { transform: translateX(-130px); } 70% { transform: translateX(calc(min(1216px, 100vw - 2rem) * .82 - 112px)); } 88% { transform: translateX(calc(min(1216px, 100vw - 2rem) * .82 - 112px)); } 100% { transform: translateX(calc(min(1216px, 100vw - 2rem) + 40px)); } }
+@keyframes hd-drive { 0% { transform: translateX(-130px); } 70% { transform: translateX(calc(min(1216px, 100vw - 2rem) * .82 - 128px)); } 88% { transform: translateX(calc(min(1216px, 100vw - 2rem) * .82 - 128px)); } 100% { transform: translateX(calc(min(1216px, 100vw - 2rem) + 40px)); } }
 @keyframes hd-bob { to { transform: translateY(-1.5px); } }
 @keyframes hd-spin { to { transform: rotate(360deg); } }
 @keyframes hd-charge { 0% { width: 25%; } 70% { width: 45%; } 86% { width: 100%; } 100% { width: 100%; } }

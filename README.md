@@ -59,7 +59,7 @@ BASE=http://localhost:3000 npm run a11y   # axe-core WCAG 2.1 AA, sitemap’dagi
 - **O‘zgarishlar jurnali**: admin → Tizim → “O‘zgarishlar jurnali” — kim, qachon, nimani o‘zgartirgani (avval → keyin) va tizimga kirishlar (`cms/audit.ts`). Faqat administratorlar ko‘radi, o‘zgartirib/o‘chirib bo‘lmaydi, 1 yil saqlanadi.
 - **Dividendlar tarixi**: Aksiyadorlarga → Dividendlar sahifasida grafik va jadval (1 oddiy aksiyaga, openinfo.uz yillik hisobotlaridan, `components/sh/Indicators.tsx`).
 - **Tashkiliy tuzilma**: admin → Kontent → “Tashkiliy tuzilma” (3 darajagacha) → Aksiyadorlarga → Tashkiliy tuzilma sahifasida interaktiv sxema (`components/sh/OrgChart.tsx`). Bo‘sh bo‘lsa — ko‘rsatilmaydi.
-- **Jonli elektromobil**: bosh sahifa yuqori blokida SVG/CSS animatsiya (`components/HeroDrive.tsx`); Sahifa bloklari → “heroDrive”.
+- **Jonli elektromobil**: bosh sahifa yuqori blokida SVG/CSS animatsiya (`components/HeroDrive.tsx`, chizilgan oq krossover); o‘z rasmingiz — Saytdagi fotolar → “yo‘lda yuradigan kichik elektromobil” (foni shaffof); Sahifa bloklari → “heroDrive”.
 - **Kechasi faralar**: qorong‘i rejimda bosh sahifadagi avtomobillar faralari yonadi (`.car-beam`, `.hero-beam`); Sahifa bloklari → “heroLights”.
 - **O‘qish chizig‘i**: yangilik sahifasi tepasida (`components/ReadProgress.tsx`); Sahifa bloklari → “readProgress”.
 - **Quyosh bo‘yicha qorong‘i rejim**: ofis koordinatalari bo‘yicha quyosh chiqishi/botishi hisoblanadi (`lib/sun.ts`); Bezaklar → “Quyosh botganda…”. Foydalanuvchi tanlovi ustun.

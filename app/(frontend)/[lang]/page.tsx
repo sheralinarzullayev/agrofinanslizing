@@ -75,7 +75,7 @@ export default async function Home({ params }: { params: Promise<{ lang: Locale 
             )}
           </div>
         </div>
-        {show.heroDrive && <div data-lights={show.heroLights ? "on" : undefined} className={`container-x relative -mt-6 md:-mt-12 ${show.benefits ? "pb-10 md:pb-16" : "pb-2"}`}><HeroDrive season={show.heroSeason ? seasonNow() : undefined} /></div>}
+        {show.heroDrive && <div data-lights={show.heroLights ? "on" : undefined} className={`container-x relative -mt-6 md:-mt-12 ${show.benefits ? "pb-10 md:pb-16" : "pb-2"}`}><HeroDrive season={show.heroSeason ? seasonNow() : undefined} image={site.photos.drive?.url} /></div>}
       </section>
 
       {/* 2. Afzalliklar */}

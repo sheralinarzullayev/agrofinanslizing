@@ -13,6 +13,8 @@ export const SitePhotos: GlobalConfig = {
   hooks: { afterChange: [globalAfterChange] },
   fields: [
     photo("hero", "Bosh sahifa — asosiy foto (elektromobil)", "Fon bilan uyg‘un, yorug‘ foto; avtomobil kadr markazida."),
+    photo("driveCar", "Bosh sahifa — yo‘lda yuradigan kichik elektromobil (ixtiyoriy)",
+      "Foni shaffof PNG yoki SVG; avtomobil yon tomondan va o‘ngga qarab, rasm chetiga yaqin kesilgan. Bo‘sh bo‘lsa — chizilgan oq avtomobil (faralari kechasi yonadi)."),
     photo("about", "Kompaniya haqida — ofis yoki jamoa fotosi"),
     { type: "collapsible", label: "Agro sahifalari", fields: [
       photo("agroGardens", "Tayyor intensiv bog‘lar va uzumzorlar"),
