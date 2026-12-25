@@ -19,6 +19,7 @@ import * as migration_20261224_211918_site_extras from './20261224_211918_site_e
 import * as migration_20261224_212656_hayit from './20261224_212656_hayit';
 import * as migration_20261224_214821_managers_health from './20261224_214821_managers_health';
 import * as migration_20261225_083058_audit_glossary from './20261225_083058_audit_glossary';
+import * as migration_20261225_084747_dividends_org from './20261225_084747_dividends_org';
 
 export const migrations = [
   {
@@ -124,6 +125,11 @@ export const migrations = [
   {
     up: migration_20261225_083058_audit_glossary.up,
     down: migration_20261225_083058_audit_glossary.down,
-    name: '20261225_083058_audit_glossary'
+    name: '20261225_083058_audit_glossary',
+  },
+  {
+    up: migration_20261225_084747_dividends_org.up,
+    down: migration_20261225_084747_dividends_org.down,
+    name: '20261225_084747_dividends_org'
   },
 ];

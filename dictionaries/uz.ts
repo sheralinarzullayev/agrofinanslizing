@@ -454,7 +454,18 @@ const uz = {
     current: "Joriy aksiya",
   },
   sh: {
+    org: {
+      title: "Tuzilma sxemasi",
+      expand: "Hammasini ochish",
+      collapse: "Yopish",
+      units: "Bo‘linmalar",
+    },
     ind: {
+      divTitle: "Dividendlar tarixi",
+      divLead: "Bitta oddiy aksiyaga hisoblangan dividend — har yilgi hisobotdagi ma’lumot.",
+      divChart: "Dividend (1 oddiy aksiyaga)",
+      divUnit: "so‘m",
+      divNote: "Yil — dividend hisoblangan hisobot yili.",
       title: "Asosiy ko‘rsatkichlar",
       lead: "Yil oxiridagi holat bo‘yicha, BHMS asosidagi yillik hisobotlardan.",
       assets: "Aktivlar",

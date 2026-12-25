@@ -144,13 +144,19 @@ export type ShDoc = {
   /** PDF o‘rniga tashqi sahifa (openinfo.uz’dagi muhim fakt) */
   external: string | null;
 };
-export type ShData = { docs: ShDoc[]; pages: Record<string, Record<Locale, unknown | null>> };
+export type OrgRaw = { id: string; title: L10n; person: string | null; note: L10n; children: OrgRaw[] };
+export type ShData = { docs: ShDoc[]; pages: Record<string, Record<Locale, unknown | null>>; org: OrgRaw[] };
+const orgNodes = (a: any[] | null | undefined, pre = "o"): OrgRaw[] =>
+  (a ?? []).filter((n) => n?.title?.uz).map((n, i) => ({
+    id: `${pre}-${n.id ?? i}`, title: l10n(n.title), person: n.person || null, note: l10n(n.note), children: orgNodes(n.units ?? n.subunits, `${pre}-${n.id ?? i}`),
+  }));
 
 async function loadSh(): Promise<ShData> {
   const payload = await getPayload({ config });
-  const [docs, pages] = await Promise.all([
+  const [docs, pages, org] = await Promise.all([
     payload.find({ collection: "documents", depth: 1, limit: 5000, sort: "-publishedAt", pagination: false }),
     payload.find({ collection: "shareholder-pages", depth: 1, limit: 100, pagination: false }),
+    payload.findGlobal({ slug: "org-structure", depth: 0 }) as Promise<any>,
   ]);
   return {
     docs: (docs.docs as any[])
@@ -164,6 +170,7 @@ async function loadSh(): Promise<ShData> {
         };
       }),
     pages: Object.fromEntries((pages.docs as any[]).map((p) => [p.section, Object.fromEntries(LOCALES.map((l) => [l, p.body?.[l] ?? null]))])),
+    org: orgNodes(org?.nodes),
   };
 }
 

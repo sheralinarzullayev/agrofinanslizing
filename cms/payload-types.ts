@@ -111,6 +111,7 @@ export interface Config {
     'site-photos': SitePhoto;
     partners: Partner;
     managers: Manager;
+    'org-structure': OrgStructure;
     'home-blocks': HomeBlock;
     decorations: Decoration;
     alphabet: Alphabet;
@@ -127,6 +128,7 @@ export interface Config {
     'site-photos': SitePhotosSelect<false> | SitePhotosSelect<true>;
     partners: PartnersSelect<false> | PartnersSelect<true>;
     managers: ManagersSelect<false> | ManagersSelect<true>;
+    'org-structure': OrgStructureSelect<false> | OrgStructureSelect<true>;
     'home-blocks': HomeBlocksSelect<false> | HomeBlocksSelect<true>;
     decorations: DecorationsSelect<false> | DecorationsSelect<true>;
     alphabet: AlphabetSelect<false> | AlphabetSelect<true>;
@@ -1301,6 +1303,80 @@ export interface Manager {
   createdAt?: string | null;
 }
 /**
+ * Aksiyadorlarga → “Tashkiliy tuzilma” sahifasidagi sxema. Yuqoridan pastga tartibda kiriting (masalan: Umumiy yig‘ilish → Kuzatuv kengashi → Direktor). Har bir bandning ichiga quyi bo‘linmalar qo‘shish mumkin (3 darajagacha). Saytda bosilganda ochiladi.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "org-structure".
+ */
+export interface OrgStructure {
+  id: number;
+  nodes?:
+    | {
+        title?: {
+          uz?: string | null;
+          oz?: string | null;
+          ru?: string | null;
+          en?: string | null;
+        };
+        /**
+         * ЎЗ versiyada avtomatik kirill yozuvida chiqadi.
+         */
+        person?: string | null;
+        note?: {
+          uz?: string | null;
+          oz?: string | null;
+          ru?: string | null;
+          en?: string | null;
+        };
+        units?:
+          | {
+              title?: {
+                uz?: string | null;
+                oz?: string | null;
+                ru?: string | null;
+                en?: string | null;
+              };
+              /**
+               * ЎЗ versiyada avtomatik kirill yozuvida chiqadi.
+               */
+              person?: string | null;
+              note?: {
+                uz?: string | null;
+                oz?: string | null;
+                ru?: string | null;
+                en?: string | null;
+              };
+              subunits?:
+                | {
+                    title?: {
+                      uz?: string | null;
+                      oz?: string | null;
+                      ru?: string | null;
+                      en?: string | null;
+                    };
+                    /**
+                     * ЎЗ versiyada avtomatik kirill yozuvida chiqadi.
+                     */
+                    person?: string | null;
+                    note?: {
+                      uz?: string | null;
+                      oz?: string | null;
+                      ru?: string | null;
+                      en?: string | null;
+                    };
+                    id?: string | null;
+                  }[]
+                | null;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * Belgi qo‘yilgan bloklar saytda ko‘rinadi, belgisi olinganlari yashiriladi (o‘chirilmaydi — matnlari saqlanib qoladi). Barcha 4 til uchun bir xil. Sahifa sarlavhasi, bosh sahifaning birinchi qizil bloki va asosiy ro‘yxatlar (katalog, yangiliklar, hujjatlar) har doim ko‘rinadi.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1340,6 +1416,8 @@ export interface HomeBlock {
   aboutRequisites?: boolean | null;
   aboutCta?: boolean | null;
   shIndicators?: boolean | null;
+  shDividends?: boolean | null;
+  shOrgChart?: boolean | null;
   contactMap?: boolean | null;
   contactManagers?: boolean | null;
   contactQr?: boolean | null;
@@ -3868,7 +3946,63 @@ export interface TextsCompany {
 export interface TextsShareholder {
   id: number;
   sh?: {
+    org?: {
+      title?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      expand?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      collapse?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      units?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+    };
     ind?: {
+      divTitle?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      divLead?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      divChart?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      divUnit?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      divNote?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
       title?: {
         uz?: string | null;
         oz?: string | null;
@@ -4557,6 +4691,81 @@ export interface ManagersSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "org-structure_select".
+ */
+export interface OrgStructureSelect<T extends boolean = true> {
+  nodes?:
+    | T
+    | {
+        title?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        person?: T;
+        note?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        units?:
+          | T
+          | {
+              title?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              person?: T;
+              note?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              subunits?:
+                | T
+                | {
+                    title?:
+                      | T
+                      | {
+                          uz?: T;
+                          oz?: T;
+                          ru?: T;
+                          en?: T;
+                        };
+                    person?: T;
+                    note?:
+                      | T
+                      | {
+                          uz?: T;
+                          oz?: T;
+                          ru?: T;
+                          en?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+            };
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "home-blocks_select".
  */
 export interface HomeBlocksSelect<T extends boolean = true> {
@@ -4592,6 +4801,8 @@ export interface HomeBlocksSelect<T extends boolean = true> {
   aboutRequisites?: T;
   aboutCta?: T;
   shIndicators?: T;
+  shDividends?: T;
+  shOrgChart?: T;
   contactMap?: T;
   contactManagers?: T;
   contactQr?: T;
@@ -7899,9 +8110,85 @@ export interface TextsShareholdersSelect<T extends boolean = true> {
   sh?:
     | T
     | {
+        org?:
+          | T
+          | {
+              title?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              expand?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              collapse?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              units?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+            };
         ind?:
           | T
           | {
+              divTitle?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              divLead?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              divChart?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              divUnit?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              divNote?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
               title?:
                 | T
                 | {

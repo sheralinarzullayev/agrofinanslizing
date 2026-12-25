@@ -24,6 +24,7 @@ import { Decorations } from "./cms/globals/Decorations";
 import { Alphabet, syncAlphabet } from "./cms/globals/Alphabet";
 import { HomeBlocks } from "./cms/globals/HomeBlocks";
 import { Managers } from "./cms/globals/Managers";
+import { OrgStructure } from "./cms/globals/OrgStructure";
 import { scheduleBackups, runBackup, listBackups, KEEP } from "./cms/backup";
 import { SiteHealth } from "./cms/globals/SiteHealth";
 import { AuditLog } from "./cms/collections/AuditLog";
@@ -50,7 +51,7 @@ export default buildConfig({
   i18n: { supportedLanguages: { ru, en }, fallbackLanguage: "ru" },
   // Sayt kontenti tillari: har bir matn maydonida 4 til yonma-yon (cms/tr.ts) — Payload localization ishlatilmaydi
   collections: [CarModels, Promotions, News, Vacancies, Documents, ShareholderPages, Media, Files, Users, AuditLog].map(auditCollection),
-  globals: [Company, Leasing, SitePhotos, Partners, Managers, HomeBlocks, Decorations, Alphabet, SiteHealth, ...siteTextsGlobals].map(auditGlobal),
+  globals: [Company, Leasing, SitePhotos, Partners, Managers, OrgStructure, HomeBlocks, Decorations, Alphabet, SiteHealth, ...siteTextsGlobals].map(auditGlobal),
   editor: lexicalEditor(),
   db: sqliteAdapter({
     client: { url: process.env.DATABASE_URI || `file:${path.resolve(dirname, "data/cms.db")}` },

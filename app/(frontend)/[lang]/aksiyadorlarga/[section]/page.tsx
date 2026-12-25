@@ -4,10 +4,15 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BookOpen } from "lucide-react";
 import { getDict, alternates, locales, type Locale } from "@/lib/i18n";
-import { getShData } from "@/lib/cms";
+import { getShData, getData, type OrgRaw } from "@/lib/cms";
+import { readIndicators } from "@/lib/indicators";
+import { Dividends } from "@/components/sh/Indicators";
+import { OrgChart, type OrgNode } from "@/components/sh/OrgChart";
+import { latinToCyrillic } from "@/cms/tr";
+import { abcText } from "@/lib/alphabet";
 import { docView } from "@/lib/sh";
 import { SECTION_SLUGS, isSection } from "@/lib/sh-meta";
-import { fill, pickRich } from "@/lib/t";
+import { fill, pick, pickRich } from "@/lib/t";
 import { PageHead } from "@/components/PageHead";
 import { ShShell } from "@/components/sh/ShNav";
 import { DocRow } from "@/components/sh/DocRow";
@@ -36,7 +41,11 @@ export default async function ShSectionPage({ params }: P) {
   const d = getDict(lang);
   const s = d.sh.sections[section];
   const base = `/${lang}/aksiyadorlarga/`;
-  const { docs, pages } = await getShData();
+  const [{ docs, pages, org }, { site }] = await Promise.all([getShData(), getData()]);
+  const toView = (a: OrgRaw[]): OrgNode[] => a.map((n) => ({
+    id: n.id, title: abcText(pick(n.title, lang), lang), note: pick(n.note, lang) ? abcText(pick(n.note, lang), lang) : null,
+    person: n.person ? (lang === "oz" ? latinToCyrillic(n.person) : abcText(n.person, lang)) : null, children: toView(n.children),
+  }));
   const mine = docs.filter((x) => x.section === section).map((x) => docView(x, lang, d));
   const years = [...new Set(mine.map((x) => x.year))].sort((a, b) => b - a);
 
@@ -49,6 +58,8 @@ export default async function ShSectionPage({ params }: P) {
         lead={s.d}
       />
       <ShShell lang={lang} d={d} active={section}>
+        {section === "dividendlar" && site.blocks.shDividends && <Dividends data={readIndicators()} t={d.sh.ind} />}
+        {section === "tashkiliy-tuzilma" && site.blocks.shOrgChart && org.length > 0 && <OrgChart nodes={toView(org)} t={d.sh.org} />}
         <div className="card p-5 md:p-7">
           <CmsRichText data={pickRich(pages[section], lang)} fallback={d.sh.noText} />
         </div>

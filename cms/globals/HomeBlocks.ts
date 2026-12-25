@@ -64,7 +64,7 @@ export const PAGE_BLOCKS = [
   },
   {
     label: "Aksiyadorlarga",
-    blocks: [["shIndicators", "Asosiy ko‘rsatkichlar (openinfo.uz’dan grafik va jadval)"]],
+    blocks: [["shIndicators", "Asosiy ko‘rsatkichlar (openinfo.uz’dan grafik va jadval)"], ["shDividends", "Dividendlar sahifasi: dividendlar tarixi grafigi"], ["shOrgChart", "Tashkiliy tuzilma sahifasi: interaktiv sxema"]],
   },
   {
     label: "Aloqa",

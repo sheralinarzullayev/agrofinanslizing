@@ -57,6 +57,8 @@ BASE=http://localhost:3000 npm run a11y   # axe-core WCAG 2.1 AA, sitemap’dagi
 - **Chop etish / PDF**: model sahifasidagi tugma — faqat rasm, xususiyatlar, aloqa va sahifaga QR-kod (`@media print`, app/globals.css).
 - **PWA**: telefon ekraniga o‘rnatish (`/manifest.webmanifest?lang=..`), internet yo‘q bo‘lsa — `/offline.html` (service worker `public/sw.js`; sahifalar keshlanmaydi, /admin va /api ga aralashmaydi).
 - **O‘zgarishlar jurnali**: admin → Tizim → “O‘zgarishlar jurnali” — kim, qachon, nimani o‘zgartirgani (avval → keyin) va tizimga kirishlar (`cms/audit.ts`). Faqat administratorlar ko‘radi, o‘zgartirib/o‘chirib bo‘lmaydi, 1 yil saqlanadi.
+- **Dividendlar tarixi**: Aksiyadorlarga → Dividendlar sahifasida grafik va jadval (1 oddiy aksiyaga, openinfo.uz yillik hisobotlaridan, `components/sh/Indicators.tsx`).
+- **Tashkiliy tuzilma**: admin → Kontent → “Tashkiliy tuzilma” (3 darajagacha) → Aksiyadorlarga → Tashkiliy tuzilma sahifasida interaktiv sxema (`components/sh/OrgChart.tsx`). Bo‘sh bo‘lsa — ko‘rsatilmaydi.
 - **Maxsus imkoniyatlar**: yuqori qatordagi belgi — matn o‘lchami, yuqori kontrast, havolalar tagiga chizish, animatsiyani to‘xtatish (`components/A11yPanel.tsx`).
 - **Hozir ochiq / yopiq**: admin → Kompaniya va aloqa → “Ish jadvali”; Aloqa sahifasida belgi, futerda jadval, JSON-LD’da openingHours.
 - **Kontakt QR-kodi**: Aloqa sahifasida vCard QR-kodi va `/kontakt.vcf`.

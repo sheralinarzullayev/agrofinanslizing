@@ -10,7 +10,7 @@ const bn = (thousand: number) => thousand / 1e6; // ming so‘m → mlrd so‘m
 const fmt = (v: number) => num(v, Math.abs(v) < 10 ? 1 : 0);
 const LAST = 6;
 
-function Bars({ title, unit, data, value, fmtV }: { title: string; unit: string; data: Indicator[]; value: (x: Indicator) => number; fmtV: (v: number) => string }) {
+export function Bars({ title, unit, data, value, fmtV }: { title: string; unit: string; data: Indicator[]; value: (x: Indicator) => number; fmtV: (v: number) => string }) {
   const vals = data.map(value);
   const max = Math.max(0, ...vals);
   const min = Math.min(0, ...vals);
@@ -96,6 +96,46 @@ export function Indicators({ data, t }: { data: Indicator[]; t: T }) {
         </div>
       </details>
       <p className="mt-3 text-sm text-ink-2">{t.source}</p>
+    </section>
+  );
+}
+
+/** “Dividendlar” sahifasi: bitta oddiy aksiyaga hisoblangan dividend, yillar bo‘yicha */
+export function Dividends({ data, t }: { data: Indicator[]; t: T }) {
+  const rows = data.filter((x) => x.dividend != null);
+  if (!rows.length) return null;
+  const recent = rows.slice(-10);
+  const d2 = (v: number) => num(v, v > 0 && v < 100 ? 2 : 0);
+  return (
+    <section aria-labelledby="div-h" className="mb-10">
+      <h2 id="div-h" className="h2">{t.divTitle}</h2>
+      <p className="mt-2 text-ink-2">{t.divLead}</p>
+      <div className="mt-5">
+        <Bars title={t.divChart} unit={t.divUnit} data={recent} value={(x) => x.dividend ?? 0} fmtV={d2} />
+      </div>
+      <details className="card mt-4 p-5">
+        <summary className="cursor-pointer font-bold text-brand">{t.table}</summary>
+        <div className="mt-4 overflow-x-auto">
+          <table className="w-full min-w-[320px] text-sm tabular-nums">
+            <caption className="sr-only">{t.divTitle}</caption>
+            <thead>
+              <tr className="border-b border-line text-left text-ink-2">
+                <th scope="col" className="py-2 pr-3 font-semibold">{t.year}</th>
+                <th scope="col" className="py-2 text-right font-semibold">{t.dividend}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[...rows].reverse().map((x) => (
+                <tr key={x.year} className="border-b border-line last:border-0">
+                  <th scope="row" className="py-2 pr-3 text-left font-bold">{x.year}</th>
+                  <td className="py-2 text-right">{num(x.dividend!, 2)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </details>
+      <p className="mt-3 text-sm text-ink-2">{t.divNote} {t.source}</p>
     </section>
   );
 }

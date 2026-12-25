@@ -454,7 +454,18 @@ const en: Dict = {
     current: "Current offer",
   },
   sh: {
+    org: {
+      title: "Structure chart",
+      expand: "Expand all",
+      collapse: "Collapse",
+      units: "Units",
+    },
     ind: {
+      divTitle: "Dividend history",
+      divLead: "Dividend accrued per ordinary share, according to annual reports.",
+      divChart: "Dividend (per ordinary share)",
+      divUnit: "UZS",
+      divNote: "Year — the reporting year in which the dividend was accrued.",
       title: "Key figures",
       lead: "At year end, from the annual reports under national accounting standards (NAS).",
       assets: "Total assets",
