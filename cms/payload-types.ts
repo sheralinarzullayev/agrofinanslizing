@@ -1200,6 +1200,10 @@ export interface Company {
 export interface Leasing {
   id: number;
   /**
+   * Saytdagi barcha joylarda (bosh sahifa matni va kartochkasi, “Lizing shartlari” jadvali, savol-javob) 4 tilda shu son ko‘rsatiladi. Masalan, 15 yozsangiz — “Boshlang‘ich to‘lov 15% dan”.
+   */
+  downPercent: number;
+  /**
    * Belgilanmagan bo‘lsa saytda [TASDIQLANG] belgisi chiqadi
    */
   downConfirmed?: boolean | null;
@@ -4663,6 +4667,7 @@ export interface CompanySelect<T extends boolean = true> {
  * via the `definition` "leasing_select".
  */
 export interface LeasingSelect<T extends boolean = true> {
+  downPercent?: T;
   downConfirmed?: T;
   termConfirmed?: T;
   currencyConfirmed?: T;

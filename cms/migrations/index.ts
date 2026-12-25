@@ -24,6 +24,7 @@ import * as migration_20261225_090354_fun_preview_audit from './20261225_090354_
 import * as migration_20261225_093140_lights_progress from './20261225_093140_lights_progress';
 import * as migration_20261225_094350_sun_season_tilt from './20261225_094350_sun_season_tilt';
 import * as migration_20261225_095128_drive_car_photo from './20261225_095128_drive_car_photo';
+import * as migration_20261225_102015_down_percent from './20261225_102015_down_percent';
 
 export const migrations = [
   {
@@ -154,6 +155,11 @@ export const migrations = [
   {
     up: migration_20261225_095128_drive_car_photo.up,
     down: migration_20261225_095128_drive_car_photo.down,
-    name: '20261225_095128_drive_car_photo'
+    name: '20261225_095128_drive_car_photo',
+  },
+  {
+    up: migration_20261225_102015_down_percent.up,
+    down: migration_20261225_102015_down_percent.down,
+    name: '20261225_102015_down_percent'
   },
 ];

@@ -98,3 +98,39 @@ export function acquireSeedLock(): (() => void) | null {
   }
   return () => { try { fs.rmSync(dir, { recursive: true, force: true }); } catch { /* */ } };
 }
+
+// ===== Matnlarga qo‘yiladigan sozlama qiymatlari (masalan, boshlang‘ich to‘lov foizi) =====
+// Admin → Lizing shartlari saqlanganda data/site-vars.json ga yoziladi; getDict sinxron o‘qiydi.
+export type SiteVars = { downPercent: number | null };
+const varsFile = path.join(path.dirname(siteTextsFile), "site-vars.json");
+let varsCache: { mtime: number; data: SiteVars } | null = null;
+const NO_VARS: SiteVars = Object.freeze({ downPercent: null }); // doimiy obyekt — getDict keshi ishlashi uchun
+
+export function readSiteVars(): SiteVars {
+  let mtime: number;
+  try { mtime = fs.statSync(varsFile).mtimeMs; } catch { return NO_VARS; }
+  if (varsCache?.mtime === mtime) return varsCache.data;
+  try { varsCache = { mtime, data: JSON.parse(fs.readFileSync(varsFile, "utf8")) }; } catch { return varsCache?.data ?? NO_VARS; }
+  return varsCache.data;
+}
+
+export function writeSiteVars(v: SiteVars): void {
+  const tmp = `${varsFile}.${process.pid}.tmp`;
+  fs.mkdirSync(path.dirname(varsFile), { recursive: true });
+  fs.writeFileSync(tmp, JSON.stringify(v));
+  fs.renameSync(tmp, varsFile);
+}
+
+/** Boshlang‘ich to‘lov foizi qatnashgan matnlar: birinchi “N%” o‘rniga admin’dagi qiymat qo‘yiladi */
+export function applySiteVars<T>(dict: T, lang: string, v: SiteVars): T {
+  const p = v.downPercent;
+  if (p == null || !Number.isFinite(p)) return dict;
+  const n = String(p).replace(".", lang === "en" ? "." : ",");
+  const sub = (s: unknown) => (typeof s === "string" ? s.replace(/\d+(?:[.,]\d+)?(?=\s?%)/, n) : s);
+  const d = structuredClone(dict) as Any;
+  if (d.hero) d.hero.lead = sub(d.hero.lead);
+  if (d.benefits?.items?.[0]) d.benefits.items[0].t = sub(d.benefits.items[0].t);
+  if (d.conditions?.values) d.conditions.values.down = sub(d.conditions.values.down);
+  for (const it of d.faq?.items ?? []) if (/boshlang|бошланғич|первонач|down payment/i.test(it?.q ?? "")) it.a = sub(it.a);
+  return d as T;
+}

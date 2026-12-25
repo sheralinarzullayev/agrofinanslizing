@@ -3,7 +3,7 @@ import uz from "@/dictionaries/uz";
 import oz from "@/dictionaries/oz";
 import ru from "@/dictionaries/ru";
 import en from "@/dictionaries/en";
-import { mergeTexts, readSiteTexts } from "@/lib/site-texts";
+import { applySiteVars, mergeTexts, readSiteTexts, readSiteVars } from "@/lib/site-texts";
 import { newAbcOn } from "@/lib/alphabet";
 import { deepNewAbc } from "@/lib/abc";
 
@@ -18,7 +18,7 @@ export const localeName: Record<Locale, string> = { uz: "O‘zbekcha", oz: "Ўз
 const dicts = { uz, oz, ru, en };
 export type Dict = typeof uz;
 export const isLocale = (s: string): s is Locale => (locales as readonly string[]).includes(s);
-const merged = new Map<Locale, { src: unknown; dict: Dict }>();
+const merged = new Map<Locale, { src: unknown; vars: unknown; dict: Dict }>();
 /** Lug‘at: koddagi matnlar + admin paneldagi “Sayt matnlari” (lib/site-texts.ts).
  *  Noma’lum til (masalan, /favicon.ico yoki botlarning /wp-login.php so‘rovi [lang] ga tushsa) — 500 emas, 404 */
 export const getDict = (l: Locale): Dict => {
@@ -35,11 +35,12 @@ const mergedDict = (l: Locale): Dict => {
   const base = dicts[l];
   if (!base) notFound();
   const src = readSiteTexts()[l];
-  if (!src) return base;
+  const vars = readSiteVars();
   const hit = merged.get(l);
-  if (hit && hit.src === src) return hit.dict;
-  const dict = mergeTexts(base, src);
-  merged.set(l, { src, dict });
+  if (hit && hit.src === src && hit.vars === vars) return hit.dict;
+  // Admin matnlari koddagi lug‘at ustiga, so‘ng sozlama qiymatlari (boshlang‘ich to‘lov foizi — Lizing shartlari)
+  const dict = applySiteVars(src ? mergeTexts(base, src) : base, l, vars);
+  merged.set(l, { src, vars, dict });
   return dict;
 };
 
