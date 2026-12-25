@@ -575,7 +575,7 @@ const uz = {
     docs: "Aksiyadorlar hujjatlari",
     more: "Faqat birinchi {n} tasi ko‘rsatildi — so‘rovni aniqlashtiring.",
   },
-  notFound: { title: "Sahifa topilmadi", text: "Siz qidirgan sahifa mavjud emas yoki ko‘chirilgan.", home: "Bosh sahifaga qaytish" },
+  notFound: { title: "Sahifa topilmadi", text: "Siz qidirgan sahifa mavjud emas yoki ko‘chirilgan.", home: "Bosh sahifaga qaytish", gameTitle: "Kichik o‘yin: zaryadni yig‘ing", gameHint: "Probel, ↑ yoki ekranga bosib sakrang. To‘siqlardan o‘ting, chaqmoqlarni yig‘ing.", start: "Boshlash", again: "Yana o‘ynash", score: "Ochko", best: "Eng yaxshi natija", over: "O‘yin tugadi." },
 };
 
 export default uz;

@@ -8,12 +8,13 @@ export const SiteHealth: GlobalConfig = {
   label: "Sayt holati",
   admin: {
     group: "Sozlamalar",
-    description: "Saytdagi to‘ldirilmagan joylar va zaxira nusxalar. Bu sahifada saqlash shart emas.",
+    description: "Saytni tekshirish (tezlik, SEO, maxsus imkoniyatlar, havolalar, rasmlar), to‘ldirilmagan joylar va zaxira nusxalar. Bu sahifada saqlash shart emas.",
     hideAPIURL: true,
     components: { elements: { SaveButton: "/cms/components/SiteHealth#NoSave" } },
   },
   access: { read: loggedIn, update: () => false },
   fields: [
+    { name: "audit", type: "ui", admin: { components: { Field: "/cms/components/SiteHealth#AuditPanel" } } },
     { name: "todo", type: "ui", admin: { components: { Field: "/cms/components/SiteHealth#TodoPanel" } } },
     { name: "backups", type: "ui", admin: { components: { Field: "/cms/components/SiteHealth#BackupsPanel" } } },
   ],

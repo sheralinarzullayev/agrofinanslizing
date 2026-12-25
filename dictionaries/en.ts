@@ -575,7 +575,7 @@ const en: Dict = {
     docs: "Shareholder documents",
     more: "Only the first {n} are shown — refine your query.",
   },
-  notFound: { title: "Page not found", text: "The page you are looking for does not exist or has been moved.", home: "Back to home page" },
+  notFound: { title: "Page not found", text: "The page you are looking for does not exist or has been moved.", home: "Back to home page", gameTitle: "Mini game: collect the charge", gameHint: "Jump with Space, ↑ or a tap. Clear the obstacles and collect the lightning bolts.", start: "Start", again: "Play again", score: "Score", best: "Best", over: "Game over." },
 };
 
 export default en;

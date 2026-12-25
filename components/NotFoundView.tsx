@@ -1,8 +1,9 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { EvRunner, type RunnerText } from "./EvRunner";
 
-type T = { title: string; text: string; home: string };
+type T = { title: string; text: string; home: string } & RunnerText;
 // 404 matni manzildagi til bo‘yicha tanlanadi (server tomonda headers() ishlatilmaydi — aks holda butun sayt dinamik bo‘lib qoladi)
 export function NotFoundView({ texts }: { texts: Record<string, T> }) {
   const seg = usePathname()?.split("/")[1] ?? "uz";
@@ -16,6 +17,7 @@ export function NotFoundView({ texts }: { texts: Record<string, T> }) {
         <p className="mt-2 text-ink-2">{d.text}</p>
         <Link href={`/${lang}/`} className="btn btn-brand mt-6">{d.home}</Link>
       </div>
+      <div className="container-x"><EvRunner t={d} /></div>
     </section>
   );
 }

@@ -1,13 +1,13 @@
 "use client";
 // Model galereyasi: asosiy rasm + kichik rasmlar; bosilganda to‘liq ekranli ko‘rgich (<dialog>):
 // ←/→ tugmalari va klaviatura strelkalari, telefonda surish (swipe), Esc yoki ✕ — yopish.
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, ViewTransition } from "react";
 import { ChevronLeft, ChevronRight, X, Maximize2 } from "lucide-react";
 
 type Img = { url: string; alt: string };
 type T = { zoom: string; prev: string; next: string; close: string };
 
-export function Gallery({ images, t }: { images: Img[]; t: T }) {
+export function Gallery({ images, t, vt }: { images: Img[]; t: T; vt?: string }) {
   const dlg = useRef<HTMLDialogElement>(null);
   const [i, setI] = useState(0);
   const touch = useRef<number | null>(null);
@@ -34,8 +34,10 @@ export function Gallery({ images, t }: { images: Img[]; t: T }) {
   return (
     <>
       <button type="button" onClick={() => open(0)} className="group relative block w-full" aria-label={`${t.zoom}: ${images[0].alt}`}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={images[0].url} alt={images[0].alt} width={1600} height={900} fetchPriority="high" className="card aspect-[16/9] h-auto w-full cursor-zoom-in bg-surface object-contain" />
+        <ViewTransition name={vt}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={images[0].url} alt={images[0].alt} width={1600} height={900} fetchPriority="high" className="card aspect-[16/9] h-auto w-full cursor-zoom-in bg-surface object-contain" />
+        </ViewTransition>
         <span className="no-print absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full bg-night/70 text-white opacity-80 transition group-hover:opacity-100" aria-hidden="true">
           <Maximize2 className="h-5 w-5" />
         </span>

@@ -7,7 +7,10 @@ const num = (name: string, label: string, extra: object = {}) => ({ name, type: 
 export const CarModels: CollectionConfig = {
   slug: "car-models",
   labels: { singular: "Elektromobil", plural: "Elektromobillar" },
-  admin: { useAsTitle: "name", group: "Kontent", defaultColumns: ["name", "priceFrom", "published", "popular", "order"], description: "Bo‘sh qoldirilgan qiymat saytda [TO‘LDIRING] bo‘lib ko‘rinadi." },
+  admin: { useAsTitle: "name", group: "Kontent", defaultColumns: ["name", "priceFrom", "published", "popular", "order"], description: "Bo‘sh qoldirilgan qiymat saytda [TO‘LDIRING] bo‘lib ko‘rinadi.",
+    // “Ko‘rish” tugmasi: model sahifasini yangi oynada ochadi
+    preview: (doc) => (doc?.slug ? `/uz/elektromobillar/${doc.slug}/` : null),
+  },
   defaultSort: "order",
   access: { read: () => true },
   hooks: revalidateHooks,

@@ -7,6 +7,7 @@ import { publishedModels } from "@/lib/settings";
 import { getData } from "@/lib/cms";
 import { YouTube } from "@/components/YouTube";
 import { Gallery } from "@/components/Gallery";
+import { ViewTransition } from "react";
 import { PrintButton } from "@/components/PrintButton";
 import QRCode from "qrcode";
 import { num, dec } from "@/lib/format";
@@ -89,13 +90,13 @@ export default async function ModelPage({ params }: { params: Promise<{ lang: Lo
             <h2 id="gal-h" className="sr-only">{d.models.galleryTitle}</h2>
             {m.images.length ? (
               <>
-                <Gallery images={m.images} t={{ zoom: d.models.zoom, prev: d.models.prev, next: d.models.next, close: d.common.close }} />
+                <Gallery vt={`car-${m.slug}`} images={m.images} t={{ zoom: d.models.zoom, prev: d.models.prev, next: d.models.next, close: d.common.close }} />
                 {m.images.length < 5 && <p className="mt-2 text-sm">{T(`FOTO YUKLANG: ${d.models.photoTodo}`)}</p>}
               </>
             ) : (
               <>
                 <div className="card bg-gradient-to-b from-brand-50 to-surface p-6 md:p-10">
-                  <CarArt seed={m.slug} body={m.body} className="h-auto w-full" />
+                  <ViewTransition name={`car-${m.slug}`}><CarArt seed={m.slug} body={m.body} className="h-auto w-full" /></ViewTransition>
                 </div>
                 <p className="mt-2 text-sm">{T(`FOTO YUKLANG: ${d.models.photoTodo}`)}</p>
               </>

@@ -2,6 +2,7 @@
 // Admin → Sozlamalar → “Sayt holati”: to‘ldirilmagan joylar (tekshirish tugmasi bilan) va zaxira nusxalar ro‘yxati.
 import { useEffect, useState } from "react";
 import type { TodoResult } from "../todo-scan";
+import type { AuditResult, AuditCat } from "../site-audit";
 import type { BackupInfo } from "../backup";
 
 export const NoSave = () => null;
@@ -11,6 +12,81 @@ const btn: React.CSSProperties = { padding: "8px 16px", borderRadius: 6, border:
 const muted: React.CSSProperties = { color: "var(--theme-elevation-500)", fontSize: 13 };
 const LANGS = [["uz", "O‘Z"], ["oz", "ЎЗ"], ["ru", "РУ"], ["en", "EN"]] as const;
 const mb = (n: number) => `${(n / 1024 / 1024).toFixed(1)} MB`;
+
+const CATS: Record<AuditCat, string> = { links: "Havolalar", a11y: "Maxsus imkoniyatlar", seo: "SEO", speed: "Tezlik", images: "Rasmlar" };
+
+/** Saytni bir bosishda tekshirish: tezlik, SEO, maxsus imkoniyatlar, buzilgan havolalar, og‘ir rasmlar (cms/site-audit.ts) */
+export function AuditPanel() {
+  const [lang, setLang] = useState<string>("uz");
+  const [busy, setBusy] = useState(false);
+  const [res, setRes] = useState<AuditResult | null>(null);
+  const [err, setErr] = useState<string | null>(null);
+  const run = async () => {
+    setBusy(true); setErr(null);
+    try {
+      const r = await fetch(`/api/site-health/audit?lang=${lang}`, { credentials: "include" });
+      if (!r.ok) throw new Error(`${r.status} ${await r.text()}`);
+      setRes(await r.json());
+    } catch (e) { setErr((e as Error).message); } finally { setBusy(false); }
+  };
+  const count = (c: AuditCat) => res?.issues.filter((i) => i.cat === c) ?? [];
+  return (
+    <div style={box}>
+      <h3 style={{ margin: "0 0 6px" }}>Saytni tekshirish</h3>
+      <p style={muted}>Barcha sahifalar ochilib tekshiriladi: ochilish tezligi, SEO (sarlavha, tavsif, H1), maxsus imkoniyatlar (rasm tavsifi, bo‘sh havola va tugmalar), buzilgan ichki havolalar va og‘ir rasmlar. 20–90 soniya davom etadi.</p>
+      <div style={{ display: "flex", gap: 8, alignItems: "center", margin: "12px 0", flexWrap: "wrap" }}>
+        {LANGS.map(([v, l]) => (
+          <label key={v} style={{ display: "inline-flex", gap: 4, alignItems: "center", marginRight: 8 }}>
+            <input type="radio" name="audit-lang" value={v} checked={lang === v} onChange={() => setLang(v)} /> {l}
+          </label>
+        ))}
+        <button type="button" style={btn} onClick={run} disabled={busy}>{busy ? "Tekshirilmoqda…" : "Saytni tekshirish"}</button>
+      </div>
+      {err && <p style={{ color: "var(--theme-error-500)" }}>Xato: {err}</p>}
+      {res && (
+        <div>
+          <div style={{ display: "flex", gap: 10, flexWrap: "wrap", margin: "8px 0 14px" }}>
+            {(Object.keys(CATS) as AuditCat[]).map((c) => {
+              const list = count(c), e = list.filter((i) => i.level === "error").length;
+              const color = e ? "var(--theme-error-500)" : list.length ? "#b07800" : "var(--theme-success-500)";
+              return (
+                <div key={c} style={{ border: "1px solid var(--theme-elevation-150)", borderRadius: 8, padding: "8px 14px", minWidth: 130 }}>
+                  <div style={muted}>{CATS[c]}</div>
+                  <div style={{ fontWeight: 700, color }}>{list.length ? `${e ? `${e} xato` : ""}${e && list.length > e ? ", " : ""}${list.length > e ? `${list.length - e} ogohlantirish` : ""}` : "✓ Muammo yo‘q"}</div>
+                </div>
+              );
+            })}
+          </div>
+          <p style={muted}>
+            {res.scanned} ta sahifa, {res.linksChecked} ta havola, {res.imagesChecked} ta rasm tekshirildi · o‘rtacha ochilish: {(res.avgMs / 1000).toFixed(2)} s · tekshiruv {(res.tookMs / 1000).toFixed(0)} s
+            {res.failed.length ? ` · ${res.failed.length} ta sahifa ochilmadi: ${res.failed.join(", ")}` : ""}
+          </p>
+          {res.slowest.length > 0 && (
+            <p style={muted}>Eng sekin sahifalar: {res.slowest.map((x, i) => <span key={x.path}>{i ? ", " : ""}<a href={x.path} target="_blank" rel="noopener">{x.path}</a> ({(x.ms / 1000).toFixed(2)} s)</span>)}</p>
+          )}
+          {res.issues.length === 0 ? <p><b>Hammasi joyida — muammo topilmadi.</b></p> : (
+            <ol style={{ paddingLeft: 20, margin: 0 }}>
+              {res.issues.map((it) => (
+                <li key={it.cat + it.text} style={{ padding: "10px 0", borderTop: "1px solid var(--theme-elevation-100)" }}>
+                  <div>
+                    <span style={{ fontSize: 11, fontWeight: 700, padding: "1px 6px", borderRadius: 4, marginRight: 6, color: "#fff", background: it.level === "error" ? "var(--theme-error-500)" : "#b07800" }}>{it.level === "error" ? "XATO" : "OGOHLANTIRISH"}</span>
+                    <span style={muted}>{CATS[it.cat]}</span> · <b>{it.text}</b>
+                  </div>
+                  <div style={{ marginTop: 4 }}><b>Nima qilish kerak:</b> {it.fix}</div>
+                  <div style={{ ...muted, marginTop: 4 }}>
+                    {it.pages.length} ta sahifada:{" "}
+                    {it.pages.slice(0, 8).map((p, i) => <span key={p}>{i ? ", " : ""}<a href={p} target="_blank" rel="noopener">{p}</a></span>)}
+                    {it.pages.length > 8 ? ` va yana ${it.pages.length - 8} ta` : ""}
+                  </div>
+                </li>
+              ))}
+            </ol>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
 
 export function TodoPanel() {
   const [lang, setLang] = useState<string>("uz");

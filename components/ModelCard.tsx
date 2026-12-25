@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ViewTransition } from "react";
 import { BatteryCharging, Gauge } from "lucide-react";
 import { CarArt } from "./CarArt";
 import { Todo } from "./Rich";
@@ -13,12 +14,15 @@ export function ModelCard({ m, t, detailHref, headingLevel = 3 }: { m: CardModel
   return (
     <article className="card group relative flex h-full flex-col overflow-hidden">
       <div className="relative bg-gradient-to-b from-brand-50 to-surface px-6 pt-6">
-        {m.image ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={m.image.url} alt={m.image.alt} loading="lazy" decoding="async" width={640} height={320} className="aspect-[2/1] h-auto w-full object-contain" />
-        ) : (
-          <CarArt seed={m.slug} body={m.body} className="h-auto w-full" />
-        )}
+        {/* Model sahifasiga o‘tishda rasm “uchib” kattalashadi (sahifalar orasidagi silliq o‘tish) */}
+        <ViewTransition name={`car-${m.slug}`}>
+          {m.image ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={m.image.url} alt={m.image.alt} loading="lazy" decoding="async" width={640} height={320} className="aspect-[2/1] h-auto w-full object-contain" />
+          ) : (
+            <CarArt seed={m.slug} body={m.body} className="h-auto w-full" />
+          )}
+        </ViewTransition>
       </div>
       <div className="flex flex-1 flex-col p-5">
         <H className="text-lg font-extrabold leading-snug">

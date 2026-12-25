@@ -59,6 +59,14 @@ BASE=http://localhost:3000 npm run a11y   # axe-core WCAG 2.1 AA, sitemap’dagi
 - **O‘zgarishlar jurnali**: admin → Tizim → “O‘zgarishlar jurnali” — kim, qachon, nimani o‘zgartirgani (avval → keyin) va tizimga kirishlar (`cms/audit.ts`). Faqat administratorlar ko‘radi, o‘zgartirib/o‘chirib bo‘lmaydi, 1 yil saqlanadi.
 - **Dividendlar tarixi**: Aksiyadorlarga → Dividendlar sahifasida grafik va jadval (1 oddiy aksiyaga, openinfo.uz yillik hisobotlaridan, `components/sh/Indicators.tsx`).
 - **Tashkiliy tuzilma**: admin → Kontent → “Tashkiliy tuzilma” (3 darajagacha) → Aksiyadorlarga → Tashkiliy tuzilma sahifasida interaktiv sxema (`components/sh/OrgChart.tsx`). Bo‘sh bo‘lsa — ko‘rsatilmaydi.
+- **Jonli elektromobil**: bosh sahifa yuqori blokida SVG/CSS animatsiya (`components/HeroDrive.tsx`); Sahifa bloklari → “heroDrive”.
+- **Sahifalar orasida silliq o‘tish**: React `ViewTransition` — model kartochkasidagi rasm model sahifasiga “uchib” o‘tadi.
+- **Bloklarning ohista paydo bo‘lishi**: CSS scroll-driven animation (`globals.css`, `afl-reveal`).
+- **Navro‘z / Mustaqillik bezagi**: gul barglari va bayroq ranglaridagi konfetti (`components/Snow.tsx`, `kind`); Bezaklar → “Bayram bezagi”.
+- **404 o‘yini**: `components/EvRunner.tsx` (original o‘yin, eng yaxshi natija — localStorage).
+- **Qoralamani ko‘rish**: yangilik → “Qoralamani saqlash” → “Ko‘rish” (`app/api/preview/route.ts`, Next.js draftMode; faqat kirgan xodim).
+- **Saytni tekshirish**: Sozlamalar → Sayt holati → tezlik, SEO, maxsus imkoniyatlar, buzilgan havolalar, og‘ir rasmlar (`cms/site-audit.ts`).
+- Animatsiyalar “harakatni kamaytirish” va maxsus imkoniyatlar panelidagi “harakatsiz” rejimda o‘chadi.
 - **Maxsus imkoniyatlar**: yuqori qatordagi belgi — matn o‘lchami, yuqori kontrast, havolalar tagiga chizish, animatsiyani to‘xtatish (`components/A11yPanel.tsx`).
 - **Hozir ochiq / yopiq**: admin → Kompaniya va aloqa → “Ish jadvali”; Aloqa sahifasida belgi, futerda jadval, JSON-LD’da openingHours.
 - **Kontakt QR-kodi**: Aloqa sahifasida vCard QR-kodi va `/kontakt.vcf`.

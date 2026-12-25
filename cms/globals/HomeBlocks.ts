@@ -8,7 +8,7 @@ import { loggedIn } from "../access";
 export const PAGE_BLOCKS = [
   {
     label: "Bosh sahifa",
-    blocks: [
+    blocks: [["heroDrive", "Yuqori blokdagi jonli elektromobil (animatsiya)"], 
       ["benefits", "Afzalliklar — birinchi blok ostidagi 4 ta kartochka"],
       ["models", "Mashhur modellar"],
       ["promo", "Aksiya banneri (faqat faol aksiya bo‘lsa chiqadi)"],

@@ -30,6 +30,7 @@ import { SiteHealth } from "./cms/globals/SiteHealth";
 import { AuditLog } from "./cms/collections/AuditLog";
 import { auditCollection, auditGlobal } from "./cms/audit";
 import { scanTodos } from "./cms/todo-scan";
+import { auditSite } from "./cms/site-audit";
 import { siteTextsGlobals, seedSiteTexts } from "./cms/globals/SiteTexts";
 import { migrations } from "./cms/migrations";
 import { importLegacy, formatReport } from "./cms/legacy-import";
@@ -72,6 +73,16 @@ export default buildConfig({
         const l = new URL(req.url ?? "http://x/").searchParams.get("lang");
         const lang = (["uz", "oz", "ru", "en"].includes(l ?? "") ? l : "uz") as "uz" | "oz" | "ru" | "en";
         return Response.json(await scanTodos(lang), { headers: { "Cache-Control": "no-store" } });
+      },
+    },
+    {
+      path: "/site-health/audit",
+      method: "get",
+      handler: async (req) => {
+        if (!req.user) return Response.json({ error: "Avval admin panelga kiring" }, { status: 401 });
+        const l = new URL(req.url ?? "http://x/").searchParams.get("lang");
+        const lang = (["uz", "oz", "ru", "en"].includes(l ?? "") ? l : "uz") as "uz" | "oz" | "ru" | "en";
+        return Response.json(await auditSite(lang), { headers: { "Cache-Control": "no-store" } });
       },
     },
     {

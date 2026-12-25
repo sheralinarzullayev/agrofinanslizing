@@ -1384,6 +1384,7 @@ export interface OrgStructure {
  */
 export interface HomeBlock {
   id: number;
+  heroDrive?: boolean | null;
   benefits?: boolean | null;
   models?: boolean | null;
   promo?: boolean | null;
@@ -1447,6 +1448,10 @@ export interface Decoration {
    * Bo‘sh qolsa — avtomatik rejimda bu bayram banneri chiqmaydi.
    */
   qurbonDate?: string | null;
+  /**
+   * Bayram banneri ko‘rsatilayotgan kunlarda ekranda ohista yog‘adi (banner “O‘chiq” bo‘lsa yoki qor yoqilgan bo‘lsa — chiqmaydi). Sinab ko‘rish uchun bannerni “Navro‘z” yoki “Mustaqillik kuni”ga qo‘ying.
+   */
+  festive?: boolean | null;
   snow?: boolean | null;
   snowAmount?: ('light' | 'medium' | 'heavy') | null;
   /**
@@ -1473,7 +1478,7 @@ export interface Alphabet {
   createdAt?: string | null;
 }
 /**
- * Saytdagi to‘ldirilmagan joylar va zaxira nusxalar. Bu sahifada saqlash shart emas.
+ * Saytni tekshirish (tezlik, SEO, maxsus imkoniyatlar, havolalar, rasmlar), to‘ldirilmagan joylar va zaxira nusxalar. Bu sahifada saqlash shart emas.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "site-health".
@@ -1841,6 +1846,48 @@ export interface TextsGeneral {
       en?: string | null;
     };
     home?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    gameTitle?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    gameHint?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    start?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    again?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    score?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    best?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    over?: {
       uz?: string | null;
       oz?: string | null;
       ru?: string | null;
@@ -4769,6 +4816,7 @@ export interface OrgStructureSelect<T extends boolean = true> {
  * via the `definition` "home-blocks_select".
  */
 export interface HomeBlocksSelect<T extends boolean = true> {
+  heroDrive?: T;
   benefits?: T;
   models?: T;
   promo?: T;
@@ -4821,6 +4869,7 @@ export interface DecorationsSelect<T extends boolean = true> {
   holiday?: T;
   ramazonDate?: T;
   qurbonDate?: T;
+  festive?: T;
   snow?: T;
   snowAmount?: T;
   snowUntil?: T;
@@ -5329,6 +5378,62 @@ export interface TextsGeneralSelect<T extends boolean = true> {
               en?: T;
             };
         home?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        gameTitle?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        gameHint?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        start?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        again?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        score?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        best?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        over?:
           | T
           | {
               uz?: T;

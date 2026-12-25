@@ -50,6 +50,10 @@ export const Decorations: GlobalConfig = {
         },
       ],
     },
+    {
+      name: "festive", type: "checkbox", label: "Bayram bezagi: Navro‘zda gul barglari, Mustaqillik kunida bayroq ranglaridagi konfetti", defaultValue: true,
+      admin: { description: "Bayram banneri ko‘rsatilayotgan kunlarda ekranda ohista yog‘adi (banner “O‘chiq” bo‘lsa yoki qor yoqilgan bo‘lsa — chiqmaydi). Sinab ko‘rish uchun bannerni “Navro‘z” yoki “Mustaqillik kuni”ga qo‘ying." },
+    },
     { name: "snow", type: "checkbox", label: "Saytda qor yog‘sin", defaultValue: false },
     {
       name: "snowAmount", type: "radio", label: "Qor miqdori", defaultValue: "medium",

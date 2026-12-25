@@ -27,6 +27,7 @@ import { Todo } from "@/components/Rich";
 import { LicenseLink } from "@/components/LicenseLink";
 import { AbcProvider } from "@/components/AbcProvider";
 import { PwaRegister } from "@/components/PwaRegister";
+import { ViewTransition } from "react";
 import { newAbcOn } from "@/lib/alphabet";
 import { toNewAbc } from "@/lib/abc";
 
@@ -129,7 +130,7 @@ export default async function LangLayout({ children, params }: { children: React
 
         <Header home={`/${lang}/`} items={nav} call={{ label: d.common.call, href: `tel:${c.phone}` }} search={{ label: d.search.open, href: href(lang, "search") }} menuLabel={d.common.menu} closeLabel={d.common.close} />
 
-        <main id="main" tabIndex={-1} className="outline-none">{children}</main>
+        <main id="main" tabIndex={-1} className="outline-none"><ViewTransition>{children}</ViewTransition></main>
 
         <footer className="mt-10 bg-night text-white/85">
           <div className="container-x grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.3fr_1.2fr]">
@@ -176,6 +177,8 @@ export default async function LangLayout({ children, params }: { children: React
 
         {site.progressBar && <TopProgress />}
         {site.snow && <Snow amount={site.snow.amount} until={site.snow.until} />}
+        {/* Navro‘z — gul barglari, Mustaqillik kuni — bayroq ranglaridagi konfetti (bayram banneri ko‘rsatilayotgan kunlarda) */}
+        {!site.snow && site.festive && (hol?.kind === "navruz" || hol?.kind === "mustaqillik") && <Snow amount="medium" until={null} kind={hol.kind === "navruz" ? "petals" : "confetti"} />}
         <PwaRegister lang={lang} />
         <MobileBar phone={c.phone} telegramUrl={c.telegramUrl} labels={{ call: d.common.call, telegram: d.common.telegram }} />
         <CookieConsent gtmId={site.analytics.gtmId} text={d.cookies.text} accept={d.cookies.accept} decline={d.cookies.decline} privacyHref={href(lang, "privacy")} privacyLabel={d.footer.privacy} />

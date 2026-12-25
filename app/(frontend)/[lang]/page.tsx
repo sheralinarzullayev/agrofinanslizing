@@ -17,6 +17,7 @@ import { ContactCta } from "@/components/ContactCta";
 import { OfficeMap } from "@/components/OfficeMap";
 import { TrackLink } from "@/components/TrackLink";
 import { PromoBanner } from "@/components/PromoBanner";
+import { HeroDrive } from "@/components/HeroDrive";
 import { Rich, Todo } from "@/components/Rich";
 
 export const dynamic = "force-dynamic"; // ma’lumot har so‘rovda (jarayonlararo kesh: lib/cms-version.ts)
@@ -70,6 +71,7 @@ export default async function Home({ params }: { params: Promise<{ lang: Locale 
             )}
           </div>
         </div>
+        {show.heroDrive && <div className={`container-x relative -mt-6 md:-mt-12 ${show.benefits ? "pb-10 md:pb-16" : "pb-2"}`}><HeroDrive /></div>}
       </section>
 
       {/* 2. Afzalliklar */}

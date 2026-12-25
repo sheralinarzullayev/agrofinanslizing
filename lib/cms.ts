@@ -42,6 +42,7 @@ export type Site = {
   /** Hayitlar sanasi (Toshkent kuni, YYYY-MM-DD) — har yili admin kiritadi */
   holidayDates: { ramazon: string | null; qurbon: string | null };
   snow: { amount: "light" | "medium" | "heavy"; until: string | null } | null;
+  festive: boolean;
   /** Sahifalar orasida o‘tishda yuqoridagi yuklanish chizig‘i (standart: yoqilgan) */
   progressBar: boolean;
   /** Sahifa bloklari: false — yashirilgan (admin → Sahifa bloklari) */
@@ -113,6 +114,7 @@ async function load(): Promise<{ site: Site; models: CarModel[] }> {
     }),
     holiday: (["off", "navruz", "mustaqillik", "yangiyil", "ramazon", "qurbon"].includes(dc?.holiday) ? dc.holiday : "auto") as Site["holiday"],
     holidayDates: { ramazon: dc?.ramazonDate ? tashkentDay(dc.ramazonDate) : null, qurbon: dc?.qurbonDate ? tashkentDay(dc.qurbonDate) : null },
+    festive: dc?.festive !== false,
     snow: dc?.snow
       ? { amount: (["light", "heavy"].includes(dc.snowAmount) ? dc.snowAmount : "medium") as "light" | "medium" | "heavy", until: dc.snowUntil ? tashkentDay(dc.snowUntil) : null }
       : null,
@@ -185,6 +187,21 @@ export type Content = { news: NewsItem[]; vacancies: Vacancy[]; promotions: Prom
 
 const perLocale = (v: any): Record<Locale, unknown | null> => Object.fromEntries(LOCALES.map((l) => [l, v?.[l] ?? null])) as Record<Locale, unknown | null>;
 
+const mapNews = (n: any): NewsItem => ({
+  slug: n.slug, title: l10n(n.title), excerpt: l10n(n.excerpt), content: perLocale(n.content), category: n.category,
+  publishedAt: day(n.publishedAt) || "", updatedAt: day(n.updatedAt) || day(n.publishedAt) || "", image: img(n.image),
+});
+
+/** Ko‘rish rejimi (admin → “Ko‘rish”): yangilikning eng so‘nggi qoralamasi. Keshsiz; faqat kirgan xodim uchun. */
+export async function getNewsDraft(slug: string, headers: Headers): Promise<(NewsItem & { status: "draft" | "published" }) | null> {
+  const payload = await getPayload({ config });
+  const { user } = await payload.auth({ headers });
+  if (!user) return null;
+  const r = await payload.find({ collection: "news", draft: true, depth: 1, limit: 1, where: { slug: { equals: slug } }, user, overrideAccess: false });
+  const n = r.docs[0] as any;
+  return n ? { ...mapNews(n), status: n._status === "draft" ? "draft" : "published" } : null;
+}
+
 async function loadContent(): Promise<Content> {
   const payload = await getPayload({ config });
   const [news, vac, promos] = await Promise.all([
@@ -193,10 +210,7 @@ async function loadContent(): Promise<Content> {
     payload.find({ collection: "promotions", depth: 1, limit: 200, pagination: false, sort: "-startDate" }),
   ]);
   return {
-    news: (news.docs as any[]).map((n) => ({
-      slug: n.slug, title: l10n(n.title), excerpt: l10n(n.excerpt), content: perLocale(n.content), category: n.category,
-      publishedAt: day(n.publishedAt) || "", updatedAt: day(n.updatedAt) || day(n.publishedAt) || "", image: img(n.image),
-    })),
+    news: (news.docs as any[]).map(mapNews),
     vacancies: (vac.docs as any[]).map((v) => ({ id: String(v.id), title: l10n(v.title), location: l10n(v.location), employment: l10n(v.employment), description: perLocale(v.description) })),
     promotions: (promos.docs as any[]).map((p) => ({
       slug: p.slug, title: l10n(p.title), enabled: !!p.enabled, startDate: day(p.startDate), endDate: day(p.endDate), downPercent: p.downPercent ?? 0,

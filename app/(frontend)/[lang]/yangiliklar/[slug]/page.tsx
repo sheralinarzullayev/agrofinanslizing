@@ -4,7 +4,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { getDict, alternates, locales, SITE_URL, type Locale } from "@/lib/i18n";
-import { getContent, getData } from "@/lib/cms";
+import { getContent, getData, getNewsDraft } from "@/lib/cms";
+import { draftMode, headers } from "next/headers";
+import { DraftBar } from "@/components/DraftBar";
 import { catSlug } from "@/lib/content-meta";
 import { pick, pickRich } from "@/lib/t";
 import { PageHead } from "@/components/PageHead";
@@ -40,7 +42,9 @@ export default async function NewsArticlePage({ params }: P) {
   const show = (await getData()).site.blocks; // admin → Sahifa bloklari
   const d = getDict(lang);
   const { news } = await getContent();
-  const n = news.find((x) => x.slug === slug);
+  // Ko‘rish rejimi: admin “Ko‘rish” tugmasini bosgan bo‘lsa — saqlangan qoralama (hali e’lon qilinmagan bo‘lishi mumkin)
+  const draft = (await draftMode()).isEnabled ? await getNewsDraft(slug, await headers()) : null;
+  const n = draft ?? news.find((x) => x.slug === slug);
   if (!n) notFound();
   const title = pick(n.title, lang);
   const catName = (d.news.categories as Record<string, string>)[n.category] ?? n.category;
@@ -49,6 +53,7 @@ export default async function NewsArticlePage({ params }: P) {
 
   return (
     <>
+      {draft && <DraftBar path={url} status={draft.status} />}
       <PageHead crumbsLabel={d.common.breadcrumbs} crumbs={[{ name: d.common.home, href: `/${lang}/` }, { name: d.nav.news, href: `/${lang}/yangiliklar/` }, { name: title, href: url }]} title={title}>
         <p className="mt-4 flex flex-wrap items-center gap-3 text-ink-2">
           <Link href={`/${lang}/yangiliklar/kategoriya/${catSlug(n.category)}/`} className="rounded-md bg-brand-50 px-2 py-0.5 font-semibold text-brand-dark hover:underline">{catName}</Link>

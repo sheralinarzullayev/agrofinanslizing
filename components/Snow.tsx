@@ -6,6 +6,14 @@ type Amount = "light" | "medium" | "heavy";
 const COUNT: Record<Amount, number> = { light: 35, medium: 70, heavy: 120 };
 
 type Flake = { x: number; y: number; r: number; vy: number; sway: number; phase: number; a: number; v: number; rot: number; spin: number };
+/** Bezak turi: qor, Navro‘z gul barglari yoki Mustaqillik kuni — bayroq ranglaridagi konfetti */
+export type FallKind = "snow" | "petals" | "confetti";
+const COLORS: Record<Exclude<FallKind, "snow">, string[]> = {
+  petals: ["#F7B6C8", "#F49AB5", "#FBD3DF", "#FFFFFF", "#F28CA8"],
+  confetti: ["#0099B5", "#1EB53A", "#FFFFFF", "#CE1126", "#0099B5", "#1EB53A"],
+};
+/** Barg va konfetti qordan siyrakroq */
+const DENSITY: Record<FallKind, number> = { snow: 1, petals: 0.45, confetti: 0.55 };
 
 /** Olti qirrali qor parchasi shakllari: har biri qo‘lning shoxchalari [masofa, uzunlik] ro‘yxati (radiusga nisbatan) */
 const SHAPES: { branches: [number, number][]; hex?: number; tip?: number }[] = [
@@ -62,7 +70,7 @@ function sprite(shape: (typeof SHAPES)[number], outline: boolean): HTMLCanvasEle
 /** Mavsumiy bezak: yog‘ayotgan qor. Admin panel → “Qor (bezak)” orqali yoqiladi.
  *  Tugma va havolalarni to‘smaydi (pointer-events: none), ekran o‘quvchilardan yashirilgan,
  *  “harakatni kamaytirish” sozlamasida va yashirin tabda chizilmaydi. */
-export function Snow({ amount, until }: { amount: Amount; until: string | null }) {
+export function Snow({ amount, until, kind = "snow" }: { amount: Amount; until: string | null; kind?: FallKind }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const [on, setOn] = useState(false);
 
@@ -92,6 +100,15 @@ export function Snow({ amount, until }: { amount: Amount; until: string | null }
     const sprites = { light: SHAPES.map((sh) => sprite(sh, true)), dark: SHAPES.map((sh) => sprite(sh, false)) };
     const make = (y?: number): Flake => {
       const r = 3.5 + Math.random() ** 1.6 * 7.5; // asosan mayda, ba’zilari yirik
+      if (kind !== "snow") {
+        const pal = COLORS[kind];
+        return {
+          x: Math.random() * W, y: y ?? Math.random() * H, r: kind === "petals" ? 5 + Math.random() * 5 : 3 + Math.random() * 3,
+          vy: kind === "petals" ? 28 + Math.random() * 22 : 50 + Math.random() * 40, sway: 14 + Math.random() * 30,
+          phase: Math.random() * Math.PI * 2, a: 0.75 + Math.random() * 0.25, v: Math.floor(Math.random() * pal.length),
+          rot: Math.random() * Math.PI * 2, spin: (Math.random() - 0.5) * (kind === "petals" ? 2 : 6),
+        };
+      }
       return {
         x: Math.random() * W, y: y ?? Math.random() * H, r, vy: 22 + r * 5 + Math.random() * 14, sway: 8 + Math.random() * 22,
         phase: Math.random() * Math.PI * 2, a: 0.6 + Math.random() * 0.35, v: Math.floor(Math.random() * SHAPES.length),
@@ -103,7 +120,7 @@ export function Snow({ amount, until }: { amount: Amount; until: string | null }
       W = window.innerWidth; H = window.innerHeight;
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const n = Math.round(COUNT[amount] * Math.max(0.4, Math.min(1.3, W / 1440)));
+      const n = Math.round(COUNT[amount] * DENSITY[kind] * Math.max(0.4, Math.min(1.3, W / 1440)));
       flakes = flakes.length ? flakes.slice(0, n) : [];
       while (flakes.length < n) flakes.push(make());
     };
@@ -123,7 +140,26 @@ export function Snow({ amount, until }: { amount: Amount; until: string | null }
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         ctx.translate(x, f.y);
         ctx.rotate(f.rot);
-        ctx.drawImage(set[f.v], -s / 2, -s / 2, s, s);
+        if (kind === "snow") ctx.drawImage(set[f.v], -s / 2, -s / 2, s, s);
+        else {
+          ctx.fillStyle = COLORS[kind][f.v];
+          // oq bo‘lak och fonda ko‘rinishi uchun ingichka kulrang chegara
+          const white = COLORS[kind][f.v] === "#FFFFFF";
+          if (kind === "petals") {
+            // barg: ikki yoyli shakl, aylanganda “tebranadi” (eni sinus bilan o‘zgaradi)
+            const w = f.r * (0.45 + 0.35 * Math.abs(Math.sin(f.phase * 2)));
+            ctx.beginPath();
+            ctx.moveTo(0, -f.r);
+            ctx.quadraticCurveTo(w * 1.6, 0, 0, f.r);
+            ctx.quadraticCurveTo(-w * 1.6, 0, 0, -f.r);
+            ctx.fill();
+            if (white) { ctx.strokeStyle = "rgba(0,0,0,.15)"; ctx.lineWidth = 0.7; ctx.stroke(); }
+          } else {
+            const h = f.r * 2 * Math.abs(Math.cos(f.phase * 3)) + 0.6; // konfetti aylanib yalt-yalt qiladi
+            ctx.fillRect(-f.r, -h / 2, f.r * 2, h);
+            if (white) { ctx.strokeStyle = "rgba(0,0,0,.18)"; ctx.lineWidth = 0.6; ctx.strokeRect(-f.r, -h / 2, f.r * 2, h); }
+          }
+        }
       }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.globalAlpha = 1;
@@ -145,7 +181,7 @@ export function Snow({ amount, until }: { amount: Amount; until: string | null }
       document.removeEventListener("visibilitychange", onVis);
       mq.removeEventListener("change", onMotion);
     };
-  }, [on, amount]);
+  }, [on, amount, kind]);
 
   if (!on) return null;
   return <canvas ref={ref} aria-hidden="true" className="snow-canvas pointer-events-none fixed inset-0 z-30 h-full w-full print:hidden" />;

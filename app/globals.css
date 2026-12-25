@@ -166,3 +166,46 @@ html.a11y-still .snow-canvas { display: none; }
   h1, h2, table, .print-card { break-inside: avoid; }
   img { max-height: 90mm; object-fit: contain; }
 }
+
+/* Bosh sahifa: jonli elektromobil (components/HeroDrive.tsx) — 10 s sikl: yo‘l bo‘ylab yurish, batareya to‘lishi */
+.hero-drive-dashes { background: repeating-linear-gradient(90deg, rgb(255 255 255 / .55) 0 24px, transparent 24px 56px); animation: hd-road .8s linear infinite; }
+.hero-drive-car { animation: hd-drive 10s cubic-bezier(.45,.05,.4,1) infinite; }
+.hero-drive-body { animation: hd-bob .5s ease-in-out infinite alternate; }
+.hero-drive-wheel { animation: hd-spin .5s linear infinite; }
+.hero-drive-battery span { animation: hd-charge 10s ease-in-out infinite; }
+@keyframes hd-road { to { background-position: -56px 0; } }
+@keyframes hd-drive { 0% { transform: translateX(-130px); } 70% { transform: translateX(calc(min(1216px, 100vw - 2rem) * .82 - 112px)); } 88% { transform: translateX(calc(min(1216px, 100vw - 2rem) * .82 - 112px)); } 100% { transform: translateX(calc(min(1216px, 100vw - 2rem) + 40px)); } }
+@keyframes hd-bob { to { transform: translateY(-1.5px); } }
+@keyframes hd-spin { to { transform: rotate(360deg); } }
+@keyframes hd-charge { 0% { width: 25%; } 70% { width: 45%; } 86% { width: 100%; } 100% { width: 100%; } }
+@media (prefers-reduced-motion: reduce) {
+  .hero-drive-dashes, .hero-drive-car, .hero-drive-body, .hero-drive-wheel, .hero-drive-battery span { animation: none !important; }
+  .hero-drive-car { transform: translateX(min(30vw, 300px)); }
+  .hero-drive-battery span { width: 80%; }
+}
+.a11y-still .hero-drive-dashes, .a11y-still .hero-drive-car, .a11y-still .hero-drive-body, .a11y-still .hero-drive-wheel, .a11y-still .hero-drive-battery span { animation: none !important; }
+.a11y-still .hero-drive-car { transform: translateX(min(30vw, 300px)); }
+.a11y-still .hero-drive-battery span { width: 80%; }
+
+/* Sahifalar orasidagi silliq o‘tish (React ViewTransition): qisqa va yumshoq; “harakatsiz” rejimda — o‘chadi */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .22s; }
+::view-transition-group(*) { animation-duration: .35s; animation-timing-function: cubic-bezier(.3,.7,.2,1); }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+html.a11y-still::view-transition-group(*), html.a11y-still::view-transition-old(*), html.a11y-still::view-transition-new(*) { animation: none !important; }
+
+/* Bloklar ekranga chiqishda ohista paydo bo‘ladi (CSS scroll-driven animation; qo‘llamaydigan brauzerda — oddiy ko‘rinish).
+   Birinchi (yuqori) blok va chop etish — tegilmaydi; “harakatsiz” rejimda — o‘chadi. */
+@keyframes afl-reveal { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html:not(.a11y-still) main > section:not(:first-child) > .container-x,
+    html:not(.a11y-still) main .reveal {
+      animation: afl-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+@media print { main > section > .container-x { animation: none !important; } }

@@ -5,7 +5,10 @@ import { autoOzCollection, setTitleAdmin, titleAdminField, tr, TR_DESCRIPTION } 
 export const News: CollectionConfig = {
   slug: "news",
   labels: { singular: "Yangilik", plural: "Yangiliklar" },
-  admin: { useAsTitle: "titleAdmin", description: TR_DESCRIPTION, group: "Kontent", defaultColumns: ["titleAdmin", "category", "publishedAt", "_status"] },
+  admin: { useAsTitle: "titleAdmin", description: TR_DESCRIPTION, group: "Kontent", defaultColumns: ["titleAdmin", "category", "publishedAt", "_status"],
+    // “Ko‘rish” tugmasi: oxirgi saqlangan qoralamani saytda ochadi (saytga chiqarmasdan). Avval “Qoralamani saqlash”ni bosing.
+    preview: (doc) => (doc?.slug ? `/api/preview/?path=${encodeURIComponent(`/uz/yangiliklar/${doc.slug}/`)}` : null),
+  },
   versions: { drafts: true },
   access: { read: ({ req: { user } }) => (user ? true : { _status: { equals: "published" } }) },
   hooks: { ...revalidateHooks, beforeChange: [autoOzCollection, setTitleAdmin] },
