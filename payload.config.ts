@@ -16,7 +16,7 @@ import { News } from "./cms/collections/News";
 import { Vacancies } from "./cms/collections/Vacancies";
 import { Documents } from "./cms/collections/Documents";
 import { ShareholderPages } from "./cms/collections/ShareholderPages";
-import { Company } from "./cms/globals/Company";
+import { Company, syncCompanyVars } from "./cms/globals/Company";
 import { Leasing, syncLeasingVars } from "./cms/globals/Leasing";
 import { SitePhotos } from "./cms/globals/SitePhotos";
 import { Partners } from "./cms/globals/Partners";
@@ -123,6 +123,7 @@ export default buildConfig({
   ],
   onInit: async (payload) => {
     try { await seedSiteTexts(payload); } catch (e) { payload.logger.error(e, "Sayt matnlari: seed/sync xatosi"); }
+    try { syncCompanyVars(await payload.findGlobal({ slug: "company", depth: 0 })); } catch (e) { payload.logger.error(e, "Kompaniya: telefon/email yozish xatosi"); }
     try { syncLeasingVars(await payload.findGlobal({ slug: "leasing", depth: 0 })); } catch (e) { payload.logger.error(e, "Lizing shartlari: foizni yozish xatosi"); }
     try { await syncAlphabet(payload); } catch (e) { payload.logger.error(e, "Yangi alifbo sozlamasi: sinxronlash xatosi"); }
     scheduleOpeninfoSync(payload);

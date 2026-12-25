@@ -2,6 +2,11 @@ import type { GlobalConfig } from "payload";
 import { globalAfterChange } from "../hooks";
 import { loggedIn } from "../access";
 import { autoOzGlobal, tr } from "../tr";
+import { writeSiteVars } from "../../lib/site-texts";
+
+/** Telefon va email’ni matnlar uchun faylga yozish (maxfiylik siyosati, aloqa tavsifi, aksiyadorlar bo‘limi) */
+export const syncCompanyVars = (doc: { phoneDisplay?: string | null; email?: string | null } | null) =>
+  writeSiteVars({ phone: doc?.phoneDisplay || null, email: doc?.email || null });
 
 const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
 const time = (name: string, label: string) => ({
@@ -14,7 +19,7 @@ export const Company: GlobalConfig = {
   label: "Kompaniya va aloqa",
   admin: { group: "Sozlamalar", description: "Bo‘sh maydonlar saytda [TO‘LDIRING] bo‘lib ko‘rinadi." },
   access: { read: loggedIn, update: loggedIn },
-  hooks: { beforeChange: [autoOzGlobal], afterChange: [globalAfterChange] },
+  hooks: { beforeChange: [autoOzGlobal], afterChange: [({ doc }) => { syncCompanyVars(doc); return doc; }, globalAfterChange] },
   fields: [
     { type: "row", fields: [
       { name: "phone", type: "text", label: "Telefon (havola uchun, +998…)", required: true, defaultValue: "+998781134349" },

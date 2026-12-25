@@ -101,7 +101,7 @@ export function acquireSeedLock(): (() => void) | null {
 
 // ===== Matnlarga qo‘yiladigan sozlama qiymatlari (masalan, boshlang‘ich to‘lov foizi) =====
 // Admin → Lizing shartlari saqlanganda data/site-vars.json ga yoziladi; getDict sinxron o‘qiydi.
-export type SiteVars = { downPercent: number | null; termMin?: number | null; termMax?: number | null };
+export type SiteVars = { downPercent: number | null; termMin?: number | null; termMax?: number | null; phone?: string | null; email?: string | null };
 const varsFile = path.join(path.dirname(siteTextsFile), "site-vars.json");
 let varsCache: { mtime: number; data: SiteVars } | null = null;
 const NO_VARS: SiteVars = Object.freeze({ downPercent: null }); // doimiy obyekt — getDict keshi ishlashi uchun
@@ -114,12 +114,19 @@ export function readSiteVars(): SiteVars {
   return varsCache.data;
 }
 
-export function writeSiteVars(v: SiteVars): void {
+/** Qiymatlarni yozish: boshqa bo‘lim yozgan qiymatlar saqlanib qoladi (Lizing shartlari + Kompaniya) */
+export function writeSiteVars(patch: Partial<SiteVars>): void {
+  let cur: SiteVars = { downPercent: null };
+  try { cur = JSON.parse(fs.readFileSync(varsFile, "utf8")); } catch {}
+  const v = { ...cur, ...patch };
   const tmp = `${varsFile}.${process.pid}.tmp`;
   fs.mkdirSync(path.dirname(varsFile), { recursive: true });
   fs.writeFileSync(tmp, JSON.stringify(v));
   fs.renameSync(tmp, varsFile);
 }
+
+/** Matnlarga dastlab yozilgan ofis telefoni — admin’dagi raqam boshqacha bo‘lsa, shu o‘rniga qo‘yiladi */
+const DEFAULT_PHONE = "+998 78 113 43 49";
 
 const fmtNum = (x: number, lang: string) => String(Math.round(x * 10) / 10).replace(".", lang === "en" ? "." : ",");
 
@@ -141,8 +148,23 @@ const monthsSub = (s: string, min: number, max: number, lang: string): string =>
 export function applySiteVars<T>(dict: T, lang: string, v: SiteVars): T {
   const p = v.downPercent, lo = v.termMin, hi = v.termMax;
   const hasDown = p != null && Number.isFinite(p), hasTerm = !!lo && !!hi && hi >= lo;
-  if (!hasDown && !hasTerm) return dict;
+  const phone = v.phone && v.phone !== DEFAULT_PHONE ? v.phone : null, email = v.email || null;
+  if (!hasDown && !hasTerm && !phone && !email) return dict;
   const d = structuredClone(dict) as Any;
+  // Ofis telefoni va email (admin → Kompaniya va aloqa): matnlar ichidagi raqam va email o‘rniga
+  if (phone || email) {
+    const walk = (x: Any): Any => {
+      if (typeof x === "string") {
+        let s = phone ? x.split(DEFAULT_PHONE).join(phone) : x;
+        if (email) s = s.replace(/(email:\s*)\[TO‘LDIRING\]/gi, `$1${email}`);
+        return s;
+      }
+      if (Array.isArray(x)) return x.map(walk);
+      if (x && typeof x === "object") { for (const k of Object.keys(x)) x[k] = walk(x[k]); return x; }
+      return x;
+    };
+    walk(d);
+  }
   if (hasDown) {
     const n = fmtNum(p!, lang);
     const sub = (s: unknown) => (typeof s === "string" ? s.replace(/\d+(?:[.,]\d+)?(?=\s?%)/, n) : s);
