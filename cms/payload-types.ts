@@ -1386,6 +1386,7 @@ export interface HomeBlock {
   id: number;
   heroDrive?: boolean | null;
   heroLights?: boolean | null;
+  heroSeason?: boolean | null;
   benefits?: boolean | null;
   models?: boolean | null;
   promo?: boolean | null;
@@ -1425,6 +1426,7 @@ export interface HomeBlock {
   contactQr?: boolean | null;
   modelCta?: boolean | null;
   newsRelated?: boolean | null;
+  cardTilt?: boolean | null;
   readProgress?: boolean | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -1450,6 +1452,10 @@ export interface Decoration {
    * Bo‘sh qolsa — avtomatik rejimda bu bayram banneri chiqmaydi.
    */
   qurbonDate?: string | null;
+  /**
+   * Toshkentda (ofis koordinatalari bo‘yicha) quyosh chiqishi va botishi har kuni hisoblanadi. Tashrif buyuruvchi oy/quyosh tugmasi bilan o‘zi tanlagan bo‘lsa — uning tanlovi saqlanadi. O‘chirilsa — qurilma sozlamasiga ergashadi.
+   */
+  sunTheme?: boolean | null;
   /**
    * Bayram banneri ko‘rsatilayotgan kunlarda ekranda ohista yog‘adi (banner “O‘chiq” bo‘lsa yoki qor yoqilgan bo‘lsa — chiqmaydi). Sinab ko‘rish uchun bannerni “Navro‘z” yoki “Mustaqillik kuni”ga qo‘ying.
    */
@@ -2345,6 +2351,12 @@ export interface TextsHome {
   };
   numbers?: {
     title?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    years?: {
       uz?: string | null;
       oz?: string | null;
       ru?: string | null;
@@ -4820,6 +4832,7 @@ export interface OrgStructureSelect<T extends boolean = true> {
 export interface HomeBlocksSelect<T extends boolean = true> {
   heroDrive?: T;
   heroLights?: T;
+  heroSeason?: T;
   benefits?: T;
   models?: T;
   promo?: T;
@@ -4859,6 +4872,7 @@ export interface HomeBlocksSelect<T extends boolean = true> {
   contactQr?: T;
   modelCta?: T;
   newsRelated?: T;
+  cardTilt?: T;
   readProgress?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -4873,6 +4887,7 @@ export interface DecorationsSelect<T extends boolean = true> {
   holiday?: T;
   ramazonDate?: T;
   qurbonDate?: T;
+  sunTheme?: T;
   festive?: T;
   snow?: T;
   snowAmount?: T;
@@ -6043,6 +6058,14 @@ export interface TextsHomeSelect<T extends boolean = true> {
     | T
     | {
         title?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        years?:
           | T
           | {
               uz?: T;

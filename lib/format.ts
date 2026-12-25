@@ -22,3 +22,9 @@ export function formatPhone(d: string): string {
   const p = [d.slice(0, 2), d.slice(2, 5), d.slice(5, 7), d.slice(7, 9)].filter(Boolean);
   return "+998 " + p.join(" ");
 }
+
+/** Shu yildan beri necha yil o‘tgan (Toshkent vaqti bo‘yicha; “since” raqam bo‘lmasa — 2006) */
+export function yearsSince(since: string, now = new Date()): number {
+  const y = /^\d{4}$/.test(since.trim()) ? Number(since) : 2006;
+  return new Date(now.getTime() + 5 * 3600_000).getUTCFullYear() - y;
+}

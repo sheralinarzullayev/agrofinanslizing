@@ -22,6 +22,7 @@ import * as migration_20261225_083058_audit_glossary from './20261225_083058_aud
 import * as migration_20261225_084747_dividends_org from './20261225_084747_dividends_org';
 import * as migration_20261225_090354_fun_preview_audit from './20261225_090354_fun_preview_audit';
 import * as migration_20261225_093140_lights_progress from './20261225_093140_lights_progress';
+import * as migration_20261225_094350_sun_season_tilt from './20261225_094350_sun_season_tilt';
 
 export const migrations = [
   {
@@ -142,6 +143,11 @@ export const migrations = [
   {
     up: migration_20261225_093140_lights_progress.up,
     down: migration_20261225_093140_lights_progress.down,
-    name: '20261225_093140_lights_progress'
+    name: '20261225_093140_lights_progress',
+  },
+  {
+    up: migration_20261225_094350_sun_season_tilt.up,
+    down: migration_20261225_094350_sun_season_tilt.down,
+    name: '20261225_094350_sun_season_tilt'
   },
 ];

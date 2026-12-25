@@ -12,7 +12,7 @@ export type CardText = { priceFrom: string; sum: string; more: string; km: strin
 export function ModelCard({ m, t, detailHref, headingLevel = 3 }: { m: CardModel; t: CardText; detailHref: string | null; headingLevel?: 2 | 3 }) {
   const H = headingLevel === 2 ? "h2" : "h3";
   return (
-    <article className="card group relative flex h-full flex-col overflow-hidden">
+    <article className="card tilt group relative flex h-full flex-col overflow-hidden">
       <div className="relative bg-gradient-to-b from-brand-50 to-surface px-6 pt-6">
         {/* Model sahifasiga o‘tishda rasm “uchib” kattalashadi (sahifalar orasidagi silliq o‘tish) */}
         <ViewTransition name={`car-${m.slug}`}>

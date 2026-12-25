@@ -196,6 +196,7 @@ const en: Dict = {
   },
   numbers: {
     title: "The company in numbers",
+    years: "year in the leasing market|years in the leasing market",
     since: "2006",
     sinceText: "the year we entered the leasing market",
     directions: "6",

@@ -51,6 +51,10 @@ export const Decorations: GlobalConfig = {
       ],
     },
     {
+      name: "sunTheme", type: "checkbox", label: "Quyosh botganda sayt o‘zi qorong‘i rejimga o‘tsin (tongda — yorug‘)", defaultValue: true,
+      admin: { description: "Toshkentda (ofis koordinatalari bo‘yicha) quyosh chiqishi va botishi har kuni hisoblanadi. Tashrif buyuruvchi oy/quyosh tugmasi bilan o‘zi tanlagan bo‘lsa — uning tanlovi saqlanadi. O‘chirilsa — qurilma sozlamasiga ergashadi." },
+    },
+    {
       name: "festive", type: "checkbox", label: "Bayram bezagi: Navro‘zda gul barglari, Mustaqillik kunida bayroq ranglaridagi konfetti", defaultValue: true,
       admin: { description: "Bayram banneri ko‘rsatilayotgan kunlarda ekranda ohista yog‘adi (banner “O‘chiq” bo‘lsa yoki qor yoqilgan bo‘lsa — chiqmaydi). Sinab ko‘rish uchun bannerni “Navro‘z” yoki “Mustaqillik kuni”ga qo‘ying." },
     },

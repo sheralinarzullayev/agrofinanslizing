@@ -196,6 +196,7 @@ const uz = {
   },
   numbers: {
     title: "Raqamlarda kompaniya",
+    years: "yil — lizing bozoridagi tajribamiz",
     since: "2006",
     sinceText: "yildan beri lizing bozorida",
     directions: "6",

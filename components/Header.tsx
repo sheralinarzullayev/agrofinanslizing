@@ -26,7 +26,7 @@ export function Header({ home, items, call, search, menuLabel, closeLabel }: { h
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-surface/95 backdrop-blur">
       <div className="container-x flex h-[68px] items-center justify-between gap-4">
-        <Link href={home} className="shrink-0">
+        <Link href={home} className="shrink-0" data-logo>
           <Logo />
         </Link>
         <nav ref={navRef} aria-label="Main" className="hidden lg:block">

@@ -28,6 +28,9 @@ import { LicenseLink } from "@/components/LicenseLink";
 import { AbcProvider } from "@/components/AbcProvider";
 import { PwaRegister } from "@/components/PwaRegister";
 import { ViewTransition } from "react";
+import { themeScript } from "@/lib/sun";
+import { CardTilt } from "@/components/CardTilt";
+import { LogoEgg } from "@/components/LogoEgg";
 import { newAbcOn } from "@/lib/alphabet";
 import { toNewAbc } from "@/lib/abc";
 
@@ -94,7 +97,7 @@ export default async function LangLayout({ children, params }: { children: React
         {hol && <script dangerouslySetInnerHTML={{ __html: `try{if(localStorage.getItem("holiday-closed")===${JSON.stringify(hol.id)})document.documentElement.classList.add("hb-closed")}catch(e){}` }} />}
         {/* Maxsus imkoniyatlar (components/A11yPanel.tsx) — sahifa chizilishidan oldin */}
         <script dangerouslySetInnerHTML={{ __html: `try{var a=JSON.parse(localStorage.getItem("a11y")||"{}"),h=document.documentElement;if(a.fs)h.dataset.fs=a.fs;a.contrast&&h.classList.add("a11y-contrast");a.links&&h.classList.add("a11y-links");a.still&&h.classList.add("a11y-still")}catch(e){}` }} />
-        <script dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem("theme");if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}` }} />
+        <script dangerouslySetInnerHTML={{ __html: themeScript(site.sunTheme, c.geo.lat, c.geo.lng) }} />
       </head>
       <body className="min-h-dvh pb-[76px] lg:pb-0">
         <AbcProvider on={lang === "uz" && abcOn}>
@@ -180,6 +183,8 @@ export default async function LangLayout({ children, params }: { children: React
         {/* Navro‘z — gul barglari, Mustaqillik kuni — bayroq ranglaridagi konfetti (bayram banneri ko‘rsatilayotgan kunlarda) */}
         {!site.snow && site.festive && (hol?.kind === "navruz" || hol?.kind === "mustaqillik") && <Snow amount="medium" until={null} kind={hol.kind === "navruz" ? "petals" : "confetti"} />}
         <PwaRegister lang={lang} />
+        {site.blocks.cardTilt && <CardTilt />}
+        <LogoEgg />
         <MobileBar phone={c.phone} telegramUrl={c.telegramUrl} labels={{ call: d.common.call, telegram: d.common.telegram }} />
         <CookieConsent gtmId={site.analytics.gtmId} text={d.cookies.text} accept={d.cookies.accept} decline={d.cookies.decline} privacyHref={href(lang, "privacy")} privacyLabel={d.footer.privacy} />
 

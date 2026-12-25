@@ -17,7 +17,10 @@ import { ContactCta } from "@/components/ContactCta";
 import { OfficeMap } from "@/components/OfficeMap";
 import { TrackLink } from "@/components/TrackLink";
 import { PromoBanner } from "@/components/PromoBanner";
-import { HeroDrive } from "@/components/HeroDrive";
+import { HeroDrive, seasonNow } from "@/components/HeroDrive";
+import { CountUp } from "@/components/CountUp";
+import { plural } from "@/lib/plural";
+import { yearsSince } from "@/lib/format";
 import { Rich, Todo } from "@/components/Rich";
 
 export const dynamic = "force-dynamic"; // ma’lumot har so‘rovda (jarayonlararo kesh: lib/cms-version.ts)
@@ -32,6 +35,7 @@ export default async function Home({ params }: { params: Promise<{ lang: Locale 
   const { lang } = await params;
   const d = getDict(lang);
   const [{ site, models }, { news }] = await Promise.all([getData(), getContent()]);
+  const yearsOn = yearsSince(d.numbers.since); // bozordagi yillar — har yili o‘zi oshadi
   const show = site.blocks; // admin → Bosh sahifa bloklari
   const latestNews = news.slice(0, 3);
   const L = site.leasing;
@@ -71,7 +75,7 @@ export default async function Home({ params }: { params: Promise<{ lang: Locale 
             )}
           </div>
         </div>
-        {show.heroDrive && <div data-lights={show.heroLights ? "on" : undefined} className={`container-x relative -mt-6 md:-mt-12 ${show.benefits ? "pb-10 md:pb-16" : "pb-2"}`}><HeroDrive /></div>}
+        {show.heroDrive && <div data-lights={show.heroLights ? "on" : undefined} className={`container-x relative -mt-6 md:-mt-12 ${show.benefits ? "pb-10 md:pb-16" : "pb-2"}`}><HeroDrive season={show.heroSeason ? seasonNow() : undefined} /></div>}
       </section>
 
       {/* 2. Afzalliklar */}
@@ -204,15 +208,16 @@ export default async function Home({ params }: { params: Promise<{ lang: Locale 
         </>
       )}
 
-      {/* 9. Raqamlarda */}
+      {/* 9. Raqamlarda (bozordagi yillar — har yili o‘zi yangilanadi) */}
       {show.numbers && (
         <>
           <section className="section !pt-0" aria-labelledby="num-h">
             <div className="container-x">
               <h2 id="num-h" className="h2 mb-8">{d.numbers.title}</h2>
-              <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                <div className="card flex flex-col p-6"><dt className="text-ink-2">{d.numbers.sinceText}</dt><dd className="order-first text-5xl font-extrabold text-brand">{d.numbers.since}</dd></div>
-                <div className="card flex flex-col p-6"><dt className="text-ink-2">{d.numbers.directionsText}</dt><dd className="order-first text-5xl font-extrabold text-brand">{d.numbers.directions}</dd></div>
+              <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                <div className="card flex flex-col p-6"><dt className="text-ink-2">{plural(d.numbers.years, yearsOn, lang)}</dt><dd className="order-first text-5xl font-extrabold text-brand"><CountUp to={yearsOn} /></dd></div>
+                <div className="card flex flex-col p-6"><dt className="text-ink-2">{d.numbers.sinceText}</dt><dd className="order-first text-5xl font-extrabold text-brand">{/^\d+$/.test(d.numbers.since) ? <CountUp from={Number(d.numbers.since) - 40} to={Number(d.numbers.since)} /> : d.numbers.since}</dd></div>
+                <div className="card flex flex-col p-6"><dt className="text-ink-2">{d.numbers.directionsText}</dt><dd className="order-first text-5xl font-extrabold text-brand">{/^\d+$/.test(d.numbers.directions) ? <CountUp to={Number(d.numbers.directions)} /> : d.numbers.directions}</dd></div>
                 <div className="card flex items-center p-6 text-sm"><dt className="sr-only">{d.numbers.title}</dt><dd><Rich text={d.numbers.todo} /></dd></div>
               </dl>
             </div>

@@ -43,6 +43,7 @@ export type Site = {
   holidayDates: { ramazon: string | null; qurbon: string | null };
   snow: { amount: "light" | "medium" | "heavy"; until: string | null } | null;
   festive: boolean;
+  sunTheme: boolean;
   /** Sahifalar orasida o‘tishda yuqoridagi yuklanish chizig‘i (standart: yoqilgan) */
   progressBar: boolean;
   /** Sahifa bloklari: false — yashirilgan (admin → Sahifa bloklari) */
@@ -115,6 +116,7 @@ async function load(): Promise<{ site: Site; models: CarModel[] }> {
     holiday: (["off", "navruz", "mustaqillik", "yangiyil", "ramazon", "qurbon"].includes(dc?.holiday) ? dc.holiday : "auto") as Site["holiday"],
     holidayDates: { ramazon: dc?.ramazonDate ? tashkentDay(dc.ramazonDate) : null, qurbon: dc?.qurbonDate ? tashkentDay(dc.qurbonDate) : null },
     festive: dc?.festive !== false,
+    sunTheme: dc?.sunTheme !== false,
     snow: dc?.snow
       ? { amount: (["light", "heavy"].includes(dc.snowAmount) ? dc.snowAmount : "medium") as "light" | "medium" | "heavy", until: dc.snowUntil ? tashkentDay(dc.snowUntil) : null }
       : null,

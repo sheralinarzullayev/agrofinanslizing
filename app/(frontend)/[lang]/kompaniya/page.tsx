@@ -6,6 +6,9 @@ import { ArrowRight } from "lucide-react";
 import { getDict, alternates, SITE_URL, type Locale } from "@/lib/i18n";
 import { getData } from "@/lib/cms";
 import { href, type PageKey } from "@/lib/routes";
+import { CountUp } from "@/components/CountUp";
+import { plural } from "@/lib/plural";
+import { yearsSince } from "@/lib/format";
 import { PageHead } from "@/components/PageHead";
 import { ContactCta } from "@/components/ContactCta";
 import { Photo } from "@/components/Photo";
@@ -27,6 +30,7 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: Lo
   const d = getDict(lang);
   const a = d.about;
   const { site } = await getData();
+  const yearsOn = yearsSince(d.numbers.since); // bozordagi yillar — har yili o‘zi oshadi
   const show = site.blocks; // admin → Sahifa bloklari
   const c = site.company;
   const req: [string, React.ReactNode | null][] = [
@@ -50,9 +54,10 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: Lo
           <div className="container-x grid gap-10 lg:grid-cols-2">
             <div>
               <p className="text-lg leading-relaxed text-ink-2">{a.intro}</p>
-              <dl className="mt-8 grid grid-cols-2 gap-4">
-                <div className="card flex flex-col p-5"><dt className="text-sm text-ink-2">{d.numbers.sinceText}</dt><dd className="order-first text-4xl font-extrabold text-brand">{d.numbers.since}</dd></div>
-                <div className="card flex flex-col p-5"><dt className="text-sm text-ink-2">{d.numbers.directionsText}</dt><dd className="order-first text-4xl font-extrabold text-brand">{d.numbers.directions}</dd></div>
+              <dl className="mt-8 grid gap-4 sm:grid-cols-3">
+                <div className="card flex flex-col p-5"><dt className="text-sm text-ink-2">{plural(d.numbers.years, yearsOn, lang)}</dt><dd className="order-first text-4xl font-extrabold text-brand"><CountUp to={yearsOn} /></dd></div>
+                <div className="card flex flex-col p-5"><dt className="text-sm text-ink-2">{d.numbers.sinceText}</dt><dd className="order-first text-4xl font-extrabold text-brand">{/^\d+$/.test(d.numbers.since) ? <CountUp from={Number(d.numbers.since) - 40} to={Number(d.numbers.since)} /> : d.numbers.since}</dd></div>
+                <div className="card flex flex-col p-5"><dt className="text-sm text-ink-2">{d.numbers.directionsText}</dt><dd className="order-first text-4xl font-extrabold text-brand">{/^\d+$/.test(d.numbers.directions) ? <CountUp to={Number(d.numbers.directions)} /> : d.numbers.directions}</dd></div>
               </dl>
               <p className="mt-4 text-sm"><Rich text={d.numbers.todo} /></p>
               {site.photos.about ? (

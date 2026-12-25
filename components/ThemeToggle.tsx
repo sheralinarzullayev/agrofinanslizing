@@ -19,14 +19,27 @@ export function ThemeToggle({ lang }: { lang: string }) {
     setTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
     // Foydalanuvchi o‘zi tanlamagan bo‘lsa, qurilma sozlamasi o‘zgarganda ham ergashadi
     const mq = matchMedia("(prefers-color-scheme: dark)");
+    // “Quyosh bo‘yicha” rejim: quyosh botganda/chiqqanda sahifa ochiq tursa ham rejim almashadi
+    const h = document.documentElement;
+    const next = Number(h.dataset.sunNext || 0);
+    let timer = 0;
+    if (next > Date.now() && next - Date.now() < 864e5) {
+      timer = window.setTimeout(() => {
+        try { if (localStorage.getItem("theme")) return; } catch {}
+        const t: Theme = h.dataset.theme === "dark" ? "light" : "dark";
+        h.dataset.theme = t;
+        setTheme(t);
+      }, next - Date.now() + 1000);
+    }
     const onChange = (e: MediaQueryListEvent) => {
+      if (h.dataset.sunMode) return;
       try { if (localStorage.getItem("theme")) return; } catch {}
       const t: Theme = e.matches ? "dark" : "light";
       document.documentElement.dataset.theme = t;
       setTheme(t);
     };
     mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
+    return () => { mq.removeEventListener("change", onChange); clearTimeout(timer); };
   }, []);
   const abc = useAbc();
   const l = L[lang] ?? L.uz;
