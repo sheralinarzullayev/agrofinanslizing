@@ -60,6 +60,8 @@ BASE=http://localhost:3000 npm run a11y   # axe-core WCAG 2.1 AA, sitemap’dagi
 - **Dividendlar tarixi**: Aksiyadorlarga → Dividendlar sahifasida grafik va jadval (1 oddiy aksiyaga, openinfo.uz yillik hisobotlaridan, `components/sh/Indicators.tsx`).
 - **Tashkiliy tuzilma**: admin → Kontent → “Tashkiliy tuzilma” (3 darajagacha) → Aksiyadorlarga → Tashkiliy tuzilma sahifasida interaktiv sxema (`components/sh/OrgChart.tsx`). Bo‘sh bo‘lsa — ko‘rsatilmaydi.
 - **Jonli elektromobil**: bosh sahifa yuqori blokida SVG/CSS animatsiya (`components/HeroDrive.tsx`); Sahifa bloklari → “heroDrive”.
+- **Kechasi faralar**: qorong‘i rejimda bosh sahifadagi avtomobillar faralari yonadi (`.car-beam`, `.hero-beam`); Sahifa bloklari → “heroLights”.
+- **O‘qish chizig‘i**: yangilik sahifasi tepasida (`components/ReadProgress.tsx`); Sahifa bloklari → “readProgress”.
 - **Sahifalar orasida silliq o‘tish**: React `ViewTransition` — model kartochkasidagi rasm model sahifasiga “uchib” o‘tadi.
 - **Bloklarning ohista paydo bo‘lishi**: CSS scroll-driven animation (`globals.css`, `afl-reveal`).
 - **Navro‘z / Mustaqillik bezagi**: gul barglari va bayroq ranglaridagi konfetti (`components/Snow.tsx`, `kind`); Bezaklar → “Bayram bezagi”.

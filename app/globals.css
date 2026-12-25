@@ -209,3 +209,16 @@ html.a11y-still::view-transition-group(*), html.a11y-still::view-transition-old(
   }
 }
 @media print { main > section > .container-x { animation: none !important; } }
+
+/* Qorong‘i rejimda faralar (HeroDrive va bosh sahifadagi CarArt) — kunduzi yashirin; yonishi ohista */
+.hero-beam, .car-beam { opacity: 0; transition: opacity .6s ease; pointer-events: none; }
+.hero-beam { background: linear-gradient(90deg, rgb(255 246 200 / .8), rgb(255 246 200 / 0)); clip-path: polygon(0 42%, 100% 0, 100% 100%, 0 58%); filter: blur(1px); }
+html[data-theme="dark"] [data-lights="on"] .hero-beam, html[data-theme="dark"] .car-beam { opacity: 1; }
+html[data-theme="dark"] [data-lights="on"] .hero-lamp { fill: #FFF6C8; opacity: 1; }
+html[data-theme="dark"] .car-lamp { fill: #FFF6C8; opacity: 1; filter: drop-shadow(0 0 6px #FFF6C8); }
+html[data-theme="dark"] .car-beam { animation: car-beam-flicker 4s ease-in-out infinite; }
+@keyframes car-beam-flicker { 0%, 100% { opacity: 1; } 50% { opacity: .85; } }
+
+/* Yangilik sahifasi: o‘qish chizig‘i (components/ReadProgress.tsx) */
+.read-progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 60; background: var(--color-red); transform-origin: 0 50%; transform: scaleX(0); pointer-events: none; }
+@media print { .read-progress { display: none; } }

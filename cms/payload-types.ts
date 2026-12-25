@@ -1385,6 +1385,7 @@ export interface OrgStructure {
 export interface HomeBlock {
   id: number;
   heroDrive?: boolean | null;
+  heroLights?: boolean | null;
   benefits?: boolean | null;
   models?: boolean | null;
   promo?: boolean | null;
@@ -1424,6 +1425,7 @@ export interface HomeBlock {
   contactQr?: boolean | null;
   modelCta?: boolean | null;
   newsRelated?: boolean | null;
+  readProgress?: boolean | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -4817,6 +4819,7 @@ export interface OrgStructureSelect<T extends boolean = true> {
  */
 export interface HomeBlocksSelect<T extends boolean = true> {
   heroDrive?: T;
+  heroLights?: T;
   benefits?: T;
   models?: T;
   promo?: T;
@@ -4856,6 +4859,7 @@ export interface HomeBlocksSelect<T extends boolean = true> {
   contactQr?: T;
   modelCta?: T;
   newsRelated?: T;
+  readProgress?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

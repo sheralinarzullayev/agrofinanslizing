@@ -21,6 +21,7 @@ import * as migration_20261224_214821_managers_health from './20261224_214821_ma
 import * as migration_20261225_083058_audit_glossary from './20261225_083058_audit_glossary';
 import * as migration_20261225_084747_dividends_org from './20261225_084747_dividends_org';
 import * as migration_20261225_090354_fun_preview_audit from './20261225_090354_fun_preview_audit';
+import * as migration_20261225_093140_lights_progress from './20261225_093140_lights_progress';
 
 export const migrations = [
   {
@@ -136,6 +137,11 @@ export const migrations = [
   {
     up: migration_20261225_090354_fun_preview_audit.up,
     down: migration_20261225_090354_fun_preview_audit.down,
-    name: '20261225_090354_fun_preview_audit'
+    name: '20261225_090354_fun_preview_audit',
+  },
+  {
+    up: migration_20261225_093140_lights_progress.up,
+    down: migration_20261225_093140_lights_progress.down,
+    name: '20261225_093140_lights_progress'
   },
 ];

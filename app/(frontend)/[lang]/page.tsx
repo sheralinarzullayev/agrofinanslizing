@@ -65,13 +65,13 @@ export default async function Home({ params }: { params: Promise<{ lang: Locale 
               <Photo img={site.photos.hero} lang={lang} priority className="relative h-auto w-full rounded-[28px] object-cover shadow-2xl" />
             ) : (
               <>
-                <CarArt seed="hero-ev" body="crossover" color="#1F1F1F" className="relative h-auto w-full drop-shadow-2xl" />
+                <CarArt seed="hero-ev" body="crossover" color="#1F1F1F" lights={show.heroLights} className="relative h-auto w-full drop-shadow-2xl" />
                 <p className="relative mt-2 text-center text-xs"><Todo>FOTO YUKLANG: hero (admin → Saytdagi fotolar)</Todo></p>
               </>
             )}
           </div>
         </div>
-        {show.heroDrive && <div className={`container-x relative -mt-6 md:-mt-12 ${show.benefits ? "pb-10 md:pb-16" : "pb-2"}`}><HeroDrive /></div>}
+        {show.heroDrive && <div data-lights={show.heroLights ? "on" : undefined} className={`container-x relative -mt-6 md:-mt-12 ${show.benefits ? "pb-10 md:pb-16" : "pb-2"}`}><HeroDrive /></div>}
       </section>
 
       {/* 2. Afzalliklar */}

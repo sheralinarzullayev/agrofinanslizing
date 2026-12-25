@@ -8,7 +8,7 @@ import { loggedIn } from "../access";
 export const PAGE_BLOCKS = [
   {
     label: "Bosh sahifa",
-    blocks: [["heroDrive", "Yuqori blokdagi jonli elektromobil (animatsiya)"], 
+    blocks: [["heroDrive", "Yuqori blokdagi jonli elektromobil (animatsiya)"], ["heroLights", "Qorong‘i rejimda avtomobil faralari yonadi"], 
       ["benefits", "Afzalliklar — birinchi blok ostidagi 4 ta kartochka"],
       ["models", "Mashhur modellar"],
       ["promo", "Aksiya banneri (faqat faol aksiya bo‘lsa chiqadi)"],
@@ -79,6 +79,7 @@ export const PAGE_BLOCKS = [
     blocks: [
       ["modelCta", "Elektromobil sahifasi: pastki blok “qo‘ng‘iroq va Telegram”"],
       ["newsRelated", "Yangilik sahifasi: “Boshqa yangiliklar”"],
+      ["readProgress", "Yangilik sahifasi: tepada o‘qish chizig‘i (qancha o‘qilgani)"],
     ],
   },
 ] as const;

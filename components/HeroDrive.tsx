@@ -16,12 +16,15 @@ export function HeroDrive() {
       </svg>
       {/* avtomobil */}
       <div className="hero-drive-car absolute bottom-3 left-0 w-24 md:w-28">
+        {/* Qorong‘i rejimda faralar yonadi: avtomobil oldidagi yorug‘lik nuri */}
+        <span className="hero-beam absolute bottom-[14%] left-[93%] h-10 w-28 md:w-36" />
         <div className="hero-drive-battery mx-auto mb-1 flex h-3 w-9 items-center rounded-[3px] border-2 border-white p-[1px]">
           <span className="block h-full rounded-[1px] bg-white" />
         </div>
         <svg viewBox="0 0 120 48" className="hero-drive-body w-full">
           <path d="M12 30 C18 16 34 10 58 10 C76 10 88 16 98 26 L108 28 C113 29 115 33 114 37 L113 40 L8 40 L7 35 C7 32 9 30 12 30 Z" fill="#fff" />
           <path d="M30 27 C35 18 44 15 56 15 L57 27 Z M62 15 C74 15 82 19 89 27 L62 27 Z" fill="#E70023" opacity=".35" />
+          <rect className="hero-lamp" x="106" y="30" width="7" height="3.5" rx="1.75" fill="#E70023" opacity=".55" />
           <path d="M57 29 l-3 6 h3.5 l-1.5 5 5-7 h-3.5 l2-4z" fill="#E70023" />
           <g className="hero-drive-wheel" style={{ transformOrigin: "30px 40px" }}><circle cx="30" cy="40" r="8" fill="#1B232D" /><circle cx="30" cy="40" r="3.5" fill="#c8ced6" /><rect x="29" y="33" width="2" height="14" fill="#c8ced6" opacity=".6" /></g>
           <g className="hero-drive-wheel" style={{ transformOrigin: "92px 40px" }}><circle cx="92" cy="40" r="8" fill="#1B232D" /><circle cx="92" cy="40" r="3.5" fill="#c8ced6" /><rect x="91" y="33" width="2" height="14" fill="#c8ced6" opacity=".6" /></g>

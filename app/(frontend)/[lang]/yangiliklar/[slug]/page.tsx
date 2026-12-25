@@ -7,6 +7,7 @@ import { getDict, alternates, locales, SITE_URL, type Locale } from "@/lib/i18n"
 import { getContent, getData, getNewsDraft } from "@/lib/cms";
 import { draftMode, headers } from "next/headers";
 import { DraftBar } from "@/components/DraftBar";
+import { ReadProgress } from "@/components/ReadProgress";
 import { catSlug } from "@/lib/content-meta";
 import { pick, pickRich } from "@/lib/t";
 import { PageHead } from "@/components/PageHead";
@@ -54,6 +55,7 @@ export default async function NewsArticlePage({ params }: P) {
   return (
     <>
       {draft && <DraftBar path={url} status={draft.status} />}
+      {show.readProgress && <ReadProgress target="news-article" />}
       <PageHead crumbsLabel={d.common.breadcrumbs} crumbs={[{ name: d.common.home, href: `/${lang}/` }, { name: d.nav.news, href: `/${lang}/yangiliklar/` }, { name: title, href: url }]} title={title}>
         <p className="mt-4 flex flex-wrap items-center gap-3 text-ink-2">
           <Link href={`/${lang}/yangiliklar/kategoriya/${catSlug(n.category)}/`} className="rounded-md bg-brand-50 px-2 py-0.5 font-semibold text-brand-dark hover:underline">{catName}</Link>
@@ -66,7 +68,7 @@ export default async function NewsArticlePage({ params }: P) {
         author: { "@type": "Organization", name: "Agro Finans Lizing", url: SITE_URL },
         publisher: { "@type": "Organization", name: "Agro Finans Lizing", logo: { "@type": "ImageObject", url: `${SITE_URL}/logo-vertical.png` } },
       }} />
-      <article className="section !pt-8">
+      <article id="news-article" className="section !pt-8">
         <div className="container-x max-w-3xl">
           {n.image && (
             // eslint-disable-next-line @next/next/no-img-element
