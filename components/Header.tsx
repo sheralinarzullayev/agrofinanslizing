@@ -30,7 +30,7 @@ export function Header({ home, items, call, search, menuLabel, closeLabel }: { h
           <Logo />
         </Link>
         <nav ref={navRef} aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center gap-1">
+          <ul className="flex items-center gap-0.5 xl:gap-1">
             {items.map((it) => {
               const active = isActive(it);
               if (it.children) {
@@ -43,7 +43,7 @@ export function Header({ home, items, call, search, menuLabel, closeLabel }: { h
                       aria-expanded={isOpen}
                       aria-controls={id}
                       onClick={() => setSub(isOpen ? null : it.href)}
-                      className={`inline-flex items-center gap-1 rounded-lg px-3 py-2 text-[15px] font-semibold hover:text-brand ${active ? "text-brand" : "text-ink"}`}
+                      className={`inline-flex items-center gap-1 whitespace-nowrap rounded-lg px-2 py-2 text-[14px] font-semibold hover:text-brand xl:px-3 xl:text-[15px] ${active ? "text-brand" : "text-ink"}`}
                     >
                       {it.label}<ChevronDown className={`h-4 w-4 transition ${isOpen ? "rotate-180" : ""}`} aria-hidden="true" />
                     </button>
@@ -64,7 +64,7 @@ export function Header({ home, items, call, search, menuLabel, closeLabel }: { h
                   <Link
                     href={it.href}
                     aria-current={active ? "page" : undefined}
-                    className={`rounded-lg px-3 py-2 text-[15px] font-semibold hover:text-brand ${active ? "text-brand" : "text-ink"}`}
+                    className={`whitespace-nowrap rounded-lg px-2 py-2 text-[14px] font-semibold hover:text-brand xl:px-3 xl:text-[15px] ${active ? "text-brand" : "text-ink"}`}
                   >
                     {it.label}
                   </Link>
@@ -77,8 +77,8 @@ export function Header({ home, items, call, search, menuLabel, closeLabel }: { h
           <Link href={search.href} className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-line hover:border-brand hover:text-brand" aria-label={search.label} title={search.label}>
             <Search className="h-5 w-5" aria-hidden="true" />
           </Link>
-          <TrackLink event="phone_click" params={{ place: "header" }} href={call.href} className="btn btn-accent hidden sm:inline-flex !min-h-11 !py-2">
-            <Phone className="h-4 w-4" aria-hidden="true" /> {call.label}
+          <TrackLink event="phone_click" params={{ place: "header" }} href={call.href} className="btn btn-accent hidden shrink-0 whitespace-nowrap sm:inline-flex !min-h-11 !py-2">
+            <Phone className="h-4 w-4" aria-hidden="true" /> {/* 1024–1279 px: faqat belgi (menyu sig‘ishi uchun), yozuv ekran o‘quvchi uchun qoladi */}<span className="lg:max-xl:sr-only">{call.label}</span>
           </TrackLink>
           <button
             type="button"

@@ -3,7 +3,7 @@ import { locales, alternates, SITE_URL } from "@/lib/i18n";
 import { pages } from "@/lib/routes";
 import { publishedModels } from "@/lib/settings";
 import { getData, getContent } from "@/lib/cms";
-import { AGRO_SLUGS, NEWS_CATS } from "@/lib/content-meta";
+import { NEWS_CATS } from "@/lib/content-meta";
 import { SECTION_SLUGS } from "@/lib/sh-meta";
 
 export const dynamic = "force-dynamic"; // ma’lumot har so‘rovda (jarayonlararo kesh: lib/cms-version.ts)
@@ -14,7 +14,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...publishedModels(models).map((m) => `/elektromobillar/${m.slug}/`),
     ...SECTION_SLUGS.map((s) => `/aksiyadorlarga/${s}/`),
     "/aksiyadorlarga/hujjatlar/",
-    ...AGRO_SLUGS.map((s) => `/agro/${s}/`),
     ...NEWS_CATS.filter(([v]) => news.some((n) => n.category === v)).map(([, s]) => `/yangiliklar/kategoriya/${s}/`),
     ...news.map((n) => `/yangiliklar/${n.slug}/`),
   ];

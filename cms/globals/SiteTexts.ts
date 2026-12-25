@@ -5,6 +5,7 @@ import ru from "../../dictionaries/ru";
 import en from "../../dictionaries/en";
 import { loggedIn } from "../access";
 import { bumpCmsVersion } from "../../lib/cms-version";
+import { fixRemovedAgroTexts } from "../text-fixes";
 import { FIXED_KEYS, acquireSeedLock, fieldName, readSiteTexts, toPayload, writeSiteTexts } from "../../lib/site-texts";
 import { autoOzGlobal, tr } from "../tr";
 
@@ -18,9 +19,9 @@ const LOCALES = Object.keys(DICTS) as Locale[];
 export const TAB_LABELS: Record<string, string> = {
   meta: "SEO", common: "Umumiy", nav: "Menyu", units: "Birliklar", hero: "Bosh sahifa: yuqori blok",
   benefits: "Bosh sahifa: afzalliklar", models: "Modellar", promo: "Aksiya", steps: "Bosh sahifa: bosqichlar",
-  audience: "Bosh sahifa: kimlar uchun", agro: "Bosh sahifa: agro", numbers: "Raqamlar", faq: "Savol-javob",
+  audience: "Bosh sahifa: kimlar uchun", numbers: "Raqamlar", faq: "Savol-javob",
   bottomCta: "Pastki blok", conditions: "Lizing shartlari", contact: "Aloqa", footer: "Futer", cookies: "Cookie",
-  privacy: "Maxfiylik siyosati", agroPages: "Agro sahifalari", about: "Kompaniya", news: "Yangiliklar",
+  privacy: "Maxfiylik siyosati", about: "Kompaniya", news: "Yangiliklar",
   vac: "Vakansiyalar", archive: "Aksiyalar arxivi", sh: "Aksiyadorlarga", search: "Qidiruv", glossary: "Lug‘at", notFound: "404 sahifa",
 };
 
@@ -105,8 +106,8 @@ function fromTr(t: unknown, d: unknown, l: Locale, inRow = false): unknown {
 // Matnlar sahifalar bo‘yicha bir nechta bo‘limga ajratilgan (admin’da qulay va SQLite jadval cheklovlari uchun).
 export const PARTS: { slug: string; label: string; sections: (keyof typeof uz)[] }[] = [
   { slug: "texts-general", label: "Matnlar: umumiy (menyu, futer, SEO)", sections: ["common", "nav", "footer", "cookies", "units", "notFound", "meta", "search"] },
-  { slug: "texts-home", label: "Matnlar: bosh sahifa va modellar", sections: ["hero", "benefits", "steps", "audience", "agro", "numbers", "faq", "bottomCta", "models", "promo"] },
-  { slug: "texts-pages", label: "Matnlar: shartlar, aloqa, agro", sections: ["conditions", "contact", "agroPages", "privacy", "glossary"] },
+  { slug: "texts-home", label: "Matnlar: bosh sahifa va modellar", sections: ["hero", "benefits", "steps", "audience", "numbers", "faq", "bottomCta", "models", "promo"] },
+  { slug: "texts-pages", label: "Matnlar: shartlar, aloqa, lug‘at", sections: ["conditions", "contact", "privacy", "glossary"] },
   { slug: "texts-company", label: "Matnlar: kompaniya, yangiliklar, vakansiyalar", sections: ["about", "news", "vac", "archive"] },
   { slug: "texts-shareholders", label: "Matnlar: aksiyadorlarga", sections: ["sh"] },
 ];
@@ -149,6 +150,7 @@ export async function seedSiteTexts(payload: Payload): Promise<void> {
       await payload.updateGlobal({ slug: p.slug as TextsSlug, data: data as never, overrideAccess: true, context: { skipSiteTextsSync: true, skipAutoOz: true } });
       payload.logger.info(`${p.label}: matnlar to‘ldirildi (${Object.keys(saved).length ? "avvalgi saqlangan matnlardan" : "koddagi matnlardan"})`);
     }
+    try { await fixRemovedAgroTexts(payload); } catch (e) { payload.logger.error(e, "Sayt matnlari: agro jumlalarini olib tashlash xatosi"); }
     await syncSiteTexts(payload);
   } finally {
     unlock();

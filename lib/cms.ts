@@ -33,7 +33,7 @@ export type Site = {
   };
   promo: { slug: string; title: L10n; enabled: boolean; startDate: string | null; endDate: string | null; downPercent: number; models: string[] } | null;
   analytics: { gtmId: string };
-  photos: { hero: Img; about: Img; og: Img; drive: Img; agro: Record<"tayyor-boglar" | "sugorish-tizimi" | "eksport" | "texnika", Img> };
+  photos: { hero: Img; about: Img; og: Img; drive: Img };
   partners: { title: L10n; speed: "slow" | "medium" | "fast"; items: { logo: string; name: L10n; url: string | null }[] };
   /** Viloyat menejerlari (admin → Viloyat menejerlari) */
   managers: Manager[];
@@ -100,7 +100,6 @@ async function load(): Promise<{ site: Site; models: CarModel[] }> {
     analytics: { gtmId: c.gtmId || "GTM-MKSWHB9" },
     photos: {
       hero: img(ph?.hero), about: img(ph?.about), og: img(ph?.og), drive: img(ph?.driveCar),
-      agro: { "tayyor-boglar": img(ph?.agroGardens), "sugorish-tizimi": img(ph?.agroIrrigation), eksport: img(ph?.agroExport), texnika: img(ph?.agroMachinery) },
     },
     partners: {
       title: l10n(pt?.title),

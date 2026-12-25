@@ -16,12 +16,6 @@ export const SitePhotos: GlobalConfig = {
     photo("driveCar", "Bosh sahifa — yo‘lda yuradigan kichik elektromobil (ixtiyoriy)",
       "Foni shaffof PNG yoki SVG; avtomobil yon tomondan va o‘ngga qarab, rasm chetiga yaqin kesilgan. Bo‘sh bo‘lsa — chizilgan oq avtomobil (faralari kechasi yonadi)."),
     photo("about", "Kompaniya haqida — ofis yoki jamoa fotosi"),
-    { type: "collapsible", label: "Agro sahifalari", fields: [
-      photo("agroGardens", "Tayyor intensiv bog‘lar va uzumzorlar"),
-      photo("agroIrrigation", "Sug‘orish tizimi bilan yer tayyorlash"),
-      photo("agroExport", "Meva-sabzavot eksporti"),
-      photo("agroMachinery", "Qishloq xo‘jaligi texnikasi va ehtiyot qismlar"),
-    ] },
     photo("og", "Ijtimoiy tarmoqlar uchun rasm (ixtiyoriy)", "Bo‘sh bo‘lsa, har bir sahifa uchun brend uslubidagi rasm avtomatik yaratiladi."),
   ],
 };

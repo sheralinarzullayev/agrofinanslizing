@@ -14,7 +14,6 @@ export const PAGE_BLOCKS = [
       ["promo", "Aksiya banneri (faqat faol aksiya bo‘lsa chiqadi)"],
       ["steps", "Qanday ishlaydi"],
       ["audience", "Kimlar uchun"],
-      ["agro", "Bog‘dorchilik va agro xizmatlar"],
       ["numbers", "Raqamlarda kompaniya"],
       ["partners", "Hamkorlar (logotiplar qatori)"],
       ["faq", "Ko‘p beriladigan savollar"],
@@ -40,16 +39,6 @@ export const PAGE_BLOCKS = [
       ["promoModels", "Aksiya modellari"],
       ["promoConditions", "Aksiya shartlari va qanday tasdiqlash kerak"],
       ["promoCta", "Pastki blok: qo‘ng‘iroq va Telegram"],
-    ],
-  },
-  {
-    label: "Agro xizmatlar",
-    blocks: [
-      ["agroCta", "Agro bosh sahifasi: pastki blok “Taklif so‘rash”"],
-      ["agroOffer", "Har bir agro sahifa: kirish matni va “Nimalar taklif qilamiz”"],
-      ["agroGroups", "Har bir agro sahifa: yo‘nalishlar va “Raqamlar va shartlar”"],
-      ["agroOther", "Har bir agro sahifa: “Boshqa agro xizmatlar”"],
-      ["agroPageCta", "Har bir agro sahifa: pastki blok “Taklif so‘rash”"],
     ],
   },
   {

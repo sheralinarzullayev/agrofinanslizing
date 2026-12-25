@@ -7,7 +7,7 @@ const LEGACY_RU: Record<string, string> = {
   "/ru/лизинг/": "/ru/lizing-shartlari/",
   "/ru/о-нас/": "/ru/kompaniya/",
   "/ru/акционерам/": "/ru/aksiyadorlarga/",
-  "/ru/садоводство/": "/ru/agro/",
+  "/ru/садоводство/": "/ru/",
   "/ru/аудиторские-заключения/": "/ru/aksiyadorlarga/audit-xulosalari/",
   "/ru/документация/": "/ru/aksiyadorlarga/hujjatlar/",
   "/ru/финансовые-показатели/": "/ru/aksiyadorlarga/moliyaviy-hisobotlar/",

@@ -18,7 +18,7 @@ export const News: CollectionConfig = {
     { type: "row", fields: [
       { name: "slug", type: "text", label: "URL slug (lotin)", required: true, unique: true, index: true, validate: (v: unknown) => (typeof v === "string" && /^[a-z0-9-]+$/.test(v)) || "Faqat kichik lotin harflar, raqam va chiziqcha" },
       { name: "category", type: "select", label: "Kategoriya", required: true, options: [
-        { label: "Kompaniya", value: "company" }, { label: "Elektromobillar", value: "cars" }, { label: "Aksiyalar", value: "promo" }, { label: "Agro", value: "agro" },
+        { label: "Kompaniya", value: "company" }, { label: "Elektromobillar", value: "cars" }, { label: "Aksiyalar", value: "promo" },
       ] },
       { name: "publishedAt", type: "date", label: "Sana", required: true, admin: { date: { pickerAppearance: "dayOnly", displayFormat: "dd.MM.yyyy" } } },
     ] },

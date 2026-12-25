@@ -26,16 +26,17 @@ const pages = {
   // kompaniya, xizmatlar, elektromobillar
   "/jamiyat-haqida": "/uz/kompaniya/", "/biz-haqimizda": "/uz/kompaniya/",
   "/lizing-hizmatlari": "/uz/lizing-shartlari/",
-  "/bogdorchilik": "/uz/agro/", "/bog": "/uz/agro/",
+  "/bogdorchilik": "/uz/", "/bog": "/uz/",
   "/elektromobillar-byd": "/uz/elektromobillar/", "/elektromobillar-volkswagen": "/uz/elektromobillar/", "/elektromobillar-honda": "/uz/elektromobillar/",
   "/aksiya": "/uz/aksiyalar/",
 };
 
 const redirects = [
   ...Object.entries(pages).map(([source, destination]) => ({ source, destination, statusCode: 301 })),
-  // Shablon (Elementor) portfoliolari — “Поставки” (yetkazib berish) → agro xizmatlar
-  { source: "/portfolios/:slug*", destination: "/uz/agro/", statusCode: 301 },
-  { source: "/portfolio-category/:slug*", destination: "/uz/agro/", statusCode: 301 },
+  // Shablon (Elementor) portfoliolari va olib tashlangan agro bo‘limi → bosh sahifa
+  { source: "/portfolios/:slug*", destination: "/uz/", statusCode: 301 },
+  { source: "/portfolio-category/:slug*", destination: "/uz/", statusCode: 301 },
+  { source: "/:lang(uz|oz|ru|en)/agro/:slug*", destination: "/:lang/", statusCode: 301 },
   { source: "/aksiyadorlarga", destination: "/uz/aksiyadorlarga/", statusCode: 301 },
   { source: "/aksiyadorlarga/:path*", destination: "/uz/aksiyadorlarga/:path*", statusCode: 301 },
   // WordPress sana bo‘yicha postlar (/2022/05/10/...) va arxivlar -> yangiliklar

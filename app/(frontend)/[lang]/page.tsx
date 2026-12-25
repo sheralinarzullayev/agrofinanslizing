@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { og } from "@/lib/og";
 import Link from "next/link";
-import { ArrowRight, Phone, Percent, CalendarRange, FileCheck2, MapPinned, User, Building2, BadgeCheck, Sprout, Droplets, Globe2, Tractor, CarFront } from "lucide-react";
+import { ArrowRight, Phone, Percent, CalendarRange, FileCheck2, MapPinned, User, Building2, BadgeCheck, CarFront } from "lucide-react";
 import { getDict, alternates, type Locale } from "@/lib/i18n";
 import { promoState, publishedModels } from "@/lib/settings";
 import { getData, getContent } from "@/lib/cms";
@@ -44,7 +44,6 @@ export default async function Home({ params }: { params: Promise<{ lang: Locale 
   const benefitIcons = [Percent, CalendarRange, FileCheck2, MapPinned];
   const audienceIcons = [User, Building2, BadgeCheck];
   const audienceHrefs = [href(lang, "conditions", "#jismoniy"), href(lang, "conditions", "#yuridik"), href(lang, "promo")];
-  const agroIcons = [Sprout, Droplets, Globe2, Tractor];
   const unconfirmedTerms = !L.termConfirmed || !L.downConfirmed;
 
   return (
@@ -181,43 +180,15 @@ export default async function Home({ params }: { params: Promise<{ lang: Locale 
         </>
       )}
 
-      {/* 8. Agro */}
-      {show.agro && (
-        <>
-          <section className="section" aria-labelledby="agro-h">
-            <div className="container-x">
-              <div className="rounded-[28px] bg-brand-50 p-6 md:p-10">
-                <h2 id="agro-h" className="h2">{d.agro.title}</h2>
-                <p className="mt-2 max-w-2xl text-ink-2">{d.agro.lead}</p>
-                <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                  {d.agro.items.map((a, i) => {
-                    const Icon = agroIcons[i];
-                    return (
-                      <li key={a.t} className="rounded-2xl bg-surface p-5">
-                        <Icon className="h-7 w-7 text-brand" aria-hidden="true" />
-                        <h3 className="mt-3 font-extrabold">{a.t}</h3>
-                        <p className="mt-1 text-[15px] leading-relaxed text-ink-2">{a.d}</p>
-                      </li>
-                    );
-                  })}
-                </ul>
-                <Link href={isReady("agro") ? href(lang, "agro") : href(lang, "contact")} className="btn btn-brand mt-8">{d.agro.cta}</Link>
-              </div>
-            </div>
-          </section>
-        </>
-      )}
-
       {/* 9. Raqamlarda (bozordagi yillar — har yili o‘zi yangilanadi) */}
       {show.numbers && (
         <>
           <section className="section !pt-0" aria-labelledby="num-h">
             <div className="container-x">
               <h2 id="num-h" className="h2 mb-8">{d.numbers.title}</h2>
-              <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              <dl className="grid gap-4 sm:grid-cols-3">
                 <div className="card flex flex-col p-6"><dt className="text-ink-2">{plural(d.numbers.years, yearsOn, lang)}</dt><dd className="order-first text-5xl font-extrabold text-brand"><CountUp to={yearsOn} /></dd></div>
                 <div className="card flex flex-col p-6"><dt className="text-ink-2">{d.numbers.sinceText}</dt><dd className="order-first text-5xl font-extrabold text-brand">{/^\d+$/.test(d.numbers.since) ? <CountUp from={Number(d.numbers.since) - 40} to={Number(d.numbers.since)} /> : d.numbers.since}</dd></div>
-                <div className="card flex flex-col p-6"><dt className="text-ink-2">{d.numbers.directionsText}</dt><dd className="order-first text-5xl font-extrabold text-brand">{/^\d+$/.test(d.numbers.directions) ? <CountUp to={Number(d.numbers.directions)} /> : d.numbers.directions}</dd></div>
                 <div className="card flex items-center p-6 text-sm"><dt className="sr-only">{d.numbers.title}</dt><dd><Rich text={d.numbers.todo} /></dd></div>
               </dl>
             </div>

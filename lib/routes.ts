@@ -8,7 +8,6 @@ export const pages = {
   conditions: { path: "/lizing-shartlari/", ready: true },
   promo: { path: "/aksiyalar/", ready: true },
   archive: { path: "/aksiyalar/arxiv/", ready: true },
-  agro: { path: "/agro/", ready: true },
   about: { path: "/kompaniya/", ready: true },
   news: { path: "/yangiliklar/", ready: true },
   vacancies: { path: "/vakansiyalar/", ready: true },

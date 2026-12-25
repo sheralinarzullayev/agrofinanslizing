@@ -69,7 +69,7 @@ export default async function LangLayout({ children, params }: { children: React
     { key: "cars", label: d.nav.cars },
     { key: "conditions", label: d.nav.conditions },
     { key: "promo", label: d.nav.promo },
-    { key: "agro", label: d.nav.agro },
+    { key: "shareholders", label: d.common.shareholders },
   ];
   const companyKids = ([["about", d.nav.about], ["news", d.nav.news], ["vacancies", d.nav.vacancies], ["contact", d.nav.contact]] as [PageKey, string][])
     .filter(([k]) => isReady(k))
@@ -78,7 +78,7 @@ export default async function LangLayout({ children, params }: { children: React
     ...navKeys.filter((n) => isReady(n.key)).map((n) => ({ label: n.label, href: href(lang, n.key) })),
     { label: d.nav.company, href: `/${lang}/#company`, children: companyKids },
   ];
-  const footerNav = (["cars", "conditions", "promo", "agro", "about", "news", "vacancies", "contact"] as PageKey[])
+  const footerNav = (["cars", "conditions", "promo", "about", "news", "vacancies", "contact"] as PageKey[])
     .filter(isReady)
     .map((k) => ({ href: href(lang, k), label: d.nav[k as keyof typeof d.nav] }));
   const address = loc(c.address, lang);
@@ -121,9 +121,6 @@ export default async function LangLayout({ children, params }: { children: React
               )}
             </div>
             <div className="flex items-center gap-1.5 sm:gap-3">
-              {isReady("shareholders") && (
-                <Link href={href(lang, "shareholders")} className="hidden font-semibold hover:text-accent md:inline">{d.common.shareholders}</Link>
-              )}
               <LangSwitcher current={lang} langs={langs} label={d.common.language} />
               <A11yPanel lang={lang} />
               <ThemeToggle lang={lang} />

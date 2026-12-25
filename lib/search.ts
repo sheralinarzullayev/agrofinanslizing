@@ -5,7 +5,6 @@ import type { Dict, Locale } from "@/lib/i18n";
 import { loc, publishedModels } from "@/lib/settings";
 import { docView } from "@/lib/sh";
 import { href, modelHref } from "@/lib/routes";
-import { AGRO_SLUGS } from "@/lib/content-meta";
 import { SECTION_SLUGS } from "@/lib/sh-meta";
 import { latinToCyrillic } from "@/cms/tr";
 
@@ -39,8 +38,6 @@ export async function search(q: string, l: Locale, d: Dict, limit = 30): Promise
     { title: d.nav.cars, href: href(l, "cars") },
     { title: d.conditions.h1, text: [d.conditions.whatTitle, d.conditions.installmentTitle, d.conditions.earlyTitle, d.conditions.tableTitle, d.conditions.individualTitle, d.conditions.legalTitle, d.conditions.stagesTitle, d.conditions.contractTitle].join(" · "), href: href(l, "conditions") },
     { title: d.nav.promo, href: href(l, "promo") },
-    { title: d.nav.agro, text: d.agro.title, href: href(l, "agro") },
-    ...AGRO_SLUGS.map((s) => ({ title: d.agroPages.pages[s].t, text: d.agroPages.pages[s].lead, href: `/${l}/agro/${s}/` })),
     { title: d.nav.about, text: [d.about.timelineTitle, d.about.activitiesTitle, d.about.requisitesTitle].join(" · "), href: href(l, "about") },
     { title: d.nav.news, href: href(l, "news") },
     { title: d.nav.vacancies, href: href(l, "vacancies") },

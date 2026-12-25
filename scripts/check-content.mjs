@@ -51,11 +51,6 @@ for (const l of L) for (const [k, v] of Object.entries(D[l].meta)) {
 }
 // aksiyadorlar bo‘limlari tavsifi (meta description sifatida ishlatiladi)
 for (const l of L) for (const [k, x] of Object.entries(D[l].sh.sections)) if (x.d.length > 155) err(`${l}.sh.sections.${k}.d: description ${x.d.length} > 155`);
-// agro sahifalari: seo title va lead (description)
-for (const l of L) for (const [k, x] of Object.entries(D[l].agroPages.pages)) {
-  if (x.seo.length > 60) err(`${l}.agroPages.${k}.seo: title ${x.seo.length} > 60`);
-  if (x.lead.length > 155) err(`${l}.agroPages.${k}.lead: description ${x.lead.length} > 155`);
-}
 // noyob title
 for (const l of L) { const t = Object.entries(D[l].meta).filter(([k]) => k.endsWith("Title")).map(([, v]) => v); if (new Set(t).size !== t.length) err(`${l}: takroriy title`); }
 

@@ -42,7 +42,7 @@ BASE=http://localhost:3000 npm run a11y   # axe-core WCAG 2.1 AA, sitemap’dagi
 - **Ochiq ro‘yxatdan o‘tish yo‘q**: xodim hisobini faqat administrator yaratadi. Rollar: `admin` (hammasi), `editor` (kontent).
 - **2FA majburiy**: birinchi kirishda Google Authenticator / Microsoft Authenticator’da QR kod skanerlanadi.
 - 5 ta noto‘g‘ri urinishdan keyin hisob vaqtincha bloklanadi.
-- Tahrirlanadi: modellar (narx, xususiyat, fotogalereya, ko‘rinish), aksiyalar (sanalar, modellar), lizing shartlari (tasdiq belgilari, sug‘urta, muddatidan oldin to‘lash), kompaniya rekvizitlari va aloqa, yangiliklar, vakansiyalar, hujjatlar (PDF), aksiyadorlar bo‘limlari, saytdagi fotolar (hero, kompaniya, agro, OG).
+- Tahrirlanadi: modellar (narx, xususiyat, fotogalereya, ko‘rinish), aksiyalar (sanalar, modellar), lizing shartlari (tasdiq belgilari, sug‘urta, muddatidan oldin to‘lash), kompaniya rekvizitlari va aloqa, yangiliklar, vakansiyalar, hujjatlar (PDF), aksiyadorlar bo‘limlari, saytdagi fotolar (hero, kompaniya, OG).
 - Saqlangandan keyin sayt avtomatik yangilanadi (keshi tozalanadi).
 - **openinfo.uz’dan avtomatik**: choraklik/yillik hisobotlar (PDF) va muhim faktlar server ishga tushgandan 1 daqiqa o‘tib va har 6 soatda olinadi (`cms/openinfo.ts`; qo‘lda: `npm run openinfo-sync`; o‘chirish: `OPENINFO_SYNC=off`). Faktlar — 4 tilda nomi va openinfo.uz’dagi rasmiy sahifaga havola; hisobotlar — “Hujjat fayllari”ga saqlanadi. Eski qo‘lda yuklangan hisobot/faktlar yashirilgan (“Saytda ko‘rsatilmasin”), o‘chirilmagan.
 - **Qidiruv**: header’dagi lupa → `/{til}/qidiruv/?q=…` — sahifalar, elektromobillar, yangiliklar va aksiyadorlar hujjatlari bo‘yicha (`lib/search.ts`).
@@ -53,7 +53,7 @@ BASE=http://localhost:3000 npm run a11y   # axe-core WCAG 2.1 AA, sitemap’dagi
 - **Sayt holati**: admin → Sozlamalar → “Sayt holati” — saytdagi barcha [TO‘LDIRING]/[TASDIQLANG]/[FOTO YUKLANG] belgilari ro‘yxati, har biri qayerda tuzatilishi bilan (`cms/todo-scan.ts`); zaxira nusxalar ro‘yxati va “Hozir nusxa olish” tugmasi.
 - **Viloyat menejerlari**: admin → Kontent → “Viloyat menejerlari” → Aloqa sahifasida O‘zbekiston xaritasi (14 hudud; chegaralar Natural Earth, public domain — `lib/uz-regions.ts`). Ro‘yxat bo‘sh bo‘lsa — [TO‘LDIRING] eslatmasi.
 - **Galereya**: model rasmlari bosilganda to‘liq ekranli ko‘rgich (strelkalar, klaviatura, telefonda surish, Esc).
-- **Lizing atamalari lug‘ati**: `/{til}/lugat/` (futerda havola), matnlar — admin → Sayt matnlari → “Matnlar: shartlar, aloqa, agro” → “Lug‘at” (atama qo‘shish/o‘chirish mumkin). DefinedTermSet JSON-LD, qidiruvga kiritilgan.
+- **Lizing atamalari lug‘ati**: `/{til}/lugat/` (futerda havola), matnlar — admin → Sayt matnlari → “Matnlar: shartlar, aloqa, lug‘at” → “Lug‘at” (atama qo‘shish/o‘chirish mumkin). DefinedTermSet JSON-LD, qidiruvga kiritilgan.
 - **Chop etish / PDF**: model sahifasidagi tugma — faqat rasm, xususiyatlar, aloqa va sahifaga QR-kod (`@media print`, app/globals.css).
 - **PWA**: telefon ekraniga o‘rnatish (`/manifest.webmanifest?lang=..`), internet yo‘q bo‘lsa — `/offline.html` (service worker `public/sw.js`; sahifalar keshlanmaydi, /admin va /api ga aralashmaydi).
 - **O‘zgarishlar jurnali**: admin → Tizim → “O‘zgarishlar jurnali” — kim, qachon, nimani o‘zgartirgani (avval → keyin) va tizimga kirishlar (`cms/audit.ts`). Faqat administratorlar ko‘radi, o‘zgartirib/o‘chirib bo‘lmaydi, 1 yil saqlanadi.
@@ -79,7 +79,7 @@ BASE=http://localhost:3000 npm run a11y   # axe-core WCAG 2.1 AA, sitemap’dagi
 - **Maxsus imkoniyatlar**: yuqori qatordagi belgi — matn o‘lchami, yuqori kontrast, havolalar tagiga chizish, animatsiyani to‘xtatish (`components/A11yPanel.tsx`).
 - **Hozir ochiq / yopiq**: admin → Kompaniya va aloqa → “Ish jadvali”; Aloqa sahifasida belgi, futerda jadval, JSON-LD’da openingHours.
 - **Kontakt QR-kodi**: Aloqa sahifasida vCard QR-kodi va `/kontakt.vcf`.
-- **Sahifa bloklari**: admin → Kontent → “Sahifa bloklari”: bosh sahifa, lizing shartlari, aksiyalar, agro, kompaniya, aloqa, elektromobil va yangilik sahifalaridagi bloklarni ko‘rsatish/yashirish (har sahifa alohida tab; `cms/globals/HomeBlocks.ts`). Sarlavhalar va asosiy ro‘yxatlar har doim ko‘rinadi.
+- **Sahifa bloklari**: admin → Kontent → “Sahifa bloklari”: bosh sahifa, lizing shartlari, aksiyalar, kompaniya, aloqa, elektromobil va yangilik sahifalaridagi bloklarni ko‘rsatish/yashirish (har sahifa alohida tab; `cms/globals/HomeBlocks.ts`). Sarlavhalar va asosiy ro‘yxatlar har doim ko‘rinadi.
 - **Bezaklar**: admin → Kontent → “Bezaklar”: sahifalar orasida o‘tishda yuqoridagi yuklanish chizig‘i (`components/TopProgress.tsx`, standart yoqilgan) va qor — yoqish/o‘chirish, miqdori (kam/o‘rtacha/ko‘p) va ixtiyoriy avtomatik o‘chish sanasi (`components/Snow.tsx`, canvas; “harakatni kamaytirish” sozlamasida va yashirin tabda chizilmaydi).
 - **Yangi alifbo (O‘Z)**: admin → Sozlamalar → “Yangi alifbo”: yoqilganda (ixtiyoriy sanadan boshlab, masalan 22.04.2027) O‘Z versiyadagi barcha matnlar chiqarishda yangi lotin alifbosiga o‘giriladi — o‘→ö, g‘→ğ, sh→ş, ch→ç (`lib/abc.ts`; sozlama `data/alphabet.json`ga ham yoziladi — `lib/alphabet.ts`). Admin’da va kodda matnlar eski alifboda qoladi; brendlar, havolalar, email va URL’lar o‘zgarmaydi.
 - `content/settings.json` va `content/models.ts` — faqat boshlang‘ich (seed) ma’lumot; ishga tushgandan keyin hammasi admin paneldan.

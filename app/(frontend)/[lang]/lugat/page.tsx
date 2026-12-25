@@ -7,7 +7,7 @@ import { PageHead } from "@/components/PageHead";
 import { Rich } from "@/components/Rich";
 import { ContactCta } from "@/components/ContactCta";
 
-// Lizing atamalari lug‘ati: matnlar — admin → Sayt matnlari → “Matnlar: shartlar, aloqa, agro” → “Lug‘at”.
+// Lizing atamalari lug‘ati: matnlar — admin → Sayt matnlari → “Matnlar: shartlar, aloqa, lug‘at” → “Lug‘at”.
 export async function generateMetadata({ params }: { params: Promise<{ lang: Locale }> }): Promise<Metadata> {
   const { lang } = await params;
   const d = getDict(lang);
