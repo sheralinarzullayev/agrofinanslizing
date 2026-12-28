@@ -306,3 +306,75 @@ export function scheduleOpeninfoSync(payload: Payload) {
   setTimeout(run, 60_000).unref();
   setInterval(run, 6 * 60 * 60 * 1000).unref();
 }
+
+/* ---------- Admin: openinfo.uz va sayt hujjatlarini solishtirish ---------- */
+
+export type CmpItem = { key?: string; id?: string; title: string; date: string; section?: string; url?: string; note?: string };
+export type CompareResult = {
+  checkedAt: string;
+  counts: { openinfo: number; site: number; siteOpeninfo: number; manual: number; hidden: number };
+  /** openinfo.uz’da bor, saytda yo‘q */
+  missing: CmpItem[];
+  /** openinfo.uz’dan olingan, lekin saytda yashirilgan */
+  hidden: CmpItem[];
+  /** openinfo.uz’dan olingan, endi u yerda topilmadi (o‘chirilgan bo‘lishi mumkin) */
+  gone: CmpItem[];
+  /** qo‘lda yuklangan: openinfo.uz’da o‘xshashi bor (takror bo‘lishi mumkin) yoki yo‘q (faqat saytda) */
+  manual: (CmpItem & { match: CmpItem | null })[];
+};
+
+/** openinfo.uz’dagi barcha yozuvlarni sayt hujjatlari bilan solishtiradi (hech narsa yozmaydi) */
+export async function compareOpeninfo(payload: Payload): Promise<CompareResult> {
+  const [facts, anns, reports, site] = await Promise.all([
+    all<Fact>("/api/v2/disclosure/facts/").then((x) => x.filter((f) => f.organization === OPENINFO_ORG_ID)),
+    all<Announcement>("/api/v2/announcement/main/").then((x) => x.filter((a) => (typeof a.organization === "object" ? a.organization?.id : a.organization) === OPENINFO_ORG_ID)),
+    all<Report>("/api/v2/reports/main/").then((x) => x.filter((r) => isOurs(r.organization_name) && r.properties?.report_type)),
+    payload.find({ collection: "documents", depth: 0, limit: 10_000, pagination: false, sort: "-publishedAt", overrideAccess: true }),
+  ]);
+  type OI = CmpItem & { key: string; year?: number; period?: string };
+  const oi: OI[] = [];
+  for (const f of facts) {
+    const meta = FACTS[f.fact_number];
+    oi.push({
+      key: `fact:${f.fact_number}:${f.object_id}`, title: meta?.uz ?? `Muhim fakt №${f.fact_number}${f.fact_title ? ` — ${f.fact_title}` : ""}`,
+      date: day(f.pub_date), section: meta?.section ?? "muhim-faktlar", url: `${BASE}/uz/facts/${f.fact_number}/${f.object_id}`,
+    });
+  }
+  for (const a of anns) {
+    const m = announcementMeta(a);
+    oi.push({ key: `announce:${a.id}`, title: m.uz, date: day(a.pub_date), section: m.section, url: `${BASE}/uz/announce/${a.id}` });
+  }
+  const per = periods(reports);
+  for (const r of reports) {
+    const p = per.get(r.id);
+    oi.push({
+      key: `report:${r.report_type}:${r.id}`, title: p ? reportTitle(r, p.year, p.period).uz : `Hisobot (${r.report_type}), ${day(r.pub_date)}`,
+      date: day(r.pub_date), section: "moliyaviy-hisobotlar", url: r.pdf_url || `${BASE}/ru/reports/to_pdf${r.id}/`,
+      year: p?.year, period: p?.period, note: p ? undefined : "Hisobot davri aniqlanmadi — avtomatik qo‘shilmaydi, kerak bo‘lsa qo‘lda yuklang",
+    });
+  }
+  const docs = site.docs as any[];
+  const title = (d: any) => d.titleAdmin || d.title?.uz || "—";
+  const item = (d: any): CmpItem => ({ id: String(d.id), title: title(d), date: day(String(d.publishedAt ?? "")), section: d.section });
+  const byKey = new Map(docs.filter((d) => d.openinfoKey).map((d) => [d.openinfoKey as string, d]));
+  const oiKeys = new Set(oi.map((x) => x.key));
+  const missing = oi.filter((x) => !byKey.has(x.key)).map(({ year: _y, period: _p, ...x }) => ({ ...x, note: x.note ?? "Keyingi sinxronlashda (har 6 soatda) qo‘shiladi — yoki “Hozir sinxronlash”ni bosing" }));
+  const hidden = docs.filter((d) => d.openinfoKey && d.hidden && oiKeys.has(d.openinfoKey)).map(item);
+  const gone = docs.filter((d) => d.source === "openinfo" && d.openinfoKey && !oiKeys.has(d.openinfoKey)).map(item);
+  const manual = docs
+    .filter((d) => d.source !== "openinfo")
+    .map((d) => {
+      const date = day(String(d.publishedAt ?? ""));
+      const m = oi.find((x) =>
+        d.docType === "annual" || d.docType === "quarterly"
+          ? x.year === d.year && x.period === (d.period || (d.docType === "annual" ? "year" : undefined))
+          : x.section === d.section && x.date === date,
+      );
+      return { ...item(d), note: d.hidden ? "saytda yashirilgan" : undefined, match: m ? { key: m.key, title: m.title, date: m.date, url: m.url } : null };
+    });
+  return {
+    checkedAt: new Date().toISOString(),
+    counts: { openinfo: oi.length, site: docs.length, siteOpeninfo: docs.filter((d) => d.source === "openinfo").length, manual: manual.length, hidden: docs.filter((d) => d.hidden).length },
+    missing, hidden, gone, manual,
+  };
+}

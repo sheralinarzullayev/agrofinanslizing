@@ -15,6 +15,7 @@ export const Documents: CollectionConfig = {
       TR_DESCRIPTION,
     group: "Ochiq ma’lumotlar",
     defaultColumns: ["titleAdmin", "section", "docType", "year", "publishedAt", "source", "hidden"],
+    components: { beforeList: ["/cms/components/OpeninfoCompare#OpeninfoCompare"] },
   },
   defaultSort: "-publishedAt",
   access: { read: () => true },

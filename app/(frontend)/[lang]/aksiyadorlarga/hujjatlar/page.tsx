@@ -7,6 +7,8 @@ import { DOC_TYPES, SECTION_SLUGS } from "@/lib/sh-meta";
 import { PageHead } from "@/components/PageHead";
 import { ShShell } from "@/components/sh/ShNav";
 import { DocLibrary } from "@/components/sh/DocLibrary";
+import { YearArchive } from "@/components/sh/YearArchive";
+import { archiveYears } from "@/lib/sh-archive";
 
 export const dynamic = "force-dynamic"; // ma’lumot har so‘rovda (jarayonlararo kesh: lib/cms-version.ts)
 
@@ -32,6 +34,7 @@ export default async function ShLibraryPage({ params }: { params: Promise<{ lang
           sections={SECTION_SLUGS.map((s) => ({ value: s, label: t.sections[s].t }))}
           t={{ search: t.search, year: t.year, type: t.type, section: t.section, all: t.all, reset: t.reset, found: t.found, none: t.none, download: t.download, published: t.published }}
         />
+        <YearArchive years={archiveYears(docs)} lang={lang} d={d} />
       </ShShell>
     </>
   );

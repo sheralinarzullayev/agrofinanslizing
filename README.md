@@ -69,6 +69,8 @@ BASE=http://localhost:3000 npm run a11y   # axe-core WCAG 2.1 AA, sitemap’dagi
 - **Logotip syurprizi**: logotip 3 s ichida 5 marta bosilsa — “Bip-bip!” (`components/LogoEgg.tsx`).
 - **Boshlang‘ich to‘lov foizi va muddat**: Sozlamalar → Lizing shartlari → “Boshlang‘ich to‘lov, % dan”, “Muddat: eng kami / eng ko‘pi, oy”; tegishli matnlardagi sonlar shu qiymatlarga almashtiriladi, yillar = eng ko‘p oy / 12 (`applySiteVars`, `data/site-vars.json`).
 - **Telefon va email matnlarda**: Kompaniya va aloqa → telefon (ko‘rinishi) va email; matnlardagi “+998 78 113 43 49” va “email: [TO‘LDIRING]” avtomatik almashtiriladi; xato sahifasi telefonni sahifa havolasidan oladi.
+- **Yillik ZIP arxiv**: `/{til}/aksiyadorlarga/hujjatlar/` pastida — har yil uchun bitta ZIP (`/{til}/aksiyadorlarga/hujjatlar/arxiv/2024.zip`): PDF fayllar bo‘lim papkalarida + barcha hujjatlar ro‘yxati (HTML, openinfo.uz havolalari bilan). `lib/zip.ts`, `lib/sh-archive.ts`.
+- **openinfo.uz bilan solishtirish**: admin → Ochiq ma’lumotlar → Aksiyadorlar hujjatlari (ro‘yxat tepasida) → “Tekshirish”: openinfo.uz’da bor/saytda yo‘q, yashirilgan, openinfo.uz’da topilmagan, qo‘lda yuklanganlardan takror bo‘lishi mumkinlari; “Hozir sinxronlash” tugmasi. `compareOpeninfo` (cms/openinfo.ts), `/api/openinfo/compare`, `/api/openinfo/sync`.
 - **Sahifalar orasida silliq o‘tish**: React `ViewTransition` — model kartochkasidagi rasm model sahifasiga “uchib” o‘tadi.
 - **Bloklarning ohista paydo bo‘lishi**: CSS scroll-driven animation (`globals.css`, `afl-reveal`).
 - **Navro‘z / Mustaqillik bezagi**: gul barglari va bayroq ranglaridagi konfetti (`components/Snow.tsx`, `kind`); Bezaklar → “Bayram bezagi”.

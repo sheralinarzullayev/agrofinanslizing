@@ -27,6 +27,7 @@ import * as migration_20261225_095128_drive_car_photo from './20261225_095128_dr
 import * as migration_20261225_102015_down_percent from './20261225_102015_down_percent';
 import * as migration_20261225_102453_lease_term from './20261225_102453_lease_term';
 import * as migration_20261225_104335_remove_agro from './20261225_104335_remove_agro';
+import * as migration_20261228_143909_sh_zip_archive from './20261228_143909_sh_zip_archive';
 
 export const migrations = [
   {
@@ -172,6 +173,11 @@ export const migrations = [
   {
     up: migration_20261225_104335_remove_agro.up,
     down: migration_20261225_104335_remove_agro.down,
-    name: '20261225_104335_remove_agro'
+    name: '20261225_104335_remove_agro',
+  },
+  {
+    up: migration_20261228_143909_sh_zip_archive.up,
+    down: migration_20261228_143909_sh_zip_archive.down,
+    name: '20261228_143909_sh_zip_archive'
   },
 ];
