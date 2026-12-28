@@ -10,7 +10,13 @@ export type DocView = {
   docType: string; typeLabel: string; year: number; periodLabel: string | null; date: string; sizeLabel: string | null;
   /** Tashqi sahifa (openinfo.uz) — PDF o‘rniga shu havola ochiladi */
   external: { url: string; label: string } | null;
+  /** Oxirgi 30 kunda e’lon qilingan bo‘lsa — “Yangi” belgisi matni */
+  newLabel: string | null;
 };
+
+/** Hujjat “yangi” hisoblanadigan muddat (kun) */
+export const NEW_DAYS = 30;
+export const isRecent = (iso: string, now = Date.now()) => !!iso && now - Date.parse(`${iso}T00:00:00Z`) < NEW_DAYS * 86_400_000;
 
 // openinfo.uz tillari: uz, ru, en (kirill o‘zbekcha yo‘q — uz)
 const OI_LANG: Record<Locale, string> = { uz: "uz", oz: "uz", ru: "ru", en: "en" };
@@ -32,5 +38,6 @@ export function docView(doc: ShDoc, l: Locale, d: Dict): DocView {
     year: doc.year, periodLabel: doc.period ? (d.sh.periods as Record<string, string>)[doc.period] ?? null : null,
     date: ddmmyyyy(doc.publishedAt), sizeLabel: size(doc.size, d),
     external: doc.external ? externalOf(doc.external, l) : null,
+    newLabel: isRecent(doc.publishedAt) ? d.sh.whatsNew.badge : null,
   };
 }

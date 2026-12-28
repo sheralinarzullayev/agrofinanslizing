@@ -185,3 +185,21 @@ export async function fixRemovedAgroTexts(payload: Payload): Promise<void> {
     return ch
   })
 }
+
+/** Hujjatlar kutubxonasi qidiruvi endi PDF ichidan ham qidiradi (2026-12): standart yozuv yangilanadi, qo‘lda tahrirlangani qolmaydi. */
+export async function fixDocSearchLabel(payload: Payload): Promise<void> {
+  const T: Record<string, [string, string]> = {
+    uz: ["Hujjat nomi bo‘yicha qidirish", "Hujjat nomi yoki PDF ichidagi matn bo‘yicha qidirish"],
+    oz: ["Ҳужжат номи бўйича қидириш", "Ҳужжат номи ёки PDF ичидаги матн бўйича қидириш"],
+    ru: ["Поиск по названию документа", "Поиск по названию или тексту внутри PDF"],
+    en: ["Search by document title", "Search by title or text inside PDFs"],
+  }
+  const g = (await payload.findGlobal({ slug: "texts-shareholders" as never, depth: 0, overrideAccess: true })) as Record<string, any>
+  const s = g?.sh?.search as Record<string, string | null> | undefined
+  if (!s) return
+  let ch = false
+  for (const [l, [a, b]] of Object.entries(T)) if (s[l] === a) { s[l] = b; ch = true }
+  if (!ch) return
+  const { id: _id, createdAt: _c, updatedAt: _u, globalType: _t, ...data } = g
+  await payload.updateGlobal({ slug: "texts-shareholders" as never, data: data as never, overrideAccess: true, context: { skipAutoOz: true, skipSiteTextsSync: true } })
+}

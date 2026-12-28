@@ -182,3 +182,41 @@ export function BackupsPanel() {
     </div>
   );
 }
+
+/** Rasmlar tekshiruvi: past sifat, tavsifsiz yoki tavsifi fayl nomidan olingan, og‘ir rasmlar (cms/media-check.ts) */
+export function ImagesPanel() {
+  const [busy, setBusy] = useState(false);
+  const [res, setRes] = useState<{ total: number; items: { id: string; filename: string; issues: string[] }[] } | null>(null);
+  const [err, setErr] = useState<string | null>(null);
+  const run = async () => {
+    setBusy(true); setErr(null);
+    try {
+      const r = await fetch("/api/site-health/images", { credentials: "include" });
+      if (!r.ok) throw new Error(`${r.status} ${await r.text()}`);
+      setRes(await r.json());
+    } catch (e) { setErr((e as Error).message); } finally { setBusy(false); }
+  };
+  return (
+    <div style={box}>
+      <h3 style={{ margin: "0 0 6px" }}>Rasmlar tekshiruvi</h3>
+      <p style={muted}>Barcha yuklangan rasmlar tekshiriladi: past sifat (kengligi 800 px dan kichik), tavsif (alt-matn) yo‘q yoki fayl nomidan avtomatik olingan, 1 MB dan og‘ir. Juda katta rasmlar yuklashda o‘zi kichraytiriladi (2560 px gacha).</p>
+      <div style={{ margin: "12px 0" }}><button type="button" style={btn} onClick={run} disabled={busy}>{busy ? "Tekshirilmoqda…" : "Rasmlarni tekshirish"}</button></div>
+      {err && <p style={{ color: "var(--theme-error-500)" }}>Xato: {err}</p>}
+      {res && (res.items.length === 0
+        ? <p style={{ color: "var(--theme-success-500)", fontWeight: 600 }}>✓ {res.total} ta rasmning hammasi joyida.</p>
+        : (
+          <>
+            <p style={{ fontWeight: 600 }}>{res.total} ta rasmdan {res.items.length} tasida ogohlantirish bor:</p>
+            <ul style={{ margin: 0, paddingLeft: 18, fontSize: 14 }}>
+              {res.items.map((x) => (
+                <li key={x.id} style={{ margin: "6px 0" }}>
+                  <a href={`/admin/collections/media/${x.id}`}>{x.filename}</a>
+                  <ul style={{ margin: "2px 0 0", paddingLeft: 18, color: "var(--theme-elevation-600)" }}>{x.issues.map((t) => <li key={t}>{t}</li>)}</ul>
+                </li>
+              ))}
+            </ul>
+          </>
+        ))}
+    </div>
+  );
+}

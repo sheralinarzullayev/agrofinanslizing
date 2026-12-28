@@ -30,6 +30,8 @@ import { PwaRegister } from "@/components/PwaRegister";
 import { ViewTransition } from "react";
 import { themeScript } from "@/lib/sun";
 import { CardTilt } from "@/components/CardTilt";
+import { currentYear } from "@/lib/year-results";
+import { ClosedCallNotice } from "@/components/ClosedCallNotice";
 import { LogoEgg } from "@/components/LogoEgg";
 import { newAbcOn } from "@/lib/alphabet";
 import { toNewAbc } from "@/lib/abc";
@@ -107,10 +109,10 @@ export default async function LangLayout({ children, params }: { children: React
 
         {hol && <HolidayBanner kind={hol.kind} id={hol.id} text={d.common.holiday[hol.kind]} closeLabel={d.common.holiday.close} />}
         <div className="bg-night text-white">
-          <div className="container-x flex h-10 items-center justify-between gap-3 text-[13px]">
+          <div className="container-x flex h-10 items-center justify-between gap-2 text-[13px] max-[389px]:!px-3">
             <div className="flex items-center gap-4">
-              <TrackLink event="phone_click" params={{ place: "topbar" }} href={`tel:${c.phone}`} className="inline-flex items-center gap-1.5 whitespace-nowrap font-bold hover:text-accent">
-                <Phone className="h-3.5 w-3.5" aria-hidden="true" /> {c.phoneDisplay}
+              <TrackLink event="phone_click" params={{ place: "topbar" }} href={`tel:${c.phone}`} className="inline-flex items-center gap-1.5 whitespace-nowrap font-bold hover:text-accent max-[359px]:hidden">
+                <Phone className="h-3.5 w-3.5 max-[389px]:hidden" aria-hidden="true" /> {c.phoneDisplay}
               </TrackLink>
               {c.telegramUrl ? (
                 <TrackLink event="telegram_click" params={{ place: "topbar" }} href={c.telegramUrl} target="_blank" rel="noopener" className="hidden items-center gap-1.5 hover:text-accent sm:inline-flex">
@@ -120,7 +122,7 @@ export default async function LangLayout({ children, params }: { children: React
                 <span className="hidden sm:inline"><Todo>TO‘LDIRING: Telegram</Todo></span>
               )}
             </div>
-            <div className="flex items-center gap-1.5 sm:gap-3">
+            <div className="flex items-center gap-1 sm:gap-3">
               <LangSwitcher current={lang} langs={langs} label={d.common.language} />
               <A11yPanel lang={lang} />
               <ThemeToggle lang={lang} />
@@ -168,6 +170,7 @@ export default async function LangLayout({ children, params }: { children: React
             <div className="container-x flex flex-col gap-2 py-5 text-sm text-white/65 md:flex-row md:items-center md:justify-between">
               <p>© 2006–{new Date().getFullYear()} {d.footer.rights}</p>
               <div className="flex flex-wrap gap-x-5 gap-y-2">
+                <Link href={href(lang, "results")} className="hover:text-accent">{d.meta.resultsTitle.replace("{year}", String(currentYear())).split(" — ")[0]}</Link>
                 <Link href={href(lang, "glossary")} className="hover:text-accent">{d.glossary.title}</Link>
                 <Link href={href(lang, "privacy")} className="hover:text-accent">{d.footer.privacy}</Link>
               </div>
@@ -182,6 +185,7 @@ export default async function LangLayout({ children, params }: { children: React
         <PwaRegister lang={lang} />
         {site.blocks.cardTilt && <CardTilt />}
         <LogoEgg />
+        {c.schedule && c.closedNotice && <ClosedCallNotice s={c.schedule} sched={d.contact.sched} phone={c.phone} telegramUrl={c.telegramUrl} t={d.common.closedNotice} />}
         <MobileBar phone={c.phone} telegramUrl={c.telegramUrl} labels={{ call: d.common.call, telegram: d.common.telegram }} />
         <CookieConsent gtmId={site.analytics.gtmId} text={d.cookies.text} accept={d.cookies.accept} decline={d.cookies.decline} privacyHref={href(lang, "privacy")} privacyLabel={d.footer.privacy} />
 

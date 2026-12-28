@@ -32,7 +32,8 @@ export default async function ShLibraryPage({ params }: { params: Promise<{ lang
           docs={docs.map((x) => docView(x, lang, d))}
           types={DOC_TYPES.map(([v]) => ({ value: v, label: t.types[v] }))}
           sections={SECTION_SLUGS.map((s) => ({ value: s, label: t.sections[s].t }))}
-          t={{ search: t.search, year: t.year, type: t.type, section: t.section, all: t.all, reset: t.reset, found: t.found, none: t.none, download: t.download, published: t.published }}
+          textSearchUrl={`/${lang}/aksiyadorlarga/hujjatlar/qidiruv.json`}
+          t={{ inPdf: t.inPdf, search: t.search, year: t.year, type: t.type, section: t.section, all: t.all, reset: t.reset, found: t.found, none: t.none, download: t.download, published: t.published }}
         />
         <YearArchive years={archiveYears(docs)} lang={lang} d={d} />
       </ShShell>

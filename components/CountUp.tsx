@@ -3,13 +3,13 @@ import { useEffect, useRef, useState } from "react";
 
 /** Raqam ekranga chiqqanda `from` dan `to` gacha sanab chiqadi (1,4 s). Sahifa kodida va ekran o‘quvchida — darhol yakuniy qiymat.
  *  “Harakatni kamaytirish” yoki “harakatsiz” rejimda sanalmaydi. */
-export function CountUp({ to, from = 0 }: { to: number; from?: number }) {
+export function CountUp({ to, from = 0, eager = false }: { to: number; from?: number; eager?: boolean }) {
   const ref = useRef<HTMLSpanElement>(null);
   const [v, setV] = useState(to);
   useEffect(() => {
     const el = ref.current;
     if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("a11y-still")) return;
-    if (el.getBoundingClientRect().top < window.innerHeight * 0.9) return; // allaqachon ko‘rinib turgan raqam — sanalmaydi
+    if (!eager && el.getBoundingClientRect().top < window.innerHeight * 0.9) return; // allaqachon ko‘rinib turgan raqam — sanalmaydi (eager — baribir sanaladi)
     setV(from);
     let raf = 0;
     const io = new IntersectionObserver(([e]) => {
@@ -25,7 +25,7 @@ export function CountUp({ to, from = 0 }: { to: number; from?: number }) {
     }, { threshold: 0.6 });
     io.observe(el);
     return () => { io.disconnect(); cancelAnimationFrame(raf); };
-  }, [to, from]);
+  }, [to, from, eager]);
   return (
     <>
       <span ref={ref} aria-hidden="true" className="tabular-nums">{v}</span>

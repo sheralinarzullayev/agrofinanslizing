@@ -246,3 +246,9 @@ html.a11y-still .logo-egg-car { animation: none !important; transform: translate
 @keyframes hero-fall { 0% { opacity: 0; transform: translate(0, 0) rotate(0); } 15% { opacity: .9; } 100% { opacity: 0; transform: translate(14px, 58px) rotate(220deg); } }
 @media (prefers-reduced-motion: reduce) { .hero-fall { display: none; } }
 html.a11y-still .hero-fall { display: none; }
+
+/* “Yil yakunlari”: oylik faollik ustunlari pastdan o‘sib chiqadi */
+@keyframes bar-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+.bar-grow { transform-origin: bottom; animation: bar-grow 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@media (prefers-reduced-motion: reduce) { .bar-grow { animation: none; } }
+html.a11y-still .bar-grow { animation: none; }

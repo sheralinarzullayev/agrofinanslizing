@@ -16,6 +16,7 @@ export const pages = {
   shareholders: { path: "/aksiyadorlarga/", ready: true },
   search: { path: "/qidiruv/", ready: true },
   glossary: { path: "/lugat/", ready: true },
+  results: { path: "/yil-yakunlari/", ready: true },
 } as const;
 
 export type PageKey = keyof typeof pages;

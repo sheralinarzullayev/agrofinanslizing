@@ -5,7 +5,7 @@ import ru from "../../dictionaries/ru";
 import en from "../../dictionaries/en";
 import { loggedIn } from "../access";
 import { bumpCmsVersion } from "../../lib/cms-version";
-import { fixRemovedAgroTexts } from "../text-fixes";
+import { fixDocSearchLabel, fixRemovedAgroTexts } from "../text-fixes";
 import { FIXED_KEYS, acquireSeedLock, fieldName, readSiteTexts, toPayload, writeSiteTexts } from "../../lib/site-texts";
 import { autoOzGlobal, tr } from "../tr";
 
@@ -22,7 +22,7 @@ export const TAB_LABELS: Record<string, string> = {
   audience: "Bosh sahifa: kimlar uchun", numbers: "Raqamlar", faq: "Savol-javob",
   bottomCta: "Pastki blok", conditions: "Lizing shartlari", contact: "Aloqa", footer: "Futer", cookies: "Cookie",
   privacy: "Maxfiylik siyosati", about: "Kompaniya", news: "Yangiliklar",
-  vac: "Vakansiyalar", archive: "Aksiyalar arxivi", sh: "Aksiyadorlarga", search: "Qidiruv", glossary: "Lug‘at", notFound: "404 sahifa",
+  vac: "Vakansiyalar", archive: "Aksiyalar arxivi", sh: "Aksiyadorlarga", search: "Qidiruv", glossary: "Lug‘at", results: "Yil yakunlari", notFound: "404 sahifa",
 };
 
 const short = (s: string) => (s.length > 70 ? `${s.slice(0, 67)}…` : s);
@@ -108,7 +108,7 @@ export const PARTS: { slug: string; label: string; sections: (keyof typeof uz)[]
   { slug: "texts-general", label: "Matnlar: umumiy (menyu, futer, SEO)", sections: ["common", "nav", "footer", "cookies", "units", "notFound", "meta", "search"] },
   { slug: "texts-home", label: "Matnlar: bosh sahifa va modellar", sections: ["hero", "benefits", "steps", "audience", "numbers", "faq", "bottomCta", "models", "promo"] },
   { slug: "texts-pages", label: "Matnlar: shartlar, aloqa, lug‘at", sections: ["conditions", "contact", "privacy", "glossary"] },
-  { slug: "texts-company", label: "Matnlar: kompaniya, yangiliklar, vakansiyalar", sections: ["about", "news", "vac", "archive"] },
+  { slug: "texts-company", label: "Matnlar: kompaniya, yangiliklar, vakansiyalar", sections: ["about", "news", "vac", "archive", "results"] },
   { slug: "texts-shareholders", label: "Matnlar: aksiyadorlarga", sections: ["sh"] },
 ];
 type TextsSlug = "texts-general" | "texts-home" | "texts-pages" | "texts-company" | "texts-shareholders";
@@ -151,6 +151,7 @@ export async function seedSiteTexts(payload: Payload): Promise<void> {
       payload.logger.info(`${p.label}: matnlar to‘ldirildi (${Object.keys(saved).length ? "avvalgi saqlangan matnlardan" : "koddagi matnlardan"})`);
     }
     try { await fixRemovedAgroTexts(payload); } catch (e) { payload.logger.error(e, "Sayt matnlari: agro jumlalarini olib tashlash xatosi"); }
+    try { await fixDocSearchLabel(payload); } catch (e) { payload.logger.error(e, "Sayt matnlari: qidiruv yozuvini yangilash xatosi"); }
     await syncSiteTexts(payload);
   } finally {
     unlock();

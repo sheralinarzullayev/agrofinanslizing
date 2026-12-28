@@ -77,6 +77,7 @@ export interface Config {
     files: File;
     users: User;
     'audit-log': AuditLog;
+    'login-log': LoginLog;
     'totp-attempts': TotpAttempt;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
@@ -95,6 +96,7 @@ export interface Config {
     files: FilesSelect<false> | FilesSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'audit-log': AuditLogSelect<false> | AuditLogSelect<true>;
+    'login-log': LoginLogSelect<false> | LoginLogSelect<true>;
     'totp-attempts': TotpAttemptsSelect<false> | TotpAttemptsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -208,7 +210,7 @@ export interface CarModel {
   createdAt: string;
 }
 /**
- * JPG, PNG, WebP, AVIF yoki SVG (logotiplar uchun). Fayl nomi modelga mos bo‘lsin: byd-qin-ev-1.webp. Bitta rasm — barcha tillar uchun.
+ * JPG, PNG, WebP, AVIF yoki SVG (logotiplar uchun). Fayl nomi modelga mos bo‘lsin: byd-qin-ev-1.webp. Bitta rasm — barcha tillar uchun. Juda katta rasmlar avtomatik kichraytiriladi (2560 px gacha); past sifat va tavsifsiz rasmlar — Sozlamalar → Sayt holati → “Rasmlar tekshiruvi”.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media".
@@ -682,6 +684,22 @@ export interface AuditLog {
   createdAt: string;
 }
 /**
+ * Admin panelga kirishlar va muvaffaqiyatsiz urinishlar: vaqt, email, IP manzil, qurilma. 5 marta ketma-ket xato parol kiritilsa, hisob 15 daqiqaga bloklanadi. Notanish IP yoki ko‘p xato urinishlar ko‘rinsa — parolni almashtiring. 180 kun saqlanadi.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "login-log".
+ */
+export interface LoginLog {
+  id: number;
+  email?: string | null;
+  result?: ('success' | 'wrong-password' | 'unknown-user' | 'locked' | 'error') | null;
+  ip?: string | null;
+  device?: string | null;
+  note?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "totp-attempts".
  */
@@ -753,6 +771,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'audit-log';
         value: number | AuditLog;
+      } | null)
+    | ({
+        relationTo: 'login-log';
+        value: number | LoginLog;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -1089,6 +1111,19 @@ export interface AuditLogSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "login-log_select".
+ */
+export interface LoginLogSelect<T extends boolean = true> {
+  email?: T;
+  result?: T;
+  ip?: T;
+  device?: T;
+  note?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "totp-attempts_select".
  */
 export interface TotpAttemptsSelect<T extends boolean = true> {
@@ -1187,6 +1222,10 @@ export interface Company {
         value: number | Media;
       } | null);
   openinfoUrl?: string | null;
+  /**
+   * Ofis yopiq paytda saytdagi ofis telefoni bosilsa, “Hozir ofis yopiq — Telegram’da yozib qoldiring” oynasi chiqadi (qachon ochilishi ish jadvalidan). Menejerlar raqamlariga tegmaydi.
+   */
+  closedNotice?: boolean | null;
   gtmId?: string | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -1419,6 +1458,7 @@ export interface HomeBlock {
   aboutRequisites?: boolean | null;
   aboutCta?: boolean | null;
   shIndicators?: boolean | null;
+  shQuarters?: boolean | null;
   shDividends?: boolean | null;
   shOrgChart?: boolean | null;
   contactMap?: boolean | null;
@@ -1505,6 +1545,38 @@ export interface SiteHealth {
 export interface TextsGeneral {
   id: number;
   common?: {
+    closedNotice?: {
+      title?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      text?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      telegram?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      call?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      close?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+    };
     holiday?: {
       navruz?: {
         uz?: string | null;
@@ -2072,6 +2144,18 @@ export interface TextsGeneral {
       en?: string | null;
     };
     shLibDesc?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    resultsTitle?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    resultsDesc?: {
       uz?: string | null;
       oz?: string | null;
       ru?: string | null;
@@ -3560,6 +3644,206 @@ export interface TextsCompany {
       en?: string | null;
     };
   };
+  results?: {
+    eyebrow?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    title?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    lead?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    leadOngoing?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    yearsNav?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    numbersTitle?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    inMarket?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    docs?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    facts?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    reports?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    meetings?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    news?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    promos?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    models?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    topFact?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    times?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    finTitle?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    assets?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    netProfit?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    dividend?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    atYearEnd?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    atQuarter?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    forYear?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    ytdQuarter?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    dividendFor?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    unit?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    som?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    vsPrev?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    finSource?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    monthsTitle?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    monthsLead?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    toShareholders?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    toNews?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+  };
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -3804,6 +4088,112 @@ export interface TextsShareholder {
       ru?: string | null;
       en?: string | null;
     };
+    quarters?: {
+      title?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      lead?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      period?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      label?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      assets?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      revenue?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      netProfit?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      unit?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      vsPrev?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      note?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+    };
+    whatsNew?: {
+      title?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      lead?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      badge?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      rss?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      rssHint?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      rssTitle?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      rssDesc?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+    };
     zip?: {
       title?: {
         uz?: string | null;
@@ -3903,6 +4293,12 @@ export interface TextsShareholder {
       en?: string | null;
     };
     search?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    inPdf?: {
       uz?: string | null;
       oz?: string | null;
       ru?: string | null;
@@ -4300,6 +4696,7 @@ export interface CompanySelect<T extends boolean = true> {
   license?: T;
   licenseFile?: T;
   openinfoUrl?: T;
+  closedNotice?: T;
   gtmId?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -4510,6 +4907,7 @@ export interface HomeBlocksSelect<T extends boolean = true> {
   aboutRequisites?: T;
   aboutCta?: T;
   shIndicators?: T;
+  shQuarters?: T;
   shDividends?: T;
   shOrgChart?: T;
   contactMap?: T;
@@ -4569,6 +4967,50 @@ export interface TextsGeneralSelect<T extends boolean = true> {
   common?:
     | T
     | {
+        closedNotice?:
+          | T
+          | {
+              title?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              text?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              telegram?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              call?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              close?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+            };
         holiday?:
           | T
           | {
@@ -5334,6 +5776,22 @@ export interface TextsGeneralSelect<T extends boolean = true> {
               en?: T;
             };
         shLibDesc?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        resultsTitle?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        resultsDesc?:
           | T
           | {
               uz?: T;
@@ -7314,6 +7772,274 @@ export interface TextsCompanySelect<T extends boolean = true> {
               en?: T;
             };
       };
+  results?:
+    | T
+    | {
+        eyebrow?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        title?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        lead?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        leadOngoing?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        yearsNav?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        numbersTitle?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        inMarket?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        docs?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        facts?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        reports?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        meetings?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        news?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        promos?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        models?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        topFact?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        times?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        finTitle?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        assets?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        netProfit?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        dividend?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        atYearEnd?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        atQuarter?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        forYear?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        ytdQuarter?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        dividendFor?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        unit?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        som?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        vsPrev?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        finSource?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        monthsTitle?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        monthsLead?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        toShareholders?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        toNews?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -7638,6 +8364,150 @@ export interface TextsShareholdersSelect<T extends boolean = true> {
               ru?: T;
               en?: T;
             };
+        quarters?:
+          | T
+          | {
+              title?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              lead?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              period?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              label?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              assets?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              revenue?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              netProfit?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              unit?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              vsPrev?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              note?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+            };
+        whatsNew?:
+          | T
+          | {
+              title?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              lead?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              badge?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              rss?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              rssHint?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              rssTitle?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              rssDesc?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+            };
         zip?:
           | T
           | {
@@ -7771,6 +8641,14 @@ export interface TextsShareholdersSelect<T extends boolean = true> {
               en?: T;
             };
         search?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        inPdf?:
           | T
           | {
               uz?: T;

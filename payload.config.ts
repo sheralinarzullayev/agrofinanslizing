@@ -26,6 +26,9 @@ import { HomeBlocks } from "./cms/globals/HomeBlocks";
 import { Managers } from "./cms/globals/Managers";
 import { OrgStructure } from "./cms/globals/OrgStructure";
 import { scheduleBackups, runBackup, listBackups, KEEP } from "./cms/backup";
+import { mediaIssues, type MediaLike } from "./cms/media-check";
+import { scheduleDocTextIndex } from "./cms/doc-text-index";
+import { LoginLog } from "./cms/login-log";
 import { SiteHealth } from "./cms/globals/SiteHealth";
 import { AuditLog } from "./cms/collections/AuditLog";
 import { auditCollection, auditGlobal } from "./cms/audit";
@@ -51,7 +54,7 @@ export default buildConfig({
   // Admin interfeysi tili (Payload’da o‘zbek tili yo‘q — rus yoki ingliz; maydon nomlari o‘zbekcha)
   i18n: { supportedLanguages: { ru, en }, fallbackLanguage: "ru" },
   // Sayt kontenti tillari: har bir matn maydonida 4 til yonma-yon (cms/tr.ts) — Payload localization ishlatilmaydi
-  collections: [CarModels, Promotions, News, Vacancies, Documents, ShareholderPages, Media, Files, Users, AuditLog].map(auditCollection),
+  collections: [CarModels, Promotions, News, Vacancies, Documents, ShareholderPages, Media, Files, Users, AuditLog, LoginLog].map(auditCollection),
   globals: [Company, Leasing, SitePhotos, Partners, Managers, OrgStructure, HomeBlocks, Decorations, Alphabet, SiteHealth, ...siteTextsGlobals].map(auditGlobal),
   editor: lexicalEditor(),
   db: sqliteAdapter({
@@ -107,6 +110,19 @@ export default buildConfig({
       },
     },
     {
+      // Sayt holati → “Rasmlar tekshiruvi”: past sifat, tavsifsiz, og‘ir rasmlar
+      path: "/site-health/images",
+      method: "get",
+      handler: async (req) => {
+        if (!req.user) return Response.json({ error: "Avval admin panelga kiring" }, { status: 401 });
+        const r = await req.payload.find({ collection: "media", depth: 0, limit: 5000, pagination: false, sort: "-createdAt", overrideAccess: true });
+        const items = (r.docs as MediaLike[])
+          .map((m) => ({ id: String(m.id), filename: m.filename ?? "", issues: mediaIssues(m).filter((i) => i.level === "warn").map((i) => i.text) }))
+          .filter((x) => x.issues.length);
+        return Response.json({ total: r.docs.length, items }, { headers: { "Cache-Control": "no-store" } });
+      },
+    },
+    {
       path: "/site-health/backups",
       method: "get",
       handler: async (req) => {
@@ -149,6 +165,7 @@ export default buildConfig({
     try { await syncAlphabet(payload); } catch (e) { payload.logger.error(e, "Yangi alifbo sozlamasi: sinxronlash xatosi"); }
     scheduleOpeninfoSync(payload);
     scheduleBackups(payload);
+    scheduleDocTextIndex(payload, 30_000);
     const email = process.env.ADMIN_EMAIL, password = process.env.ADMIN_PASSWORD;
     if (!email || !password || password.length < 12) return;
     const { totalDocs } = await payload.count({ collection: "users" });

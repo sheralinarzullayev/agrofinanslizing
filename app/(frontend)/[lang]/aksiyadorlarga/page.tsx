@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { og } from "@/lib/og";
 import Link from "next/link";
-import { ArrowRight, BookOpen, ExternalLink, Phone } from "lucide-react";
+import { ArrowRight, BookOpen, ExternalLink, Phone, Rss } from "lucide-react";
 import { getDict, alternates, type Locale } from "@/lib/i18n";
 import { getData, getShData } from "@/lib/cms";
-import { docView } from "@/lib/sh";
+import { docView, isRecent } from "@/lib/sh";
 import { SECTION_SLUGS } from "@/lib/sh-meta";
 import { PageHead } from "@/components/PageHead";
 import { ShShell } from "@/components/sh/ShNav";
@@ -12,13 +12,18 @@ import { DocRow } from "@/components/sh/DocRow";
 import { Rich } from "@/components/Rich";
 import { Indicators } from "@/components/sh/Indicators";
 import { readIndicators } from "@/lib/indicators";
+import { Quarters } from "@/components/sh/Quarters";
+import { readQuarters } from "@/lib/quarters";
 
 export const dynamic = "force-dynamic"; // ma’lumot har so‘rovda (jarayonlararo kesh: lib/cms-version.ts)
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: Locale }> }): Promise<Metadata> {
   const { lang } = await params;
   const d = getDict(lang);
-  return { title: d.meta.shTitle, description: d.meta.shDesc, alternates: alternates(lang, "/aksiyadorlarga/"), openGraph: og(lang, d.meta.shTitle, d.meta.shDesc) };
+  return {
+    title: d.meta.shTitle, description: d.meta.shDesc, openGraph: og(lang, d.meta.shTitle, d.meta.shDesc),
+    alternates: { ...alternates(lang, "/aksiyadorlarga/"), types: { "application/rss+xml": [{ url: `/${lang}/aksiyadorlarga/rss.xml`, title: d.sh.whatsNew.rssTitle }] } },
+  };
 }
 
 export default async function ShareholdersPage({ params }: { params: Promise<{ lang: Locale }> }) {
@@ -26,7 +31,9 @@ export default async function ShareholdersPage({ params }: { params: Promise<{ l
   const d = getDict(lang);
   const [{ site }, { docs }] = await Promise.all([getData(), getShData()]);
   const base = `/${lang}/aksiyadorlarga/`;
-  const latest = docs.slice(0, 6).map((x) => docView(x, lang, d));
+  // Nima yangi: oxirgi 30 kunda e’lon qilinganlar (ko‘pi bilan 15 ta); bo‘lmasa — so‘nggi 6 ta hujjat
+  const recent = docs.filter((x) => isRecent(x.publishedAt));
+  const latest = (recent.length ? recent.slice(0, 15) : docs.slice(0, 6)).map((x) => docView(x, lang, d));
   const count = (s: string) => docs.filter((x) => x.section === s).length;
 
   return (
@@ -47,6 +54,7 @@ export default async function ShareholdersPage({ params }: { params: Promise<{ l
         </div>
 
         {site.blocks.shIndicators && <Indicators data={readIndicators()} t={d.sh.ind} />}
+        {site.blocks.shQuarters && <Quarters data={readQuarters()} t={d.sh.quarters} />}
 
         <h2 className="h2 mt-10">{d.sh.sectionsTitle}</h2>
         <ul className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
@@ -71,7 +79,15 @@ export default async function ShareholdersPage({ params }: { params: Promise<{ l
           </li>
         </ul>
 
-        <h2 className="h2 mt-10">{d.sh.latestTitle}</h2>
+        <div className="mt-10 flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h2 className="h2">{recent.length ? d.sh.whatsNew.title : d.sh.latestTitle}</h2>
+            {recent.length > 0 && <p className="mt-1 text-ink-2">{d.sh.whatsNew.lead}</p>}
+          </div>
+          <a href={`${base}rss.xml`} className="inline-flex items-center gap-1.5 text-sm font-bold text-brand hover:underline" title={d.sh.whatsNew.rssHint}>
+            <Rss className="h-4 w-4" aria-hidden="true" />{d.sh.whatsNew.rss}
+          </a>
+        </div>
         {latest.length ? (
           <>
             <ul className="mt-2 divide-y divide-line">{latest.map((x) => <DocRow key={x.id} doc={x} downloadLabel={d.sh.download} publishedLabel={d.sh.published} showSection />)}</ul>

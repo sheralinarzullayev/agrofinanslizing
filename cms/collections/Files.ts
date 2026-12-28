@@ -1,6 +1,7 @@
 import type { CollectionConfig } from "payload";
 import { mediaDir } from "../media-dir";
 import { revalidateHooks } from "../hooks";
+import { scheduleDocTextIndex } from "../doc-text-index";
 
 export const Files: CollectionConfig = {
   slug: "files",
@@ -21,6 +22,9 @@ export const Files: CollectionConfig = {
       return data;
     }],
     ...revalidateHooks,
+    // PDF ichidan qidirish uchun matn indeksi (cms/doc-text-index.ts)
+    afterChange: [...(revalidateHooks.afterChange ?? []), ({ doc, req }) => { scheduleDocTextIndex(req.payload); return doc; }],
+    afterDelete: [...(revalidateHooks.afterDelete ?? []), ({ doc, req }) => { scheduleDocTextIndex(req.payload); return doc; }],
   },
   fields: [
     // Eski saytdagi manzil (/documents/...): eski havolalar shu fayl orqali yangi manzilga yo‘naltiriladi

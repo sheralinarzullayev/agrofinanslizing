@@ -7,7 +7,7 @@ import type {
 } from "payload";
 
 export const AUDIT_SLUG = "audit-log";
-const SKIP_COLLECTIONS = new Set([AUDIT_SLUG]);
+const SKIP_COLLECTIONS = new Set([AUDIT_SLUG, "login-log"]);
 const SKIP_GLOBALS = new Set(["site-health"]);
 const SECRET = new Set(["hash", "salt", "password", "totpSecret", "sessions", "resetPasswordToken", "resetPasswordExpiration", "loginAttempts", "lockUntil", "apiKey", "apiKeyIndex"]);
 const IGNORE = new Set(["id", "createdAt", "updatedAt", "globalType", "_status", "sizes", "url", "thumbnailURL"]);

@@ -1,0 +1,162 @@
+[
+ {
+  "year": 2020,
+  "q": 2,
+  "reportId": 12839,
+  "assets": 77187586,
+  "revenue": 14976150.2,
+  "revenuePrev": 175168,
+  "netProfit": 2023455.6,
+  "netProfitPrev": -632504
+ },
+ {
+  "year": 2021,
+  "q": 2,
+  "reportId": 16081,
+  "assets": 274212879,
+  "revenue": 366472,
+  "revenuePrev": 2261228,
+  "netProfit": -612246,
+  "netProfitPrev": -1851134
+ },
+ {
+  "year": 2021,
+  "q": 3,
+  "reportId": 16679,
+  "assets": 275567940,
+  "revenue": 397458,
+  "revenuePrev": 2284554,
+  "netProfit": -1316824,
+  "netProfitPrev": 794395
+ },
+ {
+  "year": 2022,
+  "q": 1,
+  "reportId": 17637,
+  "assets": 310452717,
+  "revenue": 50537,
+  "revenuePrev": 292043,
+  "netProfit": -1265786,
+  "netProfitPrev": 1494232
+ },
+ {
+  "year": 2022,
+  "q": 3,
+  "reportId": 18997,
+  "assets": 449368779,
+  "revenue": 2200380,
+  "revenuePrev": 102398751,
+  "netProfit": 1208512,
+  "netProfitPrev": 8524395
+ },
+ {
+  "year": 2023,
+  "q": 1,
+  "reportId": 20166,
+  "assets": 1893737878,
+  "revenue": 292043,
+  "revenuePrev": 23769806,
+  "netProfit": 1494232,
+  "netProfitPrev": 17393869
+ },
+ {
+  "year": 2023,
+  "q": 2,
+  "reportId": 20933,
+  "assets": 2205426176,
+  "revenue": 999809,
+  "revenuePrev": 394354418,
+  "netProfit": 3722002,
+  "netProfitPrev": 25350916
+ },
+ {
+  "year": 2023,
+  "q": 3,
+  "reportId": 21488,
+  "assets": 2308381383,
+  "revenue": 110746813,
+  "revenuePrev": 842038146,
+  "netProfit": 8228482,
+  "netProfitPrev": 2174402
+ },
+ {
+  "year": 2024,
+  "q": 2,
+  "reportId": 23283,
+  "assets": 2578816572.37,
+  "revenue": 391181739.13,
+  "revenuePrev": 248523072.07,
+  "netProfit": 30397891.32,
+  "netProfitPrev": 25116169.73
+ },
+ {
+  "year": 2024,
+  "q": 3,
+  "reportId": 23928,
+  "assets": 2979448925,
+  "revenue": 838065503.2,
+  "revenuePrev": 356253992.08,
+  "netProfit": 8477050,
+  "netProfitPrev": 47746881
+ },
+ {
+  "year": 2025,
+  "q": 1,
+  "reportId": 24726,
+  "assets": 3999835028.24,
+  "revenue": 116773094.97,
+  "revenuePrev": 10311284.05,
+  "netProfit": -19576949.98,
+  "netProfitPrev": 34146502.63
+ },
+ {
+  "year": 2025,
+  "q": 2,
+  "reportId": 25565,
+  "assets": 3365334257.12,
+  "revenue": 245223870.59,
+  "revenuePrev": 433167477.21,
+  "netProfit": 30234332.23,
+  "netProfitPrev": 110444609.2
+ },
+ {
+  "year": 2025,
+  "q": 3,
+  "reportId": 26161,
+  "assets": 3359698416.29,
+  "revenue": 356253992.08,
+  "revenuePrev": 454796020.8,
+  "netProfit": 47746881,
+  "netProfitPrev": 183596169.54
+ },
+ {
+  "year": 2026,
+  "q": 1,
+  "reportId": 30004,
+  "assets": 3093977285.05,
+  "revenue": 8750089,
+  "revenuePrev": 26156651.46,
+  "netProfit": 3987165.23,
+  "netProfitPrev": 11695855.59
+ },
+ {
+  "year": 2026,
+  "q": 2,
+  "reportId": 31062,
+  "assets": 3182896144.97,
+  "revenue": 436097170.57,
+  "revenuePrev": 48720702.78,
+  "netProfit": 61969675.57,
+  "netProfitPrev": 52293273.69
+ },
+ {
+  "year": 2026,
+  "q": 3,
+  "reportId": 31727,
+  "assets": 3185226463.82,
+  "revenue": 463110751.2,
+  "revenuePrev": 229498980.19,
+  "netProfit": 134747698.3,
+  "netProfitPrev": 90323678.89
+ }
+]

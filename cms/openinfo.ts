@@ -7,6 +7,7 @@ import fs from "node:fs";
 import path from "node:path";
 import type { Payload } from "payload";
 import { writeIndicators } from "../lib/indicators";
+import { writeQuarters, type Quarter } from "../lib/quarters";
 
 const BASE = "https://openinfo.uz";
 export const OPENINFO_ORG_ID = 609; // “AGRO FINANS LIZING” AJ
@@ -180,6 +181,37 @@ export async function fetchIndicators(): Promise<Indicator[]> {
   return [...byYear.values()].sort((a, b) => a.year - b.year).map(({ pub: _p, ...x }) => x);
 }
 
+/** Choraklik hisobotlar (BHMS): davr oxiridagi aktivlar, yil boshidan sof tushum va sof foyda (o‘tgan yilning shu davri bilan) */
+export async function fetchQuarters(): Promise<Quarter[]> {
+  const list = (await all<Report>("/api/v2/reports/main/")).filter(
+    (r) => isOurs(r.organization_name) && r.report_type === "NSBU" && r.properties?.report_type === "quarter" && r.object_id,
+  );
+  const byKey = new Map<string, Quarter & { pub: string }>();
+  for (const r of list) {
+    const d = await getJson<{ reporting_year?: string | null; pub_date: string; quarter_balance_sheet_report?: Row[]; quarter_financial_results_report?: Row[] }>(
+      `${BASE}/api/v2/reports/jsc/quarter/${r.object_id}/`,
+    );
+    const end = d.reporting_year; // davr oxiri, masalan 2026-09-30
+    if (!end) continue;
+    const q = Math.ceil(Number(end.slice(5, 7)) / 3);
+    if (q < 1 || q > 3) continue; // 4-chorak — yillik hisobotda
+    const B = new Map((d.quarter_balance_sheet_report ?? []).map((x) => [x.tnum, x]));
+    const F = new Map((d.quarter_financial_results_report ?? []).map((x) => [x.tnum, x]));
+    if (!B.get("400") || !F.get("270")) continue;
+    const rev = F.get("010"), np = F.get("270")!;
+    const prevKnown = (x?: Row) => !!x && (num(x.value3) !== 0 || num(x.value4) !== 0);
+    const it = {
+      year: Number(end.slice(0, 4)), q, reportId: r.id, pub: d.pub_date,
+      assets: num(B.get("400")!.value2),
+      revenue: num(rev?.value1), revenuePrev: prevKnown(rev) ? num(rev!.value3) : null,
+      netProfit: num(np.value1) - num(np.value2), netProfitPrev: prevKnown(np) ? num(np.value3) - num(np.value4) : null,
+    };
+    const k = `${it.year}-${q}`, prev = byKey.get(k);
+    if (!prev || prev.pub < it.pub) byKey.set(k, it);
+  }
+  return [...byKey.values()].sort((a, b) => a.year - b.year || a.q - b.q).map(({ pub: _p, ...x }) => x);
+}
+
 export type SyncResult = { facts: number; announcements: number; reports: number; skipped: number; errors: string[] };
 
 export async function syncOpeninfo(payload: Payload): Promise<SyncResult | null> {
@@ -283,6 +315,13 @@ export async function syncOpeninfo(payload: Payload): Promise<SyncResult | null>
       if (ind.length) writeIndicators(ind);
     } catch (e) {
       res.errors.push(`indicators: ${(e as Error).message}`);
+    }
+    // 5. Choraklik ko‘rsatkichlar — data/openinfo-quarters.json
+    try {
+      const qs = await fetchQuarters();
+      if (qs.length) writeQuarters(qs);
+    } catch (e) {
+      res.errors.push(`quarters: ${(e as Error).message}`);
     }
     return res;
   } finally {

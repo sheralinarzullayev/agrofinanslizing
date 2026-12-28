@@ -57,6 +57,7 @@ export const Company: GlobalConfig = {
         },
       },
       { name: "openinfoUrl", type: "text", label: "openinfo.uz sahifasi URL" },
+      { name: "closedNotice", type: "checkbox", label: "Ish vaqtidan tashqari eslatma", defaultValue: true, admin: { description: "Ofis yopiq paytda saytdagi ofis telefoni bosilsa, “Hozir ofis yopiq — Telegram’da yozib qoldiring” oynasi chiqadi (qachon ochilishi ish jadvalidan). Menejerlar raqamlariga tegmaydi." } },
     ] },
     { name: "gtmId", type: "text", label: "Google Tag Manager ID", defaultValue: "GTM-MKSWHB9", access: { update: ({ req: { user } }) => (user as { role?: string })?.role === "admin" } },
   ],

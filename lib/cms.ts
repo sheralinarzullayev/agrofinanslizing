@@ -19,7 +19,7 @@ export type Schedule = { wd: [string, string]; sat: [string, string] | null; sun
 
 export type Site = {
   company: {
-    phone: string; phoneDisplay: string; email: string | null; telegramUrl: string | null;
+    phone: string; phoneDisplay: string; email: string | null; telegramUrl: string | null; closedNotice: boolean;
     address: L10n; hours: L10n; geo: { lat: number; lng: number };
     inn: string | null; bankDetails: string | null; license: string | null; openinfoUrl: string | null;
     /** Guvohnoma fayli (PDF yoki rasm) manzili */
@@ -87,7 +87,7 @@ async function load(): Promise<{ site: Site; models: CarModel[] }> {
 
   const site: Site = {
     company: {
-      phone: c.phone, phoneDisplay: c.phoneDisplay, email: c.email || null, telegramUrl: c.telegramUrl || null,
+      phone: c.phone, phoneDisplay: c.phoneDisplay, email: c.email || null, telegramUrl: c.telegramUrl || null, closedNotice: c.closedNotice !== false,
       address: l10n(c.address), hours: l10n(c.hours), schedule: schedule(c), geo: { lat: c.lat ?? 41.283011, lng: c.lng ?? 69.220139 },
       inn: c.inn || null, bankDetails: c.bankDetails || null, license: c.license || null, openinfoUrl: c.openinfoUrl || null,
       licenseUrl: typeof c.licenseFile?.value === "object" && c.licenseFile.value?.url ? fileUrl(c.licenseFile.value.url) : null,

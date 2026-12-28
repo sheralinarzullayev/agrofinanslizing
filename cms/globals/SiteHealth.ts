@@ -15,6 +15,7 @@ export const SiteHealth: GlobalConfig = {
   access: { read: loggedIn, update: () => false },
   fields: [
     { name: "audit", type: "ui", admin: { components: { Field: "/cms/components/SiteHealth#AuditPanel" } } },
+    { name: "images", type: "ui", admin: { components: { Field: "/cms/components/SiteHealth#ImagesPanel" } } },
     { name: "todo", type: "ui", admin: { components: { Field: "/cms/components/SiteHealth#TodoPanel" } } },
     { name: "backups", type: "ui", admin: { components: { Field: "/cms/components/SiteHealth#BackupsPanel" } } },
   ],

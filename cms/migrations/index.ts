@@ -28,6 +28,7 @@ import * as migration_20261225_102015_down_percent from './20261225_102015_down_
 import * as migration_20261225_102453_lease_term from './20261225_102453_lease_term';
 import * as migration_20261225_104335_remove_agro from './20261225_104335_remove_agro';
 import * as migration_20261228_143909_sh_zip_archive from './20261228_143909_sh_zip_archive';
+import * as migration_20261228_151605_batch_quarters_results from './20261228_151605_batch_quarters_results';
 
 export const migrations = [
   {
@@ -178,6 +179,11 @@ export const migrations = [
   {
     up: migration_20261228_143909_sh_zip_archive.up,
     down: migration_20261228_143909_sh_zip_archive.down,
-    name: '20261228_143909_sh_zip_archive'
+    name: '20261228_143909_sh_zip_archive',
+  },
+  {
+    up: migration_20261228_151605_batch_quarters_results.up,
+    down: migration_20261228_151605_batch_quarters_results.down,
+    name: '20261228_151605_batch_quarters_results'
   },
 ];

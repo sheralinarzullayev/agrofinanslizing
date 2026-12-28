@@ -40,6 +40,7 @@ export async function search(q: string, l: Locale, d: Dict, limit = 30): Promise
     { title: d.nav.promo, href: href(l, "promo") },
     { title: d.nav.about, text: [d.about.timelineTitle, d.about.activitiesTitle, d.about.requisitesTitle].join(" · "), href: href(l, "about") },
     { title: d.nav.news, href: href(l, "news") },
+    { title: d.meta.resultsTitle.replace("{year}", String(new Date().getFullYear())).split(" — ")[0], text: d.results.lead, href: href(l, "results") },
     { title: d.nav.vacancies, href: href(l, "vacancies") },
     { title: d.contact.h1, text: d.contact.lead, href: href(l, "contact") },
     { title: d.sh.h1, text: d.sh.lead, href: sh },

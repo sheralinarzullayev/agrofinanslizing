@@ -16,7 +16,7 @@ export function LangSwitcher({ current, langs, label }: { current: string; langs
               lang={l.hreflang}
               aria-current={l.code === current ? "true" : undefined}
               title={l.name}
-              className={`inline-flex min-h-8 min-w-9 items-center justify-center rounded-md px-1.5 text-[13px] font-bold ${
+              className={`inline-flex min-h-8 min-w-8 items-center justify-center rounded-md px-1 text-[12px] sm:min-w-9 sm:px-1.5 sm:text-[13px] font-bold ${
                 l.code === current ? "bg-white/15 text-white" : "text-white/75 hover:text-white"
               }`}
             >
