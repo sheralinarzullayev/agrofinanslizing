@@ -16,7 +16,7 @@ import { fill, pick, pickRich } from "@/lib/t";
 import { PageHead } from "@/components/PageHead";
 import { ShShell } from "@/components/sh/ShNav";
 import { DocRow } from "@/components/sh/DocRow";
-import { CmsRichText } from "@/components/CmsRichText";
+import { PeopleCards } from "@/components/sh/PeopleCards";
 
 export const dynamicParams = false;
 export const dynamic = "force-dynamic"; // ma’lumot har so‘rovda (jarayonlararo kesh: lib/cms-version.ts)
@@ -60,9 +60,7 @@ export default async function ShSectionPage({ params }: P) {
       <ShShell lang={lang} d={d} active={section}>
         {section === "dividendlar" && site.blocks.shDividends && <Dividends data={readIndicators()} t={d.sh.ind} />}
         {section === "tashkiliy-tuzilma" && site.blocks.shOrgChart && org.length > 0 && <OrgChart nodes={toView(org)} t={d.sh.org} />}
-        <div className="card p-5 md:p-7">
-          <CmsRichText data={pickRich(pages[section], lang)} fallback={d.sh.noText} />
-        </div>
+        <PeopleCards data={pickRich(pages[section], lang)} fallback={d.sh.noText} />
 
         <h2 className="h2 mt-10">{d.sh.docsTitle}</h2>
         {mine.length ? (
