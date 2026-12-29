@@ -213,12 +213,12 @@ export async function fetchQuarters(): Promise<Quarter[]> {
   return [...byKey.values()].sort((a, b) => a.year - b.year || a.q - b.q).map(({ pub: _p, ...x }) => x);
 }
 
-export type SyncResult = { facts: number; announcements: number; reports: number; audits: number; skipped: number; errors: string[] };
+export type SyncResult = { facts: number; announcements: number; reports: number; audits: number; charters: number; skipped: number; errors: string[] };
 
 export async function syncOpeninfo(payload: Payload): Promise<SyncResult | null> {
   const release = lock();
   if (!release) return null;
-  const res: SyncResult = { facts: 0, announcements: 0, reports: 0, audits: 0, skipped: 0, errors: [] };
+  const res: SyncResult = { facts: 0, announcements: 0, reports: 0, audits: 0, charters: 0, skipped: 0, errors: [] };
   try {
     const existing = await payload.find({
       collection: "documents", where: { openinfoKey: { exists: true } }, limit: 10_000, pagination: false, depth: 0, select: { openinfoKey: true },
@@ -316,6 +316,12 @@ export async function syncOpeninfo(payload: Payload): Promise<SyncResult | null>
     } catch (e) {
       res.errors.push(`audits: ${(e as Error).message}`);
     }
+    // 3c. Ustav (openinfo.uz → tashkilot → “Nizom”)
+    try {
+      res.charters = await syncCharters(payload, have, ctx, res.errors);
+    } catch (e) {
+      res.errors.push(`charters: ${(e as Error).message}`);
+    }
     // 4. Asosiy ko‘rsatkichlar (aksiyadorlar sahifasidagi grafik) — data/openinfo-indicators.json
     try {
       const ind = await fetchIndicators();
@@ -402,14 +408,60 @@ async function syncAudits(payload: Payload, have: Set<unknown>, ctx: { context: 
   return added;
 }
 
+type Charter = { id: number; organization: number; pdf_file?: string; pub_date: string; status?: string };
+
+async function syncCharters(payload: Payload, have: Set<unknown>, ctx: { context: Record<string, unknown> }, errors: string[]) {
+  const list: Charter[] = [];
+  for (let page = 1; page <= 20; page++) {
+    const d = await getJson<{ results: Charter[]; total_pages?: number }>(`${BASE}/api/v2/announcement/charts/?organization_id=${OPENINFO_ORG_ID}&page=${page}&page_size=50`);
+    list.push(...(d.results ?? []));
+    if (!d.total_pages || page >= d.total_pages) break;
+  }
+  const charters = list.filter((c) => c.organization === OPENINFO_ORG_ID && c.pdf_file && (!c.status || c.status === "approved"));
+  let added = 0;
+  for (const c of charters) {
+    const key = `charter:${c.id}`;
+    if (have.has(key)) continue;
+    try {
+      const url = `${BASE}/media/${c.pdf_file!.split("/").map((x) => encodeURIComponent(x)).join("/")}`;
+      const r = await fetch(url, { headers: { "User-Agent": UA["User-Agent"] }, signal: AbortSignal.timeout(120_000) });
+      const buf = Buffer.from(await r.arrayBuffer());
+      if (!r.ok || buf.subarray(0, 4).toString() !== "%PDF") throw new Error(`PDF olinmadi (${r.status})`);
+      const date = day(c.pub_date), [y, m, dd] = date.split("-");
+      const dmy = `${dd}.${m}.${y}`;
+      const file = await payload.create({ collection: "files", data: {}, file: { data: buf, mimetype: "application/pdf", name: `${date}-ustav.pdf`, size: buf.length } });
+      await payload.create({
+        collection: "documents", ...ctx,
+        data: {
+          title: { uz: `Jamiyat ustavi (yangi tahrir, ${dmy})`, ru: `Устав общества (новая редакция, ${dmy})`, en: `Company charter (new edition, ${dmy})` },
+          section: "nizomlar", docType: "charter", year: Number(y),
+          publishedAt: date, file: file.id, source: "openinfo", openinfoKey: key,
+        } as never,
+      });
+      have.add(key); added++;
+    } catch (e) {
+      errors.push(`${key}: ${(e as Error).message}`);
+    }
+  }
+  // openinfo’dan ustavlar olingan bo‘lsa — qo‘lda yuklangan eski ustav fayllari yashiriladi (ichki nizomlarga tegilmaydi)
+  const own = await payload.count({ collection: "documents", where: { and: [{ source: { equals: "openinfo" } }, { section: { equals: "nizomlar" } }] } });
+  if (own.totalDocs) {
+    const manual = await payload.find({ collection: "documents", where: { and: [{ source: { equals: "manual" } }, { section: { equals: "nizomlar" } }, { hidden: { not_equals: true } }] }, locale: "all" as never, limit: 500, depth: 0, pagination: false });
+    for (const d of manual.docs as { id: number | string; title?: unknown }[])
+      if (/ustav|устав|charter/i.test(JSON.stringify(d.title ?? "")))
+        await payload.update({ collection: "documents", id: d.id, ...ctx, data: { hidden: true } as never });
+  }
+  return added;
+}
+
 /** Server ishga tushganda (1 daqiqadan keyin) va har 6 soatda. OPENINFO_SYNC=off — o‘chirish. */
 export function scheduleOpeninfoSync(payload: Payload) {
   if (process.env.OPENINFO_SYNC === "off" || process.env.NEXT_PHASE === "phase-production-build" || process.env.NODE_ENV !== "production") return;
   const run = async () => {
     try {
       const r = await syncOpeninfo(payload);
-      if (r && (r.facts || r.announcements || r.reports || r.audits || r.errors.length))
-        payload.logger.info(`openinfo.uz: +${r.facts} fakt, +${r.announcements} e’lon, +${r.reports} hisobot, +${r.audits} audit xulosasi${r.errors.length ? `, ${r.errors.length} xato: ${r.errors.slice(0, 3).join("; ")}` : ""}`);
+      if (r && (r.facts || r.announcements || r.reports || r.audits || r.charters || r.errors.length))
+        payload.logger.info(`openinfo.uz: +${r.facts} fakt, +${r.announcements} e’lon, +${r.reports} hisobot, +${r.audits} audit xulosasi, +${r.charters} ustav${r.errors.length ? `, ${r.errors.length} xato: ${r.errors.slice(0, 3).join("; ")}` : ""}`);
     } catch (e) {
       payload.logger.warn(`openinfo.uz sinxronlash xatosi: ${(e as Error).message} — 30 daqiqadan keyin qayta urinadi`);
       setTimeout(run, 30 * 60 * 1000).unref();
