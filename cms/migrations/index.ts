@@ -29,6 +29,7 @@ import * as migration_20261225_102453_lease_term from './20261225_102453_lease_t
 import * as migration_20261225_104335_remove_agro from './20261225_104335_remove_agro';
 import * as migration_20261228_143909_sh_zip_archive from './20261228_143909_sh_zip_archive';
 import * as migration_20261228_151605_batch_quarters_results from './20261228_151605_batch_quarters_results';
+import * as migration_20261229_065825_did_you_know from './20261229_065825_did_you_know';
 
 export const migrations = [
   {
@@ -184,6 +185,11 @@ export const migrations = [
   {
     up: migration_20261228_151605_batch_quarters_results.up,
     down: migration_20261228_151605_batch_quarters_results.down,
-    name: '20261228_151605_batch_quarters_results'
+    name: '20261228_151605_batch_quarters_results',
+  },
+  {
+    up: migration_20261229_065825_did_you_know.up,
+    down: migration_20261229_065825_did_you_know.down,
+    name: '20261229_065825_did_you_know'
   },
 ];

@@ -196,6 +196,24 @@ const en: Dict = {
     sinceText: "the year we entered the leasing market",
     todo: "[TO‘LDIRING: topshirilgan avtomobillar soni, mijozlar soni]",
   },
+  didYouKnow: {
+    title: "Did you know?",
+    more: "Another fact",
+    of: "Fact {i} of {n}",
+    items: [
+      "An electric car never needs an engine oil change — it has no internal combustion engine.",
+      "When braking, an electric car sends part of the energy back to the battery. This is called regenerative braking.",
+      "An electric motor delivers full torque from a standstill, so electric cars accelerate smoothly and quickly.",
+      "Many manufacturers recommend keeping the battery between 20% and 80% for everyday driving — it helps the battery last longer.",
+      "An electric car produces no exhaust while driving: it has no tailpipe and no fuel tank.",
+      "Electric cars have no spark plugs, no fuel filter and no conventional multi-speed gearbox — fewer parts to replace.",
+      "In cold weather the battery works more slowly and range may drop. Pre-heating the cabin while plugged in reduces the difference.",
+      "A fast (DC) charging station fills the battery several times faster than a household socket. The exact time depends on the model.",
+      "Electric cars are almost silent, so at low speed they play a special sound to warn pedestrians.",
+      "The heavy battery sits low in the floor, lowering the centre of gravity and making the car more stable on the road.",
+      "The first electric cars appeared in the 19th century, before petrol cars became widespread.",
+    ],
+  },
   faq: {
     title: "Frequently asked questions",
     items: [

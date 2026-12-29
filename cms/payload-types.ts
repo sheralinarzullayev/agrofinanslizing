@@ -1438,6 +1438,7 @@ export interface HomeBlock {
   steps?: boolean | null;
   audience?: boolean | null;
   numbers?: boolean | null;
+  didYouKnow?: boolean | null;
   partners?: boolean | null;
   faq?: boolean | null;
   news?: boolean | null;
@@ -2409,6 +2410,37 @@ export interface TextsHome {
       ru?: string | null;
       en?: string | null;
     };
+  };
+  didYouKnow?: {
+    title?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    more?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    of?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
+    items?:
+      | {
+          v?: {
+            uz?: string | null;
+            oz?: string | null;
+            ru?: string | null;
+            en?: string | null;
+          };
+          id?: string | null;
+        }[]
+      | null;
   };
   faq?: {
     title?: {
@@ -4887,6 +4919,7 @@ export interface HomeBlocksSelect<T extends boolean = true> {
   steps?: T;
   audience?: T;
   numbers?: T;
+  didYouKnow?: T;
   partners?: T;
   faq?: T;
   news?: T;
@@ -6126,6 +6159,47 @@ export interface TextsHomeSelect<T extends boolean = true> {
               oz?: T;
               ru?: T;
               en?: T;
+            };
+      };
+  didYouKnow?:
+    | T
+    | {
+        title?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        more?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        of?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        items?:
+          | T
+          | {
+              v?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              id?: T;
             };
       };
   faq?:

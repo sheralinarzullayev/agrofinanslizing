@@ -196,6 +196,24 @@ const uz = {
     sinceText: "yildan beri lizing bozorida",
     todo: "[TO‘LDIRING: topshirilgan avtomobillar soni, mijozlar soni]",
   },
+  didYouKnow: {
+    title: "Bilasizmi?",
+    more: "Yana bir fakt",
+    of: "{n} tadan {i}-fakt",
+    items: [
+      "Elektromobil dvigatelida moy almashtirish kerak emas — unda ichki yonuv dvigateli yo‘q.",
+      "Tormozlanganda elektromobil energiyaning bir qismini batareyaga qaytaradi. Bu rekuperativ tormozlash deyiladi.",
+      "Elektr dvigatel to‘liq kuchini joyidan qo‘zg‘alishdanoq beradi, shuning uchun elektromobil ravon va tez tezlashadi.",
+      "Ko‘p ishlab chiqaruvchilar kundalik foydalanishda batareyani 20–80% oralig‘ida zaryadlashni tavsiya qiladi — bu uning xizmat muddatini uzaytiradi.",
+      "Elektromobil yurganda chiqindi gaz chiqarmaydi: unda glushitel ham, yoqilg‘i baki ham yo‘q.",
+      "Elektromobilda svecha, yoqilg‘i filtri va an’anaviy ko‘p pog‘onali vites qutisi yo‘q — almashtiriladigan qismlar kamroq.",
+      "Sovuqda batareya sekinroq ishlaydi va zaryad yurishi kamayishi mumkin. Zaryadlovchiga ulangan holda salonni oldindan isitish bu farqni kamaytiradi.",
+      "Tezkor (DC) zaryadlash stansiyasida batareya oddiy rozetkadagiga qaraganda bir necha baravar tez to‘ladi. Aniq vaqt modelga bog‘liq.",
+      "Elektromobil deyarli ovozsiz yuradi, shuning uchun past tezlikda piyodalarni ogohlantirish uchun maxsus tovush chiqaradi.",
+      "Og‘ir batareya pastda joylashgan — bu og‘irlik markazini pasaytirib, avtomobilni yo‘lda barqarorroq qiladi.",
+      "Birinchi elektromobillar XIX asrda, benzinli avtomobillar keng tarqalishidan oldin paydo bo‘lgan.",
+    ],
+  },
   faq: {
     title: "Ko‘p beriladigan savollar",
     items: [

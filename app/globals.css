@@ -252,3 +252,11 @@ html.a11y-still .hero-fall { display: none; }
 .bar-grow { transform-origin: bottom; animation: bar-grow 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 @media (prefers-reduced-motion: reduce) { .bar-grow { animation: none; } }
 html.a11y-still .bar-grow { animation: none; }
+
+/* “Bilasizmi?”: yangi fakt ohista paydo bo‘ladi, lampochka bir marta “yonadi” */
+@keyframes dyk-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.dyk-text { animation: dyk-in 0.45s ease-out both; }
+@keyframes dyk-glow { 0%, 100% { box-shadow: 0 0 0 0 rgb(255 212 0 / 0); } 50% { box-shadow: 0 0 0 10px rgb(255 212 0 / 0.25); } }
+.dyk-bulb { animation: dyk-glow 2.4s ease-in-out 2; }
+@media (prefers-reduced-motion: reduce) { .dyk-text, .dyk-bulb { animation: none; } }
+html.a11y-still .dyk-text, html.a11y-still .dyk-bulb { animation: none; }

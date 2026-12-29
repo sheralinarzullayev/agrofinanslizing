@@ -15,6 +15,7 @@ export const PAGE_BLOCKS = [
       ["steps", "Qanday ishlaydi"],
       ["audience", "Kimlar uchun"],
       ["numbers", "Raqamlarda kompaniya"],
+      ["didYouKnow", "“Bilasizmi?” — har kuni elektromobillar haqida bitta fakt"],
       ["partners", "Hamkorlar (logotiplar qatori)"],
       ["faq", "Ko‘p beriladigan savollar"],
       ["news", "So‘nggi yangiliklar (yangilik bo‘lsa chiqadi)"],

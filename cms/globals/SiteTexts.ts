@@ -19,7 +19,7 @@ const LOCALES = Object.keys(DICTS) as Locale[];
 export const TAB_LABELS: Record<string, string> = {
   meta: "SEO", common: "Umumiy", nav: "Menyu", units: "Birliklar", hero: "Bosh sahifa: yuqori blok",
   benefits: "Bosh sahifa: afzalliklar", models: "Modellar", promo: "Aksiya", steps: "Bosh sahifa: bosqichlar",
-  audience: "Bosh sahifa: kimlar uchun", numbers: "Raqamlar", faq: "Savol-javob",
+  audience: "Bosh sahifa: kimlar uchun", numbers: "Raqamlar", didYouKnow: "Bosh sahifa: Bilasizmi?", faq: "Savol-javob",
   bottomCta: "Pastki blok", conditions: "Lizing shartlari", contact: "Aloqa", footer: "Futer", cookies: "Cookie",
   privacy: "Maxfiylik siyosati", about: "Kompaniya", news: "Yangiliklar",
   vac: "Vakansiyalar", archive: "Aksiyalar arxivi", sh: "Aksiyadorlarga", search: "Qidiruv", glossary: "Lug‘at", results: "Yil yakunlari", notFound: "404 sahifa",
@@ -106,7 +106,7 @@ function fromTr(t: unknown, d: unknown, l: Locale, inRow = false): unknown {
 // Matnlar sahifalar bo‘yicha bir nechta bo‘limga ajratilgan (admin’da qulay va SQLite jadval cheklovlari uchun).
 export const PARTS: { slug: string; label: string; sections: (keyof typeof uz)[] }[] = [
   { slug: "texts-general", label: "Matnlar: umumiy (menyu, futer, SEO)", sections: ["common", "nav", "footer", "cookies", "units", "notFound", "meta", "search"] },
-  { slug: "texts-home", label: "Matnlar: bosh sahifa va modellar", sections: ["hero", "benefits", "steps", "audience", "numbers", "faq", "bottomCta", "models", "promo"] },
+  { slug: "texts-home", label: "Matnlar: bosh sahifa va modellar", sections: ["hero", "benefits", "steps", "audience", "numbers", "didYouKnow", "faq", "bottomCta", "models", "promo"] },
   { slug: "texts-pages", label: "Matnlar: shartlar, aloqa, lug‘at", sections: ["conditions", "contact", "privacy", "glossary"] },
   { slug: "texts-company", label: "Matnlar: kompaniya, yangiliklar, vakansiyalar", sections: ["about", "news", "vac", "archive", "results"] },
   { slug: "texts-shareholders", label: "Matnlar: aksiyadorlarga", sections: ["sh"] },

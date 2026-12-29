@@ -1,3 +1,4 @@
+import { DidYouKnow } from "@/components/DidYouKnow";
 import type { Metadata } from "next";
 import { og } from "@/lib/og";
 import Link from "next/link";
@@ -195,6 +196,9 @@ export default async function Home({ params }: { params: Promise<{ lang: Locale 
           </section>
         </>
       )}
+
+      {/* 9b. “Bilasizmi?” — kunlik fakt */}
+      {show.didYouKnow && <DidYouKnow title={d.didYouKnow.title} more={d.didYouKnow.more} of={d.didYouKnow.of} items={d.didYouKnow.items.filter(Boolean)} />}
 
       {/* 9a. Hamkorlar — yuguruvchi logotiplar (admin → Hamkorlar) */}
       {show.partners && (
