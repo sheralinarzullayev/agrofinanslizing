@@ -126,22 +126,46 @@ function reportTitle(r: Report, year: number, period: string): L4 {
 
 const day = (s: string) => s.slice(0, 10);
 
-/** Bitta jarayon ishlashi uchun qulf (cPanel’da bir nechta Node jarayoni bo‘lishi mumkin) */
+/** Bitta jarayon ishlashi uchun qulf (cPanel’da bir nechta Node jarayoni bo‘lishi mumkin).
+ *  Qulf ichida egasining PID’i bor va ish davomida har daqiqada yangilanadi. Egasi o‘lgan (Stop/qayta ishga tushirish)
+ *  yoki 5 daqiqadan beri yangilanmagan qulf eskirgan hisoblanadi va olib tashlanadi. */
+let running = false;
 function lock(): (() => void) | null {
+  if (running) return null;
   const db = (process.env.DATABASE_URI || "file:./data/cms.db").replace(/^file:/, "");
   const dir = path.join(path.dirname(db), ".openinfo-sync.lock");
-  try {
-    fs.mkdirSync(dir);
-  } catch {
+  const owner = path.join(dir, "owner");
+  const stale = () => {
     try {
-      if (Date.now() - fs.statSync(dir).mtimeMs < 30 * 60 * 1000) return null;
+      if (Date.now() - fs.statSync(dir).mtimeMs > 5 * 60 * 1000) return true;
+      const pid = Number(fs.readFileSync(owner, "utf8"));
+      if (!pid) return Date.now() - fs.statSync(dir).mtimeMs > 60 * 1000; // eski formatdagi qulf
+      if (pid === process.pid) return true; // shu jarayon, lekin sinxronlash ketmayapti (running=false)
+      try { process.kill(pid, 0); return false; } catch (e) { return (e as NodeJS.ErrnoException).code === "ESRCH"; }
+    } catch {
+      return true;
+    }
+  };
+  try {
+    fs.mkdirSync(dir, { recursive: false });
+  } catch {
+    if (!stale()) return null;
+    try {
       fs.rmSync(dir, { recursive: true, force: true });
       fs.mkdirSync(dir);
     } catch {
       return null;
     }
   }
-  return () => fs.rmSync(dir, { recursive: true, force: true });
+  try { fs.writeFileSync(owner, String(process.pid)); } catch { /* */ }
+  running = true;
+  const beat = setInterval(() => { try { const t = new Date(); fs.utimesSync(dir, t, t); } catch { /* */ } }, 60_000);
+  beat.unref();
+  return () => {
+    clearInterval(beat);
+    running = false;
+    fs.rmSync(dir, { recursive: true, force: true });
+  };
 }
 
 /** Yillik hisobot (BHMS/NSBU) asosiy ko‘rsatkichlari, ming so‘mda. Aksiyadorlar sahifasidagi grafik uchun. */
@@ -460,6 +484,7 @@ export function scheduleOpeninfoSync(payload: Payload) {
   const run = async () => {
     try {
       const r = await syncOpeninfo(payload);
+      if (!r) { setTimeout(run, 5 * 60 * 1000).unref(); return; } // boshqa jarayon band — 5 daqiqadan keyin
       if (r && (r.facts || r.announcements || r.reports || r.audits || r.charters || r.errors.length))
         payload.logger.info(`openinfo.uz: +${r.facts} fakt, +${r.announcements} e’lon, +${r.reports} hisobot, +${r.audits} audit xulosasi, +${r.charters} ustav${r.errors.length ? `, ${r.errors.length} xato: ${r.errors.slice(0, 3).join("; ")}` : ""}`);
     } catch (e) {
