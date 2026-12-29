@@ -117,7 +117,8 @@ export function Snow({ amount, until, kind = "snow" }: { amount: Amount; until: 
     };
     const resize = () => {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
-      W = window.innerWidth; H = window.innerHeight;
+      // Kanvasning ekrandagi haqiqiy o‘lchami (scrollbar’siz): innerWidth olinsa rasm siqilib, 125% masshtabda o‘ng chetda iz qoladi
+      W = cv.clientWidth || document.documentElement.clientWidth; H = cv.clientHeight || window.innerHeight;
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       const n = Math.round(COUNT[amount] * DENSITY[kind] * Math.max(0.4, Math.min(1.3, W / 1440)));
