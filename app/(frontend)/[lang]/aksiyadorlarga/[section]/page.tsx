@@ -60,9 +60,9 @@ export default async function ShSectionPage({ params }: P) {
       <ShShell lang={lang} d={d} active={section}>
         {section === "dividendlar" && site.blocks.shDividends && <Dividends data={readIndicators()} t={d.sh.ind} />}
         {section === "tashkiliy-tuzilma" && site.blocks.shOrgChart && org.length > 0 && <OrgChart nodes={toView(org)} t={d.sh.org} />}
-        <PeopleCards data={pickRich(pages[section], lang)} fallback={d.sh.noText} />
+        <PeopleCards data={pickRich(pages[section], lang)} />
 
-        <h2 className="h2 mt-10">{d.sh.docsTitle}</h2>
+        <h2 className="h2 mt-10 first:mt-0">{d.sh.docsTitle}</h2>
         {mine.length ? (
           <>
             {years.map((y) => (

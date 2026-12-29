@@ -67,7 +67,12 @@ function Contact({ c }: { c: Line }) {
 
 export function PeopleCards({ data, fallback }: { data: unknown; fallback?: string }) {
   const s = splitPeople(data);
-  if (!s) return <div className="card p-5 md:p-7"><CmsRichText data={data} fallback={fallback} /></div>;
+  if (!s) {
+    // Bo‘lim matni kiritilmagan bo‘lsa — blok umuman ko‘rsatilmaydi (faqat hujjatlar ro‘yxati qoladi)
+    const kids = (data as SerializedEditorState | null)?.root?.children ?? [];
+    if (!kids.some((n) => textOf(n).trim() || (n as { type?: string }).type === "upload")) return fallback ? <div className="card p-5 md:p-7"><CmsRichText data={data} fallback={fallback} /></div> : null;
+    return <div className="card p-5 md:p-7"><CmsRichText data={data} /></div>;
+  }
   return (
     <>
       {s.intro.some((n) => textOf(n).trim()) && (
