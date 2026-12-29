@@ -86,13 +86,13 @@ export function BulkUpload() {
   const uploading = rows.some((r) => r.state === "uploading");
 
   if (!open) return (
-    <div style={{ margin: "0 0 16px" }}>
+    <div className="afl-before" style={{ margin: "0 0 16px" }}>
       <button type="button" style={btn2} onClick={() => setOpen(true)}>⇪ Ommaviy yuklash (bir nechta PDF)</button>
     </div>
   );
 
   return (
-    <div style={box}>
+    <div className="afl-before" style={box}>
       <div style={{ display: "flex", justifyContent: "space-between", gap: 12, alignItems: "baseline" }}>
         <h3 style={{ margin: "0 0 6px" }}>Hujjatlarni ommaviy yuklash</h3>
         <button type="button" style={btn2} onClick={async () => { for (const r of rows) if (r.state !== "saved") await remove(r); setRows([]); setOpen(false); }}>Yopish</button>

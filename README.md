@@ -91,6 +91,7 @@ BASE=http://localhost:3000 npm run a11y   # axe-core WCAG 2.1 AA, sitemap’dagi
 - **Rejalashtirilgan yangilik**: «Saytga chiqish vaqti» — nashr qilingan yangilik o‘sha paytgacha ro‘yxat, sahifa, sitemap va qidiruvda ko‘rinmaydi.
 - **Xavfsizlik xabarlari**: CSP buzilishlari `/api/csp-report/` ga keladi → Sayt holati → «Xavfsizlik xabarlari (CSP)»; `/.well-known/security.txt`.
 - **Email himoyasi**: sahifa HTML’ida email ochiq yozilmaydi (`components/MailLink.tsx`), brauzerda ochiladi; JSON-LD’dan olib tashlangan.
+- **Admin panel o‘zbekcha**: Payload interfeysi to‘liq o‘zbek (lotin) tilida (`cms/i18n/uz.ts`); bosh panelda salomlashish, tez amallar, sayt holati (yangiliklar, aksiyalar, openinfo sinxroni, zaxira) va “qaysi joy qayerda” yo‘riqnomasi (`cms/components/AdminWelcome.tsx`); brend ranglari va bo‘lim ikonkalari — `app/(payload)/custom.css`.
 - **openinfo.uz bilan solishtirish**: admin → Ochiq ma’lumotlar → Aksiyadorlar hujjatlari (ro‘yxat tepasida) → “Tekshirish”: openinfo.uz’da bor/saytda yo‘q, yashirilgan, openinfo.uz’da topilmagan, qo‘lda yuklanganlardan takror bo‘lishi mumkinlari; “Hozir sinxronlash” tugmasi. `compareOpeninfo` (cms/openinfo.ts), `/api/openinfo/compare`, `/api/openinfo/sync`.
 - **Sahifalar orasida silliq o‘tish**: React `ViewTransition` — model kartochkasidagi rasm model sahifasiga “uchib” o‘tadi.
 - **Bloklarning ohista paydo bo‘lishi**: CSS scroll-driven animation (`globals.css`, `afl-reveal`).

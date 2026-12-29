@@ -3,3 +3,121 @@
 .afl-logo--white { display: none; }
 html[data-theme="dark"] .afl-logo--color { display: none; }
 html[data-theme="dark"] .afl-logo--white { display: block; }
+
+/* ===== Admin panel ko‘rinishi (brend: qizil #d9001f) ===== */
+:root {
+  --afl-brand: #d9001f;
+  --afl-brand-dark: #b0001a;
+  --afl-brand-50: #fdecee;
+  --afl-card: #fff;
+  --afl-line: var(--theme-elevation-150);
+  --afl-muted: var(--theme-elevation-600);
+}
+html[data-theme="dark"] { --afl-card: var(--theme-elevation-50); --afl-brand-50: #2a1417; }
+
+/* Asosiy tugmalar — brend rangida */
+.btn--style-primary { background-color: var(--afl-brand) !important; border-color: var(--afl-brand) !important; color: #fff !important; }
+.btn--style-primary:hover, .btn--style-primary:focus-visible { background-color: var(--afl-brand-dark) !important; border-color: var(--afl-brand-dark) !important; }
+.btn { border-radius: 10px; }
+
+/* Chap menyu: faol bo‘lim belgisi va guruh sarlavhalari */
+.nav-group__label { text-transform: uppercase; letter-spacing: .06em; font-size: 11px; font-weight: 600; color: var(--afl-muted); }
+.nav__link { border-radius: 8px; padding-inline: 10px; margin-inline: -10px; }
+.nav__link:hover { background: var(--theme-elevation-50); }
+.nav__link.active, .nav__link[aria-current="page"] { background: var(--afl-brand-50); color: var(--afl-brand); font-weight: 600; }
+.nav__link .nav__link-indicator { background: var(--afl-brand) !important; }
+
+/* Bosh panel: xush kelibsiz bloki */
+.afl-welcome { margin: 8px 0 6px; }
+.afl-welcome__head { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; padding: 22px 24px; border-radius: 16px;
+  background: linear-gradient(120deg, var(--afl-brand) 0%, #8f0014 100%); color: #fff; }
+.afl-welcome__title { margin: 0; font-size: 26px; line-height: 1.2; color: #fff; }
+.afl-welcome__date { margin: 6px 0 0; opacity: .85; font-size: 14px; }
+.afl-btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 10px; font-weight: 600; text-decoration: none; font-size: 14px; }
+.afl-btn--ghost { background: rgba(255,255,255,.14); color: #fff; border: 1px solid rgba(255,255,255,.45); }
+.afl-btn--ghost:hover { background: rgba(255,255,255,.24); }
+.afl-h2 { margin: 26px 0 12px; font-size: 18px; font-weight: 600; }
+.afl-h2--sections { margin-bottom: 0; }
+
+.afl-actions { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.afl-action { display: flex; gap: 12px; align-items: center; padding: 14px 16px; border-radius: 12px; background: var(--afl-card); border: 1px solid var(--afl-line);
+  text-decoration: none; color: inherit; transition: border-color .15s, box-shadow .15s, transform .15s; }
+.afl-action:hover, .afl-action:focus-visible { border-color: var(--afl-brand); box-shadow: 0 4px 14px rgba(217,0,31,.12); transform: translateY(-1px); }
+.afl-action__icon { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: var(--afl-brand-50); font-size: 20px; }
+.afl-action strong { display: block; font-size: 14px; }
+.afl-action small { display: block; margin-top: 2px; color: var(--afl-muted); font-size: 12.5px; }
+
+.afl-stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+.afl-stat { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 14px 16px 14px 18px; border-radius: 12px; background: var(--afl-card);
+  border: 1px solid var(--afl-line); text-decoration: none; color: inherit; overflow: hidden; }
+.afl-stat::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--theme-elevation-200); }
+.afl-stat--ok::before { background: #1a9e52; }
+.afl-stat--warn::before { background: #e0a100; }
+.afl-stat--bad::before { background: var(--afl-brand); }
+.afl-stat:hover { border-color: var(--theme-elevation-300); }
+.afl-stat__label { font-size: 12.5px; color: var(--afl-muted); }
+.afl-stat__value { font-size: 22px; font-weight: 700; line-height: 1.2; }
+.afl-stat--ok .afl-stat__value, .afl-stat--warn .afl-stat__value, .afl-stat--bad .afl-stat__value { font-size: 16px; padding-top: 4px; }
+.afl-stat__sub { font-size: 12.5px; color: var(--afl-muted); }
+
+.afl-map { margin-top: 18px; border: 1px solid var(--afl-line); border-radius: 12px; background: var(--afl-card); }
+.afl-map summary { cursor: pointer; padding: 14px 16px; font-weight: 600; list-style: none; }
+.afl-map summary::before { content: "💡 "; }
+.afl-map summary::after { content: "▾"; float: right; color: var(--afl-muted); }
+.afl-map[open] summary::after { content: "▴"; }
+.afl-map ul { margin: 0; padding: 0 16px; list-style: none; }
+.afl-map li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; padding: 10px 0; border-top: 1px solid var(--afl-line); font-size: 14px; }
+.afl-map li a { color: var(--afl-brand); text-decoration: none; font-weight: 500; }
+.afl-map li a:hover { text-decoration: underline; }
+.afl-map__note { margin: 0; padding: 12px 16px 14px; border-top: 1px solid var(--afl-line); font-size: 13px; color: var(--afl-muted); }
+
+/* Bo‘lim kartochkalari: oq fon, ikonka, qisqa izoh */
+.dashboard .card { background: var(--afl-card); border: 1px solid var(--afl-line); border-radius: 12px; min-height: 86px; box-shadow: none; transition: border-color .15s, box-shadow .15s; }
+.dashboard .card:hover { border-color: var(--afl-brand); box-shadow: 0 4px 14px rgba(217,0,31,.10); }
+.dashboard .card__title { display: flex; flex-direction: column; gap: 4px; font-size: 15px; padding-left: 46px; position: relative; min-height: 36px; }
+.dashboard .card__title::before { position: absolute; left: 0; top: -2px; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 9px; background: var(--afl-brand-50); font-size: 18px; content: "📁"; }
+.dashboard .card__title::after { font-size: 12.5px; font-weight: 400; color: var(--afl-muted); line-height: 1.35; }
+.dashboard .collections__wrap > .collections__label, .dashboard h2.collections__label { font-size: 18px; margin-top: 28px; }
+
+#card-car-models .card__title::before { content: "🚗"; }  #card-car-models .card__title::after { content: "Modellar, narx, rasm, tavsif"; }
+#card-promotions .card__title::before { content: "🏷️"; } #card-promotions .card__title::after { content: "Muddati o‘tsa avtomatik yopiladi"; }
+#card-news .card__title::before { content: "📰"; }        #card-news .card__title::after { content: "Kompaniya yangiliklari"; }
+#card-vacancies .card__title::before { content: "💼"; }   #card-vacancies .card__title::after { content: "Ish o‘rinlari"; }
+#card-site-photos .card__title::before { content: "🖼️"; } #card-site-photos .card__title::after { content: "Bosh sahifa va bo‘limlardagi fotolar"; }
+#card-partners .card__title::before { content: "🤝"; }
+#card-managers .card__title::before { content: "🗺️"; }    #card-managers .card__title::after { content: "Viloyatlardagi mas’ul xodimlar"; }
+#card-org-structure .card__title::before { content: "🏢"; }
+#card-home-blocks .card__title::before { content: "🧩"; } #card-home-blocks .card__title::after { content: "Bosh sahifa bloklari tartibi"; }
+#card-decorations .card__title::before { content: "🎉"; }
+#card-documents .card__title::before { content: "📄"; }   #card-documents .card__title::after { content: "Hisobotlar, faktlar, ustav — openinfo.uz’dan"; }
+#card-shareholder-pages .card__title::before { content: "👥"; } #card-shareholder-pages .card__title::after { content: "Kengash, komissiya va boshqa bo‘lim matnlari"; }
+#card-media .card__title::before { content: "🖼️"; }       #card-media .card__title::after { content: "Barcha rasmlar"; }
+#card-files .card__title::before { content: "📎"; }       #card-files .card__title::after { content: "PDF va boshqa hujjat fayllari"; }
+#card-users .card__title::before { content: "👤"; }       #card-users .card__title::after { content: "Admin panelga kiruvchilar"; }
+#card-audit-log .card__title::before { content: "📝"; }   #card-audit-log .card__title::after { content: "Kim, qachon, nimani o‘zgartirdi"; }
+#card-login-log .card__title::before { content: "🔐"; }   #card-login-log .card__title::after { content: "Kirishlar va bloklangan urinishlar"; }
+#card-company .card__title::before { content: "☎️"; }     #card-company .card__title::after { content: "Telefon, manzil, ish vaqti, xarita"; }
+#card-leasing .card__title::before { content: "📋"; }     #card-leasing .card__title::after { content: "Muddat, boshlang‘ich to‘lov"; }
+#card-alphabet .card__title::before { content: "🔤"; }    #card-alphabet .card__title::after { content: "Yangi o‘zbek alifbosiga o‘tish"; }
+#card-site-health .card__title::before { content: "🩺"; } #card-site-health .card__title::after { content: "To‘ldirilmagan joylar, xatolar, zaxira"; }
+[id^="card-texts-"] .card__title::before { content: "✏️"; }
+
+#card-texts-home .card__title::after { content: "Bosh sahifa va modellar sahifasi"; }
+
+
+#card-texts-shareholders .card__title::after { content: "Aksiyadorlar sahifalari"; }
+
+/* Tahrirlash sahifasi: tavsiflar o‘qilishi osonroq, guruhlar ajralib tursin */
+.field-description { color: var(--afl-muted); font-size: 13px; line-height: 1.45; }
+.collection-list__sub-header, .global-edit__header .view-description, .collection-list .view-description { max-width: 900px; line-height: 1.5; color: var(--afl-muted); }
+.collapsible { border-radius: 12px; }
+.collapsible__toggle-wrap { border-radius: 12px 12px 0 0; }
+.table tbody tr:hover td { background: var(--afl-brand-50); }
+
+/* Ro‘yxat tepasidagi qo‘shimcha bloklar (ommaviy yuklash, openinfo) — sahifa chetlari bilan bir chiziqda */
+.afl-before { margin-left: var(--gutter-h) !important; margin-right: var(--gutter-h) !important; border-radius: 12px !important; }
+/* “Yangi qo‘shish” — ko‘zga tashlanadigan tugma */
+.list-header__create-new-button, .collection-list .list-create-new-doc__create-new-button, .list-header .pill--style-light {
+  background: var(--afl-brand) !important; color: #fff !important; border-radius: 8px !important; padding: 4px 12px !important; font-weight: 600; }
+/* Ha/Yo‘q ustuni: harflar orasidagi bo‘shliqsiz */
+.cell-checkbox code, td code { letter-spacing: normal !important; font-family: inherit !important; }

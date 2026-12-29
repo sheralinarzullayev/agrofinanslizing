@@ -5,8 +5,7 @@ import { fileURLToPath } from "node:url";
 import { buildConfig } from "payload";
 import { sqliteAdapter } from "@payloadcms/db-sqlite";
 import { lexicalEditor } from "@payloadcms/richtext-lexical";
-import { ru } from "@payloadcms/translations/languages/ru";
-import { en } from "@payloadcms/translations/languages/en";
+import { uz } from "./cms/i18n/uz";
 import { payloadTotp } from "payload-totp";
 import sharp from "sharp";
 import { Users } from "./cms/collections/Users";
@@ -50,11 +49,12 @@ export default buildConfig({
     user: Users.slug,
     avatar: "default", // gravatar.com’ga so‘rov yubormaslik (maxfiylik)
     meta: { titleSuffix: " — Agro Finans Lizing", robots: "noindex, nofollow", icons: [{ rel: "icon", type: "image/svg+xml", url: "/icon.svg" }] },
-    components: { graphics: { Logo: "/cms/components/AdminGraphics#AdminLogo", Icon: "/cms/components/AdminGraphics#AdminIcon" } },
+    components: { beforeDashboard: ["/cms/components/AdminWelcome"], graphics: { Logo: "/cms/components/AdminGraphics#AdminLogo", Icon: "/cms/components/AdminGraphics#AdminIcon" } },
     importMap: { baseDir: dirname },
   },
   // Admin interfeysi tili (Payload’da o‘zbek tili yo‘q — rus yoki ingliz; maydon nomlari o‘zbekcha)
-  i18n: { supportedLanguages: { ru, en }, fallbackLanguage: "ru" },
+  // Admin interfeysi faqat o‘zbekcha (lotin) — cms/i18n/uz.ts
+  i18n: { supportedLanguages: { uz } as never, fallbackLanguage: "uz" as never },
   // Sayt kontenti tillari: har bir matn maydonida 4 til yonma-yon (cms/tr.ts) — Payload localization ishlatilmaydi
   collections: [CarModels, Promotions, News, Vacancies, Documents, ShareholderPages, Media, Files, Users, AuditLog, LoginLog].map(auditCollection),
   globals: [Company, Leasing, SitePhotos, Partners, Managers, OrgStructure, HomeBlocks, Decorations, Alphabet, SiteHealth, ...siteTextsGlobals].map(auditGlobal),

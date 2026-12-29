@@ -60,7 +60,7 @@ export function OpeninfoCompare() {
   const manualDup = res?.manual.filter((x) => x.match) ?? [];
   const manualOnly = res?.manual.filter((x) => !x.match) ?? [];
   return (
-    <div style={box}>
+    <div className="afl-before" style={box}>
       <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
         <strong>openinfo.uz bilan solishtirish</strong>
         <button type="button" style={btn} onClick={compare} disabled={!!busy}>{busy === "cmp" ? "Tekshirilmoqda…" : res ? "Qayta tekshirish" : "Tekshirish"}</button>

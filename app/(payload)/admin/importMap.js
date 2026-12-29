@@ -36,6 +36,7 @@ import { NoSave as NoSave_74d4c58ffba3ec7eb6e66f5069af1b8d } from '../../../cms/
 import { TextGroupLabel as TextGroupLabel_0aa2822f7ae41107b65d98995aee8039 } from '../../../cms/components/TextLabel'
 import { AdminIcon as AdminIcon_f448e8041967cf75bafdd389c763f976 } from '../../../cms/components/AdminGraphics'
 import { AdminLogo as AdminLogo_f448e8041967cf75bafdd389c763f976 } from '../../../cms/components/AdminGraphics'
+import { default as default_e763e83ca1050aa3d7c4bf3ff686452c } from '../../../cms/components/AdminWelcome'
 import { TOTPProvider as TOTPProvider_4eaf6cb33cfb75be01716613e3c9a512 } from 'payload-totp/rsc'
 import { TOTPSetup as TOTPSetup_4eaf6cb33cfb75be01716613e3c9a512 } from 'payload-totp/rsc'
 import { TOTPVerify as TOTPVerify_4eaf6cb33cfb75be01716613e3c9a512 } from 'payload-totp/rsc'
@@ -81,6 +82,7 @@ export const importMap = {
   "/cms/components/TextLabel#TextGroupLabel": TextGroupLabel_0aa2822f7ae41107b65d98995aee8039,
   "/cms/components/AdminGraphics#AdminIcon": AdminIcon_f448e8041967cf75bafdd389c763f976,
   "/cms/components/AdminGraphics#AdminLogo": AdminLogo_f448e8041967cf75bafdd389c763f976,
+  "/cms/components/AdminWelcome#default": default_e763e83ca1050aa3d7c4bf3ff686452c,
   "payload-totp/rsc#TOTPProvider": TOTPProvider_4eaf6cb33cfb75be01716613e3c9a512,
   "payload-totp/rsc#TOTPSetup": TOTPSetup_4eaf6cb33cfb75be01716613e3c9a512,
   "payload-totp/rsc#TOTPVerify": TOTPVerify_4eaf6cb33cfb75be01716613e3c9a512,
