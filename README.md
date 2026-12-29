@@ -86,6 +86,11 @@ BASE=http://localhost:3000 npm run a11y   # axe-core WCAG 2.1 AA, sitemap’dagi
 - **Audit xulosalari openinfo.uz’dan**: sinxronlash «Auditorlik xulosasi» PDF’larini oladi (yili PDF matnidan yoki e’lon yilidan), bir xil yil takrorlanmaydi; qo‘lda yuklangan eski audit fayllari yashiriladi (o‘chirilmaydi).
 - **Ustav openinfo.uz’dan**: «Nizom» bo‘limidagi barcha ustav tahrirlari Nizomlar bo‘limiga qo‘shiladi; qo‘lda yuklangan eski ustav fayllari yashiriladi, ichki nizomlar (Kuzatuv kengashi va h.k.) qoladi.
 - **Telefonga o‘rnatish (PWA)**: footer’da «Ilovani o‘rnatish» (Android — brauzer oynasi, iPhone — yo‘riqnoma); ilova belgisidagi tezkor menyu (Elektromobillar, Aksiyadorlarga, Aloqa); internet yo‘q paytda oxirgi 25 ta ko‘rilgan sahifa, bosh va aloqa sahifasi «saqlangan nusxa» yozuvi bilan ochiladi.
+- **Ommaviy yuklash**: Aksiyadorlar hujjatlari ro‘yxati tepasida «Ommaviy yuklash» — bir nechta PDF tashlanadi, bo‘lim/tur/yil/davr/nom fayl nomi va PDF matnidan taxmin qilinadi (`lib/doc-guess.ts`), jadvalda tuzatib saqlanadi.
+- **Imlo**: admin’da saqlashda O‘Z matndagi o' g' ` → o‘ g‘ ’, so‘z ichida aralashgan lotin/kirill harflar to‘g‘rilanadi (`cms/spell.ts`); havola va email’larga tegilmaydi.
+- **Rejalashtirilgan yangilik**: «Saytga chiqish vaqti» — nashr qilingan yangilik o‘sha paytgacha ro‘yxat, sahifa, sitemap va qidiruvda ko‘rinmaydi.
+- **Xavfsizlik xabarlari**: CSP buzilishlari `/api/csp-report/` ga keladi → Sayt holati → «Xavfsizlik xabarlari (CSP)»; `/.well-known/security.txt`.
+- **Email himoyasi**: sahifa HTML’ida email ochiq yozilmaydi (`components/MailLink.tsx`), brauzerda ochiladi; JSON-LD’dan olib tashlangan.
 - **openinfo.uz bilan solishtirish**: admin → Ochiq ma’lumotlar → Aksiyadorlar hujjatlari (ro‘yxat tepasida) → “Tekshirish”: openinfo.uz’da bor/saytda yo‘q, yashirilgan, openinfo.uz’da topilmagan, qo‘lda yuklanganlardan takror bo‘lishi mumkinlari; “Hozir sinxronlash” tugmasi. `compareOpeninfo` (cms/openinfo.ts), `/api/openinfo/compare`, `/api/openinfo/sync`.
 - **Sahifalar orasida silliq o‘tish**: React `ViewTransition` — model kartochkasidagi rasm model sahifasiga “uchib” o‘tadi.
 - **Bloklarning ohista paydo bo‘lishi**: CSS scroll-driven animation (`globals.css`, `afl-reveal`).

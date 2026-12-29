@@ -1,4 +1,6 @@
 import { HowToGet } from "@/components/HowToGet";
+import { MailLink } from "@/components/MailLink";
+import { mailCode, mailParts } from "@/lib/mail-code";
 import type { Metadata } from "next";
 import { og } from "@/lib/og";
 import { Phone, Mail, MapPin, Clock, Send, Download } from "lucide-react";
@@ -44,7 +46,7 @@ export default async function ContactPage({ params }: { params: Promise<{ lang: 
               <div className={item}><dt className="relative pl-8 text-sm text-ink-2"><Phone className="absolute left-0 top-0.5 h-5 w-5 text-brand" aria-hidden="true" />{d.contact.phone}</dt><dd className="pl-8"><TrackLink event="phone_click" params={{ place: "contact" }} href={`tel:${c.phone}`} className="text-xl font-extrabold hover:text-brand">{c.phoneDisplay}</TrackLink></dd></div>
               <div className={item}><dt className="relative pl-8 text-sm text-ink-2"><MapPin className="absolute left-0 top-0.5 h-5 w-5 text-brand" aria-hidden="true" />{d.contact.address}</dt><dd className="pl-8 font-semibold">{d.contact.city}{address ? `, ${address}` : <>, <Todo>TO‘LDIRING: to‘liq manzil</Todo></>}</dd></div>
               <div className={item}><dt className="relative pl-8 text-sm text-ink-2"><Clock className="absolute left-0 top-0.5 h-5 w-5 text-brand" aria-hidden="true" />{d.contact.hours}</dt><dd className="pl-8 font-semibold">{hours ?? (c.schedule ? scheduleText(c.schedule, d.contact.sched) : <Todo>TO‘LDIRING</Todo>)}{c.schedule && <OpenNow s={c.schedule} t={d.contact.sched} className="mt-1.5 flex" />}</dd></div>
-              <div className={item}><dt className="relative pl-8 text-sm text-ink-2"><Mail className="absolute left-0 top-0.5 h-5 w-5 text-brand" aria-hidden="true" />{d.contact.email}</dt><dd className="pl-8 font-semibold">{c.email ? <a href={`mailto:${c.email}`} className="hover:text-brand">{c.email}</a> : <Todo>TO‘LDIRING</Todo>}</dd></div>
+              <div className={item}><dt className="relative pl-8 text-sm text-ink-2"><Mail className="absolute left-0 top-0.5 h-5 w-5 text-brand" aria-hidden="true" />{d.contact.email}</dt><dd className="pl-8 font-semibold">{c.email ? <MailLink code={mailCode(c.email)} {...mailParts(c.email)} className="hover:text-brand" event="email_click" params={{ place: "contact" }} /> : <Todo>TO‘LDIRING</Todo>}</dd></div>
               <div className={item}><dt className="relative pl-8 text-sm text-ink-2"><Send className="absolute left-0 top-0.5 h-5 w-5 text-brand" aria-hidden="true" />{d.contact.telegram}</dt><dd className="pl-8 font-semibold">{c.telegramUrl ? <TrackLink event="telegram_click" params={{ place: "contact" }} href={c.telegramUrl} target="_blank" rel="noopener" className="hover:text-brand">@{c.telegramUrl.replace(/^https:\/\/t\.me\//, "")}</TrackLink> : <Todo>TO‘LDIRING</Todo>}</dd></div>
             </dl>
             {show.contactQr && (

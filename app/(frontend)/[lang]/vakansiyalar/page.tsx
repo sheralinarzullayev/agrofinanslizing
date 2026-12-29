@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { MailLink } from "@/components/MailLink";
+import { mailCode, mailParts } from "@/lib/mail-code";
 import { og } from "@/lib/og";
 import { Briefcase, MapPin, Clock, Mail, Phone } from "lucide-react";
 import { getDict, alternates, type Locale } from "@/lib/i18n";
@@ -23,7 +25,6 @@ export default async function VacanciesPage({ params }: { params: Promise<{ lang
   const v = d.vac;
   const [{ vacancies }, { site }] = await Promise.all([getContent(), getData()]);
   const c = site.company;
-  const mail = (subject: string) => `mailto:${c.email}?subject=${encodeURIComponent(subject)}`;
 
   return (
     <>
@@ -54,9 +55,9 @@ export default async function VacanciesPage({ params }: { params: Promise<{ lang
                         </details>
                       )}
                       {c.email && (
-                        <TrackLink event="email_click" params={{ place: "vacancy" }} href={mail(`${v.resumeSubject}: ${title}`)} className="btn btn-ghost ml-8 mt-4 !py-2 text-sm">
+                        <MailLink code={mailCode(c.email)} {...mailParts(c.email)} subject={`${v.resumeSubject}: ${title}`} hideAddress event="email_click" params={{ place: "vacancy" }} className="btn btn-ghost ml-8 mt-4 !py-2 text-sm">
                           <Mail className="h-4 w-4" aria-hidden="true" />{v.resumeTitle}
-                        </TrackLink>
+                        </MailLink>
                       )}
                     </li>
                   );
@@ -71,7 +72,7 @@ export default async function VacanciesPage({ params }: { params: Promise<{ lang
             <p className="mt-2 leading-relaxed text-ink-2">{v.resumeText}</p>
             <div className="mt-5 flex flex-col gap-3">
               {c.email ? (
-                <TrackLink event="email_click" params={{ place: "vacancies_aside" }} href={mail(v.resumeSubject)} className="btn btn-brand"><Mail className="h-5 w-5" aria-hidden="true" />{c.email}</TrackLink>
+                <MailLink code={mailCode(c.email)} {...mailParts(c.email)} subject={v.resumeSubject} event="email_click" params={{ place: "vacancies_aside" }} className="btn btn-brand"><Mail className="h-5 w-5" aria-hidden="true" /></MailLink>
               ) : (
                 <p><Rich text={v.emailMissing} /></p>
               )}

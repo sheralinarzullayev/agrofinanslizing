@@ -1,4 +1,6 @@
 import path from "node:path";
+import { guessDoc } from "./lib/doc-guess";
+import { clearCsp, readCsp } from "./lib/csp-log";
 import { fileURLToPath } from "node:url";
 import { buildConfig } from "payload";
 import { sqliteAdapter } from "@payloadcms/db-sqlite";
@@ -107,6 +109,62 @@ export default buildConfig({
           const r = await syncOpeninfo(req.payload);
           return Response.json(r ?? { busy: true }, { headers: { "Cache-Control": "no-store" } });
         } catch (e) { return Response.json({ error: `openinfo.uz javob bermadi: ${(e as Error).message}` }, { status: 502 }); }
+      },
+    },
+    {
+      // Aksiyadorlar hujjatlari → “Ommaviy yuklash”: PDF “Hujjat fayllari”ga saqlanadi, bo‘lim/tur/yil/nom taxmin qilinadi
+      path: "/documents-bulk/upload",
+      method: "post",
+      handler: async (req) => {
+        if (!req.user) return Response.json({ error: "Avval admin panelga kiring" }, { status: 401 });
+        const form = await req.formData?.();
+        const f = form?.get("file");
+        if (!f || typeof f === "string") return Response.json({ error: "Fayl topilmadi" }, { status: 400 });
+        const buf = Buffer.from(await f.arrayBuffer());
+        if (buf.subarray(0, 4).toString() !== "%PDF") return Response.json({ error: "Bu PDF fayl emas" }, { status: 400 });
+        if (buf.length > 40 * 1024 * 1024) return Response.json({ error: "Fayl 40 MB dan katta" }, { status: 400 });
+        let text = "";
+        try {
+          const { extractText, getDocumentProxy } = await import("unpdf");
+          const pdf = await getDocumentProxy(new Uint8Array(buf));
+          text = String((await extractText(pdf, { mergePages: true })).text ?? "").slice(0, 20000);
+          pdf.cleanup?.();
+        } catch { /* skaner — matn yo‘q */ }
+        const guess = guessDoc(f.name, text);
+        // Fayl nomi standarti (cms/collections/Files.ts): YYYY-turi-davr.pdf; bir xil nom bo‘lsa Payload o‘zi -1, -2 qo‘shadi
+        const safe = `${guess.year}-${guess.docType}${guess.period && guess.period !== "year" ? `-${guess.period}` : ""}.pdf`;
+        const file = await req.payload.create({ collection: "files", data: {}, file: { data: buf, mimetype: "application/pdf", name: safe, size: buf.length }, req });
+        return Response.json({ fileId: file.id, filename: (file as { filename?: string }).filename ?? safe, size: buf.length, hasText: text.trim().length > 50, guess });
+      },
+    },
+    {
+      // “Ommaviy yuklash” bekor qilinsa — yuklangan, lekin hujjatga biriktirilmagan fayl o‘chiriladi
+      path: "/documents-bulk/file/:id",
+      method: "delete",
+      handler: async (req) => {
+        if (!req.user) return Response.json({ error: "Avval admin panelga kiring" }, { status: 401 });
+        const id = String(req.routeParams?.id ?? "");
+        const used = await req.payload.count({ collection: "documents", where: { file: { equals: id } } });
+        if (!used.totalDocs) await req.payload.delete({ collection: "files", id, req }).catch(() => null);
+        return Response.json({ ok: true });
+      },
+    },
+    {
+      // Sayt holati → “Xavfsizlik xabarlari” (CSP buzilishlari, lib/csp-log.ts)
+      path: "/site-health/csp",
+      method: "get",
+      handler: async (req) => {
+        if (!req.user) return Response.json({ error: "Avval admin panelga kiring" }, { status: 401 });
+        return Response.json({ items: readCsp() }, { headers: { "Cache-Control": "no-store" } });
+      },
+    },
+    {
+      path: "/site-health/csp",
+      method: "delete",
+      handler: async (req) => {
+        if (!req.user) return Response.json({ error: "Avval admin panelga kiring" }, { status: 401 });
+        clearCsp();
+        return Response.json({ ok: true });
       },
     },
     {

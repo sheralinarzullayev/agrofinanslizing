@@ -17,6 +17,8 @@ const csp = [
   "form-action 'self'",
   "frame-ancestors 'none'",
   "upgrade-insecure-requests",
+  // Buzilishlar haqida brauzer xabar yuboradi → Admin → Sayt holati → “Xavfsizlik xabarlari”
+  "report-uri /api/csp-report/",
 ].join("; ");
 
 /** @type {import('next').NextConfig} */

@@ -16,6 +16,7 @@ export const SiteHealth: GlobalConfig = {
   fields: [
     { name: "audit", type: "ui", admin: { components: { Field: "/cms/components/SiteHealth#AuditPanel" } } },
     { name: "images", type: "ui", admin: { components: { Field: "/cms/components/SiteHealth#ImagesPanel" } } },
+    { name: "csp", type: "ui", admin: { components: { Field: "/cms/components/SiteHealth#CspPanel" } } },
     { name: "todo", type: "ui", admin: { components: { Field: "/cms/components/SiteHealth#TodoPanel" } } },
     { name: "backups", type: "ui", admin: { components: { Field: "/cms/components/SiteHealth#BackupsPanel" } } },
   ],

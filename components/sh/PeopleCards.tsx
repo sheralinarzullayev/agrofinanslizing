@@ -2,6 +2,8 @@
 // Admin’da matn odatdagidek yoziladi: har bir shaxs — sarlavha (H3: F.I.Sh.), qalin qator (lavozim),
 // “Nomi: qiymati” qatorlari (tug‘ilgan yili, ma’lumoti…) va ro‘yxat (email, telefon, qabul kunlari).
 // Matn shu tuzilishga mos kelmasa — oddiy matn sifatida chiqadi (CmsRichText).
+import { MailLink } from "@/components/MailLink";
+import { mailCode, mailParts } from "@/lib/mail-code";
 import { CalendarClock, Mail, Phone } from "lucide-react";
 import type { SerializedEditorState } from "@payloadcms/richtext-lexical/lexical";
 import { CmsRichText } from "@/components/CmsRichText";
@@ -55,7 +57,7 @@ function Contact({ c }: { c: Line }) {
   const isPhone = !email && /^\+?[\d\s()-]{7,}$/.test(c.value);
   const cls = "inline-flex min-h-10 items-center gap-2 rounded-xl border border-line px-3 py-1.5 text-sm font-semibold";
   const label = c.label ? <span className="sr-only">{c.label}: </span> : null;
-  if (email) return <a href={`mailto:${email}`} className={`${cls} hover:border-brand hover:text-brand`} title={c.label ?? undefined}><Mail className="h-4 w-4 shrink-0 text-brand" aria-hidden="true" />{label}<span className="break-all">{email}</span></a>;
+  if (email) return <MailLink code={mailCode(email)} {...mailParts(email)} className={`${cls} hover:border-brand hover:text-brand`} title={c.label ?? undefined} addressClass="break-all"><Mail className="h-4 w-4 shrink-0 text-brand" aria-hidden="true" />{label}</MailLink>;
   if (isPhone) return <a href={telHref(c.value)} className={`${cls} whitespace-nowrap hover:border-brand hover:text-brand`} title={c.label ?? undefined}><Phone className="h-4 w-4 shrink-0 text-brand" aria-hidden="true" />{label}{c.value}</a>;
   return (
     <span className={`${cls} bg-bg font-normal text-ink-2`}>

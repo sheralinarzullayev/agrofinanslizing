@@ -32,6 +32,7 @@ import * as migration_20261228_151605_batch_quarters_results from './20261228_15
 import * as migration_20261229_065825_did_you_know from './20261229_065825_did_you_know';
 import * as migration_20261229_071148_howto_jubilee_export from './20261229_071148_howto_jubilee_export';
 import * as migration_20261229_111028_pwa_texts from './20261229_111028_pwa_texts';
+import * as migration_20261229_113514_publish_at_csp from './20261229_113514_publish_at_csp';
 
 export const migrations = [
   {
@@ -202,6 +203,11 @@ export const migrations = [
   {
     up: migration_20261229_111028_pwa_texts.up,
     down: migration_20261229_111028_pwa_texts.down,
-    name: '20261229_111028_pwa_texts'
+    name: '20261229_111028_pwa_texts',
+  },
+  {
+    up: migration_20261229_113514_publish_at_csp.up,
+    down: migration_20261229_113514_publish_at_csp.down,
+    name: '20261229_113514_publish_at_csp'
   },
 ];

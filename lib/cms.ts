@@ -187,7 +187,7 @@ async function loadSh(): Promise<ShData> {
 export const getShData = versioned(loadSh);
 
 /* ---------- Yangiliklar, vakansiyalar, aksiyalar arxivi ---------- */
-export type NewsItem = { slug: string; title: L10n; excerpt: L10n; content: Record<Locale, unknown | null>; category: string; publishedAt: string; updatedAt: string; image: Img };
+export type NewsItem = { slug: string; title: L10n; excerpt: L10n; content: Record<Locale, unknown | null>; category: string; publishedAt: string; updatedAt: string; image: Img; publishAt?: string | null };
 export type Vacancy = { id: string; title: L10n; location: L10n; employment: L10n; description: Record<Locale, unknown | null> };
 export type PromoItem = { slug: string; title: L10n; enabled: boolean; startDate: string | null; endDate: string | null; downPercent: number; models: string[] };
 export type Content = { news: NewsItem[]; vacancies: Vacancy[]; promotions: PromoItem[] };
@@ -197,6 +197,7 @@ const perLocale = (v: any): Record<Locale, unknown | null> => Object.fromEntries
 const mapNews = (n: any): NewsItem => ({
   slug: n.slug, title: l10n(n.title), excerpt: l10n(n.excerpt), content: perLocale(n.content), category: n.category,
   publishedAt: day(n.publishedAt) || "", updatedAt: day(n.updatedAt) || day(n.publishedAt) || "", image: img(n.image),
+  publishAt: n.publishAt || null,
 });
 
 /** Ko‘rish rejimi (admin → “Ko‘rish”): yangilikning eng so‘nggi qoralamasi. Keshsiz; faqat kirgan xodim uchun. */
@@ -226,5 +227,13 @@ async function loadContent(): Promise<Content> {
   };
 }
 
-/** Yangiliklar, faol vakansiyalar va barcha aksiyalar (kesh: lib/cms-version.ts) */
-export const getContent = versioned(loadContent);
+const loadCached = versioned(loadContent);
+/** Yangiliklar, faol vakansiyalar va barcha aksiyalar (kesh: lib/cms-version.ts).
+ *  “Saytga chiqish vaqti” kelmagan yangiliklar har so‘rovda filtrlanadi — vaqt kelganda o‘zi ko‘rinadi. */
+export async function getContent(): Promise<Content> {
+  const c = await loadCached();
+  const now = Date.now();
+  return c.news.some((n) => n.publishAt && Date.parse(n.publishAt) > now)
+    ? { ...c, news: c.news.filter((n) => !n.publishAt || Date.parse(n.publishAt) <= now) }
+    : c;
+}

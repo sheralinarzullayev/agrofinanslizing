@@ -3,6 +3,7 @@
 //
 // ЎЗ (kirill) avtomatik: saqlashda ЎЗ bo‘sh bo‘lsa yoki O‘Z o‘zgarib ЎЗ o‘zgartirilmagan bo‘lsa,
 // ЎЗ O‘Z (lotin) matnidan o‘giriladi. ЎЗ ni qo‘lda tahrirlasangiz (O‘Z bilan bir vaqtda yoki alohida) — saqlanadi.
+import { cleanFor } from "./spell";
 import type { CollectionBeforeChangeHook, Field, GlobalBeforeChangeHook } from "payload";
 
 export const TR_LOCALES = ["uz", "oz", "ru", "en"] as const;
@@ -159,6 +160,8 @@ const same = (a: Any, b: Any) => (isEmpty(a) && isEmpty(b)) || JSON.stringify(a 
 
 function applyOz(g: Record<string, Any>, o: Any) {
   if (!("uz" in g)) return;
+  // Imlo: o‘/g‘ va tutuq belgisi, so‘z ichidagi aralash lotin-kirill harflar (cms/spell.ts)
+  for (const k of TR_LOCALES) if (k in g && g[k] != null) g[k] = cleanFor(k)(g[k]);
   const uzChanged = !same(g.uz, o?.uz);
   const ozChanged = "oz" in g && !same(g.oz, o?.oz);
   if (isEmpty(g.oz) || (uzChanged && !ozChanged)) g.oz = isEmpty(g.uz) ? (typeof g.uz === "string" ? "" : null) : translitValue(g.uz);

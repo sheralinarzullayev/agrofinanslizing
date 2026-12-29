@@ -1,4 +1,6 @@
 import "../../globals.css";
+import { MailLink } from "@/components/MailLink";
+import { mailCode, mailParts } from "@/lib/mail-code";
 import { og } from "@/lib/og";
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
@@ -162,7 +164,7 @@ export default async function LangLayout({ children, params }: { children: React
               <ul className="space-y-2.5 text-sm">
                 <li className="flex gap-2"><Phone className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" /><TrackLink event="phone_click" params={{ place: "footer" }} href={`tel:${c.phone}`} className="hover:text-accent">{c.phoneDisplay}</TrackLink></li>
                 <li className="flex gap-2"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" /><span>{address ? `${d.contact.city}, ${address}` : <Todo>TO‘LDIRING: to‘liq manzil</Todo>}{" · "}<a href={mapHref} target="_blank" rel="noopener" className="underline hover:text-accent">{d.contact.openMap}</a></span></li>
-                <li className="flex gap-2"><Mail className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />{c.email ? <a href={`mailto:${c.email}`} className="hover:text-accent">{c.email}</a> : <Todo>TO‘LDIRING: email</Todo>}</li>
+                <li className="flex gap-2"><Mail className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />{c.email ? <MailLink code={mailCode(c.email)} {...mailParts(c.email)} className="hover:text-accent" event="email_click" params={{ place: "footer" }} /> : <Todo>TO‘LDIRING: email</Todo>}</li>
                 <li className="flex gap-2"><Clock className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />{hours ?? (c.schedule ? scheduleText(c.schedule, d.contact.sched) : <Todo>TO‘LDIRING: ish vaqti</Todo>)}</li>
               </ul>
               <p className="mt-4 text-sm"><span className="font-semibold text-white">{d.footer.social}:</span> {c.telegramUrl ? <TrackLink event="telegram_click" params={{ place: "footer" }} href={c.telegramUrl} target="_blank" rel="noopener" className="underline hover:text-accent">Telegram</TrackLink> : <Todo>TO‘LDIRING</Todo>}</p>
@@ -217,7 +219,6 @@ export default async function LangLayout({ children, params }: { children: React
             areaServed: { "@type": "Country", name: "Uzbekistan" },
             address: { "@type": "PostalAddress", addressLocality: "Tashkent", addressCountry: "UZ", ...(address ? { streetAddress: address } : {}) },
             geo: { "@type": "GeoCoordinates", latitude: c.geo.lat, longitude: c.geo.lng },
-            ...(c.email ? { email: c.email } : {}),
             ...(c.schedule
               ? {
                   openingHoursSpecification: (

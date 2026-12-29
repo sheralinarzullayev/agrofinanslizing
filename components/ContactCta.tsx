@@ -1,4 +1,6 @@
 import { Phone, Send, Mail } from "lucide-react";
+import { MailLink } from "@/components/MailLink";
+import { mailCode, mailParts } from "@/lib/mail-code";
 import { getDict, type Locale } from "@/lib/i18n";
 import { getData } from "@/lib/cms";
 import { TrackLink } from "./TrackLink";
@@ -27,9 +29,9 @@ export async function ContactCta({ lang, place, title, text, email = false }: { 
           <span className="self-center"><Todo>TO‘LDIRING: Telegram</Todo></span>
         )}
         {email && (c.email ? (
-          <TrackLink event="email_click" params={{ place }} href={`mailto:${c.email}`} className="btn btn-onDark text-lg">
-            <Mail className="h-5 w-5" aria-hidden="true" /> {c.email}
-          </TrackLink>
+          <MailLink code={mailCode(c.email)} {...mailParts(c.email)} event="email_click" params={{ place }} className="btn btn-onDark text-lg">
+            <Mail className="h-5 w-5" aria-hidden="true" />{" "}
+          </MailLink>
         ) : (
           <span className="self-center"><Todo>TO‘LDIRING: email</Todo></span>
         ))}

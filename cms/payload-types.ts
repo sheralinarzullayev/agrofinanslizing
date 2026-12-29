@@ -304,6 +304,10 @@ export interface News {
   slug: string;
   category: 'company' | 'cars' | 'promo';
   publishedAt: string;
+  /**
+   * Kelajakdagi sana va vaqtni qo‘ysangiz, “Nashr qilish”dan keyin ham yangilik saytda o‘sha paytda chiqadi. Bo‘sh — darhol.
+   */
+  publishAt?: string | null;
   image?: (number | null) | Media;
   excerpt?: {
     uz?: string | null;
@@ -892,6 +896,7 @@ export interface NewsSelect<T extends boolean = true> {
   slug?: T;
   category?: T;
   publishedAt?: T;
+  publishAt?: T;
   image?: T;
   excerpt?:
     | T

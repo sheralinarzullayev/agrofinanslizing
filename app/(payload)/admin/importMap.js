@@ -21,6 +21,7 @@ import { StrikethroughFeatureClient as StrikethroughFeatureClient_e70f5e05f09f93
 import { UnderlineFeatureClient as UnderlineFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { BoldFeatureClient as BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { ItalicFeatureClient as ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
+import { BulkUpload as BulkUpload_5c2bbd25d2b7b1c5fb602a8ff2e7d241 } from '../../../cms/components/BulkUpload'
 import { OpeninfoCompare as OpeninfoCompare_08a962a1059c35559c66ba866397a956 } from '../../../cms/components/OpeninfoCompare'
 import { MediaCheck as MediaCheck_26dc3f06cd5ab8e2170e18e0a04c4a48 } from '../../../cms/components/MediaCheck'
 import { TOTPField as TOTPField_4eaf6cb33cfb75be01716613e3c9a512 } from 'payload-totp/rsc'
@@ -28,6 +29,7 @@ import { TermNote as TermNote_ba5bb0277a92c6579ee09fbd5531e57e } from '../../../
 import { TextRowLabel as TextRowLabel_0aa2822f7ae41107b65d98995aee8039 } from '../../../cms/components/TextLabel'
 import { AuditPanel as AuditPanel_74d4c58ffba3ec7eb6e66f5069af1b8d } from '../../../cms/components/SiteHealth'
 import { ImagesPanel as ImagesPanel_74d4c58ffba3ec7eb6e66f5069af1b8d } from '../../../cms/components/SiteHealth'
+import { CspPanel as CspPanel_74d4c58ffba3ec7eb6e66f5069af1b8d } from '../../../cms/components/SiteHealth'
 import { TodoPanel as TodoPanel_74d4c58ffba3ec7eb6e66f5069af1b8d } from '../../../cms/components/SiteHealth'
 import { BackupsPanel as BackupsPanel_74d4c58ffba3ec7eb6e66f5069af1b8d } from '../../../cms/components/SiteHealth'
 import { NoSave as NoSave_74d4c58ffba3ec7eb6e66f5069af1b8d } from '../../../cms/components/SiteHealth'
@@ -64,6 +66,7 @@ export const importMap = {
   "@payloadcms/richtext-lexical/client#UnderlineFeatureClient": UnderlineFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#BoldFeatureClient": BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#ItalicFeatureClient": ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
+  "/cms/components/BulkUpload#BulkUpload": BulkUpload_5c2bbd25d2b7b1c5fb602a8ff2e7d241,
   "/cms/components/OpeninfoCompare#OpeninfoCompare": OpeninfoCompare_08a962a1059c35559c66ba866397a956,
   "/cms/components/MediaCheck#MediaCheck": MediaCheck_26dc3f06cd5ab8e2170e18e0a04c4a48,
   "payload-totp/rsc#TOTPField": TOTPField_4eaf6cb33cfb75be01716613e3c9a512,
@@ -71,6 +74,7 @@ export const importMap = {
   "/cms/components/TextLabel#TextRowLabel": TextRowLabel_0aa2822f7ae41107b65d98995aee8039,
   "/cms/components/SiteHealth#AuditPanel": AuditPanel_74d4c58ffba3ec7eb6e66f5069af1b8d,
   "/cms/components/SiteHealth#ImagesPanel": ImagesPanel_74d4c58ffba3ec7eb6e66f5069af1b8d,
+  "/cms/components/SiteHealth#CspPanel": CspPanel_74d4c58ffba3ec7eb6e66f5069af1b8d,
   "/cms/components/SiteHealth#TodoPanel": TodoPanel_74d4c58ffba3ec7eb6e66f5069af1b8d,
   "/cms/components/SiteHealth#BackupsPanel": BackupsPanel_74d4c58ffba3ec7eb6e66f5069af1b8d,
   "/cms/components/SiteHealth#NoSave": NoSave_74d4c58ffba3ec7eb6e66f5069af1b8d,

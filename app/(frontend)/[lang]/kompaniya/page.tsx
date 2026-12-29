@@ -45,7 +45,7 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: Lo
       <PageHead crumbsLabel={d.common.breadcrumbs} crumbs={[{ name: d.common.home, href: `/${lang}/` }, { name: d.nav.about, href: `/${lang}/kompaniya/` }]} title={a.h1} lead={a.lead} />
       <JsonLd data={{
         "@context": "https://schema.org", "@type": "Organization", name: "Agro Finans Lizing", legalName: a.fullNameValue, alternateName: "Paxta Lizing",
-        url: SITE_URL, foundingDate: "2006-02-22", telephone: c.phone, ...(c.email ? { email: c.email } : {}),
+        url: SITE_URL, foundingDate: "2006-02-22", telephone: c.phone,
         address: { "@type": "PostalAddress", addressLocality: "Tashkent", addressCountry: "UZ" },
       }} />
 

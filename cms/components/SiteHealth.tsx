@@ -228,3 +228,49 @@ export function ImagesPanel() {
     </div>
   );
 }
+
+/** Xavfsizlik xabarlari: brauzerlar sayt himoyasi (CSP) to‘sib qolgan narsalar haqida yuborgan xabarlar */
+export function CspPanel() {
+  const [items, setItems] = useState<{ directive: string; blocked: string; page: string; sample?: string; count: number; first: string; last: string }[] | null>(null);
+  const [err, setErr] = useState<string | null>(null);
+  const load = async () => {
+    setErr(null);
+    try {
+      const r = await fetch("/api/site-health/csp", { credentials: "include" });
+      if (!r.ok) throw new Error(`${r.status} ${await r.text()}`);
+      setItems((await r.json()).items);
+    } catch (e) { setErr((e as Error).message); }
+  };
+  const clear = async () => { await fetch("/api/site-health/csp", { method: "DELETE", credentials: "include" }); setItems([]); };
+  useEffect(() => { load(); }, []);
+  const dt = (s: string) => new Date(s).toLocaleString("ru-RU", { timeZone: "Asia/Tashkent" });
+  return (
+    <div style={box}>
+      <h3 style={{ margin: "0 0 6px" }}>Xavfsizlik xabarlari (CSP)</h3>
+      <p style={muted}>Sayt faqat ruxsat etilgan manbalardan skript, rasm va freym yuklaydi. Brauzer begona narsani to‘sib qolsa, shu yerga xabar keladi. Ko‘pincha sabab — mehmonning brauzer kengaytmasi yoki yangi qo‘shilgan xizmat (masalan, chat vidjeti). Bir xil manzildan ko‘p marta kelsa, dasturchiga ko‘rsating.</p>
+      <div style={{ margin: "12px 0", display: "flex", gap: 8 }}>
+        <button type="button" style={btn} onClick={load}>Yangilash</button>
+        {items && items.length > 0 && <button type="button" style={btn} onClick={clear}>Tozalash</button>}
+      </div>
+      {err && <p style={{ color: "var(--theme-error-500)" }}>Xato: {err}</p>}
+      {items && (items.length === 0
+        ? <p style={{ color: "var(--theme-success-500)", fontWeight: 600 }}>✓ Xabar yo‘q.</p>
+        : (
+          <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
+            <thead><tr style={{ textAlign: "left" }}><th>Oxirgi marta</th><th>Nima to‘sildi</th><th>Qoida</th><th>Sahifa</th><th>Soni</th></tr></thead>
+            <tbody>
+              {items.map((x, i) => (
+                <tr key={i} style={{ borderTop: "1px solid var(--theme-elevation-150)" }}>
+                  <td style={{ padding: "6px 8px 6px 0", whiteSpace: "nowrap" }}>{dt(x.last)}</td>
+                  <td style={{ padding: "6px 8px", wordBreak: "break-all" }}>{x.blocked}{x.sample && <div style={muted}>{x.sample}</div>}</td>
+                  <td style={{ padding: "6px 8px" }}>{x.directive}</td>
+                  <td style={{ padding: "6px 8px" }}><a href={x.page} target="_blank" rel="noreferrer">{x.page}</a></td>
+                  <td style={{ padding: "6px 0 6px 8px" }}>{x.count}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        ))}
+    </div>
+  );
+}
