@@ -119,7 +119,12 @@ export default buildConfig({
         const items = (r.docs as MediaLike[])
           .map((m) => ({ id: String(m.id), filename: m.filename ?? "", issues: mediaIssues(m).filter((i) => i.level === "warn").map((i) => i.text) }))
           .filter((x) => x.issues.length);
-        return Response.json({ total: r.docs.length, items }, { headers: { "Cache-Control": "no-store" } });
+        // Galereyasida 5 tadan kam foto bo‘lgan modellar (saytda eslatma ko‘rsatilmaydi — faqat shu yerda)
+        const cars = await req.payload.find({ collection: "car-models", depth: 0, limit: 500, pagination: false, overrideAccess: true, sort: "order" });
+        const models = (cars.docs as { id: string | number; name?: string | null; gallery?: unknown[] | null }[])
+          .map((m) => ({ id: String(m.id), name: m.name ?? "", count: (m.gallery ?? []).filter(Boolean).length }))
+          .filter((m) => m.count < 5);
+        return Response.json({ total: r.docs.length, items, models }, { headers: { "Cache-Control": "no-store" } });
       },
     },
     {

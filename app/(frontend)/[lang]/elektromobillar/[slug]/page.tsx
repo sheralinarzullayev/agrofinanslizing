@@ -91,14 +91,12 @@ export default async function ModelPage({ params }: { params: Promise<{ lang: Lo
             {m.images.length ? (
               <>
                 <Gallery vt={`car-${m.slug}`} images={m.images} t={{ zoom: d.models.zoom, prev: d.models.prev, next: d.models.next, close: d.common.close }} />
-                {m.images.length < 5 && <p className="mt-2 text-sm">{T(`FOTO YUKLANG: ${d.models.photoTodo}`)}</p>}
               </>
             ) : (
               <>
                 <div className="card bg-gradient-to-b from-brand-50 to-surface p-6 md:p-10">
                   <ViewTransition name={`car-${m.slug}`}><CarArt seed={m.slug} body={m.body} className="h-auto w-full" /></ViewTransition>
                 </div>
-                <p className="mt-2 text-sm">{T(`FOTO YUKLANG: ${d.models.photoTodo}`)}</p>
               </>
             )}
           </div>

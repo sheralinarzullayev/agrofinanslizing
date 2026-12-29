@@ -186,7 +186,7 @@ export function BackupsPanel() {
 /** Rasmlar tekshiruvi: past sifat, tavsifsiz yoki tavsifi fayl nomidan olingan, og‘ir rasmlar (cms/media-check.ts) */
 export function ImagesPanel() {
   const [busy, setBusy] = useState(false);
-  const [res, setRes] = useState<{ total: number; items: { id: string; filename: string; issues: string[] }[] } | null>(null);
+  const [res, setRes] = useState<{ total: number; items: { id: string; filename: string; issues: string[] }[]; models?: { id: string; name: string; count: number }[] } | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const run = async () => {
     setBusy(true); setErr(null);
@@ -202,6 +202,14 @@ export function ImagesPanel() {
       <p style={muted}>Barcha yuklangan rasmlar tekshiriladi: past sifat (kengligi 800 px dan kichik), tavsif (alt-matn) yo‘q yoki fayl nomidan avtomatik olingan, 1 MB dan og‘ir. Juda katta rasmlar yuklashda o‘zi kichraytiriladi (2560 px gacha).</p>
       <div style={{ margin: "12px 0" }}><button type="button" style={btn} onClick={run} disabled={busy}>{busy ? "Tekshirilmoqda…" : "Rasmlarni tekshirish"}</button></div>
       {err && <p style={{ color: "var(--theme-error-500)" }}>Xato: {err}</p>}
+      {res?.models && res.models.length > 0 && (
+        <div style={{ margin: "0 0 12px" }}>
+          <p style={{ fontWeight: 600, margin: "0 0 4px" }}>Galereyasida 5 tadan kam foto bor modellar:</p>
+          <ul style={{ margin: 0, paddingLeft: 18, fontSize: 14 }}>
+            {res.models.map((m) => <li key={m.id}><a href={`/admin/collections/car-models/${m.id}`}>{m.name || m.id}</a> — {m.count} ta foto</li>)}
+          </ul>
+        </div>
+      )}
       {res && (res.items.length === 0
         ? <p style={{ color: "var(--theme-success-500)", fontWeight: 600 }}>✓ {res.total} ta rasmning hammasi joyida.</p>
         : (
