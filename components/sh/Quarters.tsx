@@ -3,6 +3,7 @@
 import type { Quarter } from "@/lib/quarters";
 import type { Dict } from "@/lib/i18n";
 import { num } from "@/lib/format";
+import { CsvLink } from "./CsvLink";
 
 type T = Dict["sh"]["quarters"];
 const LAST = 8;
@@ -23,7 +24,7 @@ function Change({ cur, prev, t }: { cur: number; prev: number | null | undefined
   );
 }
 
-export function Quarters({ data, t }: { data: Quarter[]; t: T }) {
+export function Quarters({ data, t, csv }: { data: Quarter[]; t: T; csv?: { href: string; label: string } }) {
   if (!data.length) return null;
   const find = (y: number, q: number) => data.find((x) => x.year === y && x.q === q);
   const rows = data.slice(-LAST).reverse();
@@ -58,6 +59,7 @@ export function Quarters({ data, t }: { data: Quarter[]; t: T }) {
         </table>
       </div>
       <p className="mt-3 text-sm text-ink-2">{t.note}</p>
+      {csv && <CsvLink {...csv} />}
     </section>
   );
 }

@@ -1206,6 +1206,33 @@ export interface Company {
   sunTo?: string | null;
   lat?: number | null;
   lng?: number | null;
+  metro?: {
+    uz?: string | null;
+    oz?: string | null;
+    ru?: string | null;
+    en?: string | null;
+  };
+  landmark?: {
+    uz?: string | null;
+    oz?: string | null;
+    ru?: string | null;
+    en?: string | null;
+  };
+  parking?: {
+    uz?: string | null;
+    oz?: string | null;
+    ru?: string | null;
+    en?: string | null;
+  };
+  /**
+   * Mehmon binoni oson topishi uchun kirish joyining fotosi.
+   */
+  entrancePhoto?: (number | null) | Media;
+  /**
+   * Bo‘sh bo‘lsa — yil 2006 deb olinadi, tabrik kuni chiqmaydi.
+   */
+  foundedDate?: string | null;
+  jubileeBadge?: boolean | null;
   inn?: string | null;
   bankDetails?: string | null;
   license?: string | null;
@@ -1462,6 +1489,7 @@ export interface HomeBlock {
   shQuarters?: boolean | null;
   shDividends?: boolean | null;
   shOrgChart?: boolean | null;
+  contactHowTo?: boolean | null;
   contactMap?: boolean | null;
   contactManagers?: boolean | null;
   contactQr?: boolean | null;
@@ -1546,6 +1574,40 @@ export interface SiteHealth {
 export interface TextsGeneral {
   id: number;
   common?: {
+    langSuggest?: {
+      text?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      go?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      close?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+    };
+    jubilee?: {
+      badge?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      today?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+    };
     closedNotice?: {
       title?: {
         uz?: string | null;
@@ -3069,6 +3131,44 @@ export interface TextsPage {
     };
   };
   contact?: {
+    howTo?: {
+      title?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      metro?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      landmark?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      parking?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      taxi?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      route?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+    };
     mgr?: {
       select?: {
         uz?: string | null;
@@ -4120,6 +4220,50 @@ export interface TextsShareholder {
       ru?: string | null;
       en?: string | null;
     };
+    export?: {
+      link?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      unit?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      year?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      quarter?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      fileYearly?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+      fileQuarterly?: {
+        uz?: string | null;
+        oz?: string | null;
+        ru?: string | null;
+        en?: string | null;
+      };
+    };
+    status?: {
+      uz?: string | null;
+      oz?: string | null;
+      ru?: string | null;
+      en?: string | null;
+    };
     quarters?: {
       title?: {
         uz?: string | null;
@@ -4723,6 +4867,33 @@ export interface CompanySelect<T extends boolean = true> {
   sunTo?: T;
   lat?: T;
   lng?: T;
+  metro?:
+    | T
+    | {
+        uz?: T;
+        oz?: T;
+        ru?: T;
+        en?: T;
+      };
+  landmark?:
+    | T
+    | {
+        uz?: T;
+        oz?: T;
+        ru?: T;
+        en?: T;
+      };
+  parking?:
+    | T
+    | {
+        uz?: T;
+        oz?: T;
+        ru?: T;
+        en?: T;
+      };
+  entrancePhoto?: T;
+  foundedDate?: T;
+  jubileeBadge?: T;
   inn?: T;
   bankDetails?: T;
   license?: T;
@@ -4943,6 +5114,7 @@ export interface HomeBlocksSelect<T extends boolean = true> {
   shQuarters?: T;
   shDividends?: T;
   shOrgChart?: T;
+  contactHowTo?: T;
   contactMap?: T;
   contactManagers?: T;
   contactQr?: T;
@@ -5000,6 +5172,54 @@ export interface TextsGeneralSelect<T extends boolean = true> {
   common?:
     | T
     | {
+        langSuggest?:
+          | T
+          | {
+              text?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              go?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              close?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+            };
+        jubilee?:
+          | T
+          | {
+              badge?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              today?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+            };
         closedNotice?:
           | T
           | {
@@ -7039,6 +7259,58 @@ export interface TextsPagesSelect<T extends boolean = true> {
   contact?:
     | T
     | {
+        howTo?:
+          | T
+          | {
+              title?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              metro?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              landmark?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              parking?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              taxi?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              route?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+            };
         mgr?:
           | T
           | {
@@ -8431,6 +8703,66 @@ export interface TextsShareholdersSelect<T extends boolean = true> {
               en?: T;
             };
         published?:
+          | T
+          | {
+              uz?: T;
+              oz?: T;
+              ru?: T;
+              en?: T;
+            };
+        export?:
+          | T
+          | {
+              link?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              unit?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              year?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              quarter?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              fileYearly?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+              fileQuarterly?:
+                | T
+                | {
+                    uz?: T;
+                    oz?: T;
+                    ru?: T;
+                    en?: T;
+                  };
+            };
+        status?:
           | T
           | {
               uz?: T;

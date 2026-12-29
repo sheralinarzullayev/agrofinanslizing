@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { BookOpen, LayoutGrid } from "lucide-react";
+import { BookOpen, LayoutGrid, RefreshCw } from "lucide-react";
+import { readLastSync } from "@/lib/sync-status";
 import type { Dict, Locale } from "@/lib/i18n";
 import { SECTION_SLUGS } from "@/lib/sh-meta";
 
@@ -43,12 +44,29 @@ export function ShNav({ lang, d, active }: { lang: Locale; d: Dict; active: stri
   );
 }
 
+/** “Ma’lumotlar holati: 28.12.2026, openinfo.uz bilan solishtirildi” — oxirgi muvaffaqiyatli sinxronlash */
+function DataStatus({ lang, d }: { lang: Locale; d: Dict }) {
+  const at = readLastSync();
+  if (!at) return null;
+  const t = new Date(Date.parse(at) + 5 * 3600_000); // Toshkent
+  const date = `${String(t.getUTCDate()).padStart(2, "0")}.${String(t.getUTCMonth() + 1).padStart(2, "0")}.${t.getUTCFullYear()}`;
+  return (
+    <p className="mt-10 flex items-center gap-2 border-t border-line pt-4 text-sm text-ink-2" lang={lang === "oz" ? "uz-Cyrl" : lang}>
+      <RefreshCw className="h-4 w-4 shrink-0" aria-hidden="true" />
+      <span>{d.sh.status.replace("{date}", date)}</span>
+    </p>
+  );
+}
+
 export function ShShell({ lang, d, active, children }: { lang: Locale; d: Dict; active: string; children: React.ReactNode }) {
   return (
     <section className="section !pt-8">
       <div className="container-x grid gap-8 lg:grid-cols-[280px_minmax(0,1fr)]">
         <aside><ShNav lang={lang} d={d} active={active} /></aside>
-        <div className="min-w-0">{children}</div>
+        <div className="min-w-0">
+          {children}
+          <DataStatus lang={lang} d={d} />
+        </div>
       </div>
     </section>
   );

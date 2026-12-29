@@ -31,6 +31,8 @@ import { ViewTransition } from "react";
 import { themeScript } from "@/lib/sun";
 import { CardTilt } from "@/components/CardTilt";
 import { currentYear } from "@/lib/year-results";
+import { LangSuggest } from "@/components/LangSuggest";
+import { plural } from "@/lib/plural";
 import { ClosedCallNotice } from "@/components/ClosedCallNotice";
 import { LogoEgg } from "@/components/LogoEgg";
 import { newAbcOn } from "@/lib/alphabet";
@@ -87,7 +89,14 @@ export default async function LangLayout({ children, params }: { children: React
   const hours = loc(c.hours, lang);
   // Yangi alifbo yoqilgan bo‘lsa O‘Z versiya va uning nomi (O‘Z → ÖZ) ham yangi yozuvda
   const abcOn = newAbcOn();
-  const hol = holidayNow(site.holiday, site.holidayDates);
+  const hol0 = holidayNow(site.holiday, site.holidayDates);
+  // Yubiley: kompaniya yoshi (tashkil topgan yildan), har 5 yilda nishon; tashkil topgan kuni — tabrik qatori va konfetti
+  const tk = new Date(Date.now() + 5 * 3600_000).toISOString().slice(0, 10);
+  const foundedYear = c.foundedDate ? Number(c.foundedDate.slice(0, 4)) : 2006;
+  const age = Number(tk.slice(0, 4)) - foundedYear;
+  const badge = c.jubileeBadge && age > 0 && age % 5 === 0 ? plural(d.common.jubilee.badge, age, lang).replace("{n}", String(age)) : null;
+  const birthday = !!(c.jubileeBadge && c.foundedDate && age > 0 && c.foundedDate.slice(5) === tk.slice(5));
+  const hol = birthday ? { kind: "yubiley" as const, id: `yubiley-${tk.slice(0, 4)}` } : hol0;
   const nu = (l: Locale, s: string) => (l === "uz" && abcOn ? toNewAbc(s) : s);
   const langs = locales.map((l) => ({ code: l, label: nu(l, localeLabel[l]), name: nu(l, localeName[l]), hreflang: hreflang[l] }));
   const mapHref = yandexLink(c.geo.lat, c.geo.lng);
@@ -107,7 +116,7 @@ export default async function LangLayout({ children, params }: { children: React
           {d.common.skip}
         </a>
 
-        {hol && <HolidayBanner kind={hol.kind} id={hol.id} text={d.common.holiday[hol.kind]} closeLabel={d.common.holiday.close} />}
+        {hol && <HolidayBanner kind={hol.kind} id={hol.id} text={hol.kind === "yubiley" ? plural(d.common.jubilee.today, age, lang).replace("{n}", String(age)) : d.common.holiday[hol.kind]} closeLabel={d.common.holiday.close} />}
         <div className="bg-night text-white">
           <div className="container-x flex h-10 items-center justify-between gap-2 text-[13px] max-[389px]:!px-3">
             <div className="flex items-center gap-4">
@@ -130,7 +139,7 @@ export default async function LangLayout({ children, params }: { children: React
           </div>
         </div>
 
-        <Header home={`/${lang}/`} items={nav} call={{ label: d.common.call, href: `tel:${c.phone}` }} search={{ label: d.search.open, href: href(lang, "search") }} menuLabel={d.common.menu} closeLabel={d.common.close} />
+        <Header home={`/${lang}/`} items={nav} call={{ label: d.common.call, href: `tel:${c.phone}` }} search={{ label: d.search.open, href: href(lang, "search") }} menuLabel={d.common.menu} closeLabel={d.common.close} badge={badge} />
 
         <main id="main" tabIndex={-1} className="outline-none"><ViewTransition>{children}</ViewTransition></main>
 
@@ -182,9 +191,11 @@ export default async function LangLayout({ children, params }: { children: React
         {site.snow && <Snow amount={site.snow.amount} until={site.snow.until} />}
         {/* Navro‘z — gul barglari, Mustaqillik kuni — bayroq ranglaridagi konfetti (bayram banneri ko‘rsatilayotgan kunlarda) */}
         {!site.snow && site.festive && (hol?.kind === "navruz" || hol?.kind === "mustaqillik") && <Snow amount="medium" until={null} kind={hol.kind === "navruz" ? "petals" : "confetti"} />}
+        {!site.snow && birthday && <Snow amount="medium" until={null} kind="jubilee" />}
         <PwaRegister lang={lang} />
         {site.blocks.cardTilt && <CardTilt />}
         <LogoEgg />
+        <LangSuggest current={lang} t={{ ru: getDict("ru").common.langSuggest, en: getDict("en").common.langSuggest }} />
         {c.schedule && c.closedNotice && <ClosedCallNotice s={c.schedule} sched={d.contact.sched} phone={c.phone} telegramUrl={c.telegramUrl} t={d.common.closedNotice} />}
         <MobileBar phone={c.phone} telegramUrl={c.telegramUrl} labels={{ call: d.common.call, telegram: d.common.telegram }} />
         <CookieConsent gtmId={site.analytics.gtmId} text={d.cookies.text} accept={d.cookies.accept} decline={d.cookies.decline} privacyHref={href(lang, "privacy")} privacyLabel={d.footer.privacy} />

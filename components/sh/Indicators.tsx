@@ -1,3 +1,4 @@
+import { CsvLink } from "./CsvLink";
 // Aksiyadorlar sahifasi: “Asosiy ko‘rsatkichlar” — openinfo.uz yillik hisobotlaridan (lib/indicators.ts).
 // Har bir ko‘rsatkich — alohida ustunli grafik (bitta o‘q), oxirgi yil qiymati yozilgan; qolganlari — ustun ustiga
 // kursor/fokus bilan. To‘liq raqamlar — pastdagi jadvalda (grafikning jadval ko‘rinishi).
@@ -54,7 +55,7 @@ export function Bars({ title, unit, data, value, fmtV }: { title: string; unit: 
   );
 }
 
-export function Indicators({ data, t }: { data: Indicator[]; t: T }) {
+export function Indicators({ data, t, csv }: { data: Indicator[]; t: T; csv?: { href: string; label: string } }) {
   if (!data.length) return null;
   const recent = data.slice(-LAST);
   const rows = [...data].reverse();
@@ -96,6 +97,7 @@ export function Indicators({ data, t }: { data: Indicator[]; t: T }) {
         </div>
       </details>
       <p className="mt-3 text-sm text-ink-2">{t.source}</p>
+      {csv && <CsvLink {...csv} />}
     </section>
   );
 }

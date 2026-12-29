@@ -53,8 +53,8 @@ export default async function ShareholdersPage({ params }: { params: Promise<{ l
           </p>
         </div>
 
-        {site.blocks.shIndicators && <Indicators data={readIndicators()} t={d.sh.ind} />}
-        {site.blocks.shQuarters && <Quarters data={readQuarters()} t={d.sh.quarters} />}
+        {site.blocks.shIndicators && <Indicators data={readIndicators()} t={d.sh.ind} csv={{ href: `/${lang}/aksiyadorlarga/jadval/yillik.csv`, label: d.sh.export.link }} />}
+        {site.blocks.shQuarters && <Quarters data={readQuarters()} t={d.sh.quarters} csv={{ href: `/${lang}/aksiyadorlarga/jadval/choraklik.csv`, label: d.sh.export.link }} />}
 
         <h2 className="h2 mt-10">{d.sh.sectionsTitle}</h2>
         <ul className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">

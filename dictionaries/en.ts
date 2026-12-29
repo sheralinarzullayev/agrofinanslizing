@@ -39,6 +39,15 @@ const en: Dict = {
     notFoundTitle: "Page not found",
   },
   common: {
+    langSuggest: {
+      text: "This website is available in English.",
+      go: "Switch",
+      close: "Close",
+    },
+    jubilee: {
+      badge: "{n} year|{n} years",
+      today: "Agro Finans Lizing turns {n} year old today! Thank you for your trust.|Agro Finans Lizing turns {n} years old today! Thank you for your trust.",
+    },
     closedNotice: {
       title: "The office is closed now",
       text: "Leave us a message on Telegram — we will reply as soon as the working day starts. Or try calling anyway.",
@@ -261,6 +270,14 @@ const en: Dict = {
     legalText: "We lease electric cars for corporate fleets, as well as modern technology and equipment, on short- and long-term contracts.",
   },
   contact: {
+    howTo: {
+      title: "How to get to our office",
+      metro: "Nearest metro station",
+      landmark: "Landmark",
+      parking: "Parking",
+      taxi: "Order a taxi in Yandex Go",
+      route: "Get directions",
+    },
     mgr: {
       select: "Choose a region",
       hint: "Click a region on the map or pick it from the list. Regions with a manager are highlighted.",
@@ -433,6 +450,15 @@ const en: Dict = {
     inLibrary: "View section documents in the library",
     download: "Download",
     published: "Published",
+    export: {
+      link: "Download for Excel (CSV)",
+      unit: "UZS thousand",
+      year: "Year",
+      quarter: "Quarter",
+      fileYearly: "annual-indicators",
+      fileQuarterly: "quarterly-indicators",
+    },
+    status: "Data as of {date} — checked against openinfo.uz.",
     quarters: {
       title: "Quarterly results",
       lead: "Assets at the end of each quarter, net revenue and net profit year to date — from quarterly reports under national accounting standards.",

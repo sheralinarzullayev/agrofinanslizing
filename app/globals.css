@@ -260,3 +260,9 @@ html.a11y-still .bar-grow { animation: none; }
 .dyk-bulb { animation: dyk-glow 2.4s ease-in-out 2; }
 @media (prefers-reduced-motion: reduce) { .dyk-text, .dyk-bulb { animation: none; } }
 html.a11y-still .dyk-text, html.a11y-still .dyk-bulb { animation: none; }
+
+/* Til taklifi: pastdan ohista chiqadi */
+@keyframes ls-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.lang-suggest { animation: ls-in 0.35s ease-out 1.2s both; }
+@media (prefers-reduced-motion: reduce) { .lang-suggest { animation: none; } }
+html.a11y-still .lang-suggest { animation: none; }

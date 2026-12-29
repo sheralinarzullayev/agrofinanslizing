@@ -1,3 +1,4 @@
+import { HowToGet } from "@/components/HowToGet";
 import type { Metadata } from "next";
 import { og } from "@/lib/og";
 import { Phone, Mail, MapPin, Clock, Send, Download } from "lucide-react";
@@ -75,6 +76,7 @@ export default async function ContactPage({ params }: { params: Promise<{ lang: 
           )}
         </div>
       </section>
+      {show.contactHowTo && <HowToGet c={c} lang={lang} t={d.contact.howTo} />}
       {show.contactManagers && (
         <section className="section !pt-0">
           <div className="container-x">

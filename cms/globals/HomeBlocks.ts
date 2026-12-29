@@ -59,6 +59,7 @@ export const PAGE_BLOCKS = [
   {
     label: "Aloqa",
     blocks: [
+      ["contactHowTo", "Ofisga qanday kelish: metro, mo‘ljal, mashina qo‘yish joyi, Yandex Go’da taksi"],
       ["contactMap", "Xarita"],
       ["contactManagers", "Viloyat menejerlari"],
       ["contactQr", "Kontakt QR-kodi va .vcf fayl"],

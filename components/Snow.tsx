@@ -7,13 +7,15 @@ const COUNT: Record<Amount, number> = { light: 35, medium: 70, heavy: 120 };
 
 type Flake = { x: number; y: number; r: number; vy: number; sway: number; phase: number; a: number; v: number; rot: number; spin: number };
 /** Bezak turi: qor, Navro‘z gul barglari yoki Mustaqillik kuni — bayroq ranglaridagi konfetti */
-export type FallKind = "snow" | "petals" | "confetti";
+export type FallKind = "snow" | "petals" | "confetti" | "jubilee";
 const COLORS: Record<Exclude<FallKind, "snow">, string[]> = {
   petals: ["#F7B6C8", "#F49AB5", "#FBD3DF", "#FFFFFF", "#F28CA8"],
   confetti: ["#0099B5", "#1EB53A", "#FFFFFF", "#CE1126", "#0099B5", "#1EB53A"],
+  // Kompaniya yubileyi: brend qizili, oltin va oq
+  jubilee: ["#DA0025", "#FFD400", "#FFFFFF", "#B5001F", "#FFD400", "#F5A623"],
 };
 /** Barg va konfetti qordan siyrakroq */
-const DENSITY: Record<FallKind, number> = { snow: 1, petals: 0.45, confetti: 0.55 };
+const DENSITY: Record<FallKind, number> = { snow: 1, petals: 0.45, confetti: 0.55, jubilee: 0.6 };
 
 /** Olti qirrali qor parchasi shakllari: har biri qo‘lning shoxchalari [masofa, uzunlik] ro‘yxati (radiusga nisbatan) */
 const SHAPES: { branches: [number, number][]; hex?: number; tip?: number }[] = [

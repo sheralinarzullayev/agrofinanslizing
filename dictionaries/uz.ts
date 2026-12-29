@@ -39,6 +39,15 @@ const uz = {
     notFoundTitle: "Sahifa topilmadi",
   },
   common: {
+    langSuggest: {
+      text: "Saytning o‘zbekcha versiyasi bor.",
+      go: "O‘tish",
+      close: "Yopish",
+    },
+    jubilee: {
+      badge: "{n} yil",
+      today: "Bugun “Agro Finans Lizing”ga {n} yil to‘ldi! Bizga ishonch bildirganingiz uchun rahmat.",
+    },
     closedNotice: {
       title: "Hozir ofis yopiq",
       text: "Telegram’da yozib qoldiring — ish vaqti boshlanishi bilan javob beramiz. Yoki baribir qo‘ng‘iroq qilib ko‘ring.",
@@ -261,6 +270,14 @@ const uz = {
     legalText: "Kompaniyalarga korporativ avtopark uchun elektromobillar, shuningdek zamonaviy texnologiya va uskunalarni qisqa va uzoq muddatli lizingga beramiz.",
   },
   contact: {
+    howTo: {
+      title: "Ofisga qanday kelish",
+      metro: "Eng yaqin metro bekati",
+      landmark: "Mo‘ljal",
+      parking: "Mashina qo‘yish joyi",
+      taxi: "Yandex Go’da taksi chaqirish",
+      route: "Yo‘lni ko‘rsatish",
+    },
     mgr: {
       select: "Viloyatni tanlang",
       hint: "Xaritada viloyatni bosing yoki ro‘yxatdan tanlang. Menejeri bor hududlar ajratib ko‘rsatilgan.",
@@ -433,6 +450,15 @@ const uz = {
     inLibrary: "Bo‘lim hujjatlarini kutubxonada ko‘rish",
     download: "Yuklab olish",
     published: "Nashr sanasi",
+    export: {
+      link: "Excel’da yuklab olish (CSV)",
+      unit: "ming so‘m",
+      year: "Yil",
+      quarter: "Chorak",
+      fileYearly: "yillik-korsatkichlar",
+      fileQuarterly: "choraklik-korsatkichlar",
+    },
+    status: "Ma’lumotlar holati: {date} — openinfo.uz bilan solishtirilgan.",
     quarters: {
       title: "Choraklik ko‘rsatkichlar",
       lead: "Har chorak oxiridagi aktivlar, yil boshidan hisoblangan sof tushum va sof foyda — BHMS asosidagi choraklik hisobotlardan.",

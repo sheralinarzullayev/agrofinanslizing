@@ -44,6 +44,26 @@ export const Company: GlobalConfig = {
       { name: "lat", type: "number", label: "Xarita: kenglik", defaultValue: 41.283011 },
       { name: "lng", type: "number", label: "Xarita: uzunlik", defaultValue: 69.220139 },
     ] },
+    {
+      type: "collapsible", label: "Ofisga qanday kelish (Aloqa sahifasi)",
+      admin: { description: "To‘ldirilgan qatorlargina saytda chiqadi. “Yandex Go’da taksi” va “Yo‘lni ko‘rsatish” tugmalari xaritadagi nuqtadan (kenglik/uzunlik) avtomatik." },
+      fields: [
+        tr("metro", "Eng yaqin metro bekati (masalan: “Chilonzor” bekati, 7 daqiqa piyoda)"),
+        tr("landmark", "Mo‘ljal"),
+        tr("parking", "Mashina qo‘yish joyi"),
+        { name: "entrancePhoto", type: "upload", relationTo: "media", label: "Kirish eshigi fotosi", admin: { description: "Mehmon binoni oson topishi uchun kirish joyining fotosi." } },
+      ],
+    },
+    {
+      type: "collapsible", label: "Yubiley (kompaniya tashkil topgan kun)",
+      admin: { description: "Yubiley yillarida (har 5 yilda: 20, 25, 30…) logotip yonida “20 yil” nishoni turadi. Tashkil topgan kuni saytda tabrik qatori va konfetti chiqadi." },
+      fields: [
+        { type: "row", fields: [
+          { name: "foundedDate", type: "date", label: "Tashkil topgan sana", admin: { width: "50%", date: { pickerAppearance: "dayOnly", displayFormat: "dd.MM.yyyy" }, description: "Bo‘sh bo‘lsa — yil 2006 deb olinadi, tabrik kuni chiqmaydi." } },
+          { name: "jubileeBadge", type: "checkbox", label: "Yubiley nishoni va tabrigini ko‘rsatish", defaultValue: true, admin: { width: "50%" } },
+        ] },
+      ],
+    },
     { type: "collapsible", label: "Rekvizitlar", fields: [
       { name: "inn", type: "text", label: "STIR (INN)" },
       { name: "bankDetails", type: "textarea", label: "Bank rekvizitlari" },

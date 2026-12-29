@@ -7,7 +7,7 @@ import { TrackLink } from "./TrackLink";
 import { Logo } from "./Logo";
 
 type Item = { label: string; href: string; children?: Item[] };
-export function Header({ home, items, call, search, menuLabel, closeLabel }: { home: string; items: Item[]; call: Item; search: Item; menuLabel: string; closeLabel: string }) {
+export function Header({ home, items, call, search, menuLabel, closeLabel, badge }: { home: string; items: Item[]; call: Item; search: Item; menuLabel: string; closeLabel: string; badge?: string | null }) {
   const [open, setOpen] = useState(false);
   const [sub, setSub] = useState<string | null>(null);
   const navRef = useRef<HTMLElement>(null);
@@ -26,9 +26,13 @@ export function Header({ home, items, call, search, menuLabel, closeLabel }: { h
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-surface/95 backdrop-blur">
       <div className="container-x flex h-[68px] items-center justify-between gap-3 sm:gap-4">
-        <Link href={home} className="min-w-0 shrink" data-logo>
-          <Logo className="h-[22px] w-auto max-w-full min-[360px]:h-[26px]" />
-        </Link>
+        <div className="flex min-w-0 shrink items-center gap-2">
+          <Link href={home} className="min-w-0 shrink" data-logo>
+            <Logo className="h-[22px] w-auto max-w-full min-[360px]:h-[26px]" />
+          </Link>
+          {/* Yubiley yili: “20 yil” nishoni (admin → Kompaniya → Yubiley) */}
+          {badge && <span className="jubilee-badge hidden shrink-0 whitespace-nowrap rounded-full border-2 border-[#FFD400] bg-[#FFD400]/15 px-2 py-0.5 text-[11px] font-extrabold uppercase tracking-wide text-ink sm:inline-block">{badge}</span>}
+        </div>
         <nav ref={navRef} aria-label="Main" className="hidden lg:block">
           <ul className="flex items-center gap-0.5 xl:gap-1">
             {items.map((it) => {

@@ -8,3 +8,8 @@ export const yandexEmbed = (lat: number, lng: number, lang: Locale, z = 17) =>
   `https://yandex.uz/map-widget/v1/?ll=${lng}%2C${lat}&z=${z}&pt=${lng}%2C${lat}%2Cpm2rdm&lang=${YLANG[lang]}`;
 
 export const yandexLink = (lat: number, lng: number) => `https://yandex.uz/maps/?pt=${lng},${lat}&z=17&l=map`;
+/** Yandex Xaritalarda shu nuqtagacha avtomobil yo‘li (boshlanish — foydalanuvchi joylashuvi) */
+export const yandexRoute = (lat: number, lng: number) => `https://yandex.uz/maps/?rtext=~${lat},${lng}&rtt=auto`;
+/** Yandex Go: taksi shu manzilga (ilova o‘rnatilgan bo‘lsa — ilovada, aks holda do‘kon sahifasi ochiladi) */
+export const yandexGo = (lat: number, lng: number) =>
+  `https://3.redirect.appmetrica.yandex.com/route?end-lat=${lat}&end-lon=${lng}&ref=agrofinanslizing.uz&appmetrica_tracking_id=1178268795219780156`;

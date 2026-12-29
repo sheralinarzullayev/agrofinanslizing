@@ -9,6 +9,8 @@ export function CookieConsent({ gtmId, text, accept, decline, privacyHref, priva
   const choose = (v: string) => {
     localStorage.setItem(KEY, v);
     setState(v);
+    window.dispatchEvent(new Event("afl-consent")); // til taklifi (LangSuggest) shundan keyin chiqadi
+
   };
   return (
     <>

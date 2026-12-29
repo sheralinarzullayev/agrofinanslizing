@@ -26,6 +26,10 @@ export type Site = {
     licenseUrl: string | null;
     /** Ish jadvali (Toshkent vaqti): [dan, gacha] yoki null — dam olish. Dushanba–Juma bo‘sh bo‘lsa — null */
     schedule: Schedule | null;
+    /** Ofisga qanday kelish (bo‘sh qatorlar ko‘rsatilmaydi) */
+    howTo: { metro: L10n; landmark: L10n; parking: L10n; photo: Img };
+    /** Tashkil topgan sana (YYYY-MM-DD) yoki null; yubiley nishoni yoqilganmi */
+    foundedDate: string | null; jubileeBadge: boolean;
   };
   leasing: {
     termConfirmed: boolean; downConfirmed: boolean; currencyConfirmed: boolean; downPercent: number; termMin: number; termMax: number;
@@ -91,6 +95,8 @@ async function load(): Promise<{ site: Site; models: CarModel[] }> {
       address: l10n(c.address), hours: l10n(c.hours), schedule: schedule(c), geo: { lat: c.lat ?? 41.283011, lng: c.lng ?? 69.220139 },
       inn: c.inn || null, bankDetails: c.bankDetails || null, license: c.license || null, openinfoUrl: c.openinfoUrl || null,
       licenseUrl: typeof c.licenseFile?.value === "object" && c.licenseFile.value?.url ? fileUrl(c.licenseFile.value.url) : null,
+      howTo: { metro: l10n(c.metro), landmark: l10n(c.landmark), parking: l10n(c.parking), photo: img(c.entrancePhoto) },
+      foundedDate: c.foundedDate ? new Date(Date.parse(c.foundedDate) + 5 * 3600_000).toISOString().slice(0, 10) : null, jubileeBadge: c.jubileeBadge !== false,
     },
     leasing: {
       termConfirmed: !!ls.termConfirmed, downConfirmed: !!ls.downConfirmed, currencyConfirmed: !!ls.currencyConfirmed, downPercent: typeof ls.downPercent === "number" ? ls.downPercent : 10, termMin: typeof ls.termMin === "number" ? ls.termMin : 12, termMax: typeof ls.termMax === "number" ? ls.termMax : 60,

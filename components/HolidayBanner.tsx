@@ -1,10 +1,11 @@
 "use client";
 // Bayram tabrigi qatori (admin → Kontent → Bezaklar). Yopilsa — localStorage’da shu bayram uchun eslab qolinadi;
 // qayta ochilganda miltillamasligi uchun layout’dagi kichik skript <html> ga “hb-closed” sinfini oldindan qo‘yadi.
-import { Flag, Flower2, MoonStar, Sparkles, X } from "lucide-react";
+import { Flag, Flower2, MoonStar, PartyPopper, Sparkles, X } from "lucide-react";
 import type { Holiday } from "@/lib/cms";
 
-const STYLE: Record<Holiday, { cls: string; Icon: typeof Flag }> = {
+const STYLE: Record<Holiday | "yubiley", { cls: string; Icon: typeof Flag }> = {
+  yubiley: { cls: "bg-brand", Icon: PartyPopper },
   navruz: { cls: "bg-[#0b6b3a]", Icon: Flower2 },
   mustaqillik: { cls: "bg-[#0062a3]", Icon: Flag },
   yangiyil: { cls: "bg-brand-dark", Icon: Sparkles },
@@ -12,7 +13,7 @@ const STYLE: Record<Holiday, { cls: string; Icon: typeof Flag }> = {
   qurbon: { cls: "bg-[#0b5d4b]", Icon: MoonStar },
 };
 
-export function HolidayBanner({ kind, id, text, closeLabel }: { kind: Holiday; id: string; text: string; closeLabel: string }) {
+export function HolidayBanner({ kind, id, text, closeLabel }: { kind: Holiday | "yubiley"; id: string; text: string; closeLabel: string }) {
   const { cls, Icon } = STYLE[kind];
   const close = () => {
     try { localStorage.setItem("holiday-closed", id); } catch { /* maxfiy rejim */ }

@@ -7,6 +7,7 @@ import fs from "node:fs";
 import path from "node:path";
 import type { Payload } from "payload";
 import { writeIndicators } from "../lib/indicators";
+import { writeLastSync } from "../lib/sync-status";
 import { writeQuarters, type Quarter } from "../lib/quarters";
 
 const BASE = "https://openinfo.uz";
@@ -323,6 +324,7 @@ export async function syncOpeninfo(payload: Payload): Promise<SyncResult | null>
     } catch (e) {
       res.errors.push(`quarters: ${(e as Error).message}`);
     }
+    writeLastSync(); // aksiyadorlar sahifalaridagi “Ma’lumotlar holati” sanasi
     return res;
   } finally {
     release();
