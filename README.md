@@ -83,6 +83,7 @@ BASE=http://localhost:3000 npm run a11y   # axe-core WCAG 2.1 AA, sitemap’dagi
 - **Ko‘rsatkichlar CSV**: `/{til}/aksiyadorlarga/jadval/yillik.csv` va `choraklik.csv` — Excel uchun (UTF-8, O‘Z/ЎЗ/РУ — «;» va o‘nlik vergul), qiymatlar ming so‘mda.
 - **Ma’lumotlar holati**: aksiyadorlar sahifalari pastida openinfo.uz bilan oxirgi muvaffaqiyatli solishtirish sanasi (`data/openinfo-sync.json`).
 - **Yubiley**: har 5 yilda (20, 25…) logotip yonida «20 yil» nishoni; tashkil topgan kuni tabrik qatori va konfetti. Admin → Kompaniya → «Yubiley».
+- **Audit xulosalari openinfo.uz’dan**: sinxronlash «Auditorlik xulosasi» PDF’larini oladi (yili PDF matnidan yoki e’lon yilidan), bir xil yil takrorlanmaydi; qo‘lda yuklangan eski audit fayllari yashiriladi (o‘chirilmaydi).
 - **openinfo.uz bilan solishtirish**: admin → Ochiq ma’lumotlar → Aksiyadorlar hujjatlari (ro‘yxat tepasida) → “Tekshirish”: openinfo.uz’da bor/saytda yo‘q, yashirilgan, openinfo.uz’da topilmagan, qo‘lda yuklanganlardan takror bo‘lishi mumkinlari; “Hozir sinxronlash” tugmasi. `compareOpeninfo` (cms/openinfo.ts), `/api/openinfo/compare`, `/api/openinfo/sync`.
 - **Sahifalar orasida silliq o‘tish**: React `ViewTransition` — model kartochkasidagi rasm model sahifasiga “uchib” o‘tadi.
 - **Bloklarning ohista paydo bo‘lishi**: CSS scroll-driven animation (`globals.css`, `afl-reveal`).

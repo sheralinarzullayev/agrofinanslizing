@@ -213,12 +213,12 @@ export async function fetchQuarters(): Promise<Quarter[]> {
   return [...byKey.values()].sort((a, b) => a.year - b.year || a.q - b.q).map(({ pub: _p, ...x }) => x);
 }
 
-export type SyncResult = { facts: number; announcements: number; reports: number; skipped: number; errors: string[] };
+export type SyncResult = { facts: number; announcements: number; reports: number; audits: number; skipped: number; errors: string[] };
 
 export async function syncOpeninfo(payload: Payload): Promise<SyncResult | null> {
   const release = lock();
   if (!release) return null;
-  const res: SyncResult = { facts: 0, announcements: 0, reports: 0, skipped: 0, errors: [] };
+  const res: SyncResult = { facts: 0, announcements: 0, reports: 0, audits: 0, skipped: 0, errors: [] };
   try {
     const existing = await payload.find({
       collection: "documents", where: { openinfoKey: { exists: true } }, limit: 10_000, pagination: false, depth: 0, select: { openinfoKey: true },
@@ -310,6 +310,12 @@ export async function syncOpeninfo(payload: Payload): Promise<SyncResult | null>
         res.errors.push(`${key}: ${(e as Error).message}`);
       }
     }
+    // 3b. Auditorlik xulosalari (openinfo.uz → tashkilot → Moliyaviy hisobotlar → “Auditorlik xulosasi”)
+    try {
+      res.audits = await syncAudits(payload, have, ctx, res.errors);
+    } catch (e) {
+      res.errors.push(`audits: ${(e as Error).message}`);
+    }
     // 4. Asosiy ko‘rsatkichlar (aksiyadorlar sahifasidagi grafik) — data/openinfo-indicators.json
     try {
       const ind = await fetchIndicators();
@@ -331,14 +337,79 @@ export async function syncOpeninfo(payload: Payload): Promise<SyncResult | null>
   }
 }
 
+type Audit = { id: number; pub_date: string; organization_id: number; report_type: string; pdf_file?: string; pdf_url?: string | null };
+
+/** Audit qaysi yil uchun: PDF matnidan (“2024 йил 31 декабр”, “за 2020 год”), fayl nomidan, bo‘lmasa — e’lon yilidan bitta oldingi */
+async function auditYear(a: Audit, buf: Buffer): Promise<number> {
+  const pats = [/(20\d\d)\s*(?:йил|yil)\s*31\s*(?:декабр|dekabr)/i, /за\s*(20\d\d)\s*год/i, /31\s*декабря\s*(20\d\d)/i, /(20\d\d)[\s_-]*(?:йил|yil)\s+(?:якун|yakun)/i];
+  const pub = Number(a.pub_date.slice(0, 4));
+  const ok = (y: number) => y >= 2006 && y < pub + 1;
+  try {
+    const { extractText, getDocumentProxy } = await import("unpdf");
+    const pdf = await getDocumentProxy(new Uint8Array(buf));
+    const { text } = await extractText(pdf, { mergePages: true });
+    pdf.cleanup?.();
+    for (const re of pats) { const m = re.exec(String(text)); if (m && ok(+m[1])) return +m[1]; }
+  } catch { /* skaner qilingan PDF — matn yo‘q */ }
+  const name = decodeURIComponent(a.pdf_file ?? "").replace(/_/g, " ");
+  for (const re of [/за\s*(20\d\d)/i, /(20\d\d)\s*(?:йил|й\.|год|yil)/i]) { const m = re.exec(name); if (m && ok(+m[1])) return +m[1]; }
+  return pub - 1;
+}
+
+async function syncAudits(payload: Payload, have: Set<unknown>, ctx: { context: Record<string, unknown> }, errors: string[]) {
+  const list: Audit[] = [];
+  for (let page = 1; page <= 20; page++) {
+    const d = await getJson<{ results: Audit[]; total_pages?: number }>(`${BASE}/api/v2/reports/unified-financial-reports/?organization=${OPENINFO_ORG_ID}&page=${page}`);
+    list.push(...(d.results ?? []));
+    if (!d.total_pages || page >= d.total_pages) break;
+  }
+  const audits = list.filter((a) => a.report_type === "Audition" && a.organization_id === OPENINFO_ORG_ID && a.pdf_url).sort((a, b) => a.pub_date.localeCompare(b.pub_date));
+  const own = await payload.find({ collection: "documents", where: { and: [{ source: { equals: "openinfo" } }, { section: { equals: "audit-xulosalari" } }] }, limit: 500, depth: 0, pagination: false });
+  const years = new Set((own.docs as { year?: number }[]).map((d) => d.year));
+  let added = 0;
+  for (const a of audits) {
+    const key = `audit:${a.id}`;
+    if (have.has(key)) continue;
+    try {
+      const u = new URL(a.pdf_url!);
+      u.pathname = u.pathname.split("/").map((x) => encodeURIComponent(decodeURIComponent(x))).join("/");
+      const r = await fetch(u, { headers: { "User-Agent": UA["User-Agent"] }, signal: AbortSignal.timeout(120_000) });
+      const buf = Buffer.from(await r.arrayBuffer());
+      if (!r.ok || buf.subarray(0, 4).toString() !== "%PDF") throw new Error(`PDF olinmadi (${r.status})`);
+      const year = await auditYear(a, buf);
+      if (years.has(year)) continue; // o‘sha yil uchun xulosa bor (openinfo’da bir xil fayl ikki marta joylangan)
+      const file = await payload.create({ collection: "files", data: {}, file: { data: buf, mimetype: "application/pdf", name: `${year}-audit-xulosasi.pdf`, size: buf.length } });
+      await payload.create({
+        collection: "documents", ...ctx,
+        data: {
+          title: { uz: `${year}-yil uchun auditorlik xulosasi`, ru: `Аудиторское заключение за ${year} год`, en: `Independent auditor’s report for ${year}` },
+          section: "audit-xulosalari", docType: "audit", year, period: "year",
+          publishedAt: day(a.pub_date), file: file.id, source: "openinfo", openinfoKey: key,
+        } as never,
+      });
+      have.add(key); years.add(year); added++;
+    } catch (e) {
+      errors.push(`${key}: ${(e as Error).message}`);
+    }
+  }
+  // openinfo’dan olingan xulosalar bor bo‘lsa — qo‘lda yuklangan eski audit fayllari saytdan yashiriladi (o‘chirilmaydi)
+  if (years.size)
+    await payload.update({
+      collection: "documents", ...ctx,
+      where: { and: [{ source: { equals: "manual" } }, { section: { equals: "audit-xulosalari" } }, { docType: { equals: "audit" } }, { hidden: { not_equals: true } }] },
+      data: { hidden: true },
+    });
+  return added;
+}
+
 /** Server ishga tushganda (1 daqiqadan keyin) va har 6 soatda. OPENINFO_SYNC=off — o‘chirish. */
 export function scheduleOpeninfoSync(payload: Payload) {
   if (process.env.OPENINFO_SYNC === "off" || process.env.NEXT_PHASE === "phase-production-build" || process.env.NODE_ENV !== "production") return;
   const run = async () => {
     try {
       const r = await syncOpeninfo(payload);
-      if (r && (r.facts || r.announcements || r.reports || r.errors.length))
-        payload.logger.info(`openinfo.uz: +${r.facts} fakt, +${r.announcements} e’lon, +${r.reports} hisobot${r.errors.length ? `, ${r.errors.length} xato: ${r.errors.slice(0, 3).join("; ")}` : ""}`);
+      if (r && (r.facts || r.announcements || r.reports || r.audits || r.errors.length))
+        payload.logger.info(`openinfo.uz: +${r.facts} fakt, +${r.announcements} e’lon, +${r.reports} hisobot, +${r.audits} audit xulosasi${r.errors.length ? `, ${r.errors.length} xato: ${r.errors.slice(0, 3).join("; ")}` : ""}`);
     } catch (e) {
       payload.logger.warn(`openinfo.uz sinxronlash xatosi: ${(e as Error).message} — 30 daqiqadan keyin qayta urinadi`);
       setTimeout(run, 30 * 60 * 1000).unref();

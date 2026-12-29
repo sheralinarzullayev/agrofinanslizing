@@ -53,7 +53,7 @@ export function OpeninfoCompare() {
       const j = await r.json();
       if (!r.ok) throw new Error(j.error ?? r.status);
       setMsg(j.busy ? "Sinxronlash hozir boshqa jarayonda ketyapti — bir necha daqiqadan keyin qayta tekshiring." :
-        `Qo‘shildi: ${j.facts} fakt, ${j.announcements} e’lon, ${j.reports} hisobot${j.errors?.length ? `. Xatolar (${j.errors.length}): ${j.errors.slice(0, 3).join("; ")}` : ""}.`);
+        `Qo‘shildi: ${j.facts} fakt, ${j.announcements} e’lon, ${j.reports} hisobot, ${j.audits ?? 0} audit xulosasi${j.errors?.length ? `. Xatolar (${j.errors.length}): ${j.errors.slice(0, 3).join("; ")}` : ""}.`);
       setBusy(""); await compare();
     } catch (e) { setErr((e as Error).message); setBusy(""); }
   };
