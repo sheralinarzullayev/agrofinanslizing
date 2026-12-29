@@ -3,6 +3,7 @@
 import type { Payload } from "payload";
 import { readLastSync } from "@/lib/sync-status";
 import { listBackups } from "@/cms/backup";
+import { WhatsNewLink } from "./AdminProvider";
 
 type Props = { payload: Payload; user?: { name?: string | null; email?: string } | null };
 
@@ -83,7 +84,10 @@ export default async function AdminWelcome({ payload, user }: Props) {
           <h1 className="afl-welcome__title">{greeting()}{name ? `, ${name}` : ""}!</h1>
           <p className="afl-welcome__date">Bugun {fmt(new Date(), false)} · Toshkent vaqti</p>
         </div>
-        <a className="afl-btn afl-btn--ghost" href="/uz/" target="_blank" rel="noopener">Saytni ochish ↗</a>
+        <div className="afl-welcome__btns">
+          <WhatsNewLink />
+          <a className="afl-btn afl-btn--ghost" href="/uz/" target="_blank" rel="noopener">Saytni ochish ↗</a>
+        </div>
       </div>
 
       <h2 className="afl-h2">Tez amallar</h2>

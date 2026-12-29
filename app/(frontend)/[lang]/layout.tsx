@@ -29,6 +29,7 @@ import { Todo } from "@/components/Rich";
 import { LicenseLink } from "@/components/LicenseLink";
 import { AbcProvider } from "@/components/AbcProvider";
 import { PwaRegister } from "@/components/PwaRegister";
+import { EditBar } from "@/components/EditBar";
 import { InstallApp } from "@/components/InstallApp";
 import { ViewTransition } from "react";
 import { themeScript } from "@/lib/sun";
@@ -196,6 +197,7 @@ export default async function LangLayout({ children, params }: { children: React
         {/* Navro‘z — gul barglari, Mustaqillik kuni — bayroq ranglaridagi konfetti (bayram banneri ko‘rsatilayotgan kunlarda) */}
         {!site.snow && site.festive && (hol?.kind === "navruz" || hol?.kind === "mustaqillik") && <Snow amount="medium" until={null} kind={hol.kind === "navruz" ? "petals" : "confetti"} />}
         {!site.snow && birthday && <Snow amount="medium" until={null} kind="jubilee" />}
+        <EditBar />
         <PwaRegister lang={lang} warm={[`/${lang}/`, href(lang, "contact")]} offlineText={d.common.pwa.offline} />
         {site.blocks.cardTilt && <CardTilt />}
         <LogoEgg />

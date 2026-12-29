@@ -266,3 +266,21 @@ html.a11y-still .dyk-text, html.a11y-still .dyk-bulb { animation: none; }
 .lang-suggest { animation: ls-in 0.35s ease-out 1.2s both; }
 @media (prefers-reduced-motion: reduce) { .lang-suggest { animation: none; } }
 html.a11y-still .lang-suggest { animation: none; }
+
+/* Admin’ga kirgan xodim uchun “✏️ Tahrirlash” paneli (components/EditBar.tsx) */
+.afl-editbar { position: fixed; left: 12px; bottom: 88px; z-index: 60; display: flex; align-items: center; gap: 6px; max-width: calc(100vw - 24px);
+  padding: 6px; border-radius: 14px; background: #1b1b1f; color: #fff; font-size: 14px; box-shadow: 0 8px 28px rgba(0,0,0,.28); }
+@media (min-width: 1024px) { .afl-editbar { bottom: 16px; left: 16px; } }
+.afl-editbar__badge { padding: 4px 8px; border-radius: 8px; background: var(--color-brand); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+.afl-editbar a, .afl-editbar button { color: #fff; text-decoration: none; background: none; border: 0; font: inherit; cursor: pointer; }
+.afl-editbar__main { padding: 6px 10px; border-radius: 8px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.afl-editbar__main:hover, .afl-editbar__more > button:hover, .afl-editbar__close:hover { background: rgba(255,255,255,.12); }
+.afl-editbar__more { position: static; }
+.afl-editbar__more > button { padding: 6px 10px; border-radius: 8px; white-space: nowrap; opacity: .9; }
+.afl-editbar__more ul { position: absolute; bottom: calc(100% + 8px); left: 0; width: max-content; max-width: calc(100vw - 24px); min-width: 240px; margin: 0; padding: 6px; list-style: none; border-radius: 12px; background: #1b1b1f; box-shadow: 0 8px 28px rgba(0,0,0,.28); }
+.afl-editbar__more li a { display: block; padding: 8px 10px; border-radius: 8px; }
+.afl-editbar__more li a:hover { background: rgba(255,255,255,.12); }
+.afl-editbar__close { width: 32px; height: 32px; border-radius: 8px; opacity: .8; }
+.afl-editbar--mini { width: 44px; height: 44px; justify-content: center; padding: 0; border: 0; cursor: pointer; font-size: 18px; }
+.afl-editbar :focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@media print { .afl-editbar { display: none !important; } }

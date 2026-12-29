@@ -1,5 +1,6 @@
 import path from "node:path";
 import { guessDoc } from "./lib/doc-guess";
+import { editLinks } from "./cms/edit-links";
 import { clearCsp, readCsp } from "./lib/csp-log";
 import { fileURLToPath } from "node:url";
 import { buildConfig } from "payload";
@@ -49,7 +50,7 @@ export default buildConfig({
     user: Users.slug,
     avatar: "default", // gravatar.com’ga so‘rov yubormaslik (maxfiylik)
     meta: { titleSuffix: " — Agro Finans Lizing", robots: "noindex, nofollow", icons: [{ rel: "icon", type: "image/svg+xml", url: "/icon.svg" }] },
-    components: { beforeDashboard: ["/cms/components/AdminWelcome"], graphics: { Logo: "/cms/components/AdminGraphics#AdminLogo", Icon: "/cms/components/AdminGraphics#AdminIcon" } },
+    components: { providers: ["/cms/components/AdminProvider#AdminProvider"], beforeDashboard: ["/cms/components/AdminWelcome"], graphics: { Logo: "/cms/components/AdminGraphics#AdminLogo", Icon: "/cms/components/AdminGraphics#AdminIcon" } },
     importMap: { baseDir: dirname },
   },
   // Admin interfeysi tili (Payload’da o‘zbek tili yo‘q — rus yoki ingliz; maydon nomlari o‘zbekcha)
@@ -69,6 +70,16 @@ export default buildConfig({
   // Birinchi administrator: baza bo‘sh bo‘lsa va ADMIN_EMAIL + ADMIN_PASSWORD (≥12 belgi) berilgan bo‘lsa,
   // ishga tushishda yaratiladi. Hostingda shu yo‘l bilan: o‘zgaruvchilarni qo‘shing → Restart → kiring → parolni o‘chiring.
   endpoints: [
+    {
+      // Saytdagi “✏️ Tahrirlash” paneli: sahifa → admin’dagi tegishli joylar (faqat kirgan xodimga)
+      path: "/edit-links",
+      method: "get",
+      handler: async (req) => {
+        if (!req.user) return Response.json({ error: "Avval admin panelga kiring" }, { status: 401, headers: { "Cache-Control": "no-store" } });
+        const p = new URL(req.url ?? "http://x/").searchParams.get("path") ?? "/";
+        return Response.json({ links: await editLinks(req.payload, p.slice(0, 300)) }, { headers: { "Cache-Control": "no-store" } });
+      },
+    },
     {
       // Admin → Sozlamalar → “Sayt holati”: to‘ldirilmagan joylar
       path: "/site-health/todo",
