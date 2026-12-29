@@ -85,6 +85,7 @@ BASE=http://localhost:3000 npm run a11y   # axe-core WCAG 2.1 AA, sitemap’dagi
 - **Yubiley**: har 5 yilda (20, 25…) logotip yonida «20 yil» nishoni; tashkil topgan kuni tabrik qatori va konfetti. Admin → Kompaniya → «Yubiley».
 - **Audit xulosalari openinfo.uz’dan**: sinxronlash «Auditorlik xulosasi» PDF’larini oladi (yili PDF matnidan yoki e’lon yilidan), bir xil yil takrorlanmaydi; qo‘lda yuklangan eski audit fayllari yashiriladi (o‘chirilmaydi).
 - **Ustav openinfo.uz’dan**: «Nizom» bo‘limidagi barcha ustav tahrirlari Nizomlar bo‘limiga qo‘shiladi; qo‘lda yuklangan eski ustav fayllari yashiriladi, ichki nizomlar (Kuzatuv kengashi va h.k.) qoladi.
+- **Telefonga o‘rnatish (PWA)**: footer’da «Ilovani o‘rnatish» (Android — brauzer oynasi, iPhone — yo‘riqnoma); ilova belgisidagi tezkor menyu (Elektromobillar, Aksiyadorlarga, Aloqa); internet yo‘q paytda oxirgi 25 ta ko‘rilgan sahifa, bosh va aloqa sahifasi «saqlangan nusxa» yozuvi bilan ochiladi.
 - **openinfo.uz bilan solishtirish**: admin → Ochiq ma’lumotlar → Aksiyadorlar hujjatlari (ro‘yxat tepasida) → “Tekshirish”: openinfo.uz’da bor/saytda yo‘q, yashirilgan, openinfo.uz’da topilmagan, qo‘lda yuklanganlardan takror bo‘lishi mumkinlari; “Hozir sinxronlash” tugmasi. `compareOpeninfo` (cms/openinfo.ts), `/api/openinfo/compare`, `/api/openinfo/sync`.
 - **Sahifalar orasida silliq o‘tish**: React `ViewTransition` — model kartochkasidagi rasm model sahifasiga “uchib” o‘tadi.
 - **Bloklarning ohista paydo bo‘lishi**: CSS scroll-driven animation (`globals.css`, `afl-reveal`).

@@ -27,6 +27,7 @@ import { Todo } from "@/components/Rich";
 import { LicenseLink } from "@/components/LicenseLink";
 import { AbcProvider } from "@/components/AbcProvider";
 import { PwaRegister } from "@/components/PwaRegister";
+import { InstallApp } from "@/components/InstallApp";
 import { ViewTransition } from "react";
 import { themeScript } from "@/lib/sun";
 import { CardTilt } from "@/components/CardTilt";
@@ -182,6 +183,7 @@ export default async function LangLayout({ children, params }: { children: React
                 <Link href={href(lang, "results")} className="hover:text-accent">{d.meta.resultsTitle.replace("{year}", String(currentYear())).split(" — ")[0]}</Link>
                 <Link href={href(lang, "glossary")} className="hover:text-accent">{d.glossary.title}</Link>
                 <Link href={href(lang, "privacy")} className="hover:text-accent">{d.footer.privacy}</Link>
+                <InstallApp t={d.common.pwa} />
               </div>
             </div>
           </div>
@@ -192,7 +194,7 @@ export default async function LangLayout({ children, params }: { children: React
         {/* Navro‘z — gul barglari, Mustaqillik kuni — bayroq ranglaridagi konfetti (bayram banneri ko‘rsatilayotgan kunlarda) */}
         {!site.snow && site.festive && (hol?.kind === "navruz" || hol?.kind === "mustaqillik") && <Snow amount="medium" until={null} kind={hol.kind === "navruz" ? "petals" : "confetti"} />}
         {!site.snow && birthday && <Snow amount="medium" until={null} kind="jubilee" />}
-        <PwaRegister lang={lang} />
+        <PwaRegister lang={lang} warm={[`/${lang}/`, href(lang, "contact")]} offlineText={d.common.pwa.offline} />
         {site.blocks.cardTilt && <CardTilt />}
         <LogoEgg />
         <LangSuggest current={lang} t={{ ru: getDict("ru").common.langSuggest, en: getDict("en").common.langSuggest }} />

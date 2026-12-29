@@ -31,6 +31,7 @@ import * as migration_20261228_143909_sh_zip_archive from './20261228_143909_sh_
 import * as migration_20261228_151605_batch_quarters_results from './20261228_151605_batch_quarters_results';
 import * as migration_20261229_065825_did_you_know from './20261229_065825_did_you_know';
 import * as migration_20261229_071148_howto_jubilee_export from './20261229_071148_howto_jubilee_export';
+import * as migration_20261229_111028_pwa_texts from './20261229_111028_pwa_texts';
 
 export const migrations = [
   {
@@ -196,6 +197,11 @@ export const migrations = [
   {
     up: migration_20261229_071148_howto_jubilee_export.up,
     down: migration_20261229_071148_howto_jubilee_export.down,
-    name: '20261229_071148_howto_jubilee_export'
+    name: '20261229_071148_howto_jubilee_export',
+  },
+  {
+    up: migration_20261229_111028_pwa_texts.up,
+    down: migration_20261229_111028_pwa_texts.down,
+    name: '20261229_111028_pwa_texts'
   },
 ];

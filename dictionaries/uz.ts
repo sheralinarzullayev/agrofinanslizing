@@ -39,6 +39,14 @@ const uz = {
     notFoundTitle: "Sahifa topilmadi",
   },
   common: {
+    pwa: {
+      install: "Ilovani o‘rnatish",
+      iosTitle: "Saytni telefon ekraniga qo‘shish",
+      iosShare: "Safari pastidagi «Ulashish» tugmasini bosing.",
+      iosAdd: "Ro‘yxatdan «Uy ekraniga qo‘shish»ni tanlang.",
+      close: "Yopish",
+      offline: "Internet yo‘q — sahifaning saqlangan nusxasi ko‘rsatilmoqda.",
+    },
     langSuggest: {
       text: "Saytning o‘zbekcha versiyasi bor.",
       go: "O‘tish",

@@ -39,6 +39,14 @@ const en: Dict = {
     notFoundTitle: "Page not found",
   },
   common: {
+    pwa: {
+      install: "Install the app",
+      iosTitle: "Add the site to your home screen",
+      iosShare: "Tap the Share button at the bottom of Safari.",
+      iosAdd: "Choose “Add to Home Screen”.",
+      close: "Close",
+      offline: "You are offline — showing a saved copy of this page.",
+    },
     langSuggest: {
       text: "This website is available in English.",
       go: "Switch",
