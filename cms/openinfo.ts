@@ -41,11 +41,37 @@ const FACTS: Record<number, L4 & { section?: string }> = {
 
 type Announcement = { id: number; title: string | null; body: string | null; an_type: string; pub_date: string; meeting_date: string | null; pdf_attachment: string | null; organization: number | { id: number } };
 
+const MONTHS: [RegExp, number][] = [
+  [/^(январ|yanvar)/i, 1], [/^(феврал|fevral)/i, 2], [/^(март|mart)/i, 3], [/^(апрел|aprel)/i, 4], [/^(май|мая|may)/i, 5], [/^(июн|iyun)/i, 6],
+  [/^(июл|iyul)/i, 7], [/^(август|avgust)/i, 8], [/^(сентябр|sentabr|sentyabr)/i, 9], [/^(октябр|oktabr|oktyabr)/i, 10], [/^(ноябр|noyabr)/i, 11], [/^(декабр|dekabr)/i, 12],
+];
+
+/** Yig‘ilish sanasi (YYYY-MM-DD): openinfo maydonidan yoki e’lon matnidan (“2024 йил 27 июнь”, “27 июня 2024”, “27.06.2024”) */
+export function meetingDate(a: Pick<Announcement, "meeting_date" | "body" | "pub_date">): string | null {
+  if (a.meeting_date) return a.meeting_date.slice(0, 10);
+  const t = (a.body ?? "").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ");
+  const mon = (w: string) => MONTHS.find(([re]) => re.test(w))?.[1];
+  const ok = (y: number, m: number | undefined, d: number) => {
+    if (!m || d < 1 || d > 31) return null;
+    const iso = `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+    const pub = Date.parse(a.pub_date.slice(0, 10));
+    const at = Date.parse(iso);
+    // yig‘ilish e’londan keyin, odatda 3 oy ichida bo‘ladi — boshqa sanalarni (masalan, ro‘yxat sanasi) chalkashtirmaslik uchun
+    return at >= pub - 86_400_000 && at <= pub + 120 * 86_400_000 ? iso : null;
+  };
+  const W = "([А-Яа-яЎўҚқҒғҲҳA-Za-z‘']+)";
+  for (const m of t.matchAll(new RegExp(`(20\\d\\d)\\s*(?:йил|yil|года?|г\\.)?\\s*(\\d{1,2})\\s*[-–]?\\s*${W}`, "gi"))) { const r = ok(+m[1], mon(m[3]), +m[2]); if (r) return r; }
+  for (const m of t.matchAll(new RegExp(`(\\d{1,2})\\s*[-–]?\\s*${W}\\s*(20\\d\\d)`, "gi"))) { const r = ok(+m[3], mon(m[2]), +m[1]); if (r) return r; }
+  for (const m of t.matchAll(/\b(\d{2})\.(\d{2})\.(20\d\d)\b/g)) { const r = ok(+m[3], +m[2], +m[1]); if (r) return r; }
+  return null;
+}
+
 /** E’lon turi va matniga qarab 4 tildagi nom va bo‘lim (openinfo.uz’da nom bitta tilda, ba’zan bo‘sh) */
 function announcementMeta(a: Announcement): L4 & { section: string; docType: "meeting-notice" | "other" } {
   const text = `${a.title ?? ""} ${(a.body ?? "").replace(/<[^>]+>/g, " ")}`.toLowerCase();
   const has = (...w: string[]) => w.some((x) => text.includes(x));
-  const md = a.meeting_date ? ` — ${a.meeting_date.slice(0, 10).split("-").reverse().join(".")}` : "";
+  const mdate = meetingDate(a);
+  const md = mdate ? ` — ${mdate.split("-").reverse().join(".")}` : "";
   const meeting = (section: string) =>
     has("навбатдан ташқари", "внеочеред", "navbatdan tashqari")
       ? { uz: `Aksiyadorlarning navbatdan tashqari umumiy yig‘ilishi to‘g‘risida e’lon${md}`, ru: `Сообщение о проведении внеочередного общего собрания акционеров${md}`, en: `Notice of an extraordinary general meeting of shareholders${md}`, section, docType: "meeting-notice" as const }
@@ -237,12 +263,12 @@ export async function fetchQuarters(): Promise<Quarter[]> {
   return [...byKey.values()].sort((a, b) => a.year - b.year || a.q - b.q).map(({ pub: _p, ...x }) => x);
 }
 
-export type SyncResult = { facts: number; announcements: number; reports: number; audits: number; charters: number; skipped: number; errors: string[] };
+export type SyncResult = { facts: number; announcements: number; meetingPdfs: number; reports: number; audits: number; charters: number; skipped: number; errors: string[] };
 
 export async function syncOpeninfo(payload: Payload): Promise<SyncResult | null> {
   const release = lock();
   if (!release) return null;
-  const res: SyncResult = { facts: 0, announcements: 0, reports: 0, audits: 0, charters: 0, skipped: 0, errors: [] };
+  const res: SyncResult = { facts: 0, announcements: 0, meetingPdfs: 0, reports: 0, audits: 0, charters: 0, skipped: 0, errors: [] };
   try {
     const existing = await payload.find({
       collection: "documents", where: { openinfoKey: { exists: true } }, limit: 10_000, pagination: false, depth: 0, select: { openinfoKey: true },
@@ -304,6 +330,10 @@ export async function syncOpeninfo(payload: Payload): Promise<SyncResult | null>
         res.errors.push(`${key}: ${(e as Error).message}`);
       }
     }
+
+    // 2b. Umumiy yig‘ilish e’lonlari — openinfo’ning elektron imzoli PDF’i saytga yuklanadi (havola o‘rniga)
+    try { res.meetingPdfs = await attachMeetingPdfs(payload, anns, ctx, res.errors); }
+    catch (e) { res.errors.push(`yig‘ilish PDF: ${(e as Error).message}`); }
 
     // 3. Hisobotlar (PDF)
     const reports = (await all<Report>("/api/v2/reports/main/")).filter((r) => isOurs(r.organization_name) && r.properties?.report_type);
@@ -432,6 +462,34 @@ async function syncAudits(payload: Payload, have: Set<unknown>, ctx: { context: 
   return added;
 }
 
+/** Umumiy yig‘ilish e’lonlariga PDF biriktirish: faylsiz openinfo hujjatlari uchun /ru/announce/to_pdf/{id}/ yuklab olinadi.
+ *  Yuklab bo‘lmasa — hujjat openinfo sahifasiga havola bo‘lib qoladi va keyingi sinxronlashda qayta uriniladi. */
+async function attachMeetingPdfs(payload: Payload, anns: Announcement[], ctx: { context: Record<string, unknown> }, errors: string[]) {
+  const byId = new Map(anns.map((a) => [`announce:${a.id}`, a]));
+  const docs = await payload.find({
+    collection: "documents", depth: 0, limit: 200, pagination: false,
+    where: { and: [{ source: { equals: "openinfo" } }, { section: { equals: "umumiy-yigilish-elonlari" } }, { openinfoKey: { like: "announce:" } }, { file: { exists: false } }] },
+  });
+  let added = 0;
+  for (const d of docs.docs as { id: number | string; openinfoKey?: string | null }[]) {
+    const a = d.openinfoKey ? byId.get(d.openinfoKey) : undefined;
+    if (!a) continue;
+    try {
+      const r = await fetch(`${BASE}/ru/announce/to_pdf/${a.id}/`, { headers: { "User-Agent": UA["User-Agent"] }, signal: AbortSignal.timeout(120_000) });
+      const buf = Buffer.from(await r.arrayBuffer());
+      if (!r.ok || buf.subarray(0, 4).toString() !== "%PDF") throw new Error(`PDF olinmadi (${r.status})`);
+      const date = day(a.pub_date);
+      const file = await payload.create({ collection: "files", data: {}, file: { data: buf, mimetype: "application/pdf", name: `${date}-yigilish-elon-${a.id}.pdf`, size: buf.length } });
+      const m = announcementMeta(a);
+      await payload.update({ collection: "documents", id: d.id, ...ctx, data: { file: file.id, title: { uz: m.uz, ru: m.ru, en: m.en } } as never });
+      added++;
+    } catch (e) {
+      errors.push(`${d.openinfoKey} PDF: ${(e as Error).message}`);
+    }
+  }
+  return added;
+}
+
 type Charter = { id: number; organization: number; pdf_file?: string; pub_date: string; status?: string };
 
 async function syncCharters(payload: Payload, have: Set<unknown>, ctx: { context: Record<string, unknown> }, errors: string[]) {
@@ -485,8 +543,8 @@ export function scheduleOpeninfoSync(payload: Payload) {
     try {
       const r = await syncOpeninfo(payload);
       if (!r) { setTimeout(run, 5 * 60 * 1000).unref(); return; } // boshqa jarayon band — 5 daqiqadan keyin
-      if (r && (r.facts || r.announcements || r.reports || r.audits || r.charters || r.errors.length))
-        payload.logger.info(`openinfo.uz: +${r.facts} fakt, +${r.announcements} e’lon, +${r.reports} hisobot, +${r.audits} audit xulosasi, +${r.charters} ustav${r.errors.length ? `, ${r.errors.length} xato: ${r.errors.slice(0, 3).join("; ")}` : ""}`);
+      if (r && (r.facts || r.announcements || r.meetingPdfs || r.reports || r.audits || r.charters || r.errors.length))
+        payload.logger.info(`openinfo.uz: +${r.facts} fakt, +${r.announcements} e’lon, +${r.meetingPdfs} yig‘ilish PDF, +${r.reports} hisobot, +${r.audits} audit xulosasi, +${r.charters} ustav${r.errors.length ? `, ${r.errors.length} xato: ${r.errors.slice(0, 3).join("; ")}` : ""}`);
     } catch (e) {
       payload.logger.warn(`openinfo.uz sinxronlash xatosi: ${(e as Error).message} — 30 daqiqadan keyin qayta urinadi`);
       setTimeout(run, 30 * 60 * 1000).unref();

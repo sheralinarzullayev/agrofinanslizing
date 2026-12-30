@@ -5,6 +5,13 @@ export type WhatsNewRelease = { id: string; date: string; items: WhatsNewItem[] 
 
 export const WHATS_NEW: WhatsNewRelease[] = [
   {
+    id: "2026-12-30a",
+    date: "30.12.2026",
+    items: [
+      { icon: "📑", title: "Umumiy yig‘ilish e’lonlari — PDF", text: "openinfo.uz’dagi aksiyadorlar umumiy yig‘ilishi e’lonlari endi elektron imzoli PDF bo‘lib saytga o‘zi yuklanadi; nomida yig‘ilish sanasi ko‘rsatiladi. Yangi e’lon chiqsa — 6 soat ichida qo‘shiladi.", href: "/uz/aksiyadorlarga/umumiy-yigilish-elonlari/" },
+    ],
+  },
+  {
     id: "2026-12-29b",
     date: "29.12.2026",
     items: [

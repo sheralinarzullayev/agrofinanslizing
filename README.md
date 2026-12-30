@@ -110,3 +110,5 @@ BASE=http://localhost:3000 npm run a11y   # axe-core WCAG 2.1 AA, sitemap’dagi
 - **Yangi alifbo (O‘Z)**: admin → Sozlamalar → “Yangi alifbo”: yoqilganda (ixtiyoriy sanadan boshlab, masalan 22.04.2027) O‘Z versiyadagi barcha matnlar chiqarishda yangi lotin alifbosiga o‘giriladi — o‘→ö, g‘→ğ, sh→ş, ch→ç (`lib/abc.ts`; sozlama `data/alphabet.json`ga ham yoziladi — `lib/alphabet.ts`). Admin’da va kodda matnlar eski alifboda qoladi; brendlar, havolalar, email va URL’lar o‘zgarmaydi.
 - `content/settings.json` va `content/models.ts` — faqat boshlang‘ich (seed) ma’lumot; ishga tushgandan keyin hammasi admin paneldan.
 - Interfeys matnlari: `dictionaries/{uz,oz,ru,en}.ts`
+
+- **Umumiy yig‘ilish e’lonlari (PDF)**: openinfo e’lonlari (an_type `meetings`) uchun `https://openinfo.uz/ru/announce/to_pdf/{id}/` yuklab olinib faylga biriktiriladi (`attachMeetingPdfs` — `cms/openinfo.ts`); yig‘ilish sanasi `meeting_date` yoki e’lon matnidan (`meetingDate`). Yuklab bo‘lmasa — openinfo sahifasiga havola qoladi, keyingi sinxronlashda qayta uriniladi.
